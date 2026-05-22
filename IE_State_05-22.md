@@ -856,3 +856,114 @@ python -m pytest A_Infra\Tests\test_cell0_exact_route_pulse.py A_Infra\Tests\tes
 
 The failure is still the completion-audit test fixture claiming a complete fake
 project without writing the required `x402_buyer_settlement_request.json`.
+
+## Implementation Addendum - Byte Task Pulse and Audit Repair
+
+The next pass did two things:
+
+1. Fixed the completion-audit test fixture drift without weakening the audit.
+2. Added the second Cell-0 pulse through `compute.byte_task_runtime`.
+
+The audit code was correct to require:
+
+```text
+A_Infra/distribution/x402_buyer_settlement_request.json
+schema = intelligent_emulation.x402_buyer_settlement_request.v1
+payment.requirement_status = 402
+request_digest present
+payment.requirement_digest present
+```
+
+The fake "complete" test project now creates that required coordinate, so the
+test proves the real predicate instead of bypassing it.
+
+The byte-task pulse uses:
+
+```text
+capability_id = compute.byte_task_runtime
+payload:
+  object:
+    kind = cell0-byte-task-pulse
+    operation = finite_state_machine
+    values = [1, 2, 3]
+  operation_descriptor:
+    operation = finite_state_machine
+    finite_state_count = 3
+    transition_known = true
+    target_timestamp = 42
+```
+
+Independent shadow law:
+
+```text
+finite carrier x -> canonical byte canvas b(x)
+shadow profile = {
+  byte_length,
+  sha256(b),
+  blake2b24(b)
+}
+```
+
+The public pulse is exact-verified when:
+
+```text
+shadow byte profile == runtime byte_profile
+exact_projection == navigated_projection
+receipt.proof.proven == true
+receipt.proof.digest_match == true
+frontier_status == executable
+```
+
+Generated public pulse:
+
+```text
+A_Infra/distribution/cell_surface/public/receipts/cell0_byte_task_runtime_pulse.json
+route_pulse_digest =
+  3d8198e4c2570347401f064e33928f3871d85085a0cda5e5a03e8a4a5d238cce
+claim_class = exact_verified
+```
+
+Current Cell-0 public proof state:
+
+```text
+proof_count: 20
+proof classes:
+  exact_verified: 5
+  stale_evidence: 14
+  blocked: 1
+
+artifact_count: 20
+artifact classes:
+  proof_bearing_artifact: 13
+  exact_verified: 2
+  stale_evidence: 5
+
+surface_digest:
+  254f699ad7303755e0cf4092267839768f9e5836176d20afe15aefa00bd5c28f
+atlas_digest:
+  a81c68d6a0dd8e98c1d2e4cf5f24cb3a6458e99645db2b73fbaecdbd32a612bb
+```
+
+Verification:
+
+```text
+python -m pytest A_Infra\Tests\test_cell0_exact_route_pulse.py A_Infra\Tests\test_system_capability_atlas.py A_Infra\Tests\test_cell_surface.py A_Infra\Tests\test_funding_evidence_bundle.py A_Infra\Tests\test_goal_completion_audit.py -q
+17 passed
+
+JSON parse over Cell-0 public descriptors:
+json_ok 10
+
+Cell-0 public leak scan:
+no matches
+```
+
+Cell-0 now has two fresh exact route pulses:
+
+```text
+emulation.vector_add_mod_width
+compute.byte_task_runtime
+```
+
+This is still not a live metabolism claim. It is a stronger proof membrane:
+the public surface now shows whole-workspace shape plus two fresh exact route
+receipts that agents can inspect before any x402 economic event is attached.

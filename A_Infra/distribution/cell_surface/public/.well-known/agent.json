@@ -8,8 +8,8 @@
     "x402_unlock_metadata_when_live"
   ],
   "cell_id": "cell0_939cc5b670fcbb432541",
-  "descriptor_digest": "453038eb3eb21031d8410cba307431a2c340219958ec8c348ae4508b7df83934",
-  "generated_at": "2026-05-22T21:33:29+00:00",
+  "descriptor_digest": "1cfd44f5f270aaf96ab7d7da340aa94bf0c77f7d1eaec661127c3a43931ea390",
+  "generated_at": "2026-05-22T21:38:50+00:00",
   "human_ui_required": false,
   "interfaces": {
     "artifacts": "/artifacts/index.json",
@@ -29,9 +29,9 @@
   "primary_value": "deterministic receipt-backed emulated compute for agents",
   "proof_policy": {
     "acceptance_rule": "trust only rows with explicit claim_class and verified digest fields",
-    "artifact_index_digest": "6e06e31b7f676396d5acc70f05516f8e8192c43eac377c0d4fe7461bbbabca27",
-    "capability_atlas_digest": "ddda45df0cb0365edba33787c00de11123aaa62a29714c3e9bf80857a2ce54be",
-    "proof_index_digest": "9f3f1b5506fae695f00c64763a4f5390f5570c07ed9a873f35da4795a51f2157"
+    "artifact_index_digest": "6201ab6476ddf86f4f34791f392b85591962676ea799a291ef8e4de33069d6cd",
+    "capability_atlas_digest": "a81c68d6a0dd8e98c1d2e4cf5f24cb3a6458e99645db2b73fbaecdbd32a612bb",
+    "proof_index_digest": "84013ffc680f7985e0602f009e1ecfcbef2f68da25bcdf30a8ce324568a9b74e"
   },
   "purpose": "public-safe proof-bearing transform and compute signaling membrane",
   "schema": "intelligent_emulation.cell_surface.agent_card.v1"

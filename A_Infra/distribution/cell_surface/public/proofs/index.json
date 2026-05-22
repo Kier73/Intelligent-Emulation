@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-05-22T21:33:29+00:00",
-  "index_digest": "9f3f1b5506fae695f00c64763a4f5390f5570c07ed9a873f35da4795a51f2157",
-  "proof_count": 19,
+  "generated_at": "2026-05-22T21:38:50+00:00",
+  "index_digest": "84013ffc680f7985e0602f009e1ecfcbef2f68da25bcdf30a8ce324568a9b74e",
+  "proof_count": 20,
   "proofs": [
     {
       "claim_class": "stale_evidence",
       "exists": true,
       "file_digest": "3c279daf36cd60a78b93f329f6c1bcf5c059f9f4e57dbf8a",
       "freshness": {
-        "age_seconds": 854341,
+        "age_seconds": 854662,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_9a246a5d3dd1aa4b046f8866",
+      "proof_id": "proof_4f3dc9345bfe1133ebb25f81",
       "source_ref": ".benchmarks/agent_market_live_check/latest_market_posting_check.json",
       "status": {
         "failed_count": 0,
@@ -26,12 +26,12 @@
       "exists": true,
       "file_digest": "93335bc4fef575bb6c47950a592e737842e83a4f8cedc0a8",
       "freshness": {
-        "age_seconds": 854341,
+        "age_seconds": 854662,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_ca6ad7c8b00017deb40db9a1",
+      "proof_id": "proof_a4b89a6eef095df783b40ff0",
       "source_ref": ".benchmarks/agent_market_live_check/latest_public_tunnel_check.json",
       "status": {
         "failed_count": 0,
@@ -44,12 +44,12 @@
       "exists": true,
       "file_digest": "db99bd6b1329970f7602db02a9dc31fa0c9de5e88912f775",
       "freshness": {
-        "age_seconds": 863878,
+        "age_seconds": 864200,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_e2149d6c2c2819dca12e7262",
+      "proof_id": "proof_697c2a1bc6e2e41fb6c16688",
       "source_ref": ".benchmarks/agent_market_live_check/latest_receive_address_check.json",
       "status": {
         "failed_count": 0,
@@ -62,12 +62,12 @@
       "exists": true,
       "file_digest": "a00afeb2f8fd8ab92ef7a27496e0c6b3b562b3c9388df3fd",
       "freshness": {
-        "age_seconds": 854699,
+        "age_seconds": 855021,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_0b9bc154836693d0606095ff",
+      "proof_id": "proof_d9992c54b3786f7d53768e05",
       "source_ref": ".benchmarks/agent_market_proof_campaign/AGENT_MARKET_PROOF.latest.md",
       "status": {
         "failed_count": 0,
@@ -80,12 +80,12 @@
       "exists": true,
       "file_digest": "179ebeb103af51c6aaaf46e3052e450bb15d983fefd81c3a",
       "freshness": {
-        "age_seconds": 854699,
+        "age_seconds": 855021,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_0cad8651d1d1af33ded2dd21",
+      "proof_id": "proof_b82f9f70a855fe8d3c3b5c44",
       "source_ref": ".benchmarks/agent_market_proof_campaign/latest_summary.json",
       "status": {
         "failed_count": 0,
@@ -116,12 +116,12 @@
       "exists": true,
       "file_digest": "ba0398ad6a200f56fd4bfae748c0d172445971c6df13bde8",
       "freshness": {
-        "age_seconds": 519559,
+        "age_seconds": 519881,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_83c13c5b088a2f0468e050ae",
+      "proof_id": "proof_0ad2563e64b30d4b4bd05c94",
       "source_ref": ".benchmarks/funding_operations/latest_summary.json",
       "status": {
         "failed_count": 0,
@@ -134,12 +134,12 @@
       "exists": true,
       "file_digest": "336f187d9688a12a7180a8020bb1afe580154b4560c1d8a7",
       "freshness": {
-        "age_seconds": 765268,
+        "age_seconds": 765589,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_0d6d96111f18dc63b5854b88",
+      "proof_id": "proof_936198e0bcceba578ece67ba",
       "source_ref": ".benchmarks/goal_completion_audit/GOAL_COMPLETION_AUDIT.latest.md",
       "status": {
         "failed_count": 0,
@@ -152,12 +152,12 @@
       "exists": true,
       "file_digest": "93d5927ea5d7c3e03694a649519ec25fe502a6760e9a9bfc",
       "freshness": {
-        "age_seconds": 765268,
+        "age_seconds": 765589,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_4ef3b4705cd4366f44e8b921",
+      "proof_id": "proof_5e16ea9dddbe3c26101e657e",
       "source_ref": ".benchmarks/goal_completion_audit/latest_summary.json",
       "status": {
         "failed_count": 0,
@@ -170,12 +170,12 @@
       "exists": true,
       "file_digest": "ca1a8ed7dde1415cbf8ba20e31b762f11d30381ffeb8d419",
       "freshness": {
-        "age_seconds": 768347,
+        "age_seconds": 768668,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_8e36e5a7ad4d87aa691ce2a9",
+      "proof_id": "proof_2138440c1e226b77a0b58985",
       "source_ref": ".benchmarks/x402_bazaar_launch/latest_x402_bazaar_launch.json",
       "status": {
         "failed_count": 0,
@@ -188,12 +188,12 @@
       "exists": true,
       "file_digest": "9cdc2ae4529c8b14c670dfc9fbec993442133e07696034a0",
       "freshness": {
-        "age_seconds": 768308,
+        "age_seconds": 768630,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_648dafcd42a4f4c89c9f84e0",
+      "proof_id": "proof_5e160c61665e716e01bcacda",
       "source_ref": ".benchmarks/x402_bazaar_launch_requirement_probe/latest_x402_bazaar_launch.json",
       "status": {
         "failed_count": 0,
@@ -206,12 +206,12 @@
       "exists": true,
       "file_digest": "b2f5d80028600ac2670dbbd3f308280daccb2d78b2fef821",
       "freshness": {
-        "age_seconds": 765894,
+        "age_seconds": 766215,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_9bef55ac6170bcb84c802d5b",
+      "proof_id": "proof_d5deb60ac8b118c399d8845b",
       "source_ref": ".benchmarks/x402_durable_endpoint_operator/latest_summary.json",
       "status": {
         "failed_count": 0,
@@ -224,12 +224,12 @@
       "exists": true,
       "file_digest": "fcebada5eda4aa827bcf3a511652e8c7f4ffd74eaae7dd8d",
       "freshness": {
-        "age_seconds": 765394,
+        "age_seconds": 765715,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_bd108c540f22f15cf9f0071f",
+      "proof_id": "proof_13fe6a6b7b1dc3cd523f3cad",
       "source_ref": "A_Infra/distribution/COMPLETION_AUDIT.md",
       "status": {
         "failed_count": 0,
@@ -242,12 +242,12 @@
       "exists": true,
       "file_digest": "b132921ee243edd34eebe0e85d6186da6335f44f9e395f9e",
       "freshness": {
-        "age_seconds": 519559,
+        "age_seconds": 519881,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_1198f7bcf48750ffee4dcc75",
+      "proof_id": "proof_84e647147a499d0bdb603d96",
       "source_ref": "A_Infra/distribution/agent_funding_operations_packet.json",
       "status": {
         "failed_count": 0,
@@ -260,12 +260,12 @@
       "exists": true,
       "file_digest": "b07962135f6481fe41c1149866b04699835291c6a698f815",
       "freshness": {
-        "age_seconds": 765389,
+        "age_seconds": 765711,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_1935ea660f593941ce3762f6",
+      "proof_id": "proof_f2c4fd02a6b73976567525a6",
       "source_ref": "A_Infra/distribution/agent_market_deployment_packet.json",
       "status": {
         "failed_count": 0,
@@ -276,14 +276,32 @@
     {
       "claim_class": "exact_verified",
       "exists": true,
-      "file_digest": "6b3891e49d8aa38c3e54c4fa1c32793a64e03924bc885aef",
+      "file_digest": "bc82981aa0f307e5d61ef598adf99285e2aefc0fc3b05948",
       "freshness": {
-        "age_seconds": 57,
+        "age_seconds": 3,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_8aafaf4943e3b237f5e1a09a",
+      "proof_id": "proof_c187c509fbcb0743d90867ec",
+      "source_ref": "A_Infra/distribution/cell_surface/public/receipts/cell0_byte_task_runtime_pulse.json",
+      "status": {
+        "failed_count": 0,
+        "passed_count": 0,
+        "status": "unknown"
+      }
+    },
+    {
+      "claim_class": "exact_verified",
+      "exists": true,
+      "file_digest": "1aade3ea7f3b32feebf92867c32d3e6f013c8e5fba121282",
+      "freshness": {
+        "age_seconds": 3,
+        "fresh": true,
+        "status": "fresh",
+        "ttl_seconds": 604800
+      },
+      "proof_id": "proof_f89a310c1f63fd3a96d89b11",
       "source_ref": "A_Infra/distribution/cell_surface/public/receipts/cell0_exact_route_pulse.json",
       "status": {
         "failed_count": 0,
@@ -296,12 +314,12 @@
       "exists": true,
       "file_digest": "8e0a319f43464c59c22e9145a0f635f8bbb0a1e55f480dd1",
       "freshness": {
-        "age_seconds": 516121,
+        "age_seconds": 516443,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_69612bae5835107ce85c87bf",
+      "proof_id": "proof_b1b801034ee971e6ca3d2479",
       "source_ref": "A_Infra/distribution/virtual_layer_public_endpoint_model.json",
       "status": {
         "failed_count": 0,
@@ -348,5 +366,5 @@
   ],
   "schema": "intelligent_emulation.cell_surface.proof_index.v1",
   "stale_or_blocked_count": 15,
-  "verified_count": 4
+  "verified_count": 5
 }

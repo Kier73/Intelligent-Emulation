@@ -19,7 +19,8 @@ and future hosted deployments.
 - `cell_surface/public/`: Cell-0 static signaling membrane, including
   `.well-known/agent.json`, `.well-known/mcp.json`, `feed.json`,
   `proofs/index.json`, `artifacts/index.json`, `system/capability_atlas.json`,
-  `receipts/cell0_exact_route_pulse.json`, and `cells.json`.
+  `receipts/cell0_exact_route_pulse.json`,
+  `receipts/cell0_byte_task_runtime_pulse.json`, and `cells.json`.
 - `run_durable_endpoint.ps1`: Windows runner for the durable endpoint operator
   loop, with optional service/tunnel startup.
 - `X402_BAZAAR_COMPLETION_AUDIT.md`: prompt-to-artifact audit for the Bazaar
@@ -140,8 +141,8 @@ full workspace shape:
 ```text
 workspace source/doc/function scan + AgentMachineAPI discovery
 -> public-safe capability atlas
--> exact modular vector-add route pulse
--> fresh exact_verified receipt row
+-> exact modular vector-add and byte-task route pulses
+-> fresh exact_verified receipt rows
 ```
 
 It is deliberately not a metabolism claim. Missing, stale, or blocked evidence

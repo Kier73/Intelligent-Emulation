@@ -1,13 +1,13 @@
 {
-  "artifact_count": 19,
+  "artifact_count": 20,
   "artifacts": [
     {
-      "artifact_id": "artifact_b107b3905492dedf09306935",
+      "artifact_id": "artifact_cd97304f0f26c081e38a0db3",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "b132921ee243edd34eebe0e85d6186da6335f44f9e395f9e",
       "freshness": {
-        "age_seconds": 519584,
+        "age_seconds": 519910,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -28,12 +28,12 @@
       "source_ref": "A_Infra/distribution/agent_funding_operations_packet.json"
     },
     {
-      "artifact_id": "artifact_094a9a9315db3dfe961fca3b",
+      "artifact_id": "artifact_e8791360f5a0ab25e4d99c7d",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "10645d807ebea364d1e736d469be504ec0558153f5a38211",
       "freshness": {
-        "age_seconds": 786875,
+        "age_seconds": 787201,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -54,12 +54,12 @@
       "source_ref": "A_Infra/distribution/agent_goal_manifest.json"
     },
     {
-      "artifact_id": "artifact_3d6ea08a186a8210df9e6774",
+      "artifact_id": "artifact_d635e9196e3805089871ee87",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "b07962135f6481fe41c1149866b04699835291c6a698f815",
       "freshness": {
-        "age_seconds": 765414,
+        "age_seconds": 765739,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -91,12 +91,12 @@
       "source_ref": "A_Infra/distribution/agent_market_deployment_packet.json"
     },
     {
-      "artifact_id": "artifact_0a6be8037a2e36d4096302bc",
+      "artifact_id": "artifact_363c035204442593ce384e9a",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "c73cc61bcdb2a4e27b1fccef8fd67c593b4f9525e1d10658",
       "freshness": {
-        "age_seconds": 765409,
+        "age_seconds": 765735,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -210,12 +210,12 @@
       "source_ref": "A_Infra/distribution/agent_product_manifest.json"
     },
     {
-      "artifact_id": "artifact_c1b5a9cfbca4740ce772c55b",
+      "artifact_id": "artifact_612060dc1febfb13bac7db45",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "2c42e9f32ddf4848e20697f0684537e007474416a35886b6",
       "freshness": {
-        "age_seconds": 494713,
+        "age_seconds": 495039,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -236,12 +236,12 @@
       "source_ref": "A_Infra/distribution/confirmed_ground_buyer_packet.json"
     },
     {
-      "artifact_id": "artifact_d24f409a3f88977128060f4a",
+      "artifact_id": "artifact_4278a17d63e0b5d77a34af8b",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "e8cfe1e970d0841a823f35800a3db25e21da80d3d47150b1",
       "freshness": {
-        "age_seconds": 519584,
+        "age_seconds": 519910,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -262,12 +262,12 @@
       "source_ref": "A_Infra/distribution/funding_evidence_bundle.json"
     },
     {
-      "artifact_id": "artifact_98e6ca25d2e2bc169b7be3b1",
+      "artifact_id": "artifact_30969bbcc09184d79c0ed1fe",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "ed9d24c5b359f7deeed834d06efd85443119ba534a529b71",
       "freshness": {
-        "age_seconds": 494713,
+        "age_seconds": 495039,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -288,12 +288,12 @@
       "source_ref": "A_Infra/distribution/funding_lead_packet.json"
     },
     {
-      "artifact_id": "artifact_b8d2f8916704ab0126cb3bf5",
+      "artifact_id": "artifact_ac74c0a40df6b9074b12f01e",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "d149a41160da8ccbfb24999bfa384b326a150efa489bb33e",
       "freshness": {
-        "age_seconds": 1438616,
+        "age_seconds": 1438942,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -314,12 +314,12 @@
       "source_ref": "A_Infra/distribution/funding_proof_manifest.json"
     },
     {
-      "artifact_id": "artifact_cfb3512383c3400b8c473426",
+      "artifact_id": "artifact_5136fd916e4cc3623873f213",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "f356857d9302f8ac59fbece57d3b79ab468e54c34861b5e8",
       "freshness": {
-        "age_seconds": 490605,
+        "age_seconds": 490931,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -340,12 +340,12 @@
       "source_ref": "A_Infra/distribution/mining_funding_lab.json"
     },
     {
-      "artifact_id": "artifact_4e37763fc54630cf612b6341",
+      "artifact_id": "artifact_0393979c80abd1d433a9a78e",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "8fe05beed7835bb62d169f918b377edd10853611b0a982b2",
       "freshness": {
-        "age_seconds": 497814,
+        "age_seconds": 498140,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -366,12 +366,12 @@
       "source_ref": "A_Infra/distribution/qemu_competition_scoreboard.json"
     },
     {
-      "artifact_id": "artifact_2e27a69fe54069063259b31c",
+      "artifact_id": "artifact_68043ebe40d8d00407e2273a",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "66742e3b55efa7f77d8514d047f4d1d211f247fe7b0a6540",
       "freshness": {
-        "age_seconds": 497795,
+        "age_seconds": 498121,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -392,12 +392,12 @@
       "source_ref": "A_Infra/distribution/qemu_gap_closure_lab.json"
     },
     {
-      "artifact_id": "artifact_3736d259f6c65d9cbc9fe6b5",
+      "artifact_id": "artifact_7a85a6bf34f1d0ab0641b8fd",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "87d484e92d88cc8f50f3ac2c9813234194d6e851bf57aece",
       "freshness": {
-        "age_seconds": 515952,
+        "age_seconds": 516278,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -418,12 +418,386 @@
       "source_ref": "A_Infra/distribution/x402_buyer_settlement_request.json"
     },
     {
-      "artifact_id": "artifact_159c180889313a6496e7e17e",
+      "artifact_id": "artifact_397573367fd6fa7d5070d7ef",
       "artifact_kind": "cell0_public_receipt",
       "claim_class": "exact_verified",
-      "file_digest": "6b3891e49d8aa38c3e54c4fa1c32793a64e03924bc885aef",
+      "file_digest": "bc82981aa0f307e5d61ef598adf99285e2aefc0fc3b05948",
       "freshness": {
-        "age_seconds": 82,
+        "age_seconds": 32,
+        "fresh": true,
+        "status": "fresh",
+        "ttl_seconds": 604800
+      },
+      "public_preview": {
+        "capability_id": "compute.byte_task_runtime",
+        "claim_class": "exact_verified",
+        "exact_shadow_match": true,
+        "frontier_executable": true,
+        "generated_at": "2026-05-22T21:38:47+00:00",
+        "governing_math": "finite carrier x -> byte canvas b(x); runtime digest binds b(x), frontier, and subproofs",
+        "payload": {
+          "object": {
+            "kind": "cell0-byte-task-pulse",
+            "operation": "finite_state_machine",
+            "values": [
+              1,
+              2,
+              3
+            ]
+          },
+          "operation_descriptor": {
+            "finite_state_count": 3,
+            "operation": "finite_state_machine",
+            "target_timestamp": 42,
+            "transition_known": true
+          }
+        },
+        "projection_match": true,
+        "public_response": {
+          "capability_id": "compute.byte_task_runtime",
+          "receipt": {
+            "capability_id": "compute.byte_task_runtime",
+            "created_at": "2026-05-22T21:38:47+00:00",
+            "exact_projection": {
+              "app_suite_proven": true,
+              "bit_prediction_proven": true,
+              "byte_entropy": 4.613054185797794,
+              "byte_length": 84,
+              "frontier_status": "executable",
+              "runtime_digest": "4602fc204fb3ffd14e772e36436cc5b056a4e1ecc3ca56df",
+              "status": "modeled"
+            },
+            "navigated_projection": {
+              "app_suite_proven": true,
+              "bit_prediction_proven": true,
+              "byte_entropy": 4.613054185797794,
+              "byte_length": 84,
+              "frontier_status": "executable",
+              "runtime_digest": "4602fc204fb3ffd14e772e36436cc5b056a4e1ecc3ca56df",
+              "status": "modeled"
+            },
+            "payload": {
+              "object": {
+                "kind": "cell0-byte-task-pulse",
+                "operation": "finite_state_machine",
+                "values": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "operation_descriptor": {
+                "finite_state_count": 3,
+                "operation": "finite_state_machine",
+                "target_timestamp": 42,
+                "transition_known": true
+              }
+            },
+            "proof": {
+              "digest_match": true,
+              "exact_digest": "2b501a4cee231f763ef5f637793435f5",
+              "navigated_digest": "2b501a4cee231f763ef5f637793435f5",
+              "proven": true
+            },
+            "proof_kind": "byte_task_runtime",
+            "receipt_digest": "a3fa99c1dcb99a1e7f7f758725ec2867b7fea5354e33b22727ec1c73b797f791",
+            "result": {
+              "byte_profile": {
+                "blake2b24": "ca3f778fe96774b242b6175530445d5eab280ad23aa0a7d6",
+                "byte_entropy": 4.613054185797794,
+                "byte_length": 84,
+                "first_32_hex": "7b226b696e64223a2263656c6c302d627974652d7461736b2d70756c7365222c",
+                "sha256": "a76202bc50679347a37c0a86aa87b5a76147556d695912a0885f0e3974789218",
+                "unique_byte_count": 33,
+                "zero_ratio": 0.0
+              },
+              "frontier": {
+                "core_boundary": {
+                  "not_claimed": "No system can guarantee faster execution for every possible computation; halting, irreducibility, and no-free-lunch limits remain.",
+                  "speedup_condition": "VL claims replacement only when a law, invariant, cycle, symmetry, closed form, or bridge theorem is discovered and receipt-proven.",
+                  "universal_representation": "Any finite computation state, program, trace, or operation graph can be encoded as bytes and treated as a Virtual Layer canvas."
+                },
+                "created_at": "2026-05-22T21:38:47+00:00",
+                "current_executable_classes": [
+                  {
+                    "capability_id": "compute.post_ground_navigate",
+                    "class_id": "affine_byte_ring_post_ground",
+                    "cost_change": "O(t-g) sequential ticks -> O(log(t-g)) law composition",
+                    "law": "f(x)=a*x+b mod m",
+                    "proof": "f^(t-g)(f^g(x0)) = f^t(x0)",
+                    "status": "implemented"
+                  },
+                  {
+                    "capability_id": "fabric.distributed_agent_frame",
+                    "class_id": "distributed_receipt_frame",
+                    "cost_change": "parallel/distributed execution when subwork is shardable",
+                    "law": "work DAG + deterministic node score + receipt reduction",
+                    "proof": "parent proof binds child receipt digests and reducer output",
+                    "status": "implemented"
+                  },
+                  {
+                    "capability_id": "training.closed_form_adapter",
+                    "class_id": "closed_form_convex_training",
+                    "cost_change": "gradient replay steps -> one normal-equation solve for this class",
+                    "law": "ridge linear adapter objective",
+                    "proof": "(X^T X + lambda I)w = X^T y gives the convex optimum",
+                    "status": "implemented"
+                  },
+                  {
+                    "capability_id": "bitpredict.byte_trace_expand",
+                    "class_id": "byte_trace_recurrence_and_cycle",
+                    "cost_change": "sequential trace replay -> law evaluation at target cycle",
+                    "law": "per-lane recurrence or finite cycle over byte/word snapshots",
+                    "proof": "lane_t is evaluated by A^t over Z/(2^w)Z or by mu+(t-mu) mod lambda",
+                    "status": "implemented"
+                  },
+                  {
+                    "capability_id": "compute.byte_task_runtime",
+                    "class_id": "byte_task_runtime",
+                    "cost_change": "unified byte routing for arbitrary app/task payloads",
+                    "law": "finite task carrier -> byte canvas -> strongest available subproof",
+                    "proof": "runtime digest binds byte representation, frontier label, trace proof, and optional OS/app proof",
+                    "status": "implemented"
+                  }
+                ],
+                "industry_baselines": [
+                  {
+                    "baseline_id": "qemu_tcg",
+                    "comparison_axis": "coverage, correctness, instrumentation granularity, and speed on law-detectable traces",
+                    "role": "multi-architecture full/user emulation and instruction-level plugin observation",
+                    "source": "https://www.qemu.org/docs/master/about/emulation.html"
+                  },
+                  {
+                    "baseline_id": "gem5",
+                    "comparison_axis": "timing-model fidelity, extensibility, and ability to skip structurally known regions",
+                    "role": "architecture research simulator with CPU, memory, Ruby coherence, GPU, and full-system models",
+                    "source": "https://www.gem5.org/documentation/"
+                  },
+                  {
+                    "baseline_id": "unicorn",
+                    "comparison_axis": "embedding simplicity, architecture coverage, and trace-to-law extraction",
+                    "role": "lightweight JIT CPU emulation framework across major architectures",
+                    "source": "https://github.com/unicorn-engine/unicorn"
+                  },
+                  {
+                    "baseline_id": "mlperf_training",
+                    "comparison_axis": "time-to-train, accuracy target, energy, and system scale",
+                    "role": "peer-reviewed industry training benchmark suite",
+                    "source": "https://mlcommons.org/2025/11/training-v5-1-results/"
+                  },
+                  {
+                    "baseline_id": "flashattention",
+                    "comparison_axis": "memory traffic, exactness, wall-clock speed, and long-context scaling",
+                    "role": "IO-aware exact attention training acceleration",
+                    "source": "https://arxiv.org/abs/2205.14135"
+                  },
+                  {
+                    "baseline_id": "pytorch_fsdp",
+                    "comparison_axis": "memory footprint, communication, and state-dict movement",
+                    "role": "parameter, gradient, and optimizer-state sharding for distributed training",
+                    "source": "https://docs.pytorch.org/docs/main/distributed.fsdp.fully_shard.html"
+                  },
+                  {
+                    "baseline_id": "megatron_lm",
+                    "comparison_axis": "scaling efficiency, sustained FLOPS, and model-size reach",
+                    "role": "tensor/data/pipeline-style large transformer training on GPU clusters",
+                    "source": "https://research.nvidia.com/labs/adlr/MegatronLM/"
+                  }
+                ],
+                "kind": "universal_compute_frontier_report",
+                "next_theorem_classes": [
+                  {
+                    "class_id": "io_aware_attention_navigation",
+                    "proof": "reduce memory traffic using tiled exact attention and cache-law scheduling",
+                    "target_capability": "training.attention_io_navigate"
+                  }
+                ],
+                "operation_assessment": {
+                  "coordinates": {
+                    "finite_state_count": 3,
+                    "target_timestamp": 42,
+                    "transition_known": true
+                  },
+                  "operation": "finite_state_machine",
+                  "proof_status": "executable",
+                  "recommended_route": "bitpredict.byte_trace_expand",
+                  "speedup_claim": "after discovering prefix mu and period lambda, x_t = x_(mu + (t-mu) mod lambda)",
+                  "theorem_class": "bounded_finite_state_cycle"
+                },
+                "report_digest": "3202191a4058d0060507a7abbaee036dc7e9cda2feeb53c7",
+                "schema": "intelligent_emulation.universal_compute_frontier.v1"
+              },
+              "kind": "byte_task_application",
+              "proof": {
+                "app_suite_proven": true,
+                "bit_prediction_proven": true,
+                "byte_representable": true,
+                "frontier_status": "executable",
+                "proven": true
+              },
+              "runtime_digest": "4602fc204fb3ffd14e772e36436cc5b056a4e1ecc3ca56df",
+              "schema": "intelligent_emulation.byte_task_runtime.v1"
+            },
+            "schema": "vl_agent_machine.receipt.v1"
+          },
+          "result": {
+            "byte_profile": {
+              "blake2b24": "ca3f778fe96774b242b6175530445d5eab280ad23aa0a7d6",
+              "byte_entropy": 4.613054185797794,
+              "byte_length": 84,
+              "first_32_hex": "7b226b696e64223a2263656c6c302d627974652d7461736b2d70756c7365222c",
+              "sha256": "a76202bc50679347a37c0a86aa87b5a76147556d695912a0885f0e3974789218",
+              "unique_byte_count": 33,
+              "zero_ratio": 0.0
+            },
+            "frontier": {
+              "core_boundary": {
+                "not_claimed": "No system can guarantee faster execution for every possible computation; halting, irreducibility, and no-free-lunch limits remain.",
+                "speedup_condition": "VL claims replacement only when a law, invariant, cycle, symmetry, closed form, or bridge theorem is discovered and receipt-proven.",
+                "universal_representation": "Any finite computation state, program, trace, or operation graph can be encoded as bytes and treated as a Virtual Layer canvas."
+              },
+              "created_at": "2026-05-22T21:38:47+00:00",
+              "current_executable_classes": [
+                {
+                  "capability_id": "compute.post_ground_navigate",
+                  "class_id": "affine_byte_ring_post_ground",
+                  "cost_change": "O(t-g) sequential ticks -> O(log(t-g)) law composition",
+                  "law": "f(x)=a*x+b mod m",
+                  "proof": "f^(t-g)(f^g(x0)) = f^t(x0)",
+                  "status": "implemented"
+                },
+                {
+                  "capability_id": "fabric.distributed_agent_frame",
+                  "class_id": "distributed_receipt_frame",
+                  "cost_change": "parallel/distributed execution when subwork is shardable",
+                  "law": "work DAG + deterministic node score + receipt reduction",
+                  "proof": "parent proof binds child receipt digests and reducer output",
+                  "status": "implemented"
+                },
+                {
+                  "capability_id": "training.closed_form_adapter",
+                  "class_id": "closed_form_convex_training",
+                  "cost_change": "gradient replay steps -> one normal-equation solve for this class",
+                  "law": "ridge linear adapter objective",
+                  "proof": "(X^T X + lambda I)w = X^T y gives the convex optimum",
+                  "status": "implemented"
+                },
+                {
+                  "capability_id": "bitpredict.byte_trace_expand",
+                  "class_id": "byte_trace_recurrence_and_cycle",
+                  "cost_change": "sequential trace replay -> law evaluation at target cycle",
+                  "law": "per-lane recurrence or finite cycle over byte/word snapshots",
+                  "proof": "lane_t is evaluated by A^t over Z/(2^w)Z or by mu+(t-mu) mod lambda",
+                  "status": "implemented"
+                },
+                {
+                  "capability_id": "compute.byte_task_runtime",
+                  "class_id": "byte_task_runtime",
+                  "cost_change": "unified byte routing for arbitrary app/task payloads",
+                  "law": "finite task carrier -> byte canvas -> strongest available subproof",
+                  "proof": "runtime digest binds byte representation, frontier label, trace proof, and optional OS/app proof",
+                  "status": "implemented"
+                }
+              ],
+              "industry_baselines": [
+                {
+                  "baseline_id": "qemu_tcg",
+                  "comparison_axis": "coverage, correctness, instrumentation granularity, and speed on law-detectable traces",
+                  "role": "multi-architecture full/user emulation and instruction-level plugin observation",
+                  "source": "https://www.qemu.org/docs/master/about/emulation.html"
+                },
+                {
+                  "baseline_id": "gem5",
+                  "comparison_axis": "timing-model fidelity, extensibility, and ability to skip structurally known regions",
+                  "role": "architecture research simulator with CPU, memory, Ruby coherence, GPU, and full-system models",
+                  "source": "https://www.gem5.org/documentation/"
+                },
+                {
+                  "baseline_id": "unicorn",
+                  "comparison_axis": "embedding simplicity, architecture coverage, and trace-to-law extraction",
+                  "role": "lightweight JIT CPU emulation framework across major architectures",
+                  "source": "https://github.com/unicorn-engine/unicorn"
+                },
+                {
+                  "baseline_id": "mlperf_training",
+                  "comparison_axis": "time-to-train, accuracy target, energy, and system scale",
+                  "role": "peer-reviewed industry training benchmark suite",
+                  "source": "https://mlcommons.org/2025/11/training-v5-1-results/"
+                },
+                {
+                  "baseline_id": "flashattention",
+                  "comparison_axis": "memory traffic, exactness, wall-clock speed, and long-context scaling",
+                  "role": "IO-aware exact attention training acceleration",
+                  "source": "https://arxiv.org/abs/2205.14135"
+                },
+                {
+                  "baseline_id": "pytorch_fsdp",
+                  "comparison_axis": "memory footprint, communication, and state-dict movement",
+                  "role": "parameter, gradient, and optimizer-state sharding for distributed training",
+                  "source": "https://docs.pytorch.org/docs/main/distributed.fsdp.fully_shard.html"
+                },
+                {
+                  "baseline_id": "megatron_lm",
+                  "comparison_axis": "scaling efficiency, sustained FLOPS, and model-size reach",
+                  "role": "tensor/data/pipeline-style large transformer training on GPU clusters",
+                  "source": "https://research.nvidia.com/labs/adlr/MegatronLM/"
+                }
+              ],
+              "kind": "universal_compute_frontier_report",
+              "next_theorem_classes": [
+                {
+                  "class_id": "io_aware_attention_navigation",
+                  "proof": "reduce memory traffic using tiled exact attention and cache-law scheduling",
+                  "target_capability": "training.attention_io_navigate"
+                }
+              ],
+              "operation_assessment": {
+                "coordinates": {
+                  "finite_state_count": 3,
+                  "target_timestamp": 42,
+                  "transition_known": true
+                },
+                "operation": "finite_state_machine",
+                "proof_status": "executable",
+                "recommended_route": "bitpredict.byte_trace_expand",
+                "speedup_claim": "after discovering prefix mu and period lambda, x_t = x_(mu + (t-mu) mod lambda)",
+                "theorem_class": "bounded_finite_state_cycle"
+              },
+              "report_digest": "3202191a4058d0060507a7abbaee036dc7e9cda2feeb53c7",
+              "schema": "intelligent_emulation.universal_compute_frontier.v1"
+            },
+            "kind": "byte_task_application",
+            "proof": {
+              "app_suite_proven": true,
+              "bit_prediction_proven": true,
+              "byte_representable": true,
+              "frontier_status": "executable",
+              "proven": true
+            },
+            "runtime_digest": "4602fc204fb3ffd14e772e36436cc5b056a4e1ecc3ca56df",
+            "schema": "intelligent_emulation.byte_task_runtime.v1"
+          },
+          "schema": "vl_agent_machine.api.v1",
+          "status": "modeled"
+        },
+        "route_pulse_digest": "3d8198e4c2570347401f064e33928f3871d85085a0cda5e5a03e8a4a5d238cce",
+        "schema": "intelligent_emulation.cell0.exact_route_pulse.v1",
+        "shadow_byte_profile": {
+          "blake2b24": "ca3f778fe96774b242b6175530445d5eab280ad23aa0a7d6",
+          "byte_length": 84,
+          "sha256": "a76202bc50679347a37c0a86aa87b5a76147556d695912a0885f0e3974789218"
+        }
+      },
+      "schema": "intelligent_emulation.cell0.exact_route_pulse.v1",
+      "source_ref": "A_Infra/distribution/cell_surface/public/receipts/cell0_byte_task_runtime_pulse.json"
+    },
+    {
+      "artifact_id": "artifact_285a3c3b62fa04ee9f9ae4a7",
+      "artifact_kind": "cell0_public_receipt",
+      "claim_class": "exact_verified",
+      "file_digest": "1aade3ea7f3b32feebf92867c32d3e6f013c8e5fba121282",
+      "freshness": {
+        "age_seconds": 32,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -437,7 +811,7 @@
           0,
           1130
         ],
-        "generated_at": "2026-05-22T21:32:31+00:00",
+        "generated_at": "2026-05-22T21:38:47+00:00",
         "governing_math": "c_i=(a_i+b_i) mod 2^bits over Z/(2^bits)Z",
         "payload": {
           "bits": 16,
@@ -456,7 +830,7 @@
           "capability_id": "emulation.vector_add_mod_width",
           "receipt": {
             "capability_id": "emulation.vector_add_mod_width",
-            "created_at": "2026-05-22T21:32:31+00:00",
+            "created_at": "2026-05-22T21:38:47+00:00",
             "exact_projection": {
               "bits": 16,
               "length": 3,
@@ -529,7 +903,7 @@
           "schema": "vl_agent_machine.api.v1",
           "status": "modeled"
         },
-        "route_pulse_digest": "4665760e1eb9e6673a73ce8a345f8162a86366bfb15d445ba70228aefe056dd3",
+        "route_pulse_digest": "175519131c992f7ca378adf06c178de56c95848f2ae3c8c281ff2cd2d04497f8",
         "schema": "intelligent_emulation.cell0.exact_route_pulse.v1"
       },
       "schema": "intelligent_emulation.cell0.exact_route_pulse.v1",
@@ -541,7 +915,7 @@
       "claim_class": "stale_evidence",
       "file_digest": "37207401be83b79d87cd66388a962b452e6c075b1e3b32e1",
       "freshness": {
-        "age_seconds": 1880414,
+        "age_seconds": 1880740,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -762,7 +1136,7 @@
       "claim_class": "stale_evidence",
       "file_digest": "a22ca575164d97a9ecbf8f7c5192a8ee98bc55af5a9d6a65",
       "freshness": {
-        "age_seconds": 1880414,
+        "age_seconds": 1880740,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -3142,7 +3516,7 @@
       "claim_class": "stale_evidence",
       "file_digest": "6613f80727583d92199211ef62529d757ab085366f64d455",
       "freshness": {
-        "age_seconds": 1880414,
+        "age_seconds": 1880740,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -5922,7 +6296,7 @@
       "claim_class": "stale_evidence",
       "file_digest": "46127c8ea533cd93f97f1bfa7d660dbe25cc4709deee7087",
       "freshness": {
-        "age_seconds": 1880415,
+        "age_seconds": 1880740,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -6220,7 +6594,7 @@
       "claim_class": "stale_evidence",
       "file_digest": "0428d524b3a6d6e708fc7eddaef0e6460e72236033bd0d5d",
       "freshness": {
-        "age_seconds": 1880415,
+        "age_seconds": 1880740,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -6546,14 +6920,14 @@
       "artifact_id": "system_capability_atlas",
       "artifact_kind": "system_capability_atlas",
       "claim_class": "proof_bearing_artifact",
-      "descriptor_digest": "ddda45df0cb0365edba33787c00de11123aaa62a29714c3e9bf80857a2ce54be",
+      "descriptor_digest": "a81c68d6a0dd8e98c1d2e4cf5f24cb3a6458e99645db2b73fbaecdbd32a612bb",
       "runtime_capability_count": 82,
       "schema": "intelligent_emulation.system_capability_atlas.v1",
       "source_ref": "/system/capability_atlas.json",
       "source_surface_count": 5383
     }
   ],
-  "generated_at": "2026-05-22T21:33:29+00:00",
-  "index_digest": "6e06e31b7f676396d5acc70f05516f8e8192c43eac377c0d4fe7461bbbabca27",
+  "generated_at": "2026-05-22T21:38:50+00:00",
+  "index_digest": "6201ab6476ddf86f4f34791f392b85591962676ea799a291ef8e4de33069d6cd",
   "schema": "intelligent_emulation.cell_surface.artifact_index.v1"
 }

@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "ddda45df0cb0365edba33787c00de11123aaa62a29714c3e9bf80857a2ce54be",
-  "generated_at": "2026-05-22T21:33:29+00:00",
+  "atlas_digest": "a81c68d6a0dd8e98c1d2e4cf5f24cb3a6458e99645db2b73fbaecdbd32a612bb",
+  "generated_at": "2026-05-22T21:38:50+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1637,7 +1637,7 @@
       ".zsh": 1,
       "<none>": 345
     },
-    "byte_count": 4568028974,
+    "byte_count": 4568038931,
     "file_count": 10184,
     "indexed_by_suffix": {
       ".c": 1486,
@@ -10591,16 +10591,16 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 1332,
-      "file_digest": "d068608988bcc819e81c5ae8fd56b1e4",
+      "bytes": 2556,
+      "file_digest": "66bc3eca9683f645010d057eed5098a0",
       "python_surface": {
         "class_count": 0,
-        "function_count": 2,
+        "function_count": 4,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "function",
-            "line": 15,
+            "line": 20,
             "name": "test_expected_mod_vector_uses_fixed_width_ring",
             "owner": "",
             "signature_shape": {
@@ -10614,8 +10614,36 @@
           },
           {
             "kind": "function",
-            "line": 20,
+            "line": 25,
+            "name": "test_byte_task_shadow_profile_matches_canonical_object_bytes",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 34,
             "name": "test_exact_route_pulse_writes_public_safe_receipt",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 49,
+            "name": "test_byte_task_runtime_pulse_writes_public_safe_receipt",
             "owner": "",
             "signature_shape": {
               "async": false,
@@ -10634,7 +10662,8 @@
       "tags": [
         "agent",
         "proof",
-        "funding"
+        "funding",
+        "compression"
       ],
       "top_level": "A_Infra"
     },
@@ -11391,8 +11420,8 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 6893,
-      "file_digest": "eeffde7ab39d81bf7ca12eadf2e3d5e4",
+      "bytes": 7409,
+      "file_digest": "62bf573d887f2677e98dd220b33269c4",
       "python_surface": {
         "class_count": 0,
         "function_count": 5,
@@ -11442,7 +11471,7 @@
           },
           {
             "kind": "function",
-            "line": 149,
+            "line": 161,
             "name": "test_completion_audit_blocks_without_live_settlement_and_durable_host",
             "owner": "",
             "signature_shape": {
@@ -11456,7 +11485,7 @@
           },
           {
             "kind": "function",
-            "line": 160,
+            "line": 172,
             "name": "test_completion_audit_can_mark_complete_when_required_evidence_exists",
             "owner": "",
             "signature_shape": {
@@ -19457,16 +19486,16 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 5671,
-      "file_digest": "99fbf5284946e72864440ca97588f6df",
+      "bytes": 11256,
+      "file_digest": "21a9aad13cccb122186cb1efb4329c1b",
       "python_surface": {
         "class_count": 0,
-        "function_count": 5,
+        "function_count": 8,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "function",
-            "line": 29,
+            "line": 46,
             "name": "expected_mod_vector",
             "owner": "",
             "signature_shape": {
@@ -19480,7 +19509,21 @@
           },
           {
             "kind": "function",
-            "line": 43,
+            "line": 60,
+            "name": "byte_task_shadow_profile",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 76,
             "name": "public_receipt_projection",
             "owner": "",
             "signature_shape": {
@@ -19494,7 +19537,7 @@
           },
           {
             "kind": "function",
-            "line": 73,
+            "line": 106,
             "name": "build_cell0_exact_route_pulse",
             "owner": "",
             "signature_shape": {
@@ -19508,7 +19551,21 @@
           },
           {
             "kind": "function",
-            "line": 109,
+            "line": 142,
+            "name": "build_cell0_byte_task_runtime_pulse",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 188,
             "name": "write_cell0_exact_route_pulse",
             "owner": "",
             "signature_shape": {
@@ -19522,7 +19579,21 @@
           },
           {
             "kind": "function",
-            "line": 124,
+            "line": 203,
+            "name": "write_cell0_byte_task_runtime_pulse",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 218,
             "name": "main",
             "owner": "",
             "signature_shape": {
@@ -19542,7 +19613,8 @@
       "tags": [
         "agent",
         "proof",
-        "funding"
+        "funding",
+        "compression"
       ],
       "top_level": "A_Infra"
     },
@@ -20789,8 +20861,8 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 5770,
-      "file_digest": "18685107517f5f35402b40401deb3556",
+      "bytes": 6130,
+      "file_digest": "f127f4a637c206143fbdbad01442fade",
       "markdown_surface": {
         "heading_count": 1,
         "headings": [
@@ -74783,10 +74855,10 @@
       "top_level": "General Tests"
     },
     {
-      "bytes": 21855,
-      "file_digest": "31e54864456834659c23cde620994a03",
+      "bytes": 24127,
+      "file_digest": "e6d35c65045076e1cf57a19f20d3cc2e",
       "markdown_surface": {
-        "heading_count": 15,
+        "heading_count": 16,
         "headings": [
           "Intelligent Emulation State - 05-22",
           "Read Set And Scope",
@@ -74802,7 +74874,8 @@
           "Scale Architecture",
           "My Current Recommendation",
           "Implementation Addendum - Cell-0 Started",
-          "Implementation Addendum - Whole-Workspace Capability Atlas"
+          "Implementation Addendum - Whole-Workspace Capability Atlas",
+          "Implementation Addendum - First Exact Route Pulse"
         ]
       },
       "role_hint": "",
@@ -74810,6 +74883,7 @@
       "suffix": ".md",
       "tags": [
         "emulation",
+        "proof",
         "reference"
       ],
       "top_level": "IE_State_05-22.md"
@@ -211587,10 +211661,10 @@
       "file_count": 240,
       "indexed_file_count": 233,
       "python_class_count": 94,
-      "python_function_count": 2099,
+      "python_function_count": 2104,
       "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
       "subsystem": "A_Infra",
-      "subsystem_digest": "c5c0a7c04e3c030f904560ab",
+      "subsystem_digest": "f566db1ba4a738da9220db7d",
       "visibility": "public_safe"
     },
     {
@@ -211759,6 +211833,7 @@
     {
       "dominant_tags": [
         "emulation",
+        "proof",
         "reference"
       ],
       "file_count": 1,
@@ -211767,7 +211842,7 @@
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": "IE_State_05-22.md",
-      "subsystem_digest": "21909f961142f4fd69fae663",
+      "subsystem_digest": "552fd198ce1a950879bc8a58",
       "visibility": "public_safe"
     },
     {
