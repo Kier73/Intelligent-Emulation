@@ -105,6 +105,7 @@ def test_cell_surface_writes_static_descriptors(tmp_path: Path) -> None:
     assert Path(paths["mcp_card"]).exists()
     assert Path(paths["proof_index"]).exists()
     assert Path(paths["artifact_index"]).exists()
+    assert Path(paths["capability_atlas"]).exists()
     assert Path(paths["feed"]).exists()
     assert Path(paths["cells"]).exists()
     assert Path(paths["summary"]).exists()
@@ -112,6 +113,7 @@ def test_cell_surface_writes_static_descriptors(tmp_path: Path) -> None:
     agent_card = read_json(Path(paths["agent_card"]))
     assert agent_card["cell_id"].startswith("cell0_")
     assert agent_card["proof_policy"]["proof_index_digest"] == surface.proof_index["index_digest"]
+    assert agent_card["proof_policy"]["capability_atlas_digest"] == surface.capability_atlas["atlas_digest"]
 
 
 def test_cell_surface_redacts_private_coordinates(tmp_path: Path) -> None:
@@ -158,12 +160,15 @@ def test_summary_digest_binds_descriptor_outputs(tmp_path: Path) -> None:
                 "agent_descriptor_digest",
                 "mcp_descriptor_digest",
                 "proof_index_digest",
-            "artifact_index_digest",
-            "feed_digest",
-            "cells_graph_digest",
+                "artifact_index_digest",
+                "capability_atlas_digest",
+                "feed_digest",
+                "cells_graph_digest",
                 "public_refs",
-            "proof_count",
-            "artifact_count",
+                "proof_count",
+                "artifact_count",
+                "source_surface_count",
+                "runtime_capability_count",
             )
         },
         size=32,

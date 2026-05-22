@@ -18,7 +18,8 @@ and future hosted deployments.
   funding-search, and Versor-inspired readiness coordinates.
 - `cell_surface/public/`: Cell-0 static signaling membrane, including
   `.well-known/agent.json`, `.well-known/mcp.json`, `feed.json`,
-  `proofs/index.json`, `artifacts/index.json`, and `cells.json`.
+  `proofs/index.json`, `artifacts/index.json`, `system/capability_atlas.json`,
+  `receipts/cell0_exact_route_pulse.json`, and `cells.json`.
 - `run_durable_endpoint.ps1`: Windows runner for the durable endpoint operator
   loop, with optional service/tunnel startup.
 - `X402_BAZAAR_COMPLETION_AUDIT.md`: prompt-to-artifact audit for the Bazaar
@@ -131,6 +132,16 @@ local manifests + proof summaries + C_AGI artifacts
 -> redacted public descriptors
 -> proof/artifact/feed/cell indexes
 -> explicit claim classes
+```
+
+The Cell-0 atlas and route pulse add the first public proof membrane over the
+full workspace shape:
+
+```text
+workspace source/doc/function scan + AgentMachineAPI discovery
+-> public-safe capability atlas
+-> exact modular vector-add route pulse
+-> fresh exact_verified receipt row
 ```
 
 It is deliberately not a metabolism claim. Missing, stale, or blocked evidence

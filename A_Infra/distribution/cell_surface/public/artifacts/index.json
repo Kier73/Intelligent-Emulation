@@ -1,13 +1,13 @@
 {
-  "artifact_count": 17,
+  "artifact_count": 19,
   "artifacts": [
     {
-      "artifact_id": "artifact_2b1241255bf342e30e8f9452",
+      "artifact_id": "artifact_b107b3905492dedf09306935",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "b132921ee243edd34eebe0e85d6186da6335f44f9e395f9e",
       "freshness": {
-        "age_seconds": 518261,
+        "age_seconds": 519584,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -28,12 +28,12 @@
       "source_ref": "A_Infra/distribution/agent_funding_operations_packet.json"
     },
     {
-      "artifact_id": "artifact_41d256e292456b3a0fb21c05",
+      "artifact_id": "artifact_094a9a9315db3dfe961fca3b",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "10645d807ebea364d1e736d469be504ec0558153f5a38211",
       "freshness": {
-        "age_seconds": 785552,
+        "age_seconds": 786875,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -54,12 +54,12 @@
       "source_ref": "A_Infra/distribution/agent_goal_manifest.json"
     },
     {
-      "artifact_id": "artifact_3234f58d6852d8cb72997857",
+      "artifact_id": "artifact_3d6ea08a186a8210df9e6774",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "b07962135f6481fe41c1149866b04699835291c6a698f815",
       "freshness": {
-        "age_seconds": 764091,
+        "age_seconds": 765414,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -91,12 +91,12 @@
       "source_ref": "A_Infra/distribution/agent_market_deployment_packet.json"
     },
     {
-      "artifact_id": "artifact_feebb490a43d22da106db2c8",
+      "artifact_id": "artifact_0a6be8037a2e36d4096302bc",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "c73cc61bcdb2a4e27b1fccef8fd67c593b4f9525e1d10658",
       "freshness": {
-        "age_seconds": 764086,
+        "age_seconds": 765409,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -210,12 +210,12 @@
       "source_ref": "A_Infra/distribution/agent_product_manifest.json"
     },
     {
-      "artifact_id": "artifact_b13aac4e17d5c93f9a854065",
+      "artifact_id": "artifact_c1b5a9cfbca4740ce772c55b",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "2c42e9f32ddf4848e20697f0684537e007474416a35886b6",
       "freshness": {
-        "age_seconds": 493390,
+        "age_seconds": 494713,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -236,12 +236,12 @@
       "source_ref": "A_Infra/distribution/confirmed_ground_buyer_packet.json"
     },
     {
-      "artifact_id": "artifact_3c17c4296dd60b15a7679cdf",
+      "artifact_id": "artifact_d24f409a3f88977128060f4a",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "e8cfe1e970d0841a823f35800a3db25e21da80d3d47150b1",
       "freshness": {
-        "age_seconds": 518261,
+        "age_seconds": 519584,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -262,12 +262,12 @@
       "source_ref": "A_Infra/distribution/funding_evidence_bundle.json"
     },
     {
-      "artifact_id": "artifact_0df157c7a5e161091fc2cffa",
+      "artifact_id": "artifact_98e6ca25d2e2bc169b7be3b1",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "ed9d24c5b359f7deeed834d06efd85443119ba534a529b71",
       "freshness": {
-        "age_seconds": 493390,
+        "age_seconds": 494713,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -288,12 +288,12 @@
       "source_ref": "A_Infra/distribution/funding_lead_packet.json"
     },
     {
-      "artifact_id": "artifact_f5e34ae3a0d2ca23c69a7987",
+      "artifact_id": "artifact_b8d2f8916704ab0126cb3bf5",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "d149a41160da8ccbfb24999bfa384b326a150efa489bb33e",
       "freshness": {
-        "age_seconds": 1437293,
+        "age_seconds": 1438616,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -314,12 +314,12 @@
       "source_ref": "A_Infra/distribution/funding_proof_manifest.json"
     },
     {
-      "artifact_id": "artifact_18ff5d5ce86d23d8627e1c0d",
+      "artifact_id": "artifact_cfb3512383c3400b8c473426",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "f356857d9302f8ac59fbece57d3b79ab468e54c34861b5e8",
       "freshness": {
-        "age_seconds": 489282,
+        "age_seconds": 490605,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -340,12 +340,12 @@
       "source_ref": "A_Infra/distribution/mining_funding_lab.json"
     },
     {
-      "artifact_id": "artifact_fbb995d6c8ddc26203826adc",
+      "artifact_id": "artifact_4e37763fc54630cf612b6341",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "8fe05beed7835bb62d169f918b377edd10853611b0a982b2",
       "freshness": {
-        "age_seconds": 496491,
+        "age_seconds": 497814,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -366,12 +366,12 @@
       "source_ref": "A_Infra/distribution/qemu_competition_scoreboard.json"
     },
     {
-      "artifact_id": "artifact_e9f40c21a17cc7d05360d00a",
+      "artifact_id": "artifact_2e27a69fe54069063259b31c",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "66742e3b55efa7f77d8514d047f4d1d211f247fe7b0a6540",
       "freshness": {
-        "age_seconds": 496472,
+        "age_seconds": 497795,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -392,12 +392,12 @@
       "source_ref": "A_Infra/distribution/qemu_gap_closure_lab.json"
     },
     {
-      "artifact_id": "artifact_dc0bc713e0097c7f08105a94",
+      "artifact_id": "artifact_3736d259f6c65d9cbc9fe6b5",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "87d484e92d88cc8f50f3ac2c9813234194d6e851bf57aece",
       "freshness": {
-        "age_seconds": 514629,
+        "age_seconds": 515952,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -418,12 +418,130 @@
       "source_ref": "A_Infra/distribution/x402_buyer_settlement_request.json"
     },
     {
+      "artifact_id": "artifact_159c180889313a6496e7e17e",
+      "artifact_kind": "cell0_public_receipt",
+      "claim_class": "exact_verified",
+      "file_digest": "6b3891e49d8aa38c3e54c4fa1c32793a64e03924bc885aef",
+      "freshness": {
+        "age_seconds": 82,
+        "fresh": true,
+        "status": "fresh",
+        "ttl_seconds": 604800
+      },
+      "public_preview": {
+        "capability_id": "emulation.vector_add_mod_width",
+        "claim_class": "exact_verified",
+        "exact_shadow_match": true,
+        "expected_result": [
+          1,
+          0,
+          1130
+        ],
+        "generated_at": "2026-05-22T21:32:31+00:00",
+        "governing_math": "c_i=(a_i+b_i) mod 2^bits over Z/(2^bits)Z",
+        "payload": {
+          "bits": 16,
+          "left": [
+            65535,
+            1,
+            12345
+          ],
+          "right": [
+            2,
+            65535,
+            54321
+          ]
+        },
+        "public_response": {
+          "capability_id": "emulation.vector_add_mod_width",
+          "receipt": {
+            "capability_id": "emulation.vector_add_mod_width",
+            "created_at": "2026-05-22T21:32:31+00:00",
+            "exact_projection": {
+              "bits": 16,
+              "length": 3,
+              "mode": "modular",
+              "modulus": 65536,
+              "result_digest": "7c2db2df598b13dbf28b2cdae2a6838b",
+              "sample": [
+                1,
+                0,
+                1130
+              ]
+            },
+            "navigated_projection": {
+              "bits": 16,
+              "length": 3,
+              "mode": "modular",
+              "modulus": 65536,
+              "result_digest": "7c2db2df598b13dbf28b2cdae2a6838b",
+              "sample": [
+                1,
+                0,
+                1130
+              ]
+            },
+            "payload": {
+              "bits": 16,
+              "left": [
+                65535,
+                1,
+                12345
+              ],
+              "right": [
+                2,
+                65535,
+                54321
+              ]
+            },
+            "proof": {
+              "digest_match": true,
+              "exact_digest": "29375703a286732dfbc54f2f2f043259",
+              "navigated_digest": "29375703a286732dfbc54f2f2f043259",
+              "proven": true
+            },
+            "proof_kind": "vector_add_mod_width",
+            "receipt_digest": "17e5a45bd703172754bf999a2c22fe0f93c064102c5a024dc1f05af17167e021",
+            "result": {
+              "bits": 16,
+              "mode": "modular",
+              "modulus": 65536,
+              "operation": "vector_add_mod_width",
+              "result": [
+                1,
+                0,
+                1130
+              ]
+            },
+            "schema": "vl_agent_machine.receipt.v1"
+          },
+          "result": {
+            "bits": 16,
+            "mode": "modular",
+            "modulus": 65536,
+            "operation": "vector_add_mod_width",
+            "result": [
+              1,
+              0,
+              1130
+            ]
+          },
+          "schema": "vl_agent_machine.api.v1",
+          "status": "modeled"
+        },
+        "route_pulse_digest": "4665760e1eb9e6673a73ce8a345f8162a86366bfb15d445ba70228aefe056dd3",
+        "schema": "intelligent_emulation.cell0.exact_route_pulse.v1"
+      },
+      "schema": "intelligent_emulation.cell0.exact_route_pulse.v1",
+      "source_ref": "A_Infra/distribution/cell_surface/public/receipts/cell0_exact_route_pulse.json"
+    },
+    {
       "artifact_id": "datasetacq_dcc84ac0575f9954c734294c468f7a91",
       "artifact_kind": "dataset_acquisition",
       "claim_class": "stale_evidence",
       "file_digest": "37207401be83b79d87cd66388a962b452e6c075b1e3b32e1",
       "freshness": {
-        "age_seconds": 1879091,
+        "age_seconds": 1880414,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -644,7 +762,7 @@
       "claim_class": "stale_evidence",
       "file_digest": "a22ca575164d97a9ecbf8f7c5192a8ee98bc55af5a9d6a65",
       "freshness": {
-        "age_seconds": 1879091,
+        "age_seconds": 1880414,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -3024,7 +3142,7 @@
       "claim_class": "stale_evidence",
       "file_digest": "6613f80727583d92199211ef62529d757ab085366f64d455",
       "freshness": {
-        "age_seconds": 1879091,
+        "age_seconds": 1880414,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -5804,7 +5922,7 @@
       "claim_class": "stale_evidence",
       "file_digest": "46127c8ea533cd93f97f1bfa7d660dbe25cc4709deee7087",
       "freshness": {
-        "age_seconds": 1879091,
+        "age_seconds": 1880415,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -6102,7 +6220,7 @@
       "claim_class": "stale_evidence",
       "file_digest": "0428d524b3a6d6e708fc7eddaef0e6460e72236033bd0d5d",
       "freshness": {
-        "age_seconds": 1879091,
+        "age_seconds": 1880415,
         "fresh": false,
         "status": "stale",
         "ttl_seconds": 604800
@@ -6423,9 +6541,19 @@
       },
       "schema": "c_agi.agent_surface.v1",
       "source_ref": ""
+    },
+    {
+      "artifact_id": "system_capability_atlas",
+      "artifact_kind": "system_capability_atlas",
+      "claim_class": "proof_bearing_artifact",
+      "descriptor_digest": "ddda45df0cb0365edba33787c00de11123aaa62a29714c3e9bf80857a2ce54be",
+      "runtime_capability_count": 82,
+      "schema": "intelligent_emulation.system_capability_atlas.v1",
+      "source_ref": "/system/capability_atlas.json",
+      "source_surface_count": 5383
     }
   ],
-  "generated_at": "2026-05-22T21:11:50+00:00",
-  "index_digest": "baa9524dfc3cb002915e38f2f015e06d8d63f85bb2afd3583b0b73fdec845ea5",
+  "generated_at": "2026-05-22T21:33:29+00:00",
+  "index_digest": "6e06e31b7f676396d5acc70f05516f8e8192c43eac377c0d4fe7461bbbabca27",
   "schema": "intelligent_emulation.cell_surface.artifact_index.v1"
 }

@@ -3,6 +3,7 @@
     {
       "agent_card": "/.well-known/agent.json",
       "artifacts": "/artifacts/index.json",
+      "capability_atlas": "/system/capability_atlas.json",
       "cell_id": "cell0_939cc5b670fcbb432541",
       "claim_class": "proof_bearing_artifact",
       "feed": "/feed.json",
@@ -10,7 +11,7 @@
     }
   ],
   "edges": [],
-  "generated_at": "2026-05-22T21:11:50+00:00",
-  "graph_digest": "51555d7a9d2f4f7b610a74c3d7f05863a377444eae6368d3105ef3e0e299d85d",
+  "generated_at": "2026-05-22T21:33:29+00:00",
+  "graph_digest": "88661832120ae99029746a771c847b4e8c251567df23ff1985645a37e27b9f3a",
   "schema": "intelligent_emulation.cell_surface.cells.v1"
 }

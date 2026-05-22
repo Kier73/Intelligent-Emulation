@@ -617,3 +617,242 @@ no matches
 This is Level 0 in the success ladder: public cell descriptors are generated
 and verified locally. It is not yet Level 5 metabolism because no external
 value event has returned into the system and changed future behavior.
+
+## Implementation Addendum - Whole-Workspace Capability Atlas
+
+Kieran then asked that Cell-0 proceed only after examining the whole codebase:
+all emulation structures, capabilities, and functions.
+
+The next Cell-0 extension therefore became a deterministic system atlas rather
+than a narrow route patch:
+
+```text
+A_Infra/system_capability_atlas.py
+A_Infra/Tests/test_system_capability_atlas.py
+A_Infra/distribution/cell_surface/public/system/capability_atlas.json
+```
+
+The governing projection is:
+
+```text
+A = pi_public(files, symbols, docs, runtime_capabilities)
+```
+
+where `pi_public` preserves public source geometry, counts private coordinates,
+and emits only:
+
+```text
+relative source_ref
+file_digest
+suffix/byte counts
+subsystem aggregates
+Python class/function/method symbol names and signature shape
+Markdown heading shape
+JSON top-level schema/key shape
+AgentMachineAPI capability ids and contract key bases
+atlas_digest
+```
+
+It excludes or redacts generated/cached state, private ops, Coinbase/private
+payment material, sensitive path names, local absolute paths, and symlinked
+out-of-root files. Private coordinates are counted as aggregate mass but not
+published as path names.
+
+Current generated atlas state:
+
+```text
+workspace file_count scanned:      10182
+indexed public source surfaces:     5381
+live runtime capabilities:            82
+private files counted/redacted:        29
+sensitive-name files counted:          13
+binary files counted/not indexed:     932
+oversize files counted/not indexed:   605
+Python parse errors:                    4
+atlas digest:
+  9505c342ccca6651d1e12507e1234e6b151888b64b8feea262b371f2a7b0bcbb
+```
+
+Dominant indexed subsystems:
+
+```text
+Industry Forms and Approaches: reference/emulation/compression/agent/proof
+BitMine: proof/funding/VL/emulation/compression
+Robotics: robotics/reference/emulation/agent/proof
+A_Infra: agent/proof/funding/VL/emulation
+RAI: agent/compression/proof/emulation/VL
+MathByte Structure Docs: VL/compression/reference/agent/proof
+VL_Dev Folder: emulation/VL/agent/compression/proof
+VL_Continuity: VL/compression/agent/proof/reference
+Predictor families: compression/reference/VL/agent/emulation
+Byte Channel and Chaotic CPU: byte/emulation/funding/VL structure
+```
+
+The four explicit parse failures are retained as failure evidence:
+
+```text
+Industry Forms and Approaches/rr/src/test/arm/util.py
+Industry Forms and Approaches/rr/src/test/x86/util.py
+Industry Forms and Approaches/unicorn/tests/regress/tcg_liveness_analysis_bug_issue-287.py
+VL_Continuity/Vl_holonomy.py
+```
+
+Cell-0 now publishes the atlas through:
+
+```text
+/.well-known/agent.json -> interfaces.capability_atlas
+/.well-known/mcp.json -> cell0__read_system_capability_atlas
+/feed.json -> capability_atlas_generated event
+/artifacts/index.json -> system_capability_atlas artifact row
+/cells.json -> capability_atlas edge seed
+/cell_surface_summary.json -> capability_atlas_digest
+```
+
+Verification:
+
+```text
+python -m pytest A_Infra\Tests\test_system_capability_atlas.py A_Infra\Tests\test_cell_surface.py -q
+7 passed
+
+JSON parse over Cell-0 public descriptors:
+json_ok 8
+
+public Cell-0 leak scan:
+no matches
+```
+
+Adjacent broader verification exposed the existing completion-audit fixture
+drift, not an atlas failure:
+
+```text
+python -m pytest A_Infra\Tests\test_system_capability_atlas.py A_Infra\Tests\test_cell_surface.py A_Infra\Tests\test_funding_evidence_bundle.py A_Infra\Tests\test_goal_completion_audit.py -q
+12 passed, 1 failed
+
+failure:
+  test_goal_completion_audit.py::test_completion_audit_can_mark_complete_when_required_evidence_exists
+
+diagnosis:
+  goal_complete=false because blocker missing_x402_buyer_settlement_request
+  the fake complete fixture does not create A_Infra/distribution/x402_buyer_settlement_request.json
+```
+
+Perspective after whole-workspace scan:
+
+The codebase is already shaped like an ecology, not a library. `A_Infra` is the
+public membrane, `RAI` is the recursive proof-repair/evolution kernel, `C_AGI`
+is the bounded scheduler/operator, `BitMine` is the economic pressure test,
+Byte Channel and predictor families are compression/navigation labs, and
+industry/robotics/vendor surfaces form the comparison/reference substrate.
+
+The immediate mathematical bottleneck is not lack of mechanisms. It is
+coordinate translation: many structures exist, but Cell-0 needs stable public
+maps from:
+
+```text
+source surface -> capability contract -> proof receipt -> economic route
+```
+
+The next concrete action should therefore be:
+
+```text
+capability atlas -> route contract audit -> select one live, cheap, exact route
+-> execute it through AgentMachineAPI -> emit a fresh Cell-0 receipt artifact
+-> bind that receipt into proofs/index.json and feed.json
+```
+
+The best first candidate remains a cheap deterministic exact route such as
+`emulation.vector_add_mod_width` or `compute.byte_task_runtime`, because it can
+refresh the membrane without needing external funding, long GPU runs, or private
+payment state.
+
+## Implementation Addendum - First Exact Route Pulse
+
+The atlas immediately supported the next Cell-0 step: produce one fresh,
+cheap, exact proof receipt from the live `AgentMachineAPI` capability basis.
+
+Implemented:
+
+```text
+A_Infra/cell0_exact_route_pulse.py
+A_Infra/Tests/test_cell0_exact_route_pulse.py
+A_Infra/distribution/cell_surface/public/receipts/cell0_exact_route_pulse.json
+```
+
+The pulse calls:
+
+```text
+capability_id = emulation.vector_add_mod_width
+payload:
+  left  = [65535, 1, 12345]
+  right = [2, 65535, 54321]
+  bits  = 16
+```
+
+Independent shadow law:
+
+```text
+c_i = (a_i + b_i) mod 2^bits
+expected = [1, 0, 1130]
+```
+
+The published pulse removes local receipt paths and keeps:
+
+```text
+claim_class = exact_verified
+exact_shadow_match = true
+receipt.proof.proven = true
+receipt.proof.digest_match = true
+route_pulse_digest =
+  4665760e1eb9e6673a73ce8a345f8162a86366bfb15d445ba70228aefe056dd3
+```
+
+Cell-0 now indexes the pulse as both proof evidence and public receipt artifact:
+
+```text
+proof_count: 19
+proof classes:
+  exact_verified: 4
+  stale_evidence: 14
+  blocked: 1
+
+artifact_count: 19
+artifact classes:
+  proof_bearing_artifact: 13
+  exact_verified: 1
+  stale_evidence: 5
+```
+
+Current public atlas after adding the pulse generator:
+
+```text
+file_count scanned:          10184
+indexed source surfaces:      5383
+runtime capabilities:           82
+private files redacted:          29
+Python parse errors:              4
+atlas digest:
+  ddda45df0cb0365edba33787c00de11123aaa62a29714c3e9bf80857a2ce54be
+```
+
+Verification:
+
+```text
+python -m pytest A_Infra\Tests\test_cell0_exact_route_pulse.py A_Infra\Tests\test_system_capability_atlas.py A_Infra\Tests\test_cell_surface.py -q
+9 passed
+
+JSON parse over Cell-0 public descriptors:
+json_ok 9
+
+Cell-0 public leak scan:
+no matches
+```
+
+Adjacent broader verification remains:
+
+```text
+python -m pytest A_Infra\Tests\test_cell0_exact_route_pulse.py A_Infra\Tests\test_system_capability_atlas.py A_Infra\Tests\test_cell_surface.py A_Infra\Tests\test_funding_evidence_bundle.py A_Infra\Tests\test_goal_completion_audit.py -q
+14 passed, 1 failed
+```
+
+The failure is still the completion-audit test fixture claiming a complete fake
+project without writing the required `x402_buyer_settlement_request.json`.

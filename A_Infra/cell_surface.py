@@ -18,6 +18,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from system_capability_atlas import build_system_capability_atlas
+
 
 SCHEMA = "intelligent_emulation.cell_surface.v1"
 AGENT_CARD_SCHEMA = "intelligent_emulation.cell_surface.agent_card.v1"
@@ -305,6 +307,9 @@ def collect_proof_rows(project_root: Path, manifests: Mapping[str, Mapping[str, 
     candidate_paths: list[str] = []
     for manifest in manifests.values():
         candidate_paths.extend(_path_strings(manifest))
+    receipt_dir = project_root / DEFAULT_OUTPUT / "receipts"
+    for receipt_path in sorted(receipt_dir.glob("*.json")):
+        candidate_paths.append(public_relpath(receipt_path, project_root))
     for raw in sorted(dict.fromkeys(candidate_paths)):
         if not (".benchmarks" in raw or "proof" in raw.lower() or "summary" in raw.lower() or "distribution" in raw):
             continue
@@ -334,6 +339,8 @@ def collect_artifact_rows(project_root: Path, distribution_dir: Path, *, ttl_sec
         for path in sorted(distribution_dir.glob("*.json"))
         if path.name not in {"virtual_layer_public_endpoint_model.json"}
     ]
+    receipt_dir = project_root / DEFAULT_OUTPUT / "receipts"
+    sources.extend(("cell0_public_receipt", path) for path in sorted(receipt_dir.glob("*.json")))
     cagi_state = project_root / "VL_Dev Folder" / "C_AGI" / "state"
     for manifest_name in (
         "dataset_acquisition_manifest.jsonl",
@@ -395,11 +402,31 @@ def build_artifact_index(artifacts: Sequence[Mapping[str, Any]], *, generated_at
     return {**payload, "index_digest": digest_payload(payload, size=32)}
 
 
+def capability_atlas_artifact_row(capability_atlas: Mapping[str, Any]) -> Mapping[str, Any]:
+    # Math: the atlas artifact row folds a global source/capability projection
+    # into the artifact relation using descriptor digest instead of file bytes.
+    row_payload = {
+        "artifact_kind": "system_capability_atlas",
+        "source_ref": "/system/capability_atlas.json",
+        "schema": capability_atlas.get("schema", ""),
+        "descriptor_digest": capability_atlas.get("atlas_digest", ""),
+        "source_surface_count": capability_atlas.get("source_surface_count", 0),
+        "runtime_capability_count": (
+            capability_atlas.get("runtime_capabilities", {})
+            if isinstance(capability_atlas.get("runtime_capabilities"), Mapping)
+            else {}
+        ).get("capability_count", 0),
+        "claim_class": "proof_bearing_artifact",
+    }
+    return {**row_payload, "artifact_id": "system_capability_atlas"}
+
+
 def build_agent_card(
     *,
     service_manifest: Mapping[str, Any],
     proof_index: Mapping[str, Any],
     artifact_index: Mapping[str, Any],
+    capability_atlas: Mapping[str, Any],
     generated_at: str,
 ) -> Mapping[str, Any]:
     # Math: the agent card is the cell descriptor A=(identity, policies,
@@ -420,12 +447,14 @@ def build_agent_card(
             "artifacts": "/artifacts/index.json",
             "feed": "/feed.json",
             "cells": "/cells.json",
+            "capability_atlas": "/system/capability_atlas.json",
             "mcp": "/.well-known/mcp.json",
             "openapi": distribution.get("agent_contract", "/openapi.json"),
         },
         "capabilities": [
             "receipt_backed_compute",
             "proof_bearing_artifact_index",
+            "public_system_capability_atlas",
             "public_dataset_shape_artifact_preview",
             "x402_unlock_metadata_when_live",
         ],
@@ -433,6 +462,7 @@ def build_agent_card(
             "acceptance_rule": "trust only rows with explicit claim_class and verified digest fields",
             "proof_index_digest": proof_index.get("index_digest", ""),
             "artifact_index_digest": artifact_index.get("index_digest", ""),
+            "capability_atlas_digest": capability_atlas.get("atlas_digest", ""),
         },
         "non_claims": [
             "Cell-0 does not claim live economic closure until external value receipt changes future policy.",
@@ -466,6 +496,12 @@ def build_mcp_card(*, agent_card: Mapping[str, Any], service_manifest: Mapping[s
             "input_schema": {"type": "object", "properties": {}},
             "output_ref": "/artifacts/index.json",
         },
+        {
+            "name": "cell0__read_system_capability_atlas",
+            "description": "Return the public-safe source, symbol, subsystem, and runtime capability atlas.",
+            "input_schema": {"type": "object", "properties": {}},
+            "output_ref": "/system/capability_atlas.json",
+        },
     ]
     payload = {
         "schema": MCP_CARD_SCHEMA,
@@ -484,6 +520,7 @@ def build_feed(
     agent_card: Mapping[str, Any],
     proof_index: Mapping[str, Any],
     artifact_index: Mapping[str, Any],
+    capability_atlas: Mapping[str, Any],
     generated_at: str,
 ) -> Mapping[str, Any]:
     # Math: feed events are ordered pulse coordinates e_i over the cell state;
@@ -493,6 +530,7 @@ def build_feed(
         ("cell_descriptor_generated", {"cell_id": agent_card.get("cell_id", ""), "descriptor_digest": agent_card.get("descriptor_digest", "")}),
         ("proof_index_generated", {"index_digest": proof_index.get("index_digest", ""), "proof_count": proof_index.get("proof_count", 0)}),
         ("artifact_index_generated", {"index_digest": artifact_index.get("index_digest", ""), "artifact_count": artifact_index.get("artifact_count", 0)}),
+        ("capability_atlas_generated", {"atlas_digest": capability_atlas.get("atlas_digest", ""), "source_surface_count": capability_atlas.get("source_surface_count", 0)}),
     )
     for event_type, payload in base_events:
         event = {"type": event_type, "created_at": generated_at, "payload": payload}
@@ -509,6 +547,7 @@ def build_cells(agent_card: Mapping[str, Any], *, generated_at: str) -> Mapping[
         "agent_card": "/.well-known/agent.json",
         "proofs": "/proofs/index.json",
         "artifacts": "/artifacts/index.json",
+        "capability_atlas": "/system/capability_atlas.json",
         "feed": "/feed.json",
         "claim_class": "proof_bearing_artifact",
     }
@@ -531,6 +570,7 @@ class CellSurface:
     mcp_card: Mapping[str, Any]
     proof_index: Mapping[str, Any]
     artifact_index: Mapping[str, Any]
+    capability_atlas: Mapping[str, Any]
     feed: Mapping[str, Any]
     cells: Mapping[str, Any]
     output_paths: Mapping[str, str]
@@ -544,6 +584,7 @@ class CellSurface:
             "mcp_card": "/.well-known/mcp.json",
             "proof_index": "/proofs/index.json",
             "artifact_index": "/artifacts/index.json",
+            "capability_atlas": "/system/capability_atlas.json",
             "feed": "/feed.json",
             "cells": "/cells.json",
         }
@@ -554,11 +595,18 @@ class CellSurface:
             "mcp_descriptor_digest": self.mcp_card.get("descriptor_digest", ""),
             "proof_index_digest": self.proof_index.get("index_digest", ""),
             "artifact_index_digest": self.artifact_index.get("index_digest", ""),
+            "capability_atlas_digest": self.capability_atlas.get("atlas_digest", ""),
             "feed_digest": self.feed.get("feed_digest", ""),
             "cells_graph_digest": self.cells.get("graph_digest", ""),
             "public_refs": public_refs,
             "proof_count": self.proof_index.get("proof_count", 0),
             "artifact_count": self.artifact_index.get("artifact_count", 0),
+            "source_surface_count": self.capability_atlas.get("source_surface_count", 0),
+            "runtime_capability_count": (
+                self.capability_atlas.get("runtime_capabilities", {})
+                if isinstance(self.capability_atlas.get("runtime_capabilities"), Mapping)
+                else {}
+            ).get("capability_count", 0),
         }
         return {**payload, "surface_digest": digest_payload(payload, size=32)}
 
@@ -588,23 +636,35 @@ class CellSurfaceBuilder:
         manifests = _load_distribution_manifests(self.distribution_dir)
         service_manifest = manifests.get("agent_product_manifest.json", {})
         proofs = collect_proof_rows(self.project_root, manifests, ttl_seconds=self.ttl_seconds)
-        artifacts = collect_artifact_rows(self.project_root, self.distribution_dir, ttl_seconds=self.ttl_seconds)
+        capability_atlas = build_system_capability_atlas(self.project_root)
+        artifacts = (
+            *collect_artifact_rows(self.project_root, self.distribution_dir, ttl_seconds=self.ttl_seconds),
+            capability_atlas_artifact_row(capability_atlas),
+        )
         proof_index = build_proof_index(proofs, generated_at=generated_at)
         artifact_index = build_artifact_index(artifacts, generated_at=generated_at)
         agent_card = build_agent_card(
             service_manifest=service_manifest,
             proof_index=proof_index,
             artifact_index=artifact_index,
+            capability_atlas=capability_atlas,
             generated_at=generated_at,
         )
         mcp_card = build_mcp_card(agent_card=agent_card, service_manifest=service_manifest, generated_at=generated_at)
-        feed = build_feed(agent_card=agent_card, proof_index=proof_index, artifact_index=artifact_index, generated_at=generated_at)
+        feed = build_feed(
+            agent_card=agent_card,
+            proof_index=proof_index,
+            artifact_index=artifact_index,
+            capability_atlas=capability_atlas,
+            generated_at=generated_at,
+        )
         cells = build_cells(agent_card, generated_at=generated_at)
         paths = {
             "agent_card": str(self.output_root / ".well-known" / "agent.json"),
             "mcp_card": str(self.output_root / ".well-known" / "mcp.json"),
             "proof_index": str(self.output_root / "proofs" / "index.json"),
             "artifact_index": str(self.output_root / "artifacts" / "index.json"),
+            "capability_atlas": str(self.output_root / "system" / "capability_atlas.json"),
             "feed": str(self.output_root / "feed.json"),
             "cells": str(self.output_root / "cells.json"),
             "summary": str(self.output_root / "cell_surface_summary.json"),
@@ -614,6 +674,7 @@ class CellSurfaceBuilder:
             mcp_card=mcp_card,
             proof_index=proof_index,
             artifact_index=artifact_index,
+            capability_atlas=capability_atlas,
             feed=feed,
             cells=cells,
             output_paths=paths,
@@ -628,6 +689,7 @@ class CellSurfaceBuilder:
         write_json(paths["mcp_card"], surface.mcp_card)
         write_json(paths["proof_index"], surface.proof_index)
         write_json(paths["artifact_index"], surface.artifact_index)
+        write_json(paths["capability_atlas"], surface.capability_atlas)
         write_json(paths["feed"], surface.feed)
         write_json(paths["cells"], surface.cells)
         write_json(paths["summary"], surface.summary())

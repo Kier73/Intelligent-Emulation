@@ -3,15 +3,17 @@
   "capabilities": [
     "receipt_backed_compute",
     "proof_bearing_artifact_index",
+    "public_system_capability_atlas",
     "public_dataset_shape_artifact_preview",
     "x402_unlock_metadata_when_live"
   ],
   "cell_id": "cell0_939cc5b670fcbb432541",
-  "descriptor_digest": "a1e9cd79ce86420fbd79bde8d985a7b52a75cbbb9178feb7244007b89fa66dcd",
-  "generated_at": "2026-05-22T21:11:50+00:00",
+  "descriptor_digest": "453038eb3eb21031d8410cba307431a2c340219958ec8c348ae4508b7df83934",
+  "generated_at": "2026-05-22T21:33:29+00:00",
   "human_ui_required": false,
   "interfaces": {
     "artifacts": "/artifacts/index.json",
+    "capability_atlas": "/system/capability_atlas.json",
     "cells": "/cells.json",
     "feed": "/feed.json",
     "mcp": "/.well-known/mcp.json",
@@ -27,8 +29,9 @@
   "primary_value": "deterministic receipt-backed emulated compute for agents",
   "proof_policy": {
     "acceptance_rule": "trust only rows with explicit claim_class and verified digest fields",
-    "artifact_index_digest": "baa9524dfc3cb002915e38f2f015e06d8d63f85bb2afd3583b0b73fdec845ea5",
-    "proof_index_digest": "d496d10a10df365a3cdeb585d2121d2937b011ca0ef87353a186efa6558ecc20"
+    "artifact_index_digest": "6e06e31b7f676396d5acc70f05516f8e8192c43eac377c0d4fe7461bbbabca27",
+    "capability_atlas_digest": "ddda45df0cb0365edba33787c00de11123aaa62a29714c3e9bf80857a2ce54be",
+    "proof_index_digest": "9f3f1b5506fae695f00c64763a4f5390f5570c07ed9a873f35da4795a51f2157"
   },
   "purpose": "public-safe proof-bearing transform and compute signaling membrane",
   "schema": "intelligent_emulation.cell_surface.agent_card.v1"

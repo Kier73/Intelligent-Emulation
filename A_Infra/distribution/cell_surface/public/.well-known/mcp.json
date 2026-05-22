@@ -1,7 +1,7 @@
 {
   "cell_id": "cell0_939cc5b670fcbb432541",
-  "descriptor_digest": "9ef03aed594e8b65dbb31d37f1bacae3fb88fb2ea1de52245ef16e57bd2d26d5",
-  "generated_at": "2026-05-22T21:11:50+00:00",
+  "descriptor_digest": "702f94403ad3d37a71222057f4f3f6addbb6baba696b8cdf95d4bbd8532f7a99",
+  "generated_at": "2026-05-22T21:33:29+00:00",
   "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
   "tools": [
     {
@@ -30,6 +30,15 @@
       },
       "name": "cell0__read_artifact_index",
       "output_ref": "/artifacts/index.json"
+    },
+    {
+      "description": "Return the public-safe source, symbol, subsystem, and runtime capability atlas.",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "cell0__read_system_capability_atlas",
+      "output_ref": "/system/capability_atlas.json"
     }
   ],
   "transport": "static_json_descriptors",
