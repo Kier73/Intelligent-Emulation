@@ -1,0 +1,42 @@
+{
+  "FABRIC_095EA3DC": {
+    "symbol": "SCRAMBLE",
+    "bits": 8,
+    "clb_count": 440,
+    "transistor_count": 1232880,
+    "fidelity": 1.0,
+    "acceleration": 32.0
+  },
+  "FABRIC_E565E025": {
+    "symbol": "COMPLEX_LOGIC",
+    "bits": 8,
+    "clb_count": 440,
+    "transistor_count": 1232880,
+    "fidelity": 1.0,
+    "acceleration": 32.0
+  },
+  "FABRIC_63050415": {
+    "symbol": "COMPLEX_LOGIC",
+    "bits": 8,
+    "clb_count": 440,
+    "transistor_count": 1232880,
+    "fidelity": 1.0,
+    "acceleration": 20.0
+  },
+  "FABRIC_31D93BE2": {
+    "symbol": "FIBONACCI_LOGIC",
+    "bits": 8,
+    "clb_count": 48,
+    "transistor_count": 21600,
+    "fidelity": 1.0,
+    "acceleration": 20.0
+  },
+  "FABRIC_123C817F": {
+    "symbol": "<LAMBDA>",
+    "bits": 192,
+    "clb_count": 669888,
+    "transistor_count": 2692608113664,
+    "fidelity": 0.0009765625,
+    "acceleration": 480.0
+  }
+}
