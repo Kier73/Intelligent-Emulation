@@ -1,0 +1,61 @@
+{
+  "experiment": "8bit_emulation_ground",
+  "program": "fibonacci",
+  "program_description": "Fibonacci mod 256 for 200 iterations",
+  "config": {
+    "train_instructions": 100,
+    "predict_offsets": [
+      1,
+      4,
+      8,
+      12,
+      16,
+      32
+    ],
+    "program_params": {
+      "step_val": 3,
+      "iterations": 200
+    }
+  },
+  "cpu_final_state": {
+    "A": "$02",
+    "X": "$C7",
+    "Y": "$00",
+    "SP": "$F8",
+    "PC": "$0000",
+    "P": "$A4",
+    "flags": "N.-..I..",
+    "cycles": 53,
+    "instructions": 17
+  },
+  "ingestion": {
+    "grounds_registered": 18,
+    "dense_traces": 18,
+    "dense_memory_digest": "3e4e2080bed22c03ca51a84293d429788530d11f674b85fa3995d7feaacc196d"
+  },
+  "trajectory": {
+    "curvature": {
+      "n_segments": 17,
+      "mean_distance": 1.552286603130006,
+      "max_curvature": 3.466809271606887,
+      "mean_curvature": 1.3998517827502859
+    },
+    "empirical_rotor": {
+      "axis": [
+        0.5580196372011643,
+        0.5987187900981217,
+        -0.5745867165896914
+      ],
+      "angle": 1.5522866031300062,
+      "consistency_variance": 0.44689355517299084,
+      "sample_count": 17
+    }
+  },
+  "predictions": [],
+  "timing": {
+    "phase1_ground_truth_sec": 0.0001,
+    "phase2_ingestion_sec": 0.0416,
+    "phase34_prediction_sec": 0.0,
+    "total_sec": 0.0417
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "experiment": "8bit_emulation_ground",
+  "program": "scatter",
+  "program_description": "Memory scatter: 200 indexed writes to zero page",
+  "config": {
+    "train_instructions": 100,
+    "predict_offsets": [
+      1,
+      4,
+      8,
+      12,
+      16,
+      32
+    ],
+    "program_params": {
+      "step_val": 3,
+      "iterations": 200
+    }
+  },
+  "cpu_final_state": {
+    "A": "$A0",
+    "X": "$1A",
+    "Y": "$AE",
+    "SP": "$FD",
+    "PC": "$060C",
+    "P": "$E4",
+    "flags": "NV-..I..",
+    "cycles": 343,
+    "instructions": 133
+  },
+  "ingestion": {
+    "grounds_registered": 101,
+    "dense_traces": 101,
+    "dense_memory_digest": "251c3c7c673046031224b43db7cca167707486afb9985f84481110350d3281a3"
+  },
+  "trajectory": {
+    "curvature": {
+      "n_segments": 100,
+      "mean_distance": 1.6943973774089272,
+      "max_curvature": 4.82010759089834,
+      "mean_curvature": 1.8510328778775336
+    },
+    "empirical_rotor": {
+      "axis": [
+        0.9427363763952623,
+        -0.33011894627014055,
+        0.0476403813442159
+      ],
+      "angle": 1.694397377408927,
+      "consistency_variance": 0.33435343914272214,
+      "sample_count": 100
+    }
+  },
+  "predictions": [
+    {
+      "target_cycle": 101,
+      "geodesic_error": 2.132087013405502,
+      "per_step_error": 2.132087013405502,
+      "stride_error": 2.132087013405502,
+      "best_method": "per_step",
+      "stride_used": 7,
+      "geodesic_error_threshold": 1e-09,
+      "prediction_pass": false,
+      "predicted_coordinate": [
+        0.7248200560177996,
+        0.3188813636814051,
+        -0.5879429799595284,
+        -0.16514725128609062
+      ],
+      "actual_coordinate": [
+        0.15407732419207903,
+        -0.7070210572832262,
+        0.6375107515297438,
+        0.2645022578578478
+      ],
+      "nearest_ground": "ground_e79582305287ae6520886144",
+      "nearest_ground_distance": 0.5620540677881015,
+      "byte_match": false,
+      "byte_diff_count": 8,
+      "empirical_rotor": {
+        "axis": [
+          0.9427363763952623,
+          -0.33011894627014055,
+          0.0476403813442159
+        ],
+        "angle": 1.694397377408927,
+        "consistency_variance": 0.33435343914272214,
+        "sample_count": 100
+      },
+      "prediction_offset": 1
+    },
+    {
+      "target_cycle": 104,
+      "geodesic_error": 2.314157097297379,
+      "per_step_error": 2.314157097297379,
+      "stride_error": 2.314157097297379,
+      "best_method": "per_step",
+      "stride_used": 7,
+      "geodesic_error_threshold": 1e-09,
+      "prediction_pass": false,
+      "predicted_coordinate": [
+        0.7164056776434562,
+        -0.5982418975690433,
+        -0.14930290374587465,
+        0.3264631372241911
+      ],
+      "actual_coordinate": [
+        -0.07871271714545035,
+        0.7125921424600948,
+        0.625138860287413,
+        -0.3085743865298393
+      ],
+      "nearest_ground": "ground_6bb358ff1d90e7e66f5d0d1e",
+      "nearest_ground_distance": 0.32799371080610773,
+      "byte_match": false,
+      "byte_diff_count": 7,
+      "empirical_rotor": {
+        "axis": [
+          0.9427363763952623,
+          -0.33011894627014055,
+          0.0476403813442159
+        ],
+        "angle": 1.694397377408927,
+        "consistency_variance": 0.33435343914272214,
+        "sample_count": 100
+      },
+      "prediction_offset": 4
+    },
+    {
+      "target_cycle": 108,
+      "geodesic_error": 1.0780443429731235,
+      "per_step_error": 1.0780443429731235,
+      "stride_error": 1.1727197872880293,
+      "best_method": "per_step",
+      "stride_used": 7,
+      "geodesic_error_threshold": 1e-09,
+      "prediction_pass": false,
+      "predicted_coordinate": [
+        0.8674646209971582,
+        -0.2538931839661502,
+        -0.4032068155947462,
+        0.143065182038579
+      ],
+      "actual_coordinate": [
+        0.8114204034509906,
+        0.2300885968989954,
+        0.4986023653196704,
+        0.2001295773695464
+      ],
+      "nearest_ground": "ground_e79582305287ae6520886144",
+      "nearest_ground_distance": 0.2843173561234673,
+      "byte_match": false,
+      "byte_diff_count": 8,
+      "empirical_rotor": {
+        "axis": [
+          0.9427363763952623,
+          -0.33011894627014055,
+          0.0476403813442159
+        ],
+        "angle": 1.694397377408927,
+        "consistency_variance": 0.33435343914272214,
+        "sample_count": 100
+      },
+      "prediction_offset": 8
+    },
+    {
+      "target_cycle": 112,
+      "geodesic_error": 1.1231661004110918,
+      "per_step_error": 2.381465477504323,
+      "stride_error": 1.1231661004110918,
+      "best_method": "stride",
+      "stride_used": 7,
+      "geodesic_error_threshold": 1e-09,
+      "prediction_pass": false,
+      "predicted_coordinate": [
+        0.5387269331751989,
+        -0.03890948230428119,
+        0.7836065619346144,
+        -0.3069529275825059
+      ],
+      "actual_coordinate": [
+        -0.4847489241348616,
+        -0.033635970539029364,
+        0.6591078705580364,
+        -0.573989474646045
+      ],
+      "nearest_ground": "ground_6e19709629aa8d7f0f7936ca",
+      "nearest_ground_distance": 0.17035456574910238,
+      "byte_match": false,
+      "byte_diff_count": 23,
+      "empirical_rotor": {
+        "axis": [
+          0.9427363763952623,
+          -0.33011894627014055,
+          0.0476403813442159
+        ],
+        "angle": 1.694397377408927,
+        "consistency_variance": 0.33435343914272214,
+        "sample_count": 100
+      },
+      "prediction_offset": 12
+    },
+    {
+      "target_cycle": 116,
+      "geodesic_error": 0.9038956853929059,
+      "per_step_error": 0.9038956853929059,
+      "stride_error": 1.7315073483616068,
+      "best_method": "per_step",
+      "stride_used": 7,
+      "geodesic_error_threshold": 1e-09,
+      "prediction_pass": false,
+      "predicted_coordinate": [
+        0.5598959188284033,
+        0.5201906702129243,
+        -0.5836326042434223,
+        -0.2743924378818915
+      ],
+      "actual_coordinate": [
+        0.4980870323782306,
+        0.6258090395690123,
+        -0.27504495872487944,
+        0.5335003513123373
+      ],
+      "nearest_ground": "ground_6a80ae1e58ce496f46529c24",
+      "nearest_ground_distance": 0.5047597291302904,
+      "byte_match": false,
+      "byte_diff_count": 12,
+      "empirical_rotor": {
+        "axis": [
+          0.9427363763952623,
+          -0.33011894627014055,
+          0.0476403813442159
+        ],
+        "angle": 1.694397377408927,
+        "consistency_variance": 0.33435343914272214,
+        "sample_count": 100
+      },
+      "prediction_offset": 16
+    },
+    {
+      "target_cycle": 132,
+      "geodesic_error": 1.4419051652514674,
+      "per_step_error": 1.7625041059010629,
+      "stride_error": 1.4419051652514674,
+      "best_method": "stride",
+      "stride_used": 7,
+      "geodesic_error_threshold": 1e-09,
+      "prediction_pass": false,
+      "predicted_coordinate": [
+        0.476327711688658,
+        -0.8430011310661774,
+        -0.2434661255615452,
+        -0.05643801735215638
+      ],
+      "actual_coordinate": [
+        0.12173991500929035,
+        -0.3022381156572462,
+        0.5844788379948601,
+        0.7431123754006966
+      ],
+      "nearest_ground": "ground_c8bf4551e1dd9456a202c1b5",
+      "nearest_ground_distance": 0.08185939001431593,
+      "byte_match": false,
+      "byte_diff_count": 21,
+      "empirical_rotor": {
+        "axis": [
+          0.9427363763952623,
+          -0.33011894627014055,
+          0.0476403813442159
+        ],
+        "angle": 1.694397377408927,
+        "consistency_variance": 0.33435343914272214,
+        "sample_count": 100
+      },
+      "prediction_offset": 32
+    }
+  ],
+  "timing": {
+    "phase1_ground_truth_sec": 0.0003,
+    "phase2_ingestion_sec": 0.256,
+    "phase34_prediction_sec": 0.1075,
+    "total_sec": 0.364
+  }
+}

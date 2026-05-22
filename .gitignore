@@ -40,6 +40,8 @@ Coinbase/*wallet*
 # Heavy generated/model artifacts
 manifold_trained_dataset.bin
 *.safetensors
+*.pt
+*.pth
 *.npz
 *.parquet
 *.footer.bin
