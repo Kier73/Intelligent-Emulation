@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rai"
+version = "0.2.0"
+description = "Recursive Artificial Intelligence: grounded byte emulation, checkpointed evolution, honest scale probes."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+rai = "rai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rai*"]

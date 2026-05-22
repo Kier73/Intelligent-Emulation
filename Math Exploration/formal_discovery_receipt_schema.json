@@ -1,0 +1,82 @@
+{
+  "schema": "intelligent_emulation.formal_discovery_receipt.v1",
+  "purpose": "Bind informal mathematical insight, formal statement, proof artifact, equivalence witness, checker result, and failure vector into one replayable discovery coordinate.",
+  "mathematics": {
+    "ground_confirmation": "confirmed(G)=statement_equivalent(S_NL,S_F) AND proof_checker(S_F,P)=true AND receipt_verified(R)=true",
+    "s3_distance": "d(q1,q2)=arccos(|<q1,q2>|)",
+    "equivalence": "Phi(L_A(x))=L_B(Phi(x))",
+    "receipt_digest": "Digest(CanonicalJSON(receipt_without_self_digest))"
+  },
+  "required_fields": [
+    "claim_id",
+    "informal_statement_digest",
+    "formal_statement_digest",
+    "theorem_class",
+    "verifier",
+    "proof_status",
+    "failure_vector",
+    "receipt_digest"
+  ],
+  "receipt": {
+    "claim_id": "",
+    "created_at": "",
+    "source": {
+      "informal_statement": "",
+      "informal_statement_digest": "",
+      "source_notes": []
+    },
+    "formal": {
+      "language": "Lean4|Coq|Isabelle|Executable|Other",
+      "formal_statement": "",
+      "formal_statement_digest": "",
+      "typecheck_status": "unchecked|passed|failed",
+      "statement_equivalence_status": "unchecked|passed|failed"
+    },
+    "theorem_class": {
+      "id": "",
+      "law": "",
+      "invariants": [],
+      "local_resource_paths": []
+    },
+    "coordinate": {
+      "q_s3": [1.0, 0.0, 0.0, 0.0],
+      "timestamp": 0,
+      "invariant_hash": "",
+      "earned_hash": "",
+      "spectral_signature_digest": "",
+      "holonomy_digest": ""
+    },
+    "equivalence": {
+      "status": "none|candidate|analogy|equivalent|failed",
+      "map_type": "",
+      "source_digest": "",
+      "target_digest": "",
+      "witness_digest": "",
+      "commuting_diagram": false,
+      "invariants_preserved": false,
+      "target_checker_accepts": false
+    },
+    "proof": {
+      "artifact_digest": "",
+      "checker": "",
+      "checker_version": "",
+      "checker_output_digest": "",
+      "proof_status": "candidate|proven|failed",
+      "proven": false
+    },
+    "failure_vector": {
+      "parse_ambiguous": false,
+      "invariant_false": false,
+      "no_theorem_class": false,
+      "equivalence_no_witness": false,
+      "formalization_drift": false,
+      "counterexample_found": false,
+      "proof_checker_rejects": false,
+      "receipt_replay_failed": false
+    },
+    "chain": {
+      "previous_receipt_digest": "",
+      "receipt_digest": ""
+    }
+  }
+}

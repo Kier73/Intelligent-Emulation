@@ -1,0 +1,82 @@
+{
+  "schema": "intelligent_emulation.theorem_class_index.v1",
+  "purpose": "Executable theorem classes used by the RAI formal discovery gate.",
+  "source_documents": [
+    "Math Exploration/Mathematical_Discovery_Proof_Engine.md",
+    "Math Exploration/Structural_Equivalence_Protocol.md",
+    "Math Exploration/Theorem_Class_Index_Seed.md"
+  ],
+  "theorem_classes": [
+    {
+      "id": "TC_affine_mod",
+      "status": "executable_proven",
+      "law": "f(x)=a*x+b mod m",
+      "ground_theorem": "f^(t-g)(f^g(x0)) = f^t(x0)",
+      "invariants": [
+        "closure in Z/mZ",
+        "associative composition of affine maps",
+        "timestamp navigation by exponentiation under composition"
+      ],
+      "verifier": "A_Infra/post_ground_compute.py via RAI/rai/vl_ground_operations.py",
+      "local_resource_paths": [
+        "A_Infra/post_ground_compute.py",
+        "A_Infra/POST_GROUND_COMPUTE_PROOF.md",
+        "RAI/rai/ground_transform_receipt.py",
+        "RAI/rai/vl_ground_operations.py"
+      ],
+      "failure_boundary": "Non-affine byte laws require explicit guards or a different theorem class."
+    },
+    {
+      "id": "TC_byte_gf2_lfsr",
+      "status": "executable_proven",
+      "law": "s(t+1)=A*s(t) over GF(2)^n",
+      "ground_theorem": "A^(t-g)*A^g*s0 = A^t*s0",
+      "invariants": [
+        "binary vector-space closure",
+        "linear transition matrix composition",
+        "content-addressed coordinate recovery"
+      ],
+      "verifier": "RAI/rai/gf2_state_coordinate.py against Byte Channel/reservoir_byte_interpreter.py",
+      "local_resource_paths": [
+        "Byte Channel/reservoir_byte_interpreter.py",
+        "RAI/rai/byte_channel_bridge.py",
+        "RAI/rai/gf2_state_coordinate.py"
+      ],
+      "failure_boundary": "Only verified finite-width GF(2) transition matrices are admitted."
+    },
+    {
+      "id": "TC_gf2_antipodal_conjugate",
+      "status": "executable_proven",
+      "law": "T' = C*T*C^-1 with C(s)=s XOR (2^w-1)",
+      "ground_theorem": "C(T(s)) = (C*T*C^-1)(C(s))",
+      "invariants": [
+        "C is an involution",
+        "state width is preserved",
+        "transition law is transported by an explicit conjugacy witness"
+      ],
+      "verifier": "RAI/rai/vl_curriculum.py and RAI/rai/formal_discovery.py",
+      "local_resource_paths": [
+        "RAI/rai/vl_curriculum.py",
+        "RAI/rai/gf2_state_coordinate.py"
+      ],
+      "failure_boundary": "Nearness or bitwise complement alone is analogy unless the commuting diagram replays."
+    },
+    {
+      "id": "TC_arx_bounded_chunk_map",
+      "status": "bounded_candidate",
+      "law": "F_ARX,t uses rotate, XOR, Ch/Maj, and addition modulo 2^32 with carry traces",
+      "ground_theorem": "bounded chunk maps compose verified forward/inverse local grounds",
+      "invariants": [
+        "bounded W/K schedule domain",
+        "local forward/inverse chunk equality",
+        "explicit carry-state evidence"
+      ],
+      "verifier": "RAI/rai/chaotic_arx_chunk_map.py",
+      "local_resource_paths": [
+        "RAI/rai/chaotic_arx_basis.py",
+        "RAI/rai/chaotic_arx_chunk_map.py"
+      ],
+      "failure_boundary": "This class is candidate evidence until schedule expansion or a general ARX theorem is proven."
+    }
+  ]
+}
