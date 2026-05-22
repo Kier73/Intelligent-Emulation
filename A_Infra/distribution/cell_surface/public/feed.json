@@ -1,0 +1,34 @@
+{
+  "events": [
+    {
+      "created_at": "2026-05-22T21:11:50+00:00",
+      "event_digest": "d31713d8ca62b1413bad58165be5cfce",
+      "payload": {
+        "cell_id": "cell0_939cc5b670fcbb432541",
+        "descriptor_digest": "a1e9cd79ce86420fbd79bde8d985a7b52a75cbbb9178feb7244007b89fa66dcd"
+      },
+      "type": "cell_descriptor_generated"
+    },
+    {
+      "created_at": "2026-05-22T21:11:50+00:00",
+      "event_digest": "477a6d330d9fc395a4996321d353310b",
+      "payload": {
+        "index_digest": "d496d10a10df365a3cdeb585d2121d2937b011ca0ef87353a186efa6558ecc20",
+        "proof_count": 18
+      },
+      "type": "proof_index_generated"
+    },
+    {
+      "created_at": "2026-05-22T21:11:50+00:00",
+      "event_digest": "caf8814f5162ba46d9813728a9b0eb64",
+      "payload": {
+        "artifact_count": 17,
+        "index_digest": "baa9524dfc3cb002915e38f2f015e06d8d63f85bb2afd3583b0b73fdec845ea5"
+      },
+      "type": "artifact_index_generated"
+    }
+  ],
+  "feed_digest": "017ccd466461f9817db4894c56057d4c4c65140c9ef8d82f9201917347554c65",
+  "generated_at": "2026-05-22T21:11:50+00:00",
+  "schema": "intelligent_emulation.cell_surface.feed.v1"
+}

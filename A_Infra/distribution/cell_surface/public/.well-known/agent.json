@@ -1,0 +1,35 @@
+{
+  "alias": "The Virtual Layer",
+  "capabilities": [
+    "receipt_backed_compute",
+    "proof_bearing_artifact_index",
+    "public_dataset_shape_artifact_preview",
+    "x402_unlock_metadata_when_live"
+  ],
+  "cell_id": "cell0_939cc5b670fcbb432541",
+  "descriptor_digest": "a1e9cd79ce86420fbd79bde8d985a7b52a75cbbb9178feb7244007b89fa66dcd",
+  "generated_at": "2026-05-22T21:11:50+00:00",
+  "human_ui_required": false,
+  "interfaces": {
+    "artifacts": "/artifacts/index.json",
+    "cells": "/cells.json",
+    "feed": "/feed.json",
+    "mcp": "/.well-known/mcp.json",
+    "openapi": "/openapi.json",
+    "proofs": "/proofs/index.json"
+  },
+  "name": "Intelligent Emulation Cell-0",
+  "non_claims": [
+    "Cell-0 does not claim live economic closure until external value receipt changes future policy.",
+    "Cell-0 does not publish secrets, bearer tokens, local key files, or private local paths.",
+    "Stale or missing proof evidence remains marked stale_evidence or blocked."
+  ],
+  "primary_value": "deterministic receipt-backed emulated compute for agents",
+  "proof_policy": {
+    "acceptance_rule": "trust only rows with explicit claim_class and verified digest fields",
+    "artifact_index_digest": "baa9524dfc3cb002915e38f2f015e06d8d63f85bb2afd3583b0b73fdec845ea5",
+    "proof_index_digest": "d496d10a10df365a3cdeb585d2121d2937b011ca0ef87353a186efa6558ecc20"
+  },
+  "purpose": "public-safe proof-bearing transform and compute signaling membrane",
+  "schema": "intelligent_emulation.cell_surface.agent_card.v1"
+}

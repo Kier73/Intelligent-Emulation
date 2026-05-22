@@ -1,0 +1,38 @@
+{
+  "cell_id": "cell0_939cc5b670fcbb432541",
+  "descriptor_digest": "9ef03aed594e8b65dbb31d37f1bacae3fb88fb2ea1de52245ef16e57bd2d26d5",
+  "generated_at": "2026-05-22T21:11:50+00:00",
+  "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
+  "tools": [
+    {
+      "description": "Return Cell-0 identity, policy, and descriptor digest.",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "cell0__read_agent_card",
+      "output_ref": "/.well-known/agent.json"
+    },
+    {
+      "description": "Return public proof rows with claim classes and digests.",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "cell0__read_proof_index",
+      "output_ref": "/proofs/index.json"
+    },
+    {
+      "description": "Return public proof-bearing artifact inventory.",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "cell0__read_artifact_index",
+      "output_ref": "/artifacts/index.json"
+    }
+  ],
+  "transport": "static_json_descriptors",
+  "upstream_mcp_server": "MCP/vl_mcp_server.py",
+  "upstream_x402_manifest_tool": "vl__x402_manifest"
+}

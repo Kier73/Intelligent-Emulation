@@ -1,0 +1,21 @@
+{
+  "agent_descriptor_digest": "a1e9cd79ce86420fbd79bde8d985a7b52a75cbbb9178feb7244007b89fa66dcd",
+  "artifact_count": 17,
+  "artifact_index_digest": "baa9524dfc3cb002915e38f2f015e06d8d63f85bb2afd3583b0b73fdec845ea5",
+  "cells_graph_digest": "51555d7a9d2f4f7b610a74c3d7f05863a377444eae6368d3105ef3e0e299d85d",
+  "feed_digest": "017ccd466461f9817db4894c56057d4c4c65140c9ef8d82f9201917347554c65",
+  "generated_at": "2026-05-22T21:11:50+00:00",
+  "mcp_descriptor_digest": "9ef03aed594e8b65dbb31d37f1bacae3fb88fb2ea1de52245ef16e57bd2d26d5",
+  "proof_count": 18,
+  "proof_index_digest": "d496d10a10df365a3cdeb585d2121d2937b011ca0ef87353a186efa6558ecc20",
+  "public_refs": {
+    "agent_card": "/.well-known/agent.json",
+    "artifact_index": "/artifacts/index.json",
+    "cells": "/cells.json",
+    "feed": "/feed.json",
+    "mcp_card": "/.well-known/mcp.json",
+    "proof_index": "/proofs/index.json"
+  },
+  "schema": "intelligent_emulation.cell_surface.v1",
+  "surface_digest": "e16f2dbf9cc3541b6c9ea1690749c0a67fd34834cf6e8ccfe4fca3559652fbaf"
+}

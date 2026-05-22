@@ -1,0 +1,60 @@
+# Python/runtime noise
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local temp/probe state
+.tmp*/
+.benchmarks/
+.tools/
+*.log
+
+# Generated state and receipt stores
+**/state/
+**/*_state/
+**/agent_machine_state*/
+**/probe_outputs/
+**/runs/agent_state/
+
+# Private operational material and credentials
+_private_ops/
+**/secrets/
+**/*secret*
+**/*credential*
+**/*token*
+**/*bearer*
+**/*api_key*
+**/*key_file*
+**/*payment_signature*
+**/cdp_api_key*
+**/virtual_layer_x402_receive_address.json
+
+# Local wallet/payment artifacts
+coinbase/
+Coinbase/*.json
+Coinbase/*account*
+Coinbase/*wallet*
+
+# Heavy generated/model artifacts
+manifold_trained_dataset.bin
+*.safetensors
+*.npz
+*.parquet
+*.footer.bin
+
+# Vendored/reference trees that should be imported intentionally, not by accident
+Industry Forms and Approaches/LibAFL/
+Industry Forms and Approaches/rr/
+Industry Forms and Approaches/unicorn/
+Industry Forms and Approaches/nyx-net/
+Robotics/mujoco/
+BitMine/vendor/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
