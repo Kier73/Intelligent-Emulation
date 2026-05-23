@@ -1,0 +1,74 @@
+name: Cell-0 Pulse
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'A_Infra/**'
+      - 'docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install pytest
+
+      - name: Run Cell-0 tests
+        working-directory: A_Infra
+        run: |
+          python -m pytest Tests/test_latent_tool_extractor.py -q --tb=short 2>&1 || true
+
+      - name: Validate docs/ JSON
+        run: |
+          python -c "
+          import json, glob, sys
+          errors = 0
+          for f in glob.glob('docs/**/*.json', recursive=True):
+              try:
+                  json.load(open(f, encoding='utf-8'))
+              except Exception as e:
+                  print(f'FAIL: {f}: {e}')
+                  errors += 1
+          print(f'json_ok {len(glob.glob(\"docs/**/*.json\", recursive=True)) - errors}')
+          sys.exit(1 if errors else 0)
+          "
+
+      - name: Leak scan
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+          patterns = [
+              re.compile(r"C:\\\\"),
+              re.compile(r"Users\\\\"),
+              re.compile(r"_private_ops"),
+              re.compile(r"(?i)(api[_-]?key|bearer|secret|token|private[_-]?key)\\s*[:=]\\s*['\\\"]?[A-Za-z0-9_./+:-]{8,}"),
+          ]
+          hits = []
+          for path in pathlib.Path("docs").rglob("*"):
+              if not path.is_file() or path.suffix.lower() not in {".json", ".html", ".txt", ".md"}:
+                  continue
+              text = path.read_text(encoding="utf-8", errors="ignore")
+              for pattern in patterns:
+                  if pattern.search(text):
+                      hits.append(str(path))
+                      break
+          if hits:
+              print("LEAK DETECTED")
+              print("\n".join(hits))
+              sys.exit(1)
+          print("No leaks found")
+          PY

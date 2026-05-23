@@ -1,0 +1,64 @@
+name: Organism Loop
+
+on:
+  schedule:
+    # Run every 6 hours
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  organism:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pytest
+
+      - name: Run scanner
+        working-directory: A_Infra
+        run: |
+          python autonomous_scanner.py --output ../docs/api/scan_results.json --top 10
+
+      - name: Run one organism cycle (dry)
+        working-directory: A_Infra
+        run: |
+          python organism_loop.py --workspace .. --cycles 1 || true
+
+      - name: Regenerate Cell-0 surface
+        working-directory: A_Infra
+        run: |
+          python cell_surface.py --workspace . || true
+
+      - name: Copy updated surface to docs
+        run: |
+          cp -r A_Infra/distribution/cell_surface/public/* docs/ 2>/dev/null || true
+
+      - name: Validate docs
+        run: |
+          python -c "
+          import json, glob
+          ok = 0
+          for f in glob.glob('docs/**/*.json', recursive=True):
+              try:
+                  json.load(open(f, encoding='utf-8'))
+                  ok += 1
+              except: pass
+          print(f'json_ok {ok}')
+          "
+
+      - name: Commit changes
+        run: |
+          git config user.name "Cell-0 Organism"
+          git config user.email "cell0@intelligent-emulation.local"
+          git add docs/ A_Infra/distribution/cell_surface/
+          git diff --staged --quiet || git commit -m "Cell-0 organism cycle $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push || true

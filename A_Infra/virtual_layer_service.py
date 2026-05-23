@@ -197,6 +197,17 @@ def _x402_receive_address_from_file(settings: Any) -> str:
     candidates: list[Path] = []
     if raw_path:
         candidates.append(Path(raw_path).expanduser())
+    # Math: the public x402 folder is a receive-only coordinate in the same
+    # finite projection as Coinbase artifacts; it carries no signing authority.
+    for root in (workspace_root, Path(__file__).resolve().parents[1]):
+        x402_public = root / "x402"
+        candidates.extend(
+            x402_public / filename
+            for filename in (
+                "x402_receive_address.json",
+                "receive_address.json",
+            )
+        )
     for root in (workspace_root, Path(__file__).resolve().parents[1]):
         for folder_name in ("coinbase", "Coinbase"):
             folder = root / folder_name
