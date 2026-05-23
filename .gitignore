@@ -5,6 +5,10 @@ __pycache__/
 .coverage
 htmlcov/
 
+# Recovered implementation artifacts required by source wrappers.
+!A_Infra/_compiled_recovery/
+!A_Infra/_compiled_recovery/*.pyc
+
 # Local temp/probe state
 .tmp*/
 .benchmarks/
@@ -17,6 +21,8 @@ htmlcov/
 **/agent_machine_state*/
 **/probe_outputs/
 **/runs/agent_state/
+VL_Continuity/data/living_map.jsonl
+VL_Continuity/data/model_stage_navigation.json
 
 # Private operational material and credentials
 _private_ops/

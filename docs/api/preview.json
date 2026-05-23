@@ -1,0 +1,46 @@
+{
+  "schema": "intelligent_emulation.cell_surface.preview.v1",
+  "generated_at": "2026-05-22T22:55:00+00:00",
+  "cell_id": "cell0_939cc5b670fcbb432541",
+  "preview_type": "free",
+  "capability_preview": {
+    "name": "emulation.vector_add_mod_width",
+    "description": "Deterministic modular vector addition over configurable bit widths. Returns exact result with proof receipt.",
+    "intent": "Add two vectors element-wise under modular arithmetic, return normalized result with shadow verification",
+    "sample_input": {
+      "left": [65535, 1, 12345],
+      "right": [2, 65535, 54321],
+      "bits": 16
+    },
+    "sample_output": {
+      "result": [1, 0, 1130],
+      "shadow_law": "(a_i + b_i) mod 2^bits",
+      "exact_match": true,
+      "proof_receipt": {
+        "proven": true,
+        "digest_match": true,
+        "claim_class": "exact_verified"
+      }
+    },
+    "proof_digest": "4665760e1eb9e6673a73ce8a345f8162a86366bfb15d445ba70228aefe056dd3"
+  },
+  "additional_capabilities": [
+    {
+      "name": "compute.byte_task_runtime",
+      "description": "Finite state machine byte computation with deterministic shadow verification",
+      "proof_status": "exact_verified"
+    },
+    {
+      "name": "latent_tool_extractor",
+      "description": "Convert public CSV/JSON/HTML datasets into proof-bearing MCP tool adapters",
+      "proof_status": "proof_bearing_artifact"
+    }
+  ],
+  "full_artifact_available": true,
+  "unlock_endpoint": "/api/quote.json",
+  "non_claims": [
+    "This preview is free. It does not include the full adapter bundle.",
+    "Full MCP server, OpenAPI spec, verified tests, and proof receipts available on unlock.",
+    "No private or account-gated data is used."
+  ]
+}

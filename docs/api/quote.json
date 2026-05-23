@@ -1,0 +1,68 @@
+{
+  "schema": "intelligent_emulation.cell_surface.quote.v1",
+  "generated_at": "2026-05-22T22:55:00+00:00",
+  "cell_id": "cell0_939cc5b670fcbb432541",
+  "pricing_tiers": [
+    {
+      "tier": "schema_only",
+      "description": "Inferred JSON schema for the target data surface",
+      "price_range_usd": "0.25 - 1.00",
+      "includes": ["schema.json", "field types", "sample data"]
+    },
+    {
+      "tier": "full_adapter",
+      "description": "Complete MCP tool descriptor + OpenAPI spec + schema",
+      "price_range_usd": "1.00 - 5.00",
+      "includes": ["schema.json", "mcp-server.json", "openapi.json", "README.md"]
+    },
+    {
+      "tier": "verified_bundle",
+      "description": "Full adapter + deterministic test fixtures + verification proof",
+      "price_range_usd": "5.00 - 10.00",
+      "includes": ["schema.json", "mcp-server.json", "openapi.json", "test-input.json", "test-output.json", "proof.json", "README.md", "artifact-hash.txt"]
+    },
+    {
+      "tier": "custom_repair",
+      "description": "Custom adapter for a specific blocked-intent surface you specify",
+      "price_range_usd": "10.00+",
+      "includes": ["custom scope negotiation"]
+    }
+  ],
+  "payment_methods": [
+    {
+      "method": "x402",
+      "protocol": "HTTP 402 Payment Required",
+      "description": "Automatic stablecoin payment over HTTP. Send request, receive 402 with payment instructions, pay, retry with payment signature.",
+      "status": "scaffolded_not_yet_live",
+      "reference": "https://www.x402.org/"
+    },
+    {
+      "method": "direct_crypto",
+      "protocol": "Base USDC / ETH transfer",
+      "description": "Send payment to receive address, include artifact_id in transaction memo or contact for unlock.",
+      "wallet_address": "0x51460A54743427D277F578D573abbab71464F845",
+      "chain": "Base (eip155:8453)",
+      "status": "active"
+    },
+    {
+      "method": "github_sponsorship",
+      "protocol": "GitHub Sponsors",
+      "description": "Support through GitHub Sponsors. Include artifact_id in message.",
+      "url": "https://github.com/sponsors/Kier73",
+      "status": "pending_setup"
+    }
+  ],
+  "unlock_process": [
+    "1. Browse artifacts at /artifacts/index.json",
+    "2. Check proofs at /proofs/index.json",
+    "3. View free preview at /api/preview.json",
+    "4. Choose payment method from above",
+    "5. Include artifact_id in payment reference",
+    "6. Artifact will be delivered or unlocked after verification"
+  ],
+  "non_claims": [
+    "Payment methods are being configured. x402 settlement is scaffolded but not yet live.",
+    "No fake transactions or simulated payments are claimed as real.",
+    "This quote is a static descriptor, not a live payment endpoint."
+  ]
+}

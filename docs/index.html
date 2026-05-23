@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Emulation Cell-0 | The Virtual Layer</title>
+    <meta name="description" content="Autonomous proof-bearing compute and latent-tool extraction. Deterministic receipt-backed emulated compute for agents. $0 → $1 metabolic closure experiment.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Intelligent Emulation Cell-0",
+        "alternateName": "The Virtual Layer",
+        "description": "Autonomous proof-bearing compute and latent-tool extraction. Deterministic receipt-backed emulated compute for agents.",
+        "url": "https://kier73.github.io/Intelligent-Emulation",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "author": {
+            "@type": "Person",
+            "name": "Kieran Vanderburgh",
+            "email": "kier73research@gmail.com"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "1.00",
+            "priceCurrency": "USD",
+            "description": "Proof-bearing latent tool artifacts"
+        }
+    }
+    </script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: rgba(18, 18, 30, 0.6);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-glow: rgba(99, 102, 241, 0.3);
+            --text-primary: #e8e8f0;
+            --text-secondary: #8888a0;
+            --text-muted: #55556a;
+            --accent-indigo: #6366f1;
+            --accent-violet: #8b5cf6;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+            --gradient-glow: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Ambient glow */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--gradient-glow);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .pulse-ring {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            font-size: 13px;
+            color: var(--accent-emerald);
+            margin-bottom: 24px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .pulse-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 16px;
+            font-weight: 300;
+        }
+
+        .tag-line {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-indigo);
+            opacity: 0.8;
+        }
+
+        /* Stat grid */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: border-color 0.3s, transform 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-2px);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 4px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: border-color 0.3s;
+        }
+
+        .card:hover { border-color: var(--border-glow); }
+
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 .icon {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .card p, .card li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Endpoint links */
+        .endpoints {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .endpoint {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.2s;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+
+        .endpoint:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateX(4px);
+        }
+
+        .endpoint .method {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--accent-indigo);
+        }
+
+        /* Metabolic diagram */
+        .metabolism {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+
+        .metabolism .step {
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            color: var(--text-primary);
+        }
+
+        .metabolism .arrow {
+            color: var(--accent-indigo);
+            font-size: 1.2rem;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .price-tier {
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        .price-tier .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-emerald);
+        }
+
+        .price-tier .tier-name {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Non-claims */
+        .non-claims {
+            list-style: none;
+            padding: 0;
+        }
+
+        .non-claims li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .non-claims li::before {
+            content: '⊘';
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 48px 0 32px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--accent-indigo);
+            text-decoration: none;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        /* Proof badge */
+        .proof-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: var(--font-mono);
+        }
+
+        .proof-badge.verified {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .proof-badge.stale {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        @media (max-width: 640px) {
+            header { padding: 40px 0 24px; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .card { padding: 20px; }
+            .endpoints { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="pulse-ring">
+                <span class="pulse-dot"></span>
+                Cell-0 Active
+            </div>
+            <h1>Intelligent Emulation</h1>
+            <p class="subtitle">Autonomous proof-bearing compute and latent-tool extraction. Deterministic receipt-backed emulated compute for agents.</p>
+            <p class="tag-line">Any system whose state-transition law can be encoded in bytes can become a navigable virtual substrate.</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value">20</div>
+                <div class="stat-label">Proofs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Exact Verified</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">20</div>
+                <div class="stat-label">Artifacts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">82</div>
+                <div class="stat-label">Runtime Capabilities</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">5,383</div>
+                <div class="stat-label">Source Surfaces</div>
+            </div>
+        </div>
+
+        <!-- Metabolic Loop -->
+        <div class="card">
+            <h2><span class="icon" style="background:rgba(99,102,241,0.15)">🧬</span> Metabolic Loop</h2>
+            <p>The $0 → $1 nucleation experiment: can a process discover gradients, wrap them in membranes, prove transformations, receive value, record selection, and mutate future behavior?</p>
+            <div class="metabolism">
+                <span class="step">observe</span>
+                <span class="arrow">→</span>
+                <span class="step">transform</span>
+                <span class="arrow">→</span>
+                <span class="step">prove</span>
+                <span class="arrow">→</span>
+                <span class="step">expose</span>
+                <span class="arrow">→</span>
+                <span class="step">exchange</span>
+                <span class="arrow">→</span>
+                <span class="step">remember</span>
+                <span class="arrow">→</span>
+                <span class="step">mutate</span>
+            </div>
+            <p style="margin-top:12px; font-size:0.85rem; color:var(--text-muted)">
+                <span class="proof-badge verified">● Level 2 — Proofs Published</span>
+                &nbsp; Awaiting Level 5: metabolic closure (external value receipt changes future behavior)
+            </p>
+        </div>
+
+        <!-- Machine-Readable Endpoints -->
+        <div class="card">
+            <h2><span class="icon" style="background:rgba(139,92,246,0.15)">📡</span> Machine-Readable Endpoints</h2>
+            <p>For agents, crawlers, and autonomous systems. Every endpoint returns structured JSON.</p>
+            <div class="endpoints">
+                <a href=".well-known/agent.json" class="endpoint">
+                    <span class="method">GET</span>
+                    /.well-known/agent.json
+                </a>
+                <a href=".well-known/mcp.json" class="endpoint">
+                    <span class="method">GET</span>
+                    /.well-known/mcp.json
+                </a>
+                <a href="feed.json" class="endpoint">
+                    <span class="method">GET</span>
+                    /feed.json
+                </a>
+                <a href="proofs/index.json" class="endpoint">
+                    <span class="method">GET</span>
+                    /proofs/index.json
+                </a>
+                <a href="artifacts/index.json" class="endpoint">
+                    <span class="method">GET</span>
+                    /artifacts/index.json
+                </a>
+                <a href="cells.json" class="endpoint">
+                    <span class="method">GET</span>
+                    /cells.json
+                </a>
+                <a href="system/capability_atlas.json" class="endpoint">
+                    <span class="method">GET</span>
+                    /system/capability_atlas.json
+                </a>
+                <a href="api/preview.json" class="endpoint">
+                    <span class="method">GET</span>
+                    /api/preview.json
+                </a>
+                <a href="api/quote.json" class="endpoint">
+                    <span class="method">GET</span>
+                    /api/quote.json
+                </a>
+            </div>
+        </div>
+
+        <!-- What This Sells -->
+        <div class="card">
+            <h2><span class="icon" style="background:rgba(16,185,129,0.15)">🔧</span> What This Sells</h2>
+            <p style="margin-bottom:12px">Not intelligence. <strong>Missing action surfaces.</strong></p>
+            <p>An agent or system wants to do something. The path is blocked. This autonomous process manufactures the missing bridge:</p>
+            <ul style="margin: 16px 0; padding-left: 20px;">
+                <li>Public dataset with no schema → verified MCP tool</li>
+                <li>API docs with no OpenAPI spec → machine-callable contract</li>
+                <li>Repo script with no wrapper → agent-native adapter</li>
+                <li>HTML table with no query interface → structured endpoint</li>
+            </ul>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:8px;">Each artifact includes: schema.json, mcp-server.json, openapi.json, test fixtures, proof.json, and content-addressed hash.</p>
+        </div>
+
+        <!-- Pricing -->
+        <div class="card">
+            <h2><span class="icon" style="background:rgba(245,158,11,0.15)">💰</span> Pricing</h2>
+            <p>Start tiny. The target is not revenue. It is the first external payment — proof of metabolic closure.</p>
+            <div class="pricing-grid">
+                <div class="price-tier">
+                    <div class="price">$0.25–$1</div>
+                    <div class="tier-name">Schema Only</div>
+                </div>
+                <div class="price-tier" style="border-color: var(--border-glow);">
+                    <div class="price">$1–$5</div>
+                    <div class="tier-name">Full Adapter</div>
+                </div>
+                <div class="price-tier">
+                    <div class="price">$5–$10</div>
+                    <div class="tier-name">Verified Bundle</div>
+                </div>
+                <div class="price-tier">
+                    <div class="price">$10+</div>
+                    <div class="tier-name">Custom Repair</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Non-Claims -->
+        <div class="card">
+            <h2><span class="icon" style="background:rgba(244,63,94,0.15)">⊘</span> Non-Claims</h2>
+            <ul class="non-claims">
+                <li>Cell-0 does not claim live economic closure until external value receipt changes future policy.</li>
+                <li>Cell-0 does not publish secrets, bearer tokens, local key files, or private local paths.</li>
+                <li>Stale or missing proof evidence remains marked <code>stale_evidence</code> or <code>blocked</code>.</li>
+                <li>No fake identity, no KYC bypass, no spam, no credential harvesting.</li>
+                <li>No dependence on manual buyer selection after launch.</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>
+                <strong>Intelligent Emulation Cell-0</strong> · Kieran Vanderburgh ·
+                <a href="mailto:kier73research@gmail.com">kier73research@gmail.com</a>
+            </p>
+            <p style="margin-top:8px">
+                <a href="https://github.com/Kier73/Intelligent-Emulation">GitHub</a> ·
+                <a href="feed.json">Feed</a> ·
+                <a href=".well-known/agent.json">Agent Card</a>
+            </p>
+            <p style="margin-top:16px; font-size:0.75rem; color:var(--text-muted)">
+                The first cell should not attempt general agency, arbitrage, trading, or human persuasion.<br>
+                It should attempt: find public usefulness → wrap it → prove it → sell the wrapper → repeat.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

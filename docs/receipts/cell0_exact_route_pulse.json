@@ -1,0 +1,104 @@
+{
+  "capability_id": "emulation.vector_add_mod_width",
+  "claim_class": "exact_verified",
+  "exact_shadow_match": true,
+  "expected_result": [
+    1,
+    0,
+    1130
+  ],
+  "generated_at": "2026-05-22T21:38:47+00:00",
+  "governing_math": "c_i=(a_i+b_i) mod 2^bits over Z/(2^bits)Z",
+  "payload": {
+    "bits": 16,
+    "left": [
+      65535,
+      1,
+      12345
+    ],
+    "right": [
+      2,
+      65535,
+      54321
+    ]
+  },
+  "public_response": {
+    "capability_id": "emulation.vector_add_mod_width",
+    "receipt": {
+      "capability_id": "emulation.vector_add_mod_width",
+      "created_at": "2026-05-22T21:38:47+00:00",
+      "exact_projection": {
+        "bits": 16,
+        "length": 3,
+        "mode": "modular",
+        "modulus": 65536,
+        "result_digest": "7c2db2df598b13dbf28b2cdae2a6838b",
+        "sample": [
+          1,
+          0,
+          1130
+        ]
+      },
+      "navigated_projection": {
+        "bits": 16,
+        "length": 3,
+        "mode": "modular",
+        "modulus": 65536,
+        "result_digest": "7c2db2df598b13dbf28b2cdae2a6838b",
+        "sample": [
+          1,
+          0,
+          1130
+        ]
+      },
+      "payload": {
+        "bits": 16,
+        "left": [
+          65535,
+          1,
+          12345
+        ],
+        "right": [
+          2,
+          65535,
+          54321
+        ]
+      },
+      "proof": {
+        "digest_match": true,
+        "exact_digest": "29375703a286732dfbc54f2f2f043259",
+        "navigated_digest": "29375703a286732dfbc54f2f2f043259",
+        "proven": true
+      },
+      "proof_kind": "vector_add_mod_width",
+      "receipt_digest": "17e5a45bd703172754bf999a2c22fe0f93c064102c5a024dc1f05af17167e021",
+      "result": {
+        "bits": 16,
+        "mode": "modular",
+        "modulus": 65536,
+        "operation": "vector_add_mod_width",
+        "result": [
+          1,
+          0,
+          1130
+        ]
+      },
+      "schema": "vl_agent_machine.receipt.v1"
+    },
+    "result": {
+      "bits": 16,
+      "mode": "modular",
+      "modulus": 65536,
+      "operation": "vector_add_mod_width",
+      "result": [
+        1,
+        0,
+        1130
+      ]
+    },
+    "schema": "vl_agent_machine.api.v1",
+    "status": "modeled"
+  },
+  "route_pulse_digest": "175519131c992f7ca378adf06c178de56c95848f2ae3c8c281ff2cd2d04497f8",
+  "schema": "intelligent_emulation.cell0.exact_route_pulse.v1"
+}
