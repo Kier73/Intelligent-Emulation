@@ -1,0 +1,301 @@
+{
+    "bundle_sha256":  "f099a4aff8b36adddb95bac34643e166cd6bf9f1928526d772d798d24acd27c4",
+    "bundled_modules":  [
+                            {
+                                "bytes":  2894,
+                                "lines":  72,
+                                "module":  "vl_Compiler.builtins",
+                                "sha256":  "11a19bf98869a887cff8d4fbc691b68bf006597ee274691933d26d5460497fd8",
+                                "source_path":  "vl_Compiler\\builtins.py"
+                            },
+                            {
+                                "bytes":  6948,
+                                "lines":  211,
+                                "module":  "vl_Compiler.ir",
+                                "sha256":  "dc4a5ba0bfd80ae06daa83d2644df6a1287282361d35c871dadd39226cccef1e",
+                                "source_path":  "vl_Compiler\\ir.py"
+                            },
+                            {
+                                "bytes":  5076,
+                                "lines":  143,
+                                "module":  "vl_cpu_full.seed",
+                                "sha256":  "830a432e9ed4413b5a2a94535e7af87c50bdb0388e46368ea7a9e3de9feb13c0",
+                                "source_path":  "vl_CPU Full\\vl_cpu_full\\seed.py"
+                            },
+                            {
+                                "bytes":  15113,
+                                "lines":  349,
+                                "module":  "vl_cpu_full.codonic",
+                                "sha256":  "c7df21b6655e82f34011493ccc04a4625bff79e99f4477125970e197d197b6c0",
+                                "source_path":  "vl_CPU Full\\vl_cpu_full\\codonic.py"
+                            },
+                            {
+                                "bytes":  5223,
+                                "lines":  122,
+                                "module":  "vl_cpu_full.memory",
+                                "sha256":  "3cd874b2faefbd8fa0b71d6431b3f01823e2bd6741143cbe936be8b5a692de02",
+                                "source_path":  "vl_CPU Full\\vl_cpu_full\\memory.py"
+                            },
+                            {
+                                "bytes":  69963,
+                                "lines":  1497,
+                                "module":  "vl_cpu_full.cpu",
+                                "sha256":  "e4c883d5ac4ca1fabb91c4d8820008692dfe8f38509754bcd8c05cb14b697657",
+                                "source_path":  "vl_CPU Full\\vl_cpu_full\\cpu.py"
+                            },
+                            {
+                                "bytes":  14947,
+                                "lines":  403,
+                                "module":  "vl_Compiler.codegen",
+                                "sha256":  "09fbc65c53246ac9193b70936b16d9a254743d9dce1d4fdae53ac8671508a912",
+                                "source_path":  "vl_Compiler\\codegen.py"
+                            },
+                            {
+                                "bytes":  26438,
+                                "lines":  707,
+                                "module":  "vl_Compiler.compiler",
+                                "sha256":  "8087b66d32620cb59387bda9b7af302adb8626a2084a0f97992adf14a4389809",
+                                "source_path":  "vl_Compiler\\compiler.py"
+                            },
+                            {
+                                "bytes":  1905,
+                                "lines":  49,
+                                "module":  "vl_compute_node.vl_client",
+                                "sha256":  "d62e32ed914aa1eaf2c25e60f24b546dc8ea43a44bd4bc0832ff27cc34de5f4f",
+                                "source_path":  "vl_Compute_Node\\vl_client.py"
+                            },
+                            {
+                                "bytes":  2556,
+                                "lines":  63,
+                                "module":  "vl_compute_node.external_app_demo",
+                                "sha256":  "45234c2c2db41b2efc3803d1021c494110edf29bd277cbbfec58fc847ee1f2b4",
+                                "source_path":  "vl_Compute_Node\\external_app_demo.py"
+                            },
+                            {
+                                "bytes":  14923,
+                                "lines":  445,
+                                "module":  "vl_gpu_full.gpu_codonic",
+                                "sha256":  "b49a2a020a9e3ea2bc76ecf555cdde14023f398dc3951170c0c9733b1ccfcfa4",
+                                "source_path":  "vl_GPU Full\\vl_gpu_full\\gpu_codonic.py"
+                            },
+                            {
+                                "bytes":  11589,
+                                "lines":  308,
+                                "module":  "vl_gpu_full.simt",
+                                "sha256":  "2b6235321f6301e9c94f13aad6f33adba6af5ace42d65b4b1330f346698fdb1f",
+                                "source_path":  "vl_GPU Full\\vl_gpu_full\\simt.py"
+                            },
+                            {
+                                "bytes":  14040,
+                                "lines":  369,
+                                "module":  "vl_gpu_full.vram",
+                                "sha256":  "3f7a86e543e43e2c28d910ae1c74d5ddfb1ca380e89d925da65fb96121b8e4d5",
+                                "source_path":  "vl_GPU Full\\vl_gpu_full\\vram.py"
+                            },
+                            {
+                                "bytes":  43712,
+                                "lines":  1128,
+                                "module":  "vl_gpu_full.gpu",
+                                "sha256":  "5b2386f31f3b0338f1f0cdb8ccd066e23af72eb72c2e0fd1997748b1d5e4ae9c",
+                                "source_path":  "vl_GPU Full\\vl_gpu_full\\gpu.py"
+                            },
+                            {
+                                "bytes":  6043,
+                                "lines":  140,
+                                "module":  "vl_compute_node.rpc_dispatcher",
+                                "sha256":  "c60e829a35d6f96b1901e05fd6b373d45b74dc1b2f2c873753f1839e9e428644",
+                                "source_path":  "vl_Compute_Node\\rpc_dispatcher.py"
+                            },
+                            {
+                                "bytes":  2146,
+                                "lines":  71,
+                                "module":  "vl_compute_node.server",
+                                "sha256":  "5286395910b78ee430df1d1aa28e6873cbf97fe4b5b48307157f4e791dd4aa7a",
+                                "source_path":  "vl_Compute_Node\\server.py"
+                            },
+                            {
+                                "bytes":  11243,
+                                "lines":  275,
+                                "module":  "vl_cpu_full.programs",
+                                "sha256":  "ac1d5ce86cf69d4a900fc5f76af9681fc71ef3b4482f2b9d8433de93d045bd13",
+                                "source_path":  "vl_CPU Full\\vl_cpu_full\\programs.py"
+                            },
+                            {
+                                "bytes":  9654,
+                                "lines":  277,
+                                "module":  "vl_gpu_full.pipeline",
+                                "sha256":  "fb528702f7317d3526a410be4d23b26a5be968e7a9553512434122b6492c0e3c",
+                                "source_path":  "vl_GPU Full\\vl_gpu_full\\pipeline.py"
+                            },
+                            {
+                                "bytes":  15274,
+                                "lines":  465,
+                                "module":  "vl_gpu_full.gpu_programs",
+                                "sha256":  "933a549c6a2325b235a7deabe01301b47d51cb85e3e7a67970962e12ea48ca97",
+                                "source_path":  "vl_GPU Full\\vl_gpu_full\\gpu_programs.py"
+                            },
+                            {
+                                "bytes":  1623,
+                                "lines":  70,
+                                "module":  "vl_cpu_full",
+                                "sha256":  "4cd603db2c26e957cd828316bceebee1cd6cda28c62aa0940dba4938cd68faad",
+                                "source_path":  "vl_CPU Full\\vl_cpu_full\\__init__.py"
+                            },
+                            {
+                                "bytes":  2206,
+                                "lines":  110,
+                                "module":  "vl_gpu_full",
+                                "sha256":  "2f1581dd76110d30f86419f9afd4714dd3719e280dae8559152811e4ac85af2e",
+                                "source_path":  "vl_GPU Full\\vl_gpu_full\\__init__.py"
+                            },
+                            {
+                                "bytes":  227,
+                                "lines":  6,
+                                "module":  "vl_Compiler",
+                                "sha256":  "965c9a1fecc16a750627803eec6e1a7fcbb197362075093c68e9427dbb5ae6da",
+                                "source_path":  "vl_Compiler\\__init__.py"
+                            },
+                            {
+                                "bytes":  941,
+                                "lines":  36,
+                                "module":  "vl_emulation_demos.run_demo",
+                                "sha256":  "8f302b0dd5ba476a6c0a525b75a9e7f002491ec728e707d7707ab3bb4f5ded3e",
+                                "source_path":  "vl_GPU Full\\run_demo.py"
+                            },
+                            {
+                                "bytes":  4919,
+                                "lines":  116,
+                                "module":  "vl_emulation_demos.vl_datacenter_demo",
+                                "sha256":  "f50c0a12c81a5bd22d5f7d0f465988ba1cdf966d84c3377cb2bf5c5b898a85ec",
+                                "source_path":  "vl_GPU Full\\vl_datacenter_demo.py"
+                            }
+                        ],
+    "bundled_resources":  [
+                              {
+                                  "bytes":  417,
+                                  "lines":  19,
+                                  "resource":  "vl_CPU Full/pyproject.toml",
+                                  "sha256":  "20e67fe4180b3c6da775bb1f4236a1f70b22ae7f0405738294634cec08c7dee9"
+                              },
+                              {
+                                  "bytes":  925,
+                                  "lines":  27,
+                                  "resource":  "vl_CPU Full/README.md",
+                                  "sha256":  "9fa3469e33842fd68b558dbb177e404460953cbec5b6f1be8bb5054c3e6370bb"
+                              },
+                              {
+                                  "bytes":  1068,
+                                  "lines":  35,
+                                  "resource":  "vl_CPU Full/run_demo.py",
+                                  "sha256":  "c1c48378464b08413b0b4567fcd18354b905533a3bea7ad2b6f391330c168d21"
+                              },
+                              {
+                                  "bytes":  398,
+                                  "lines":  14,
+                                  "resource":  "vl_CPU Full/tests/conftest.py",
+                                  "sha256":  "5372dff56b48d393a9bec59bbcccfc24dd739e2712b70ee0015729e6a3b9ea3f"
+                              },
+                              {
+                                  "bytes":  5223,
+                                  "lines":  125,
+                                  "resource":  "vl_CPU Full/tests/test_vl_cpu_full.py",
+                                  "sha256":  "06d21bdc64166b170682cd066e287c9577838eb0fb5e5a3d73c87f6ac6028646"
+                              },
+                              {
+                                  "bytes":  61004,
+                                  "lines":  3955,
+                                  "resource":  "vl_CPU Full/VirtualLayer_Codonic_Encoding_Registry_v3.txt",
+                                  "sha256":  "d7d5d6441953dcd51bf4a4a3b5db5e2324fcc16730f39ddac72e954ac36f239c"
+                              },
+                              {
+                                  "bytes":  65155,
+                                  "lines":  1191,
+                                  "resource":  "vl_CPU Full/x86 CPU Instruction Set Reference.md",
+                                  "sha256":  "0b23dd85caa6df83a56d9910902cdcc3ac84ef2af68ae7b703a1aaf537a120f3"
+                              },
+                              {
+                                  "bytes":  221,
+                                  "lines":  9,
+                                  "resource":  "vl_GPU Full/pyproject.toml",
+                                  "sha256":  "d658e0820cbfea984e832f85600896b8eea410d3b26ff8cb3a328178d8c70433"
+                              },
+                              {
+                                  "bytes":  2095,
+                                  "lines":  41,
+                                  "resource":  "vl_GPU Full/README.md",
+                                  "sha256":  "36d0f601c7748d405e89cf7e6b405d5b1caa88f1fa0dd41d676d450a2791b4a0"
+                              },
+                              {
+                                  "bytes":  249,
+                                  "lines":  9,
+                                  "resource":  "vl_GPU Full/tests/conftest.py",
+                                  "sha256":  "2a3c0f0446359822423bc832550c624c6714c4a3b0a4c9f4755ff9990a868551"
+                              },
+                              {
+                                  "bytes":  7995,
+                                  "lines":  255,
+                                  "resource":  "vl_GPU Full/tests/test_vl_gpu_full.py",
+                                  "sha256":  "0d63402804bde7aaa41597fe9da576588bc69eab2448fd84ba6689615a526ad9"
+                              },
+                              {
+                                  "bytes":  15769,
+                                  "lines":  448,
+                                  "resource":  "vl_Compiler/test_integration.py",
+                                  "sha256":  "a3cc4e86baea237ddbb043f4e833ab28825cb8f8e09bc778038928ae08c22989"
+                              },
+                              {
+                                  "bytes":  7384,
+                                  "lines":  265,
+                                  "resource":  "vl_Compiler/test_phase1.py",
+                                  "sha256":  "cd9e770bb33b2946eeaf5dae02b9d2b56c77774d7712435dc90cfc3e920dfcce"
+                              },
+                              {
+                                  "bytes":  7536,
+                                  "lines":  248,
+                                  "resource":  "vl_Compiler/test_phase2.py",
+                                  "sha256":  "29725c38053e7e937ca8af13b7d914de840e74d8c5e7f65aa230b947060215ec"
+                              }
+                          ],
+    "execution_order":  [
+                            "vl_Compiler.builtins",
+                            "vl_Compiler.ir",
+                            "vl_cpu_full.seed",
+                            "vl_cpu_full.codonic",
+                            "vl_cpu_full.memory",
+                            "vl_cpu_full.cpu",
+                            "vl_Compiler.codegen",
+                            "vl_Compiler.compiler",
+                            "vl_compute_node.vl_client",
+                            "vl_compute_node.external_app_demo",
+                            "vl_gpu_full.gpu_codonic",
+                            "vl_gpu_full.simt",
+                            "vl_gpu_full.vram",
+                            "vl_gpu_full.gpu",
+                            "vl_compute_node.rpc_dispatcher",
+                            "vl_compute_node.server",
+                            "vl_cpu_full.programs",
+                            "vl_gpu_full.pipeline",
+                            "vl_gpu_full.gpu_programs",
+                            "vl_cpu_full",
+                            "vl_gpu_full",
+                            "vl_Compiler",
+                            "vl_emulation_demos.run_demo",
+                            "vl_emulation_demos.vl_datacenter_demo"
+                        ],
+    "generated_outputs":  [
+                              {
+                                  "bytes":  549928,
+                                  "path":  "VL_Emulation_Monolith/VL_Emulation_Monolith_V0_1_0.py",
+                                  "sha256":  "a7b5f45b446798dc1c5a86dd6d10c4ae4ba8014f402c30d469645735c6b607ff"
+                              },
+                              {
+                                  "bytes":  1608,
+                                  "path":  "VL_Emulation_Monolith/README.md",
+                                  "sha256":  "7e44c1d767cc649ffbf44d436333f5d452ed317f76b0e520b7f8a050642c9bc8"
+                              }
+                          ],
+    "module_count":  24,
+    "name":  "VL_Emulation_Monolith_V0.1.0",
+    "resource_count":  14,
+    "schema":  "vl_emulation_monolith.bundle_manifest.v0_1_0"
+}

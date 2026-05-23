@@ -45,6 +45,11 @@ def test_x402_manifest_advertises_paid_agent_market_resources(tmp_path: Path, mo
     assert any(resource["resource"].endswith("/v1/x402/call/bitpredict.byte_trace_expand") for resource in manifest["resources"])
     assert any(resource["resource"].endswith("/v1/x402/call/compute.byte_task_runtime") for resource in manifest["resources"])
     assert any(resource["resource"].endswith("/v1/x402/call/benchmark.byte_task_runtime") for resource in manifest["resources"])
+    assert any(resource["resource"].endswith("/v1/x402/call/wasm.invoke") for resource in manifest["resources"])
+    assert any(resource["resource"].endswith("/v1/x402/call/chip.anf_compile") for resource in manifest["resources"])
+    assert any(resource["resource"].endswith("/v1/x402/call/gpu.process_run") for resource in manifest["resources"])
+    assert any(resource["resource"].endswith("/v1/x402/call/gpu.process_commit_mathbyte_state") for resource in manifest["resources"])
+    assert any(resource["resource"].endswith("/v1/x402/call/procedural.proof_demo") for resource in manifest["resources"])
     assert any("bazaar" in resource.get("metadata", {}) for resource in manifest["resources"])
     byte_runtime = next(resource for resource in manifest["resources"] if resource["resource"].endswith("/v1/x402/call/compute.byte_task_runtime"))
     bazaar = byte_runtime["metadata"]["bazaar"]

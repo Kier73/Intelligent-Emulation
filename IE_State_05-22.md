@@ -1074,3 +1074,130 @@ compute.byte_task_runtime
 This is still not a live metabolism claim. It is a stronger proof membrane:
 the public surface now shows whole-workspace shape plus two fresh exact route
 receipts that agents can inspect before any x402 economic event is attached.
+
+## Implementation Addendum - GPU/WASM/CHIP/C_AGI Service Closure
+
+This pass moved the local accelerator stack from "works on this machine with
+ignored state" toward clean-clone service closure.
+
+Closed source surfaces prepared for tracking:
+
+```text
+VL_Dev Folder/vl_GPU Full/
+VL_Dev Folder/CHIP/
+VL_Dev Folder/C_AGI/
+A_Infra/gpu_process_emulator.py
+A_Infra/wasm_mathbyte_host.py
+```
+
+The important hidden dependency was removed:
+
+```text
+old: A_Infra/Tests/test_virtual_layer_service.py read a generated
+     VL_Dev Folder/C_AGI/state/...kernel.wat file
+
+new: the test builds the C_AGI model-compression artifact in tmp_path,
+     lowers the finite ANF kernel through CHIP to WAT, and invokes it through
+     the A_Infra WASM MathByte host.
+```
+
+The governing closure path is:
+
+```text
+model descriptor M
+  -> finite kernel f:{0,1}^6 -> {0,1}^2
+  -> Mobius/ANF law over GF(2)
+  -> CHIP targets: Verilog, WAT, ASM
+  -> WAT stack execution
+  -> service receipt/proof
+```
+
+Observed C_AGI/WASM proof coordinate:
+
+```text
+input = 63
+output = 3
+WAT invocation step_count = 115
+proof.proven = true
+```
+
+The test path bootstrap now inserts C_AGI and CHIP into the service test search
+vector, so the stack is explicit instead of inherited from the shell.
+
+Funding surface advanced in the same pass:
+
+```text
+wasm.compile
+wasm.invoke
+chip.anf_compile
+gpu.process_create
+gpu.process_run
+gpu.process_read
+gpu.process_commit_mathbyte_state
+self.offload_execute
+procedural.proof_demo
+```
+
+These are now present in the default x402 price function. The intent is not to
+claim revenue; it is to make the newly closed proof surfaces payable once a
+durable public HTTPS origin and real x402 settlement are available.
+
+Verification so far:
+
+```text
+python -m pytest A_Infra/Tests/test_virtual_layer_service.py "VL_Dev Folder/C_AGI/tests" "VL_Dev Folder/vl_GPU Full/tests/test_vl_gpu_full.py" -q
+142 passed
+
+python -m pytest A_Infra/Tests/test_x402_service.py -q
+5 passed
+```
+
+Remaining closure gate before declaring done:
+
+```text
+stage the bounded closure files
+regenerate Cell-0 public descriptors from git-tracked support
+run the same closure suite in a fresh clone
+confirm no private paths, ignored state, credentials, or local-only artifacts
+enter the public descriptors
+```
+
+Clean-clone audit exposed one useful failure:
+
+```text
+/health reported emulation_present = false
+emulation.vector_add_i64 failed with FileNotFoundError:
+A_Infra/VL_Emulation_Monolith/VL_Emulation_Monolith_V0_1_0.py
+```
+
+Interpretation:
+
+```text
+GPU/WASM/CHIP/C_AGI closure still depends on the emulation monolith as the
+callable CPU/GPU/VM substrate. That dependency is legitimate, but it must be
+tracked as source and manifest, not smuggled through a local working tree.
+```
+
+Remediation:
+
+```text
+include:
+  A_Infra/VL_Emulation_Monolith/README.md
+  A_Infra/VL_Emulation_Monolith/VL_Emulation_Monolith_V0_1_0.py
+  A_Infra/VL_Emulation_Monolith/VL_Emulation_Monolith_V0_1_0.manifest.json
+
+exclude:
+  A_Infra/VL_Emulation_Monolith/state/
+  A_Infra/VL_Emulation_Monolith/__pycache__/
+```
+
+This keeps the mathematics of the route explicit:
+
+```text
+service route -> monolith VM substrate -> deterministic emulation transition
+              -> proof receipt
+```
+
+The monolith source was scanned before staging. Embedded absolute README links
+were sanitized to relative bundle paths; no credential, user-path, or payment
+secret match remains in the tracked monolith files.

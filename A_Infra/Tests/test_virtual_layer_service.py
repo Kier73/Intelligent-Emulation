@@ -158,9 +158,20 @@ def test_wasm_compile_and_invoke_mathbyte_structure(tmp_path: Path) -> None:
 
 
 def test_wasm_invokes_generated_cagi_kernel(tmp_path: Path) -> None:
+    # Math: C_AGI builds a finite kernel f:{0,1}^6->{0,1}^2, CHIP lowers its
+    # ANF law into WAT, and the A_Infra host replays the same stack program.
+    from c_agi.model_vl_compression import ModelVLCompressionEngine
+
     client = _client(tmp_path)
-    kernel_path = A_INFRA.parent / "VL_Dev Folder" / "C_AGI" / "state" / "model_vl_compression" / "modelvl_081e2d77791e34837903935339a03e65.kernel.wat"
-    wat = kernel_path.read_text(encoding="utf-8")
+    engine = ModelVLCompressionEngine(tmp_path / "cagi_state", workspace=A_INFRA.parent / "VL_Dev Folder")
+    artifact, _artifact_path, _manifest_path, sidecars = engine.build_and_write(
+        model_name="service_test_model",
+        architecture=("transformer", "attention", "linear"),
+        input_bits=6,
+        output_bits=2,
+    )
+    assert artifact.metrics["chip_target_count"] >= 3
+    wat = Path(sidecars["wasm_wat"]).read_text(encoding="utf-8")
     response = client.post("/v1/wasm/invoke", json={"wat": wat, "export": "evaluate", "args": [63]}).json()
     assert response["status"] == "modeled"
     assert response["receipt"]["proof"]["proven"] is True

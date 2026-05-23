@@ -21,5 +21,7 @@ for candidate in (
     A_INFRA / "vl_OS Full",
     WORKSPACE / "VL_Dev Folder" / "vl_CPU Full",
     WORKSPACE / "VL_Dev Folder" / "vl_GPU Full",
+    WORKSPACE / "VL_Dev Folder" / "C_AGI",
+    WORKSPACE / "VL_Dev Folder" / "CHIP",
 ):
     _insert(candidate)

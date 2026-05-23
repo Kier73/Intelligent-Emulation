@@ -1,0 +1,8 @@
+[project]
+name = "vl_gpu_full"
+version = "1.0.0"
+description = "256-bit Virtual Layer GPU with SIMT execution and spatial codonic extrapolation"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
