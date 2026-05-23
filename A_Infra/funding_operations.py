@@ -340,6 +340,60 @@ def derive_funding_channels(
     return sorted(channels, key=lambda item: (-float(item["score"]), str(item["channel_id"])))
 
 
+def build_saleable_capability_catalog(project_root: Path, *, max_items: int = 16) -> list[dict[str, Any]]:
+    # Math: the saleable catalog is the intersection C = P ∩ A between the
+    # x402 price function P and the AgentMachine capability map A, ordered by a
+    # fixed priority vector before lexicographic fallback.
+    try:
+        from agent_machine_api import AgentMachineAPI
+        from virtual_layer_service import x402_default_pricing_catalog
+    except Exception:
+        return []
+    api = AgentMachineAPI(root=project_root / "A_Infra", state_root=project_root / ".benchmarks" / "funding_catalog_state")
+    capabilities = {
+        str(item.get("capability_id") or ""): item
+        for item in api.discover().get("capabilities", [])
+        if isinstance(item, Mapping)
+    }
+    pricing = x402_default_pricing_catalog()
+    priority = {
+        capability_id: index
+        for index, capability_id in enumerate(
+            (
+                "wasm.invoke",
+                "chip.anf_compile",
+                "gpu.process_run",
+                "gpu.process_commit_mathbyte_state",
+                "procedural.proof_demo",
+                "compute.byte_task_runtime",
+                "benchmark.byte_task_runtime",
+                "funding.operations_plan",
+                "funding.autonomous_revenue_router",
+                "capital.confirmed_ground_catalog",
+            )
+        )
+    }
+    rows: list[dict[str, Any]] = []
+    for capability_id, price in pricing.items():
+        summary = capabilities.get(str(capability_id))
+        if not summary:
+            continue
+        proof_contract = summary.get("proof_contract", {})
+        rows.append(
+            {
+                "capability_id": capability_id,
+                "price": str(price),
+                "route": f"/v1/x402/call/{capability_id}",
+                "subsystem": str(summary.get("subsystem") or ""),
+                "purpose_digest": digest_payload(str(summary.get("purpose") or ""), size=12),
+                "proof_contract_present": bool(proof_contract),
+                "proof_acceptance_rule": "accept only modeled result with receipt.proof.proven=true",
+            }
+        )
+    rows.sort(key=lambda item: (priority.get(str(item["capability_id"]), 10_000), str(item["capability_id"])))
+    return rows[: max(1, int(max_items))]
+
+
 def build_agent_buyer_packet(
     *,
     project_root: Path,
@@ -369,6 +423,7 @@ def build_agent_buyer_packet(
             "market_posting_check_digest": evidence.get("market_posting_check", {}).get("evidence_digest", ""),
             "receive_address_check_digest": evidence.get("receive_address_check", {}).get("evidence_digest", ""),
         },
+        "saleable_capabilities": build_saleable_capability_catalog(project_root),
         "top_channels": [dict(item) for item in channels],
         "non_claims": [
             "No trading, spending, or key export is performed by this packet.",

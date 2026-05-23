@@ -1201,3 +1201,71 @@ service route -> monolith VM substrate -> deterministic emulation transition
 The monolith source was scanned before staging. Embedded absolute README links
 were sanitized to relative bundle paths; no credential, user-path, or payment
 secret match remains in the tracked monolith files.
+
+## Implementation Addendum - Non-Human Funding Actionability
+
+After the accelerator service closure, the funding layer needed a buyer-facing
+catalog that names the exact payable surfaces an autonomous agent should try
+first. The prior funding packet described the x402 route family and blockers,
+but did not compactly enumerate the newly closed GPU/WASM/CHIP/C_AGI services.
+
+Added funding closure:
+
+```text
+funding_operations.build_saleable_capability_catalog(project_root)
+```
+
+The catalog is the finite intersection:
+
+```text
+saleable_catalog = x402_price_function ∩ AgentMachineAPI.capability_basis
+```
+
+Priority order now begins with the newly closed surfaces:
+
+```text
+wasm.invoke
+chip.anf_compile
+gpu.process_run
+gpu.process_commit_mathbyte_state
+procedural.proof_demo
+compute.byte_task_runtime
+benchmark.byte_task_runtime
+funding.operations_plan
+funding.autonomous_revenue_router
+capital.confirmed_ground_catalog
+```
+
+The agent funding buyer packet now carries this catalog with:
+
+```text
+capability_id
+price
+route = /v1/x402/call/{capability_id}
+subsystem
+purpose_digest
+proof_contract_present
+proof_acceptance_rule
+```
+
+This does not claim live revenue. It turns the funding path into an actionable
+agent instruction surface: pick a priced proof-bearing route, request the x402
+payment requirement, settle through a funded buyer/facilitator, then feed the
+settlement evidence into the revenue router.
+
+Also removed a local interpreter path from x402 buyer settlement requests:
+
+```text
+old command prefix: C:\Python314\python.exe
+new command prefix: python
+```
+
+Verification:
+
+```text
+python -m pytest A_Infra/Tests/test_funding_operations.py A_Infra/Tests/test_x402_settlement_request.py A_Infra/Tests/test_autonomous_revenue_router.py A_Infra/Tests/test_x402_service.py -q
+17 passed
+
+python -m pytest A_Infra/Tests/test_virtual_layer_service.py -q
+30 passed
+```

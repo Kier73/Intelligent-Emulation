@@ -83,6 +83,13 @@ _X402_DEFAULT_PRICING: dict[str, str] = {
 }
 
 
+def x402_default_pricing_catalog() -> dict[str, str]:
+    # Math: this exposes the default price function p: capability_id -> amount
+    # as a copied finite map, so funding planners can reference payable routes
+    # without mutating the service's billing coordinate.
+    return dict(_X402_DEFAULT_PRICING)
+
+
 def service_manifest(settings: Any) -> dict[str, Any]:
     # Math: route overlays are finite map updates on the manifest coordinate
     # system; existing routes remain unchanged.

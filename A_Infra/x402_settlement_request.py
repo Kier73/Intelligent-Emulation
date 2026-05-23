@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -23,6 +22,7 @@ from x402_durable_endpoint_operator import (
 
 
 SCHEMA = "intelligent_emulation.x402_buyer_settlement_request.v1"
+PYTHON_COMMAND = "python"
 
 
 def utc_now() -> str:
@@ -136,7 +136,7 @@ def build_settlement_request(
         },
         "commands": {
             "capture_requirement": [
-                sys.executable,
+                PYTHON_COMMAND,
                 "A_Infra/agent_market_settlement_capture.py",
                 "--base-url",
                 base or "${VL_PUBLIC_BASE_URL}",
@@ -144,7 +144,7 @@ def build_settlement_request(
                 capability_id,
             ],
             "capture_paid_settlement": [
-                sys.executable,
+                PYTHON_COMMAND,
                 "A_Infra/agent_market_settlement_capture.py",
                 "--base-url",
                 base or "${VL_PUBLIC_BASE_URL}",
@@ -154,7 +154,7 @@ def build_settlement_request(
                 payment_signature_file,
             ],
             "operator_watch": [
-                sys.executable,
+                PYTHON_COMMAND,
                 "A_Infra/x402_durable_endpoint_operator.py",
                 "--public-base-url",
                 base or "${VL_PUBLIC_BASE_URL}",

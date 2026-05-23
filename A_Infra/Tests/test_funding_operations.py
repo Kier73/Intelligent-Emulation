@@ -16,7 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from agent_machine_api import AgentMachineAPI
-from funding_operations import build_funding_operations_plan, derive_funding_channels, run_pow_microbenchmark
+from funding_operations import (
+    build_funding_operations_plan,
+    build_saleable_capability_catalog,
+    derive_funding_channels,
+    run_pow_microbenchmark,
+)
 from virtual_layer_service import ServiceSettings, service_manifest
 
 
@@ -72,16 +77,29 @@ def test_funding_channels_keep_mining_inactive(tmp_path: Path) -> None:
     """Channel derivation should rank x402/direct paths above inactive mining."""
     project = _fake_project(tmp_path)
     summary = build_funding_operations_plan(project / "A_Infra", output_root=tmp_path / "ops", benchmark_iterations=64)
+    saleable_ids = {item["capability_id"] for item in summary["buyer_packet"]["saleable_capabilities"]}
 
     assert summary["failed_count"] == 0
     assert summary["spend_trade_or_key_export_attempted"] is False
     assert summary["buyer_packet"]["pay_to"] == "0x0000000000000000000000000000000000000001"
+    assert {"wasm.invoke", "chip.anf_compile", "gpu.process_run", "funding.operations_plan"} <= saleable_ids
     assert summary["channels"][0]["channel_id"] in {"direct_agent_compute_contract", "x402_agent_paid_compute"}
     assert any(channel["channel_id"] == "crypto_pow_mining" for channel in summary["channels"])
     assert summary["mining"]["activated"] is False
     assert Path(summary["latest_path"]).exists()
     assert Path(summary["buyer_packet_path"]).exists()
     assert Path(summary["private_log"]["log_path"]).exists()
+
+
+def test_saleable_capability_catalog_prioritizes_closed_compute_surfaces(tmp_path: Path) -> None:
+    """Buyer catalog should name exact x402 routes for newly closed surfaces."""
+    project = _fake_project(tmp_path)
+    catalog = build_saleable_capability_catalog(project, max_items=6)
+    ids = [item["capability_id"] for item in catalog]
+
+    assert ids[:4] == ["wasm.invoke", "chip.anf_compile", "gpu.process_run", "gpu.process_commit_mathbyte_state"]
+    assert all(item["route"] == f"/v1/x402/call/{item['capability_id']}" for item in catalog)
+    assert all(item["proof_contract_present"] for item in catalog)
 
 
 def test_derive_funding_channels_reports_settlement_blocker() -> None:

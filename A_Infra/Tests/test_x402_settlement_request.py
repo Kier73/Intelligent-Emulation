@@ -53,5 +53,7 @@ def test_build_settlement_request_writes_buyer_packet(tmp_path: Path) -> None:
     assert packet["status"] == "ready_for_buyer_payment"
     assert packet["payment"]["requirement_digest"] == "req-digest"
     assert packet["operator_drop"]["payment_signature_file"] == "buyer_payment_signature.json"
+    assert packet["commands"]["capture_requirement"][0] == "python"
+    assert ":" not in packet["commands"]["capture_requirement"][0]
     assert packet["commands"]["capture_paid_settlement"][-1] == "buyer_payment_signature.json"
     assert packet["request_digest"]
