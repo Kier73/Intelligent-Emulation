@@ -1,0 +1,141 @@
+{
+  "bit_popcount": {
+    "clb_count": 8,
+    "lut_count": 8,
+    "transistors": 1536,
+    "verified": true,
+    "summary": {
+      "name": "auto_topological",
+      "clb_count": 8,
+      "lut_count": 8,
+      "transistors": 1536,
+      "codon_chain": [
+        "ad",
+        "st"
+      ]
+    }
+  },
+  "bit_reverse": {
+    "clb_count": 8,
+    "lut_count": 8,
+    "transistors": 1536,
+    "verified": true,
+    "summary": {
+      "name": "auto_topological",
+      "clb_count": 8,
+      "lut_count": 8,
+      "transistors": 1536,
+      "codon_chain": [
+        "ad",
+        "st"
+      ]
+    }
+  },
+  "bit_gray_encode": {
+    "clb_count": 8,
+    "lut_count": 8,
+    "transistors": 1680,
+    "verified": true,
+    "summary": {
+      "name": "auto_topological",
+      "clb_count": 8,
+      "lut_count": 8,
+      "transistors": 1680,
+      "codon_chain": [
+        "ad",
+        "st"
+      ]
+    }
+  },
+  "bit_gray_decode": {
+    "clb_count": 8,
+    "lut_count": 8,
+    "transistors": 1536,
+    "verified": true,
+    "summary": {
+      "name": "auto_topological",
+      "clb_count": 8,
+      "lut_count": 8,
+      "transistors": 1536,
+      "codon_chain": [
+        "ad",
+        "st"
+      ]
+    }
+  },
+  "bit_hamming_distance": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.Call'>"
+  },
+  "math_gcd": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.Call'>"
+  },
+  "math_fibonacci": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.Call'>"
+  },
+  "math_collatz": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.IfExp'>"
+  },
+  "math_factorial": {
+    "clb_count": 8,
+    "lut_count": 8,
+    "transistors": 1536,
+    "verified": true,
+    "summary": {
+      "name": "auto_topological",
+      "clb_count": 8,
+      "lut_count": 8,
+      "transistors": 1536,
+      "codon_chain": [
+        "ad",
+        "st"
+      ]
+    }
+  },
+  "dsp_moving_average": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.Call'>"
+  },
+  "dsp_pid_step": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.Call'>"
+  },
+  "crypto_sha256_ch": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.Call'>"
+  },
+  "crypto_sha256_maj": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.Call'>"
+  },
+  "crypto_ror": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.Call'>"
+  },
+  "code_parity": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.Call'>"
+  },
+  "code_crc8_step": {
+    "verified": false,
+    "error": "Auto-VL expr not supported: <class 'ast.Call'>"
+  },
+  "optimized_popcount_v2": {
+    "clb_count": 160,
+    "transistors": 179520,
+    "verified": true,
+    "summary": {
+      "name": "auto_topological",
+      "clb_count": 160,
+      "lut_count": 160,
+      "transistors": 179520,
+      "codon_chain": [
+        "ad",
+        "st"
+      ]
+    }
+  }
+}

@@ -1,289 +1,19 @@
 {
-  "generated_at": "2026-05-22T21:38:50+00:00",
-  "index_digest": "84013ffc680f7985e0602f009e1ecfcbef2f68da25bcdf30a8ce324568a9b74e",
-  "proof_count": 20,
+  "generated_at": "2026-05-23T21:03:04+00:00",
+  "index_digest": "7c080f9ef4869dfab088a2e133440c54adf8785ba58e341e596fa922f15ee75d",
+  "proof_count": 2,
   "proofs": [
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "3c279daf36cd60a78b93f329f6c1bcf5c059f9f4e57dbf8a",
-      "freshness": {
-        "age_seconds": 854662,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_4f3dc9345bfe1133ebb25f81",
-      "source_ref": ".benchmarks/agent_market_live_check/latest_market_posting_check.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "unknown"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "93335bc4fef575bb6c47950a592e737842e83a4f8cedc0a8",
-      "freshness": {
-        "age_seconds": 854662,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_a4b89a6eef095df783b40ff0",
-      "source_ref": ".benchmarks/agent_market_live_check/latest_public_tunnel_check.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "unknown"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "db99bd6b1329970f7602db02a9dc31fa0c9de5e88912f775",
-      "freshness": {
-        "age_seconds": 864200,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_697c2a1bc6e2e41fb6c16688",
-      "source_ref": ".benchmarks/agent_market_live_check/latest_receive_address_check.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "unknown"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "a00afeb2f8fd8ab92ef7a27496e0c6b3b562b3c9388df3fd",
-      "freshness": {
-        "age_seconds": 855021,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_d9992c54b3786f7d53768e05",
-      "source_ref": ".benchmarks/agent_market_proof_campaign/AGENT_MARKET_PROOF.latest.md",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 1,
-        "status": "present"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "179ebeb103af51c6aaaf46e3052e450bb15d983fefd81c3a",
-      "freshness": {
-        "age_seconds": 855021,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_b82f9f70a855fe8d3c3b5c44",
-      "source_ref": ".benchmarks/agent_market_proof_campaign/latest_summary.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 29,
-        "status": "passed"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": false,
-      "file_digest": "",
-      "freshness": {
-        "age_seconds": null,
-        "fresh": false,
-        "status": "missing",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_f613b0df7a26a38d88e2da19",
-      "source_ref": ".benchmarks/agent_market_settlement/latest_settlement_evidence.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "missing"
-      }
-    },
-    {
-      "claim_class": "exact_verified",
-      "exists": true,
-      "file_digest": "ba0398ad6a200f56fd4bfae748c0d172445971c6df13bde8",
-      "freshness": {
-        "age_seconds": 519881,
-        "fresh": true,
-        "status": "fresh",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_0ad2563e64b30d4b4bd05c94",
-      "source_ref": ".benchmarks/funding_operations/latest_summary.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 1,
-        "status": "modeled"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "336f187d9688a12a7180a8020bb1afe580154b4560c1d8a7",
-      "freshness": {
-        "age_seconds": 765589,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_936198e0bcceba578ece67ba",
-      "source_ref": ".benchmarks/goal_completion_audit/GOAL_COMPLETION_AUDIT.latest.md",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 1,
-        "status": "present"
-      }
-    },
-    {
-      "claim_class": "blocked",
-      "exists": true,
-      "file_digest": "93d5927ea5d7c3e03694a649519ec25fe502a6760e9a9bfc",
-      "freshness": {
-        "age_seconds": 765589,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_5e16ea9dddbe3c26101e657e",
-      "source_ref": ".benchmarks/goal_completion_audit/latest_summary.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "blocked"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "ca1a8ed7dde1415cbf8ba20e31b762f11d30381ffeb8d419",
-      "freshness": {
-        "age_seconds": 768668,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_2138440c1e226b77a0b58985",
-      "source_ref": ".benchmarks/x402_bazaar_launch/latest_x402_bazaar_launch.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "unknown"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "9cdc2ae4529c8b14c670dfc9fbec993442133e07696034a0",
-      "freshness": {
-        "age_seconds": 768630,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_5e160c61665e716e01bcacda",
-      "source_ref": ".benchmarks/x402_bazaar_launch_requirement_probe/latest_x402_bazaar_launch.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "unknown"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "b2f5d80028600ac2670dbbd3f308280daccb2d78b2fef821",
-      "freshness": {
-        "age_seconds": 766215,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_d5deb60ac8b118c399d8845b",
-      "source_ref": ".benchmarks/x402_durable_endpoint_operator/latest_summary.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "payment_requirement_captured_but_inactive"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "fcebada5eda4aa827bcf3a511652e8c7f4ffd74eaae7dd8d",
-      "freshness": {
-        "age_seconds": 765715,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_13fe6a6b7b1dc3cd523f3cad",
-      "source_ref": "A_Infra/distribution/COMPLETION_AUDIT.md",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 1,
-        "status": "present"
-      }
-    },
-    {
-      "claim_class": "exact_verified",
-      "exists": true,
-      "file_digest": "b132921ee243edd34eebe0e85d6186da6335f44f9e395f9e",
-      "freshness": {
-        "age_seconds": 519881,
-        "fresh": true,
-        "status": "fresh",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_84e647147a499d0bdb603d96",
-      "source_ref": "A_Infra/distribution/agent_funding_operations_packet.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "unknown"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": true,
-      "file_digest": "b07962135f6481fe41c1149866b04699835291c6a698f815",
-      "freshness": {
-        "age_seconds": 765711,
-        "fresh": false,
-        "status": "stale",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_f2c4fd02a6b73976567525a6",
-      "source_ref": "A_Infra/distribution/agent_market_deployment_packet.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "unknown"
-      }
-    },
     {
       "claim_class": "exact_verified",
       "exists": true,
       "file_digest": "bc82981aa0f307e5d61ef598adf99285e2aefc0fc3b05948",
       "freshness": {
-        "age_seconds": 3,
+        "age_seconds": 84257,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_c187c509fbcb0743d90867ec",
+      "proof_id": "proof_b01c15e6ed6b365b0e70e578",
       "source_ref": "A_Infra/distribution/cell_surface/public/receipts/cell0_byte_task_runtime_pulse.json",
       "status": {
         "failed_count": 0,
@@ -296,75 +26,21 @@
       "exists": true,
       "file_digest": "1aade3ea7f3b32feebf92867c32d3e6f013c8e5fba121282",
       "freshness": {
-        "age_seconds": 3,
+        "age_seconds": 84257,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_f89a310c1f63fd3a96d89b11",
+      "proof_id": "proof_9234ae7cc3c54baf27c12213",
       "source_ref": "A_Infra/distribution/cell_surface/public/receipts/cell0_exact_route_pulse.json",
       "status": {
         "failed_count": 0,
         "passed_count": 0,
         "status": "unknown"
       }
-    },
-    {
-      "claim_class": "exact_verified",
-      "exists": true,
-      "file_digest": "8e0a319f43464c59c22e9145a0f635f8bbb0a1e55f480dd1",
-      "freshness": {
-        "age_seconds": 516443,
-        "fresh": true,
-        "status": "fresh",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_b1b801034ee971e6ca3d2479",
-      "source_ref": "A_Infra/distribution/virtual_layer_public_endpoint_model.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "needs_durable_public_https_origin"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": false,
-      "file_digest": "",
-      "freshness": {
-        "age_seconds": null,
-        "fresh": false,
-        "status": "missing",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_1558594200b1582421633756",
-      "source_ref": "python A_Infra/agent_market_live_check.py --public-base-url ${VL_PUBLIC_BASE_URL} --check-cdp-supported --discover-cdp-evm-accounts --verify-coinbase-app-receive-address --output .benchmarks/agent_market_live_check/latest_public_tunnel_check.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "missing"
-      }
-    },
-    {
-      "claim_class": "stale_evidence",
-      "exists": false,
-      "file_digest": "",
-      "freshness": {
-        "age_seconds": null,
-        "fresh": false,
-        "status": "missing",
-        "ttl_seconds": 604800
-      },
-      "proof_id": "proof_3c119c9a19c0e095642f423f",
-      "source_ref": "python A_Infra/agent_market_live_check.py --public-base-url ${VL_PUBLIC_BASE_URL} --check-cdp-supported --discover-cdp-evm-accounts --verify-coinbase-app-receive-address --require-settlement-evidence --output .benchmarks/agent_market_live_check/latest_market_posting_check.json",
-      "status": {
-        "failed_count": 0,
-        "passed_count": 0,
-        "status": "missing"
-      }
     }
   ],
   "schema": "intelligent_emulation.cell_surface.proof_index.v1",
-  "stale_or_blocked_count": 15,
-  "verified_count": 5
+  "stale_or_blocked_count": 0,
+  "verified_count": 2
 }

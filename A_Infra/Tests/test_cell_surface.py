@@ -106,6 +106,7 @@ def test_cell_surface_writes_static_descriptors(tmp_path: Path) -> None:
     assert Path(paths["proof_index"]).exists()
     assert Path(paths["artifact_index"]).exists()
     assert Path(paths["capability_atlas"]).exists()
+    assert Path(paths["agent_continuity_architecture"]).exists()
     assert Path(paths["feed"]).exists()
     assert Path(paths["cells"]).exists()
     assert Path(paths["summary"]).exists()
@@ -114,6 +115,8 @@ def test_cell_surface_writes_static_descriptors(tmp_path: Path) -> None:
     assert agent_card["cell_id"].startswith("cell0_")
     assert agent_card["proof_policy"]["proof_index_digest"] == surface.proof_index["index_digest"]
     assert agent_card["proof_policy"]["capability_atlas_digest"] == surface.capability_atlas["atlas_digest"]
+    assert agent_card["proof_policy"]["agent_continuity_architecture_digest"] == surface.continuity_architecture["architecture_digest"]
+    assert agent_card["interfaces"]["agent_continuity_architecture"] == "/system/agent_continuity_architecture.json"
 
 
 def test_cell_surface_redacts_private_coordinates(tmp_path: Path) -> None:
@@ -162,6 +165,7 @@ def test_summary_digest_binds_descriptor_outputs(tmp_path: Path) -> None:
                 "proof_index_digest",
                 "artifact_index_digest",
                 "capability_atlas_digest",
+                "agent_continuity_architecture_digest",
                 "feed_digest",
                 "cells_graph_digest",
                 "public_refs",

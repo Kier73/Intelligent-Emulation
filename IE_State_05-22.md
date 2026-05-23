@@ -760,6 +760,113 @@ capability atlas -> route contract audit -> select one live, cheap, exact route
 -> bind that receipt into proofs/index.json and feed.json
 ```
 
+## Implementation Addendum - Agent Continuity Architecture
+
+On 2026-05-23, the next bridge became a public-safe continuity architecture
+descriptor rather than another isolated route pulse:
+
+```text
+A_Infra/agent_continuity_architecture.py
+A_Infra/Tests/test_agent_continuity_architecture.py
+A_Infra/distribution/cell_surface/public/system/agent_continuity_architecture.json
+```
+
+The governing graph is:
+
+```text
+observe blocked intent
+-> encode as byte task
+-> classify law/tower depth
+-> query/store Living Atlas ground
+-> generate procedural agent/model blueprint
+-> return proof residuals to RAI continuity
+-> publish Cell-0 descriptor
+-> await external selection/value signal
+-> mutate future target choice
+```
+
+This binds:
+
+```text
+VL_D daemon law space
+RAI continuity daemon
+RAI synthetic byte rows
+General Bit Predict Living Atlas
+ByteTask runtime/frontier
+procedural ByteModel/agent blueprint
+Cell-0 public membrane
+x402/economic selection membrane
+```
+
+The descriptor explicitly does not claim external economic closure. Its Level 5
+metabolic predicate remains:
+
+```text
+exists e:
+  e.kind = external_value_received
+  and e.artifact_id in artifacts
+  and proof(e.artifact_id).passed
+  and policy_after(e) != policy_before(e)
+```
+
+Cell-0 now links this graph through:
+
+```text
+/.well-known/agent.json -> interfaces.agent_continuity_architecture
+/.well-known/mcp.json -> cell0__read_agent_continuity_architecture
+/feed.json -> agent_continuity_architecture_generated event
+/artifacts/index.json -> agent_continuity_architecture artifact row
+/cells.json -> publishes edge
+/cell_surface_summary.json -> agent_continuity_architecture_digest
+```
+
+The capability atlas was also tightened to use the Git-tracked source membrane
+when `.git` is present:
+
+```text
+atlas_support = git ls-files
+fallback_support = workspace tree walk only when no git membrane exists
+```
+
+This prevents public descriptors from describing local-only files that a clean
+clone cannot observe.
+
+Minimal procedural ByteModel support was added to make the architecture graph
+source-backed:
+
+```text
+Procedural Architecture Generation/models/procedural_blt.py
+Procedural Architecture Generation/models/codon_io.py
+Procedural Architecture Generation/utils/hardware_math.py
+```
+
+Verification for this slice:
+
+```text
+python -m pytest A_Infra/Tests/test_agent_continuity_architecture.py \
+  A_Infra/Tests/test_cell_surface.py \
+  A_Infra/Tests/test_system_capability_atlas.py \
+  A_Infra/Tests/test_cell0_exact_route_pulse.py \
+  A_Infra/Tests/test_byte_task_runtime.py -q
+
+21 passed
+
+python -m pytest A_Infra/Tests/test_procedural_blt.py -q
+
+2 passed
+```
+
+Current Cell-0 public summary after regeneration:
+
+```text
+source_surface_count: 532
+runtime_capability_count: 82
+artifact_count: 4
+proof_count: 2
+agent_continuity_architecture_digest:
+  da16a3c92f552a3dca73e0b973a8da8e51ac6810413462affc6d809b8e35a621
+```
+
 The best first candidate remains a cheap deterministic exact route such as
 `emulation.vector_add_mod_width` or `compute.byte_task_runtime`, because it can
 refresh the membrane without needing external funding, long GPU runs, or private

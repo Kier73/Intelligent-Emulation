@@ -1,0 +1,340 @@
+{
+  "architecture_digest": "da16a3c92f552a3dca73e0b973a8da8e51ac6810413462affc6d809b8e35a621",
+  "architecture_kind": "continuous_agent_and_agent_production_graph",
+  "edge_count": 8,
+  "edges": [
+    {
+      "claim_class": "planned_or_supported_transform",
+      "edge_digest": "14742bf59ed30c69931bc666d91f5950",
+      "from": "economics.stigmergic_selection",
+      "governing_math": "O(public surface)->intent x; encode x as canonical byte carrier b(x)",
+      "proof_gate": "reject private/account-gated/unsafe targets before byte encoding",
+      "relation": "observe_blocked_intent_as_byte_task",
+      "to": "byte.runtime_frontier"
+    },
+    {
+      "claim_class": "planned_or_supported_transform",
+      "edge_digest": "b2b9553c9268380e8dbcff428fd418db",
+      "from": "byte.runtime_frontier",
+      "governing_math": "Sigma(b)(t)->(c1(t),c2(t)); tau estimates compressibility",
+      "proof_gate": "claim speedup only when held-out byte projection equals exact projection",
+      "relation": "classify_compressible_law",
+      "to": "vl.daemon_law_space"
+    },
+    {
+      "claim_class": "planned_or_supported_transform",
+      "edge_digest": "b9fb46ae96fadad841e7c5af618a2f15",
+      "from": "vl.daemon_law_space",
+      "governing_math": "orbit key -> Hopf-like S3 quaternion -> nearest geodesic law",
+      "proof_gate": "query result is advisory until the target task produces its own receipt",
+      "relation": "store_or_query_confirmed_law",
+      "to": "gbp.living_atlas"
+    },
+    {
+      "claim_class": "planned_or_supported_transform",
+      "edge_digest": "599c38f0496565769e6f2b871b3dfddd",
+      "from": "gbp.living_atlas",
+      "governing_math": "confirmed law coordinates become architecture priors, not unverified labels",
+      "proof_gate": "procedural blueprint must cite digest-bound source references",
+      "relation": "supply_law_memory_to_model_factory",
+      "to": "procedural.agent_model_factory"
+    },
+    {
+      "claim_class": "planned_or_supported_transform",
+      "edge_digest": "d4e9032bf37c9f175ae3630eb276b35c",
+      "from": "rai.synthetic_byte_rows",
+      "governing_math": "certified rows define supervised byte-coordinate constraints for generated agents",
+      "proof_gate": "training rows require reference operation and invariant checks",
+      "relation": "feed_certified_synthetic_curriculum",
+      "to": "procedural.agent_model_factory"
+    },
+    {
+      "claim_class": "planned_or_supported_transform",
+      "edge_digest": "120f7a7c98667b54a346dcc0fc917c5b",
+      "from": "procedural.agent_model_factory",
+      "governing_math": "new agent proposal becomes C_(t+1) input through proof residuals and work orders",
+      "proof_gate": "failed or heuristic proposals remain frontier debt, not success claims",
+      "relation": "return_agent_blueprint_as_frontier_state",
+      "to": "rai.recursive_continuity"
+    },
+    {
+      "claim_class": "implemented_projection",
+      "edge_digest": "59415f1bedf05fee5826d9a5e79f4815",
+      "from": "rai.recursive_continuity",
+      "governing_math": "pi_public(C_t, receipts)->descriptor rows with claim_class",
+      "proof_gate": "only digest-bound, public-safe rows enter Cell-0",
+      "relation": "publish_next_verified_coordinate",
+      "to": "cell0.public_membrane"
+    },
+    {
+      "claim_class": "planned_or_supported_transform",
+      "edge_digest": "2d662c69d8704a6c052f8379e0667a0f",
+      "from": "cell0.public_membrane",
+      "governing_math": "external_signal updates selection distribution over artifact classes",
+      "proof_gate": "payments, reuse, forks, or calls must be observed before policy mutation is claimed",
+      "relation": "expose_artifact_for_external_selection",
+      "to": "economics.stigmergic_selection"
+    }
+  ],
+  "generated_at": "2026-05-23T21:03:07+00:00",
+  "limitations": [
+    "This descriptor is an architecture bridge, not proof that external economic closure has occurred.",
+    "Procedural blueprints are receipt-first architecture coordinates, not trained dense checkpoints.",
+    "Living Atlas matches are priors until target-route receipts prove equality on the new task."
+  ],
+  "loop": {
+    "agent_production_rule": "agent_candidate = procedural_blueprint(frontier, law_memory, certified_rows); accept only after receipt proof.",
+    "invariant": "Every promoted state delta has a digest-bound proof or an explicit blocker/non-claim.",
+    "state": "S_t=(proofs, artifacts, atlas, continuity, synthetic_rows, route_pulses, value_signals)",
+    "transition": "S_(t+1)=mutate(remember(exchange(expose(prove(synthesize(navigate(encode(observe(S_t)))))))))"
+  },
+  "node_count": 8,
+  "nodes": [
+    {
+      "claim_class": "architecture_coordinate",
+      "governing_math": "D=(lambda,mu,A,B), sig(a)=(c1,c2), K^(l+1)=Sigma(K^l), tau=min l where K^l is constant",
+      "layer": "law_memory",
+      "node_digest": "a6e7f8262e9e1643438f699c6cd1ed23",
+      "node_id": "vl.daemon_law_space",
+      "proof_gate": "four-term resurrection or explicit fallback to matrix exponentiation over byte rings",
+      "role": "Represent any byte-encoded state transition as an orbit, daemon, or tower-depth coordinate.",
+      "source_refs": [
+        {
+          "byte_length": 26659,
+          "file_digest": "5ead542a2c19b998bb88926d136a32ba",
+          "present": true,
+          "role": "daemon law, tower depth, and BLM_D specification",
+          "source_ref": "VL_Continuity/VL_D.md"
+        }
+      ]
+    },
+    {
+      "claim_class": "architecture_coordinate",
+      "governing_math": "continuity_digest = H(continuity_state without continuity_digest)",
+      "layer": "self_improvement",
+      "node_digest": "c8e1cdb3cf6302192a9cecbd68319a1f",
+      "node_id": "rai.recursive_continuity",
+      "proof_gate": "coordinate index verifies and frontier items are triggered by unsatisfied proof predicates",
+      "role": "Preserve engineering continuity as a digest-bound state and convert frontier gaps into work orders.",
+      "source_refs": [
+        {
+          "byte_length": 50320,
+          "file_digest": "0367746b5d30e59ce74750a256935fec",
+          "present": true,
+          "role": "digest-bound recursive continuity coordinate",
+          "source_ref": "RAI/rai/continuity_daemon.py"
+        },
+        {
+          "byte_length": 26198,
+          "file_digest": "20e9b7b90f813e9039e712cdbcf6bb73",
+          "present": true,
+          "role": "continuity-to-work-order projection",
+          "source_ref": "RAI/rai/agent_handoff.py"
+        },
+        {
+          "byte_length": 5609,
+          "file_digest": "c416d740561791055c34ab64063dedc0",
+          "present": true,
+          "role": "RAI package role map",
+          "source_ref": "RAI/README.md"
+        }
+      ]
+    },
+    {
+      "claim_class": "architecture_coordinate",
+      "governing_math": "row = op_u16 || sample_u16 || input_16 || Ref_op(input)_16",
+      "layer": "synthetic_data",
+      "node_digest": "1a80a84ac059f3e2ef5e80fded136246",
+      "node_id": "rai.synthetic_byte_rows",
+      "proof_gate": "every generated row must pass operation invariants before entering a shard",
+      "role": "Generate deterministic byte rows from registered reference operations and certify held-out equality.",
+      "source_refs": [
+        {
+          "byte_length": 3358,
+          "file_digest": "655b5ed238397a4e90bef8efdc16d57b",
+          "present": true,
+          "role": "deterministic synthetic byte-row factory",
+          "source_ref": "RAI/rai/synthetic_factory.py"
+        },
+        {
+          "byte_length": 3402,
+          "file_digest": "fe603431f7d06cbf178ad4fc5d86316c",
+          "present": true,
+          "role": "held-out certification gate",
+          "source_ref": "RAI/rai/verifier.py"
+        }
+      ]
+    },
+    {
+      "claim_class": "architecture_coordinate",
+      "governing_math": "d(q1,q2)=acos(abs(q1 dot q2)); match iff d < epsilon",
+      "layer": "law_memory",
+      "node_digest": "5e46f4fcaf4c0bff67eeb4b3f851b028",
+      "node_id": "gbp.living_atlas",
+      "proof_gate": "confirmed grounds require source trace evidence and near-duplicate updates instead of duplicated claims",
+      "role": "Index confirmed structural laws by S3 geodesic coordinates for cross-architecture reuse.",
+      "source_refs": [
+        {
+          "byte_length": 16591,
+          "file_digest": "2f6034626d2214f443a8debd71b7d7fb",
+          "present": true,
+          "role": "S3 geodesic index of confirmed laws",
+          "source_ref": "General Bit Predict/living_atlas.py"
+        },
+        {
+          "byte_length": 15952,
+          "file_digest": "d4c43b289c7600d143266ad2261ae0c6",
+          "present": true,
+          "role": "universal emulator execution bridge",
+          "source_ref": "General Bit Predict/atlas_compiler.py"
+        }
+      ]
+    },
+    {
+      "claim_class": "architecture_coordinate",
+      "governing_math": "finite carrier x -> canonical bytes b(x); runtime_digest=H(byte_profile, frontier, subproofs)",
+      "layer": "byte_model",
+      "node_digest": "b1d71e7f5c5a869129c4a886ea80649d",
+      "node_id": "byte.runtime_frontier",
+      "proof_gate": "receipt proof requires digest_match and byte_representable; speedup only when frontier is executable",
+      "role": "Turn arbitrary finite tasks into byte canvases and route recurrence/cycle cases to executable proofs.",
+      "source_refs": [
+        {
+          "byte_length": 11981,
+          "file_digest": "b4b0bff6ccd26fd6d63bdcbdec48a1cd",
+          "present": true,
+          "role": "byte-canvas runtime and frontier assessment",
+          "source_ref": "A_Infra/byte_task_runtime.py"
+        },
+        {
+          "byte_length": 14385,
+          "file_digest": "6c10b50375f28eae01d27cef2f3dbf24",
+          "present": true,
+          "role": "byte trace recurrence/cycle executor",
+          "source_ref": "A_Infra/bit_predict_expansion.py"
+        }
+      ]
+    },
+    {
+      "claim_class": "architecture_coordinate",
+      "governing_math": "G(objective,constraints,corpus)->architecture vector; blueprint_digest=H(G)",
+      "layer": "agent_production",
+      "node_digest": "9adb81dd780608e385865e70a6c8bede",
+      "node_id": "procedural.agent_model_factory",
+      "proof_gate": "blueprint references are content-addressed; no trained-weight claim is made by a receipt-only blueprint",
+      "role": "Generate procedural ByteModel/agent architecture blueprints from MathByte and local source references.",
+      "source_refs": [
+        {
+          "byte_length": 12746,
+          "file_digest": "36899b3f84548e72328dd018063c9aab",
+          "present": true,
+          "role": "procedural architecture receipt generator",
+          "source_ref": "A_Infra/procedural_blueprint.py"
+        },
+        {
+          "byte_length": 7583,
+          "file_digest": "174b2244d930c1eac2421337eed87ab8",
+          "present": true,
+          "role": "byte latent transformer scaffold",
+          "source_ref": "Procedural Architecture Generation/models/procedural_blt.py"
+        },
+        {
+          "byte_length": 3085,
+          "file_digest": "4dad1aa359243312584df6a2d99a841f",
+          "present": true,
+          "role": "codonic byte IO scaffold",
+          "source_ref": "Procedural Architecture Generation/models/codon_io.py"
+        },
+        {
+          "byte_length": 2268,
+          "file_digest": "b56b5400226addb86f26e71eab0f22de",
+          "present": true,
+          "role": "systolic, bit-serial, and Chern proxies",
+          "source_ref": "Procedural Architecture Generation/utils/hardware_math.py"
+        }
+      ]
+    },
+    {
+      "claim_class": "architecture_coordinate",
+      "governing_math": "S_public = pi_public(local_evidence); descriptor_digest=H(S_public)",
+      "layer": "publication",
+      "node_digest": "8356495926a7cbbb424fd00474e55177",
+      "node_id": "cell0.public_membrane",
+      "proof_gate": "no private paths/secrets; every public claim carries claim_class and digest evidence",
+      "role": "Expose proofs, artifacts, route pulses, and architecture descriptors as public-safe static JSON.",
+      "source_refs": [
+        {
+          "byte_length": 38898,
+          "file_digest": "002ddcee248b786f5c667dd9af41b359",
+          "present": true,
+          "role": "public-safe Cell-0 descriptor generator",
+          "source_ref": "A_Infra/cell_surface.py"
+        },
+        {
+          "byte_length": 11256,
+          "file_digest": "21a9aad13cccb122186cb1efb4329c1b",
+          "present": true,
+          "role": "fresh exact route pulse receipts",
+          "source_ref": "A_Infra/cell0_exact_route_pulse.py"
+        },
+        {
+          "byte_length": 35918,
+          "file_digest": "05dbff3196d5a40949f7f6e684bb7774",
+          "present": true,
+          "role": "HTTP 402 value membrane",
+          "source_ref": "x402/x402_gateway.py"
+        }
+      ]
+    },
+    {
+      "claim_class": "not_yet_economic_closure",
+      "governing_math": "a*=argmax_a E(value|a)+proof_gain+reuse_gain-risk-compute_cost-proof_debt",
+      "layer": "funding",
+      "node_digest": "dbefe398d3a1e854866592806676dad4",
+      "node_id": "economics.stigmergic_selection",
+      "proof_gate": "Level 5 metabolism only after external value receipt changes future policy",
+      "role": "Select blocked intents, publish proof-bearing artifacts, and mutate future target choice from external signals.",
+      "source_refs": [
+        {
+          "byte_length": 63196,
+          "file_digest": "de2e35b8dd2bfe95c161edaf9015d6e5",
+          "present": true,
+          "role": "observe-transform-prove-expose-exchange-memory loop",
+          "source_ref": "Autonomous Agent Economics and Stigmergy.md"
+        },
+        {
+          "byte_length": 17211,
+          "file_digest": "3533591566de203d289ea4661bf267c4",
+          "present": true,
+          "role": "dry autonomous organism cycle",
+          "source_ref": "A_Infra/organism_loop.py"
+        },
+        {
+          "byte_length": 25125,
+          "file_digest": "dbbd92f4beb5a7806ce5220a8b5e59f4",
+          "present": true,
+          "role": "funding operation packet generator",
+          "source_ref": "A_Infra/funding_operations.py"
+        },
+        {
+          "byte_length": 22332,
+          "file_digest": "9ef285305047b29996f226c5a993b85d",
+          "present": true,
+          "role": "revenue route selector",
+          "source_ref": "A_Infra/autonomous_revenue_router.py"
+        }
+      ]
+    }
+  ],
+  "public_safe": true,
+  "schema": "intelligent_emulation.agent_continuity_architecture.v1",
+  "source_summary": {
+    "missing_source_count": 0,
+    "present_source_count": 21
+  },
+  "success_ladder": {
+    "current_floor": "Level 0/1 public proof-bearing descriptors and route pulses",
+    "metabolic_closure_predicate": "exists e: e.kind=external_value_received and policy_after(e) != policy_before(e)",
+    "next_gate": "external non-owner call/reuse/payment evidence"
+  }
+}

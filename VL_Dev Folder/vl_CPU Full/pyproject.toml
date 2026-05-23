@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vl-cpu-full"
+version = "0.1.0"
+description = "256-bit Virtual Layer CPU with codonic encodings and navigated execution."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vl_cpu_full*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

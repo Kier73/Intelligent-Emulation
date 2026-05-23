@@ -12,12 +12,14 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from agent_continuity_architecture import build_agent_continuity_architecture
 from system_capability_atlas import build_system_capability_atlas
 
 
@@ -129,6 +131,33 @@ def public_relpath(path: Path, project_root: Path) -> str:
         return path.resolve().relative_to(project_root.resolve()).as_posix()
     except ValueError:
         return ""
+
+
+def tracked_relpaths(project_root: Path) -> frozenset[str]:
+    # Math: when a git membrane exists, public Cell-0 collection uses the
+    # tracked support T so descriptors describe clean-clone-observable evidence.
+    if not (project_root / ".git").exists():
+        return frozenset()
+    try:
+        result = subprocess.run(
+            ["git", "ls-files"],
+            cwd=project_root,
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return frozenset()
+    return frozenset(line.strip().replace("\\", "/") for line in result.stdout.splitlines() if line.strip())
+
+
+def tracked_or_no_membrane(path: Path, project_root: Path, tracked_refs: frozenset[str]) -> bool:
+    # Math: visibility predicate V(p)=1 iff no git membrane exists or
+    # pi_rel(p) belongs to tracked support T.
+    if not tracked_refs:
+        return True
+    return public_relpath(path, project_root) in tracked_refs
 
 
 def _looks_local_path(value: str) -> bool:
@@ -268,7 +297,12 @@ def claim_class_for_evidence(*, exists: bool, fresh: bool, payload: Mapping[str,
     return "exact_verified"
 
 
-def _load_distribution_manifests(distribution_dir: Path) -> dict[str, Mapping[str, Any]]:
+def _load_distribution_manifests(
+    distribution_dir: Path,
+    *,
+    project_root: Path,
+    tracked_refs: frozenset[str],
+) -> dict[str, Mapping[str, Any]]:
     # Math: selected distribution JSON files form the public descriptor basis D.
     manifests: dict[str, Mapping[str, Any]] = {}
     for name in (
@@ -278,7 +312,7 @@ def _load_distribution_manifests(distribution_dir: Path) -> dict[str, Mapping[st
         "agent_goal_manifest.json",
     ):
         path = distribution_dir / name
-        if path.exists():
+        if path.exists() and tracked_or_no_membrane(path, project_root, tracked_refs):
             manifests[name] = read_json(path)
     return manifests
 
@@ -300,7 +334,13 @@ def _path_strings(value: Any) -> tuple[str, ...]:
     return tuple(dict.fromkeys(found))
 
 
-def collect_proof_rows(project_root: Path, manifests: Mapping[str, Mapping[str, Any]], *, ttl_seconds: int) -> tuple[Mapping[str, Any], ...]:
+def collect_proof_rows(
+    project_root: Path,
+    manifests: Mapping[str, Mapping[str, Any]],
+    *,
+    ttl_seconds: int,
+    tracked_refs: frozenset[str] = frozenset(),
+) -> tuple[Mapping[str, Any], ...]:
     # Math: proof rows are the finite relation R_proof=(name,path,digest,class)
     # induced by manifest-referenced local proof coordinates.
     rows: list[Mapping[str, Any]] = []
@@ -309,7 +349,8 @@ def collect_proof_rows(project_root: Path, manifests: Mapping[str, Mapping[str, 
         candidate_paths.extend(_path_strings(manifest))
     receipt_dir = project_root / DEFAULT_OUTPUT / "receipts"
     for receipt_path in sorted(receipt_dir.glob("*.json")):
-        candidate_paths.append(public_relpath(receipt_path, project_root))
+        if tracked_or_no_membrane(receipt_path, project_root, tracked_refs):
+            candidate_paths.append(public_relpath(receipt_path, project_root))
     for raw in sorted(dict.fromkeys(candidate_paths)):
         if not (".benchmarks" in raw or "proof" in raw.lower() or "summary" in raw.lower() or "distribution" in raw):
             continue
@@ -330,7 +371,13 @@ def collect_proof_rows(project_root: Path, manifests: Mapping[str, Mapping[str, 
     return tuple(rows)
 
 
-def collect_artifact_rows(project_root: Path, distribution_dir: Path, *, ttl_seconds: int) -> tuple[Mapping[str, Any], ...]:
+def collect_artifact_rows(
+    project_root: Path,
+    distribution_dir: Path,
+    *,
+    ttl_seconds: int,
+    tracked_refs: frozenset[str] = frozenset(),
+) -> tuple[Mapping[str, Any], ...]:
     # Math: artifact rows are the finite relation R_artifact over distribution
     # manifests and C_AGI manifest rows with raw-byte digests when available.
     rows: list[Mapping[str, Any]] = []
@@ -338,9 +385,14 @@ def collect_artifact_rows(project_root: Path, distribution_dir: Path, *, ttl_sec
         ("distribution_manifest", path)
         for path in sorted(distribution_dir.glob("*.json"))
         if path.name not in {"virtual_layer_public_endpoint_model.json"}
+        and tracked_or_no_membrane(path, project_root, tracked_refs)
     ]
     receipt_dir = project_root / DEFAULT_OUTPUT / "receipts"
-    sources.extend(("cell0_public_receipt", path) for path in sorted(receipt_dir.glob("*.json")))
+    sources.extend(
+        ("cell0_public_receipt", path)
+        for path in sorted(receipt_dir.glob("*.json"))
+        if tracked_or_no_membrane(path, project_root, tracked_refs)
+    )
     cagi_state = project_root / "VL_Dev Folder" / "C_AGI" / "state"
     for manifest_name in (
         "dataset_acquisition_manifest.jsonl",
@@ -349,7 +401,7 @@ def collect_artifact_rows(project_root: Path, distribution_dir: Path, *, ttl_sec
     ):
         for row in read_jsonl(cagi_state / manifest_name):
             resolved = resolve_manifest_path(str(row.get("path", "")), project_root)
-            if resolved:
+            if resolved and tracked_or_no_membrane(resolved, project_root, tracked_refs):
                 sources.append((manifest_name.removesuffix("_manifest.jsonl"), resolved))
     seen: set[str] = set()
     for kind, path in sources:
@@ -421,12 +473,28 @@ def capability_atlas_artifact_row(capability_atlas: Mapping[str, Any]) -> Mappin
     return {**row_payload, "artifact_id": "system_capability_atlas"}
 
 
+def continuity_architecture_artifact_row(continuity_architecture: Mapping[str, Any]) -> Mapping[str, Any]:
+    # Math: the continuity graph is a public architecture coordinate whose
+    # descriptor digest binds nodes, edges, proof gates, and source supports.
+    row_payload = {
+        "artifact_kind": "agent_continuity_architecture",
+        "source_ref": "/system/agent_continuity_architecture.json",
+        "schema": continuity_architecture.get("schema", ""),
+        "descriptor_digest": continuity_architecture.get("architecture_digest", ""),
+        "node_count": continuity_architecture.get("node_count", 0),
+        "edge_count": continuity_architecture.get("edge_count", 0),
+        "claim_class": "proof_bearing_artifact",
+    }
+    return {**row_payload, "artifact_id": "agent_continuity_architecture"}
+
+
 def build_agent_card(
     *,
     service_manifest: Mapping[str, Any],
     proof_index: Mapping[str, Any],
     artifact_index: Mapping[str, Any],
     capability_atlas: Mapping[str, Any],
+    continuity_architecture: Mapping[str, Any],
     generated_at: str,
 ) -> Mapping[str, Any]:
     # Math: the agent card is the cell descriptor A=(identity, policies,
@@ -448,6 +516,7 @@ def build_agent_card(
             "feed": "/feed.json",
             "cells": "/cells.json",
             "capability_atlas": "/system/capability_atlas.json",
+            "agent_continuity_architecture": "/system/agent_continuity_architecture.json",
             "mcp": "/.well-known/mcp.json",
             "openapi": distribution.get("agent_contract", "/openapi.json"),
         },
@@ -455,6 +524,7 @@ def build_agent_card(
             "receipt_backed_compute",
             "proof_bearing_artifact_index",
             "public_system_capability_atlas",
+            "continuous_agent_architecture_graph",
             "public_dataset_shape_artifact_preview",
             "x402_unlock_metadata_when_live",
         ],
@@ -463,6 +533,7 @@ def build_agent_card(
             "proof_index_digest": proof_index.get("index_digest", ""),
             "artifact_index_digest": artifact_index.get("index_digest", ""),
             "capability_atlas_digest": capability_atlas.get("atlas_digest", ""),
+            "agent_continuity_architecture_digest": continuity_architecture.get("architecture_digest", ""),
         },
         "non_claims": [
             "Cell-0 does not claim live economic closure until external value receipt changes future policy.",
@@ -502,6 +573,12 @@ def build_mcp_card(*, agent_card: Mapping[str, Any], service_manifest: Mapping[s
             "input_schema": {"type": "object", "properties": {}},
             "output_ref": "/system/capability_atlas.json",
         },
+        {
+            "name": "cell0__read_agent_continuity_architecture",
+            "description": "Return the public-safe RAI/Living Atlas/ByteModel/procedural/x402 continuity graph.",
+            "input_schema": {"type": "object", "properties": {}},
+            "output_ref": "/system/agent_continuity_architecture.json",
+        },
     ]
     payload = {
         "schema": MCP_CARD_SCHEMA,
@@ -521,6 +598,7 @@ def build_feed(
     proof_index: Mapping[str, Any],
     artifact_index: Mapping[str, Any],
     capability_atlas: Mapping[str, Any],
+    continuity_architecture: Mapping[str, Any],
     generated_at: str,
 ) -> Mapping[str, Any]:
     # Math: feed events are ordered pulse coordinates e_i over the cell state;
@@ -531,6 +609,14 @@ def build_feed(
         ("proof_index_generated", {"index_digest": proof_index.get("index_digest", ""), "proof_count": proof_index.get("proof_count", 0)}),
         ("artifact_index_generated", {"index_digest": artifact_index.get("index_digest", ""), "artifact_count": artifact_index.get("artifact_count", 0)}),
         ("capability_atlas_generated", {"atlas_digest": capability_atlas.get("atlas_digest", ""), "source_surface_count": capability_atlas.get("source_surface_count", 0)}),
+        (
+            "agent_continuity_architecture_generated",
+            {
+                "architecture_digest": continuity_architecture.get("architecture_digest", ""),
+                "node_count": continuity_architecture.get("node_count", 0),
+                "edge_count": continuity_architecture.get("edge_count", 0),
+            },
+        ),
     )
     for event_type, payload in base_events:
         event = {"type": event_type, "created_at": generated_at, "payload": payload}
@@ -539,19 +625,29 @@ def build_feed(
     return {**feed, "feed_digest": digest_payload(feed, size=32)}
 
 
-def build_cells(agent_card: Mapping[str, Any], *, generated_at: str) -> Mapping[str, Any]:
+def build_cells(agent_card: Mapping[str, Any], *, continuity_architecture: Mapping[str, Any], generated_at: str) -> Mapping[str, Any]:
     # Math: cells.json is the one-node ecology graph seed; later cells become
     # additional nodes connected by proof, use, payment, and fork edges.
+    cell_id = agent_card.get("cell_id", "")
     cell = {
-        "cell_id": agent_card.get("cell_id", ""),
+        "cell_id": cell_id,
         "agent_card": "/.well-known/agent.json",
         "proofs": "/proofs/index.json",
         "artifacts": "/artifacts/index.json",
         "capability_atlas": "/system/capability_atlas.json",
+        "agent_continuity_architecture": "/system/agent_continuity_architecture.json",
         "feed": "/feed.json",
         "claim_class": "proof_bearing_artifact",
     }
-    payload = {"schema": CELLS_SCHEMA, "generated_at": generated_at, "cells": [cell], "edges": []}
+    edges = [
+        {
+            "from": cell_id,
+            "to": "agent_continuity_architecture",
+            "relation": "publishes",
+            "descriptor_digest": continuity_architecture.get("architecture_digest", ""),
+        }
+    ]
+    payload = {"schema": CELLS_SCHEMA, "generated_at": generated_at, "cells": [cell], "edges": edges}
     return {**payload, "graph_digest": digest_payload(payload, size=32)}
 
 
@@ -571,6 +667,7 @@ class CellSurface:
     proof_index: Mapping[str, Any]
     artifact_index: Mapping[str, Any]
     capability_atlas: Mapping[str, Any]
+    continuity_architecture: Mapping[str, Any]
     feed: Mapping[str, Any]
     cells: Mapping[str, Any]
     output_paths: Mapping[str, str]
@@ -585,6 +682,7 @@ class CellSurface:
             "proof_index": "/proofs/index.json",
             "artifact_index": "/artifacts/index.json",
             "capability_atlas": "/system/capability_atlas.json",
+            "agent_continuity_architecture": "/system/agent_continuity_architecture.json",
             "feed": "/feed.json",
             "cells": "/cells.json",
         }
@@ -596,6 +694,7 @@ class CellSurface:
             "proof_index_digest": self.proof_index.get("index_digest", ""),
             "artifact_index_digest": self.artifact_index.get("index_digest", ""),
             "capability_atlas_digest": self.capability_atlas.get("atlas_digest", ""),
+            "agent_continuity_architecture_digest": self.continuity_architecture.get("architecture_digest", ""),
             "feed_digest": self.feed.get("feed_digest", ""),
             "cells_graph_digest": self.cells.get("graph_digest", ""),
             "public_refs": public_refs,
@@ -633,13 +732,30 @@ class CellSurfaceBuilder:
         # Math: build composes evidence collection, public projection, digest
         # indexing, and cell graph construction into one pure descriptor state.
         generated_at = utc_now()
-        manifests = _load_distribution_manifests(self.distribution_dir)
+        tracked_refs = tracked_relpaths(self.project_root)
+        manifests = _load_distribution_manifests(
+            self.distribution_dir,
+            project_root=self.project_root,
+            tracked_refs=tracked_refs,
+        )
         service_manifest = manifests.get("agent_product_manifest.json", {})
-        proofs = collect_proof_rows(self.project_root, manifests, ttl_seconds=self.ttl_seconds)
+        proofs = collect_proof_rows(
+            self.project_root,
+            manifests,
+            ttl_seconds=self.ttl_seconds,
+            tracked_refs=tracked_refs,
+        )
         capability_atlas = build_system_capability_atlas(self.project_root)
+        continuity_architecture = build_agent_continuity_architecture(self.project_root)
         artifacts = (
-            *collect_artifact_rows(self.project_root, self.distribution_dir, ttl_seconds=self.ttl_seconds),
+            *collect_artifact_rows(
+                self.project_root,
+                self.distribution_dir,
+                ttl_seconds=self.ttl_seconds,
+                tracked_refs=tracked_refs,
+            ),
             capability_atlas_artifact_row(capability_atlas),
+            continuity_architecture_artifact_row(continuity_architecture),
         )
         proof_index = build_proof_index(proofs, generated_at=generated_at)
         artifact_index = build_artifact_index(artifacts, generated_at=generated_at)
@@ -648,6 +764,7 @@ class CellSurfaceBuilder:
             proof_index=proof_index,
             artifact_index=artifact_index,
             capability_atlas=capability_atlas,
+            continuity_architecture=continuity_architecture,
             generated_at=generated_at,
         )
         mcp_card = build_mcp_card(agent_card=agent_card, service_manifest=service_manifest, generated_at=generated_at)
@@ -656,15 +773,17 @@ class CellSurfaceBuilder:
             proof_index=proof_index,
             artifact_index=artifact_index,
             capability_atlas=capability_atlas,
+            continuity_architecture=continuity_architecture,
             generated_at=generated_at,
         )
-        cells = build_cells(agent_card, generated_at=generated_at)
+        cells = build_cells(agent_card, continuity_architecture=continuity_architecture, generated_at=generated_at)
         paths = {
             "agent_card": str(self.output_root / ".well-known" / "agent.json"),
             "mcp_card": str(self.output_root / ".well-known" / "mcp.json"),
             "proof_index": str(self.output_root / "proofs" / "index.json"),
             "artifact_index": str(self.output_root / "artifacts" / "index.json"),
             "capability_atlas": str(self.output_root / "system" / "capability_atlas.json"),
+            "agent_continuity_architecture": str(self.output_root / "system" / "agent_continuity_architecture.json"),
             "feed": str(self.output_root / "feed.json"),
             "cells": str(self.output_root / "cells.json"),
             "summary": str(self.output_root / "cell_surface_summary.json"),
@@ -675,6 +794,7 @@ class CellSurfaceBuilder:
             proof_index=proof_index,
             artifact_index=artifact_index,
             capability_atlas=capability_atlas,
+            continuity_architecture=continuity_architecture,
             feed=feed,
             cells=cells,
             output_paths=paths,
@@ -690,6 +810,7 @@ class CellSurfaceBuilder:
         write_json(paths["proof_index"], surface.proof_index)
         write_json(paths["artifact_index"], surface.artifact_index)
         write_json(paths["capability_atlas"], surface.capability_atlas)
+        write_json(paths["agent_continuity_architecture"], surface.continuity_architecture)
         write_json(paths["feed"], surface.feed)
         write_json(paths["cells"], surface.cells)
         write_json(paths["summary"], surface.summary())

@@ -15,6 +15,7 @@ import ast
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import warnings
@@ -494,6 +495,43 @@ def _walk_workspace(root: Path) -> Iterable[Path]:
             yield current / filename
 
 
+def _tracked_workspace_files(root: Path) -> tuple[Path, ...]:
+    # Math: when a git membrane exists, public atlas support is the finite set
+    # T=tracked files. This prevents public descriptors from claiming local-only
+    # coordinates that a clean clone cannot observe.
+    git_dir = root / ".git"
+    if not git_dir.exists():
+        return ()
+    try:
+        result = subprocess.run(
+            ["git", "ls-files"],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return ()
+    paths: list[Path] = []
+    for line in result.stdout.splitlines():
+        rel = line.strip()
+        if rel:
+            paths.append(root / rel)
+    return tuple(paths)
+
+
+def _atlas_file_iter(root: Path) -> Iterable[Path]:
+    # Math: atlas support chooses tracked files when available; otherwise it
+    # falls back to the raw workspace tree for non-git fixtures and archives.
+    tracked = _tracked_workspace_files(root)
+    if tracked:
+        for path in tracked:
+            yield path
+        return
+    yield from _walk_workspace(root)
+
+
 def _runtime_capabilities(project_root: Path, *, public_safe: bool) -> Mapping[str, Any]:
     # Math: runtime discovery samples the live capability basis C(api) and
     # projects it to public id/subsystem/contract metadata.
@@ -583,7 +621,7 @@ def build_system_capability_atlas(
     state = ScanState()
     sources: list[Mapping[str, Any]] = []
 
-    for path in _walk_workspace(project_root):
+    for path in _atlas_file_iter(project_root):
         if not _relpath(path, project_root):
             continue
         try:

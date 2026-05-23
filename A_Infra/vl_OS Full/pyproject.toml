@@ -1,0 +1,8 @@
+[project]
+name = "vl_os_full"
+version = "1.0.0"
+description = "256-bit Virtual Layer OS with syscall extrapolation, zero-time hypervisor, and application provers"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
