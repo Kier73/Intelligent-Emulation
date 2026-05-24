@@ -1471,3 +1471,37 @@ Expected service route:
 This route is useful before closure because it gives another autonomous buyer a
 compact packet of what exists, what is priced, what is missing, and exactly what
 would count as the first metabolic event.
+
+## Operations Addendum - First-Dollar x402 Window
+
+Funding focus moved from internal readiness to live exposure.
+
+Current live window:
+
+```text
+public origin = https://switched-transmission-withdrawal-friendship.trycloudflare.com
+resource      = /v1/x402/call/api_vli.economic_closure
+price         = $1.000 USDC
+amount        = 1000000 atomic USDC
+payTo         = 0x51460A54743427D277F578D573abbab71464F845
+mode          = facilitator
+dev pay       = disabled
+```
+
+The route returned a real `402 Payment Required` vector with Bazaar extension
+metadata. The endpoint is not yet Bazaar-indexed because CDP discovery requires
+one successful settlement first. The active state is therefore:
+
+```text
+public HTTPS route -> PAYMENT-REQUIRED -> external funded PAYMENT-SIGNATURE
+-> CDP verify/settle -> receipt -> Bazaar index -> next action
+```
+
+This does not complete the funding goal. It does remove one major blocker:
+there is now a one-call first-dollar offer. The remaining hard blocker is an
+external payer, not an internal route.
+
+Operational caution: the current origin is a Cloudflare quick tunnel, so it is
+a live funding window rather than durable infrastructure. The next higher-grade
+closure is a named tunnel or hosted public origin using the same `payTo`,
+facilitator mode, and $1 first-dollar route.

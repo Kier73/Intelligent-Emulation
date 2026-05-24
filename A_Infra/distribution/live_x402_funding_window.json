@@ -1,0 +1,42 @@
+{
+  "schema": "intelligent_emulation.live_x402_funding_window.v1",
+  "status": "ready_for_funded_payer_signature",
+  "opened_at": "2026-05-24T02:54:00Z",
+  "public_base_url": "https://switched-transmission-withdrawal-friendship.trycloudflare.com",
+  "first_dollar_offer": {
+    "capability_id": "api_vli.economic_closure",
+    "resource": "https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/x402/call/api_vli.economic_closure",
+    "price": "$1.000",
+    "amount_atomic": "1000000",
+    "asset": "USDC",
+    "network": "eip155:8453",
+    "pay_to": "0x51460A54743427D277F578D573abbab71464F845",
+    "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402"
+  },
+  "verification": {
+    "health_status": 200,
+    "x402_manifest_status": 200,
+    "x402_resource_count": 40,
+    "dev_pay_enabled": false,
+    "settlement_mode": "facilitator",
+    "cdp_supports_base_mainnet_v2_exact": true,
+    "cdp_supports_bazaar_extension": true,
+    "merchant_discovery_status": 404,
+    "merchant_discovery_reason": "not_indexed_until_successful_settlement"
+  },
+  "latest_requirement_sample": {
+    "invoice_id": "x402_4ef5a247a25609fc009ea504",
+    "price": "$1.000",
+    "amount_atomic": "1000000",
+    "pay_to": "0x51460A54743427D277F578D573abbab71464F845",
+    "resource": "https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/x402/call/api_vli.economic_closure",
+    "bazaar_extension_present": true,
+    "note": "sample invoices expire; buyers should request a fresh PAYMENT-REQUIRED vector"
+  },
+  "non_claims": [
+    "No revenue has been claimed yet.",
+    "No PAYMENT-SIGNATURE has been received from an external funded payer yet.",
+    "No spend, trade, key export, account creation, or mining activation was performed."
+  ],
+  "next_action": "obtain one funded external PAYMENT-SIGNATURE for the first_dollar_offer resource"
+}

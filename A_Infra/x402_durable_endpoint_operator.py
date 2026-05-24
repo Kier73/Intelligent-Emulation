@@ -64,6 +64,36 @@ def jsonable(value: Any) -> Any:
     return value
 
 
+def public_safe_value(value: Any) -> Any:
+    # Math: public projection P removes machine-local coordinates while
+    # preserving proof identity fields. P(path) is a relative evidence pointer
+    # when the project root segment is visible, otherwise only basename(path).
+    if isinstance(value, Mapping):
+        return {str(key): public_safe_value(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [public_safe_value(item) for item in value]
+    if isinstance(value, Path):
+        return public_path_ref(str(value))
+    if isinstance(value, str):
+        return public_path_ref(value)
+    return value
+
+
+def public_path_ref(value: str) -> str:
+    # Math: local path suppression is a quotient map over filesystem strings:
+    # all absolute machine prefixes collapse to a repo-relative or basename ref.
+    text = str(value)
+    if "://" in text and not text.lower().startswith("file://"):
+        return text
+    normalized = text.replace("\\", "/")
+    marker = "Intelligent Emulation/"
+    if marker in normalized:
+        return normalized.split(marker, 1)[1]
+    if re.match(r"^[A-Za-z]:/", normalized) or normalized.startswith("/Users/") or "/Users/" in normalized:
+        return Path(normalized).name
+    return text
+
+
 def canonical_json(value: Any) -> str:
     # Math: canonical JSON J(x) is the byte normal form used for endpoint
     # state hashing and MathByte model encoding.
@@ -91,9 +121,11 @@ def workspace_root_from(workspace: str | Path | None = None) -> Path:
 
 def read_json(path: str | Path) -> dict[str, Any] | None:
     # Math: optional artifacts are partial coordinates; missing or malformed
-    # files map to None so one absent proof cannot collapse the operator.
+    # files map to None so one absent proof cannot collapse the operator.  The
+    # UTF-8-SIG decoder quotients BOM and no-BOM encodings into the same JSON
+    # vector, preventing stale fallback coordinates from winning accidentally.
     try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     except Exception:
         return None
     return dict(data) if isinstance(data, Mapping) else None
@@ -923,6 +955,7 @@ def build_public_endpoint_model(state: Mapping[str, Any]) -> dict[str, Any]:
         "next_actions": list(state.get("next_actions", [])) if isinstance(state.get("next_actions"), list) else [],
         "state_digest": state.get("state_digest", ""),
     }
+    public_basis = public_safe_value(public_basis)
     encoded = canonical_json(public_basis).encode("utf-8")
     model = {
         "schema": PUBLIC_ENDPOINT_MODEL_SCHEMA,

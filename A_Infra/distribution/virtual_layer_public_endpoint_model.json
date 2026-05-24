@@ -1,0 +1,354 @@
+{
+  "created_at": "2026-05-24T03:02:28+00:00",
+  "kind": "public_mathbyte_endpoint_model",
+  "mathbyte_encoding": {
+    "basis_digest": "6bae345234e51423f4ca8a2c597585a61f3d6fbabfd29a1be308509c72b7719a",
+    "byte_canvas": "canonical_json(public_endpoint_basis)",
+    "byte_profile": {
+      "blake2b24": "a4371c36f7b414dd47ed2eed7fd753b374957860ef6339f3",
+      "byte_entropy": 5.178157297,
+      "byte_length": 7260,
+      "first_32_hex": "7b2262617a616172223a7b22636865636b6564223a66616c73652c22696e6465",
+      "sha256": "8b0475e4c6490872f3380980aeeb07e8e8aed9a054b7e04d1c573dba0a4f19b1",
+      "unique_byte_count": 69,
+      "zero_ratio": 0.0
+    },
+    "codonic_chain": [
+      "public_origin",
+      "x402_requirement",
+      "settlement_receipt",
+      "funding_search",
+      "bazaar_index"
+    ]
+  },
+  "model_digest": "ed289d6b139ae01de7c0cd8ff3f61f94d180af9438d48435b5bc5616d8c284fb",
+  "non_claims": [
+    "This model proves endpoint state shape and readiness, not revenue by itself.",
+    "A funded x402 settlement requires a real payer PAYMENT-SIGNATURE.",
+    "External outreach, spending, trading, and account creation are not autonomous actions."
+  ],
+  "public_basis": {
+    "bazaar": {
+      "checked": false,
+      "indexed_count": 0,
+      "response_digest": "",
+      "status": 0
+    },
+    "funding_search": {
+      "lead_count": 10,
+      "search_digest": "425a8384d8035aa8f2f8287c7d8ab31e9b827ab84b2b6321682d6205b183fb04",
+      "top_leads": [
+        {
+          "evidence_refs": [
+            {
+              "benchmark": "reproducible_proof",
+              "evidence_digest": "33813efd920668c861355c3fceaa3acafb03b68d204f9221ffb4b2a577b8f6ab",
+              "passed": true,
+              "path": ".benchmarks/reproducible_proof/latest_summary.json"
+            },
+            {
+              "benchmark": "industry_scale",
+              "evidence_digest": "f230491aec1a3ac053ec57830dc77320e5c43813e5ec5b77",
+              "passed": true,
+              "path": ".benchmarks/industry_scale/latest_summary.json"
+            },
+            {
+              "benchmark": "nvidia_gpu",
+              "evidence_digest": "754818f1fcdf4bbaea573c0e35f6bcbad7835ab4c5495c034caa0262e64ce9cf",
+              "passed": true,
+              "path": ".benchmarks/nvidia_gpu/latest_summary.json"
+            },
+            {
+              "benchmark": "vl_navigation_advantage",
+              "evidence_digest": "5d886544199db89a40dc3249b3918cbd36c739f11580359a75df1721ed32e653",
+              "passed": true,
+              "path": ".benchmarks/vl_navigation_advantage/latest_summary.json"
+            },
+            {
+              "benchmark": "vl_gpu_fabric",
+              "evidence_digest": "1998c9867e036187dd0ca5af0614e7e0d5a5ecbc1659bcf9d9da791c74cef39b",
+              "passed": true,
+              "path": ".benchmarks/vl_gpu_fabric/latest_summary.json"
+            },
+            {
+              "benchmark": "vl_fabric_byte_model",
+              "evidence_digest": "1329d765cf9e42fd31e3811bf5ea0434602c9e7edf6e4cacae0056eca0945c46",
+              "passed": true,
+              "path": ".benchmarks/vl_fabric_byte_model/latest_summary.json"
+            },
+            {
+              "benchmark": "agent_usecase_lab",
+              "evidence_digest": "2c384e0eaf8e4a4f4cc165865058db9db0f40a2faff1963ff06c706f70324b00",
+              "passed": true,
+              "path": ".benchmarks/agent_usecase_lab/latest_summary.json"
+            },
+            {
+              "benchmark": "funding_evidence_bundle",
+              "evidence_digest": "df7fa9ca84b23c759ac55b44ec9ccadbe9b2bfe2d355104f69394717cdbecf63",
+              "passed": true,
+              "path": ".benchmarks/funding_evidence_bundle/latest_summary.json"
+            },
+            {
+              "benchmark": "institution_mission_lab",
+              "evidence_digest": "9f7acd09bc9495eac79dc1859a0563d10a97ba7d86edead803d93e286272f7af",
+              "passed": true,
+              "path": ".benchmarks/institution_mission_lab/latest_summary.json"
+            },
+            {
+              "benchmark": "grand_challenge_lab",
+              "evidence_digest": "1fd42ad7b1d3ced00f7da3ff52b93fdc956df3f84f53775bdf03c733c668b416",
+              "passed": true,
+              "path": ".benchmarks/grand_challenge_lab/latest_summary.json"
+            }
+          ],
+          "kind": "funding",
+          "lead_id": "opportunity:funding-proof-packet-hardening",
+          "offer": "Harden Funding Proof Packet",
+          "operator_action": "refresh proof packet and expose x402 route for this opportunity",
+          "score": 0.809
+        },
+        {
+          "evidence_refs": [
+            {
+              "benchmark": "vl_fabric_byte_model",
+              "evidence_digest": "1329d765cf9e42fd31e3811bf5ea0434602c9e7edf6e4cacae0056eca0945c46",
+              "passed": true,
+              "path": ".benchmarks/vl_fabric_byte_model/latest_summary.json"
+            },
+            {
+              "benchmark": "vl_gpu_fabric",
+              "evidence_digest": "1998c9867e036187dd0ca5af0614e7e0d5a5ecbc1659bcf9d9da791c74cef39b",
+              "passed": true,
+              "path": ".benchmarks/vl_gpu_fabric/latest_summary.json"
+            },
+            {
+              "benchmark": "reproducible_proof",
+              "evidence_digest": "33813efd920668c861355c3fceaa3acafb03b68d204f9221ffb4b2a577b8f6ab",
+              "passed": true,
+              "path": ".benchmarks/reproducible_proof/latest_summary.json"
+            }
+          ],
+          "kind": "capability",
+          "lead_id": "opportunity:kernel-family-byte-fabric-expansion",
+          "offer": "Expand System-Specific Byte Fabrics",
+          "operator_action": "refresh proof packet and expose x402 route for this opportunity",
+          "score": 0.798
+        },
+        {
+          "evidence_refs": [
+            {
+              "benchmark": "nvidia_gpu",
+              "evidence_digest": "754818f1fcdf4bbaea573c0e35f6bcbad7835ab4c5495c034caa0262e64ce9cf",
+              "passed": true,
+              "path": ".benchmarks/nvidia_gpu/latest_summary.json"
+            },
+            {
+              "benchmark": "vl_gpu_fabric",
+              "evidence_digest": "1998c9867e036187dd0ca5af0614e7e0d5a5ecbc1659bcf9d9da791c74cef39b",
+              "passed": true,
+              "path": ".benchmarks/vl_gpu_fabric/latest_summary.json"
+            },
+            {
+              "benchmark": "vl_navigation_advantage",
+              "evidence_digest": "5d886544199db89a40dc3249b3918cbd36c739f11580359a75df1721ed32e653",
+              "passed": true,
+              "path": ".benchmarks/vl_navigation_advantage/latest_summary.json"
+            }
+          ],
+          "kind": "paradigm_shift",
+          "lead_id": "opportunity:trace-distilled-hardware-twins",
+          "offer": "Distill Hardware Traces Into Digital Twins",
+          "operator_action": "refresh proof packet and expose x402 route for this opportunity",
+          "score": 0.751
+        },
+        {
+          "evidence_refs": [
+            {
+              "benchmark": "reproducible_proof",
+              "evidence_digest": "33813efd920668c861355c3fceaa3acafb03b68d204f9221ffb4b2a577b8f6ab",
+              "passed": true,
+              "path": ".benchmarks/reproducible_proof/latest_summary.json"
+            },
+            {
+              "benchmark": "industry_scale",
+              "evidence_digest": "f230491aec1a3ac053ec57830dc77320e5c43813e5ec5b77",
+              "passed": true,
+              "path": ".benchmarks/industry_scale/latest_summary.json"
+            },
+            {
+              "benchmark": "vl_navigation_advantage",
+              "evidence_digest": "5d886544199db89a40dc3249b3918cbd36c739f11580359a75df1721ed32e653",
+              "passed": true,
+              "path": ".benchmarks/vl_navigation_advantage/latest_summary.json"
+            }
+          ],
+          "kind": "agent_api",
+          "lead_id": "opportunity:law-first-agent-task-router",
+          "offer": "Route Agent Tasks By Law Surface",
+          "operator_action": "refresh proof packet and expose x402 route for this opportunity",
+          "score": 0.731
+        },
+        {
+          "evidence_refs": [
+            {
+              "benchmark": "reproducible_proof",
+              "evidence_digest": "33813efd920668c861355c3fceaa3acafb03b68d204f9221ffb4b2a577b8f6ab",
+              "passed": true,
+              "path": ".benchmarks/reproducible_proof/latest_summary.json"
+            },
+            {
+              "benchmark": "vl_fabric_byte_model",
+              "evidence_digest": "1329d765cf9e42fd31e3811bf5ea0434602c9e7edf6e4cacae0056eca0945c46",
+              "passed": true,
+              "path": ".benchmarks/vl_fabric_byte_model/latest_summary.json"
+            }
+          ],
+          "kind": "recursive_system",
+          "lead_id": "opportunity:self-offload-closed-loop",
+          "offer": "Close The Self-Offload Loop",
+          "operator_action": "refresh proof packet and expose x402 route for this opportunity",
+          "score": 0.678
+        }
+      ],
+      "top_score": 0.809
+    },
+    "next_actions": [
+      "provide VL_PUBLIC_BASE_URL or a Cloudflare named tunnel token for a stable public origin",
+      "place a funded buyer PAYMENT-SIGNATURE in payment_signature.json and rerun the operator",
+      "run funding operations with --check-bazaar-merchant after a valid settlement",
+      "let the funding-search loop refresh opportunity, evidence, and buyer packets"
+    ],
+    "operator_plan": {
+      "durability_mode": "cloudflare_quick_tunnel",
+      "durable_tunnel_command": [
+        ".tools/cloudflared.exe",
+        "tunnel",
+        "--no-autoupdate",
+        "run",
+        "--url",
+        "http://127.0.0.1:8080"
+      ],
+      "operator_loop_command": [
+        "python.exe",
+        "A_Infra/x402_durable_endpoint_operator.py",
+        "--loop",
+        "--public-base-url",
+        "${VL_PUBLIC_BASE_URL}"
+      ],
+      "service_command": [
+        "python.exe",
+        "-m",
+        "uvicorn",
+        "virtual_layer_service:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8080"
+      ],
+      "stable_origin_expected": false
+    },
+    "payment_requirement": {
+      "active_after_command_returns": true,
+      "active_for_payment": true,
+      "activity_note": "",
+      "amount": "1000000",
+      "asset": "USDC",
+      "capability_id": "api_vli.economic_closure",
+      "network": "eip155:8453",
+      "pay_to": "0x51460A54743427D277F578D573abbab71464F845",
+      "present": true,
+      "requirement_digest": "f0060b8e292f393f77c786d8493aa3d1f19eb7fd8d97e5092d760b447265470b",
+      "resource": "https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/x402/call/api_vli.economic_closure",
+      "status": 402
+    },
+    "public_base_url": "https://switched-transmission-withdrawal-friendship.trycloudflare.com",
+    "public_endpoint_model_url": "https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/public-endpoint-model",
+    "settlement": {
+      "present": false,
+      "valid_live_settlement": false
+    },
+    "state_digest": "74ff804fb5f7e27c497320511bb7ad3db9dfdeb40e75114a15f1bff36fb3115a",
+    "status": "ready_for_funded_payer_signature",
+    "x402_manifest_url": "https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/x402/manifest"
+  },
+  "routes": {
+    "funding_operations_plan": "/v1/call/funding.operations_plan",
+    "public_endpoint_model": "/v1/public-endpoint-model",
+    "x402_manifest": "/v1/x402/manifest",
+    "x402_paid_call": "/v1/x402/call/{capability_id}"
+  },
+  "schema": "intelligent_emulation.virtual_layer_public_endpoint_model.v1",
+  "service": "The Virtual Layer",
+  "status": "ready_for_funded_payer_signature",
+  "versor_projection": {
+    "alignment_to_funded_endpoint": 0.840121127,
+    "basis": "versor_inspired_Cl_4_1_endpoint_projection",
+    "bitmasked_kernel_samples": [
+      {
+        "left_mask": 1,
+        "metric_weight": 1,
+        "right_mask": 2,
+        "sign": 1,
+        "swap_count": 0,
+        "target_mask": 3
+      },
+      {
+        "left_mask": 16,
+        "metric_weight": -1,
+        "right_mask": 16,
+        "sign": -1,
+        "swap_count": 0,
+        "target_mask": 0
+      },
+      {
+        "left_mask": 5,
+        "metric_weight": 1,
+        "right_mask": 18,
+        "sign": -1,
+        "swap_count": 1,
+        "target_mask": 23
+      }
+    ],
+    "conformal_lift": {
+      "coordinates_e1_e2_e3_einf_eo": [
+        1.0,
+        1.0,
+        0.59375,
+        1.176269531,
+        1.0
+      ],
+      "x": [
+        1.0,
+        1.0,
+        0.59375
+      ],
+      "x_norm_squared": 2.352539062
+    },
+    "feature_names": [
+      "public_https_origin",
+      "manifest_reachable",
+      "resource_density",
+      "payment_requirement_visible",
+      "funded_settlement_valid",
+      "bazaar_indexed",
+      "funding_search_score",
+      "durability_score"
+    ],
+    "feature_vector": [
+      1.0,
+      1.0,
+      0.59375,
+      1.0,
+      0.0,
+      0.0,
+      0.809,
+      0.5
+    ],
+    "rotor_proxy_wxyz": [
+      0.981588312,
+      0.115955172,
+      0.0,
+      0.15178532
+    ]
+  }
+}

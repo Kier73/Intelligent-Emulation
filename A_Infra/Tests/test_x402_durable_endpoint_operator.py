@@ -89,6 +89,51 @@ def test_latest_requirement_data_falls_back_to_successful_launch_probe(tmp_path:
     assert data["payTo"] == "0x51460A54743427D277F578D573abbab71464F845"
 
 
+def test_latest_requirement_data_accepts_utf8_bom_capture(tmp_path: Path) -> None:
+    # Math: BOM and no-BOM UTF-8 are equivalent byte presentations of the same
+    # finite JSON coordinate; the direct 402 vector must dominate stale probes.
+    (tmp_path / ".benchmarks" / "agent_market_settlement").mkdir(parents=True)
+    (tmp_path / ".benchmarks" / "agent_market_settlement" / "latest_payment_requirement.json").write_text(
+        json.dumps(
+            {
+                "status": 402,
+                "capability_id": "api_vli.economic_closure",
+                "resource": "https://vl.example/v1/x402/call/api_vli.economic_closure",
+                "payTo": "0x51460A54743427D277F578D573abbab71464F845",
+                "network": "eip155:8453",
+                "asset": "USDC",
+                "amount": "1000000",
+            }
+        ),
+        encoding="utf-8-sig",
+    )
+    operator.write_json(
+        tmp_path / ".benchmarks" / "x402_bazaar_launch_requirement_probe" / "latest_x402_bazaar_launch.json",
+        {
+            "payment_requirement_capture": {
+                "result": {
+                    "status": 402,
+                    "capability_id": "emulation.geometric_fast_forward",
+                    "requirement": {
+                        "accepts": [
+                            {
+                                "resource": "https://old.example/v1/x402/call/emulation.geometric_fast_forward",
+                                "payTo": "0xold",
+                                "maxAmountRequired": "5000",
+                            }
+                        ]
+                    },
+                }
+            }
+        },
+    )
+
+    data = operator.latest_requirement_data(tmp_path)
+
+    assert data["capability_id"] == "api_vli.economic_closure"
+    assert data["amount"] == "1000000"
+
+
 def test_requirement_capture_waits_for_manifest_readiness(tmp_path: Path, monkeypatch) -> None:
     # Math: requirement capture is gated by manifest readiness so a transient
     # quick-tunnel DNS miss cannot overwrite the prior payable vector.
@@ -173,6 +218,43 @@ def test_run_operator_once_writes_public_mathbyte_endpoint_model(tmp_path: Path)
     assert model["versor_projection"]["alignment_to_funded_endpoint"] > 0
     assert model["public_basis"]["funding_search"]["top_leads"][0]["lead_id"].startswith("opportunity:")
     assert model["public_basis"]["payment_requirement"]["requirement_digest"] == "req-digest"
+
+
+def test_public_endpoint_model_suppresses_machine_local_paths(tmp_path: Path) -> None:
+    # Math: public projection quotients absolute machine coordinates by the
+    # project root, preserving relative evidence refs but hiding host identity.
+    operator.write_json(
+        tmp_path / ".benchmarks" / "opportunity_radar" / "latest_summary.json",
+        {
+            "opportunities": [
+                {
+                    "opportunity_id": "funding-proof-packet-hardening",
+                    "priority": 0.91,
+                    "kind": "funding",
+                    "evidence_refs": [
+                        {
+                            "benchmark": "proof",
+                            "path": r"D:\workspace\Intelligent Emulation\.benchmarks\proof\latest.json",
+                            "evidence_digest": "proof-digest",
+                            "passed": True,
+                        }
+                    ],
+                }
+            ]
+        },
+    )
+
+    operator.run_operator_once(
+        workspace=tmp_path,
+        public_base_url="https://vl.example",
+        output_root=tmp_path / ".benchmarks" / "operator",
+        execute_funding_search=False,
+    )
+
+    model = json.loads((tmp_path / "A_Infra" / "distribution" / "virtual_layer_public_endpoint_model.json").read_text(encoding="utf-8"))
+    rendered = json.dumps(model)
+    assert "D:\\workspace" not in rendered
+    assert model["public_basis"]["funding_search"]["top_leads"][0]["evidence_refs"][0]["path"] == ".benchmarks/proof/latest.json"
 
 
 def test_supervised_quick_tunnel_starts_service_and_terminates_by_default(tmp_path: Path, monkeypatch) -> None:
