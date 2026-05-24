@@ -72,6 +72,7 @@ _X402_DEFAULT_PRICING: dict[str, str] = {
     "strategy.opportunity_radar": "$0.005",
     "agent.usecase_lab": "$0.010",
     "api_vli.field_map": "$0.006",
+    "api_vli.economic_closure": "$0.008",
     "funding.operations_plan": "$0.005",
     "capital.navigational_ground_engine": "$0.005",
     "capital.public_rpc_quorum_collector": "$0.004",
@@ -116,6 +117,7 @@ def service_manifest(settings: Any) -> dict[str, Any]:
     routes["opportunity_radar"] = "/v1/call/strategy.opportunity_radar"
     routes["agent_usecase_lab"] = "/v1/call/agent.usecase_lab"
     routes["api_vli_field_map"] = "/v1/call/api_vli.field_map"
+    routes["api_vli_economic_closure"] = "/v1/call/api_vli.economic_closure"
     routes["funding_evidence_bundle"] = "/v1/call/funding.evidence_bundle"
     routes["funding_operations_plan"] = "/v1/call/funding.operations_plan"
     routes["navigational_capital"] = "/v1/call/capital.navigational_ground_engine"

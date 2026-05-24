@@ -1392,3 +1392,82 @@ byte output -> Router intent field
 The API_VLI bridge now advertises this reservoir contract as part of the
 saleable `api_vli.field_map` capability, so buyers can see that the surface is
 connectable to byte-language control rather than only schema lookup.
+
+## Implementation Addendum - API_VLI Economic Closure Map
+
+The next closure surface is `api_vli.economic_closure`. Its job is not to
+pretend the first dollar has arrived. Its job is to bind the codebase's actual
+byte-model, emulation, and funding surfaces into one receipt that can say:
+
+```text
+source support present
+closure predicate not yet satisfied
+external blockers explicit
+unsafe side effects not attempted
+```
+
+The governing predicate is:
+
+```text
+economic_closure =
+    durable_public_https_origin
+    AND exists external valid settled payment event with amount > 0
+```
+
+This is deliberately stricter than "route exists" or "dev payment passed".
+Local x402 payment simulation proves the service composition, but it does not
+count as autonomous revenue. The map keeps these as separate coordinates:
+
+```text
+proof-bearing capability route
+funded PAYMENT-SIGNATURE
+facilitator settlement evidence
+Bazaar/indexing aftermath
+memory mutation after settlement
+```
+
+The byte-language architecture support is now described as one connected
+field:
+
+```text
+API_VLI ReservoirCore.drain()
+-> trained fabric ByteModel packets
+-> procedural BLT byte transformer scaffold
+-> 500B/10T MathByte coordinate field
+-> CPU/bitpredict/RAI byte-state traces
+-> x402 value membrane
+```
+
+An emulated CPU can be treated as transformer substrate by byte-encoding:
+
+```text
+tokens = opcode, register_lane, memory_address, branch_state,
+         syscall_digest, reservoir_state_byte
+attention prior = dependency edges among opcode/register/memory lanes
+transition law = sigma_t -> sigma_t+1 as next-byte distribution
+```
+
+Mining remains a guarded signal path, not a default revenue path:
+
+```text
+activation_allowed =
+    owned_hardware_confirmed
+    AND provider_allowed
+    AND positive_expected_value
+    AND payout_route_confirmed
+```
+
+Free-tier mining, third-party compute use, and dry-run revenue claims remain
+explicitly forbidden. What mining can contribute immediately is proof material:
+hashrate lower bounds, energy-price blockers, and buyer-facing evidence that
+the system understands its own economic constraints.
+
+Expected service route:
+
+```text
+/v1/x402/call/api_vli.economic_closure
+```
+
+This route is useful before closure because it gives another autonomous buyer a
+compact packet of what exists, what is priced, what is missing, and exactly what
+would count as the first metabolic event.

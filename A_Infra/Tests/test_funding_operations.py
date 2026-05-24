@@ -82,7 +82,15 @@ def test_funding_channels_keep_mining_inactive(tmp_path: Path) -> None:
     assert summary["failed_count"] == 0
     assert summary["spend_trade_or_key_export_attempted"] is False
     assert summary["buyer_packet"]["pay_to"] == "0x0000000000000000000000000000000000000001"
-    assert {"wasm.invoke", "chip.anf_compile", "gpu.process_run", "api_vli.field_map", "funding.operations_plan"} <= saleable_ids
+    assert {
+        "wasm.invoke",
+        "chip.anf_compile",
+        "gpu.process_run",
+        "api_vli.field_map",
+        "api_vli.economic_closure",
+        "funding.operations_plan",
+    } <= saleable_ids
+    assert summary["buyer_packet"]["routes"]["api_vli_economic_closure"] == "/v1/call/api_vli.economic_closure"
     assert summary["channels"][0]["channel_id"] in {"direct_agent_compute_contract", "x402_agent_paid_compute"}
     assert any(channel["channel_id"] == "crypto_pow_mining" for channel in summary["channels"])
     assert summary["mining"]["activated"] is False

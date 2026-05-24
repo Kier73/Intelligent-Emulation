@@ -728,6 +728,39 @@ def _api_vli_field_map_capability() -> dict[str, Any]:
     }
 
 
+def _api_vli_economic_closure_capability() -> dict[str, Any]:
+    # Math: first-value closure is a predicate over the metabolism chain
+    # observe->transform->prove->exchange->memory. It is true only when an
+    # external settled value event changes future policy; otherwise the receipt
+    # proves the blocker map, not revenue.
+    return {
+        "schema": CAPABILITY_SCHEMA,
+        "capability_id": "api_vli.economic_closure",
+        "subsystem": "api_vli",
+        "purpose": (
+            "Bind API_VLI reservoirs, trained fabric ByteModels, procedural "
+            "BLT, 10T MathByte coordinates, CPU/bitpredict/RAI traces, x402, "
+            "and guarded mining/funding paths into one receipt-backed map for "
+            "the 0 dollars to first external value closure problem."
+        ),
+        "input_contract": {
+            "workspace": "string project root or A_Infra path (optional)",
+            "public_base_url": "string durable public HTTPS origin if available (optional)",
+            "payment_events": "list[{valid, settled, external, amount|amount_atomic}] settlement evidence (optional)",
+            "output_root": "string artifact directory (optional)",
+        },
+        "proof_contract": {
+            "proof": (
+                "evidence_digest binds source support, latest proof signals, "
+                "byte-LM architecture, economic closure blockers, mining guards, "
+                "and no-side-effect policy. receipt.proof.proven means the map "
+                "is internally consistent; it does not claim revenue unless an "
+                "external valid settled payment event is present."
+            )
+        },
+    }
+
+
 def _navigational_capital_capability() -> dict[str, Any]:
     # Math: this capability maps public observations o_i to grounds g_i,
     # confirms groups with |independent_sources| >= m, and ranks bridge laws
@@ -1007,6 +1040,7 @@ def _source_capability_summaries() -> tuple[dict[str, Any], ...]:
         _funding_evidence_bundle_capability(),
         _funding_operations_plan_capability(),
         _api_vli_field_map_capability(),
+        _api_vli_economic_closure_capability(),
         _navigational_capital_capability(),
         _public_rpc_quorum_capability(),
         _confirmed_ground_catalog_capability(),
@@ -1081,6 +1115,8 @@ def _patched_discover(self: "AgentMachineAPI") -> dict[str, Any]:
         capabilities.append(_funding_operations_plan_capability())
     if "api_vli.field_map" not in ids:
         capabilities.append(_api_vli_field_map_capability())
+    if "api_vli.economic_closure" not in ids:
+        capabilities.append(_api_vli_economic_closure_capability())
     if "funding.lead_engine" not in ids:
         capabilities.append(_funding_lead_engine_capability())
     if "funding.mining_signal_lab" not in ids:
@@ -1925,6 +1961,45 @@ def _call_api_vli_field_map_source(self: "AgentMachineAPI", payload: Mapping[str
     )
 
 
+def _call_api_vli_economic_closure_source(self: "AgentMachineAPI", payload: Mapping[str, Any]) -> dict[str, Any]:
+    # Math: exact=navigated over the closure blocker map S. The proof confirms
+    # S is digest-bound and no unsafe side effect occurred, while the predicate
+    # economic_closure_claimed stays false until external settlement evidence.
+    from api_vli_economic_closure import build_api_vli_economic_closure
+
+    active_payload = dict(payload or {})
+    workspace = active_payload.get("workspace") or str(self.root.parent if self.root.name == "A_Infra" else self.root)
+    active_payload["workspace"] = str(workspace)
+    summary = build_api_vli_economic_closure(
+        workspace=workspace,
+        output_root=active_payload.get("output_root"),
+        payload=active_payload,
+    )
+    policy = summary.get("policy", {}) if isinstance(summary.get("policy", {}), Mapping) else {}
+    loop = summary.get("first_value_loop", {}) if isinstance(summary.get("first_value_loop", {}), Mapping) else {}
+    byte_lm = summary.get("byte_lm_architecture", {}) if isinstance(summary.get("byte_lm_architecture", {}), Mapping) else {}
+    projection = {
+        "status": summary.get("status", ""),
+        "closure_level": loop.get("closure_level", ""),
+        "economic_closure_achieved": bool(loop.get("economic_closure_achieved", False)),
+        "blockers": loop.get("blockers", []),
+        "trained_byte_lm_code_present": bool(byte_lm.get("trained_byte_lm_code_present", False)),
+        "procedural_transformer_present": bool(byte_lm.get("procedural_transformer_present", False)),
+        "mathbyte_10t_present": bool(byte_lm.get("mathbyte_10t_present", False)),
+        "evidence_digest": summary.get("evidence_digest", ""),
+        "unsafe_side_effect_attempted": any(bool(value) for value in policy.values()),
+    }
+    return self._response(
+        "api_vli.economic_closure",
+        active_payload,
+        proof_kind="api_vli_economic_closure_map",
+        exact_projection=projection,
+        navigated_projection=projection,
+        result=summary,
+        proven=bool(summary.get("evidence_digest")) and not projection["unsafe_side_effect_attempted"],
+    )
+
+
 def _call_navigational_capital_source(self: "AgentMachineAPI", payload: Mapping[str, Any]) -> dict[str, Any]:
     # Math: the exact and navigated projections are equal over the ground
     # confirmation vector, bridge-law vector, and composition frontier counts.
@@ -2308,6 +2383,8 @@ def _patched_call(self: "AgentMachineAPI", capability_id: str, payload: Mapping[
         return self._call_funding_operations_plan(payload or {})
     if capability_id == "api_vli.field_map":
         return self._call_api_vli_field_map(payload or {})
+    if capability_id == "api_vli.economic_closure":
+        return self._call_api_vli_economic_closure(payload or {})
     if capability_id == "capital.navigational_ground_engine":
         return self._call_navigational_capital(payload or {})
     if capability_id == "capital.public_rpc_quorum_collector":
@@ -2367,6 +2444,7 @@ AgentMachineAPI._call_agent_usecase_lab = _call_agent_usecase_lab_source
 AgentMachineAPI._call_funding_evidence_bundle = _call_funding_evidence_bundle_source
 AgentMachineAPI._call_funding_operations_plan = _call_funding_operations_plan_source
 AgentMachineAPI._call_api_vli_field_map = _call_api_vli_field_map_source
+AgentMachineAPI._call_api_vli_economic_closure = _call_api_vli_economic_closure_source
 AgentMachineAPI._call_navigational_capital = _call_navigational_capital_source
 AgentMachineAPI._call_public_rpc_quorum = _call_public_rpc_quorum_source
 AgentMachineAPI._call_confirmed_ground_catalog = _call_confirmed_ground_catalog_source

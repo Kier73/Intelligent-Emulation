@@ -1,5 +1,5 @@
 {
-  "architecture_digest": "1ebf1575698af38f60d556dab9c992812261699bcd5d92e07da67121920ef41a",
+  "architecture_digest": "229071ec5ef07969497ec33657da1aa7cf08ab8d4865112017897f54b7ab4f91",
   "architecture_kind": "continuous_agent_and_agent_production_graph",
   "edge_count": 8,
   "edges": [
@@ -76,7 +76,7 @@
       "to": "economics.stigmergic_selection"
     }
   ],
-  "generated_at": "2026-05-24T02:13:27+00:00",
+  "generated_at": "2026-05-24T02:31:38+00:00",
   "limitations": [
     "This descriptor is an architecture bridge, not proof that external economic closure has occurred.",
     "Procedural blueprints are receipt-first architecture coordinates, not trained dense checkpoints.",
@@ -290,7 +290,7 @@
       "claim_class": "not_yet_economic_closure",
       "governing_math": "a*=argmax_a E(value|a)+proof_gain+reuse_gain-risk-compute_cost-proof_debt",
       "layer": "funding",
-      "node_digest": "479d70f9ab111d038767d0edf17bb7a9",
+      "node_digest": "c1ee686ade748455a18163c422f6064b",
       "node_id": "economics.stigmergic_selection",
       "proof_gate": "Level 5 metabolism only after external value receipt changes future policy",
       "role": "Select blocked intents, publish proof-bearing artifacts, and mutate future target choice from external signals.",
@@ -310,8 +310,8 @@
           "source_ref": "A_Infra/organism_loop.py"
         },
         {
-          "byte_length": 27648,
-          "file_digest": "bc49bc07ab33a9852c45bb08a8367fe9",
+          "byte_length": 27769,
+          "file_digest": "bc1d748c109a2c6039a5d6b2ecd206cc",
           "present": true,
           "role": "funding operation packet generator",
           "source_ref": "A_Infra/funding_operations.py"

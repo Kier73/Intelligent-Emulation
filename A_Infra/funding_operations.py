@@ -366,6 +366,7 @@ def build_saleable_capability_catalog(project_root: Path, *, max_items: int = 16
                 "gpu.process_commit_mathbyte_state",
                 "procedural.proof_demo",
                 "api_vli.field_map",
+                "api_vli.economic_closure",
                 "compute.byte_task_runtime",
                 "benchmark.byte_task_runtime",
                 "funding.operations_plan",
@@ -418,6 +419,7 @@ def build_agent_buyer_packet(
             "x402_paid_call": "/v1/x402/call/{capability_id}",
             "funding_operations_plan": "/v1/call/funding.operations_plan",
             "api_vli_field_map": "/v1/call/api_vli.field_map",
+            "api_vli_economic_closure": "/v1/call/api_vli.economic_closure",
         },
         "proofs": {
             "agent_market_proof_digest": evidence.get("agent_market_proof", {}).get("evidence_digest", ""),

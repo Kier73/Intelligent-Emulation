@@ -22,6 +22,7 @@ The connected payable surface is:
 
 ```text
 api_vli.field_map -> /v1/x402/call/api_vli.field_map
+api_vli.economic_closure -> /v1/x402/call/api_vli.economic_closure
 ```
 
 The capability returns:
@@ -34,6 +35,25 @@ The capability returns:
 - no-human-loop safety flags
 
 This makes API_VLI saleable as receipt-backed API-intelligence work while keeping live account creation and settlement as explicit external gates.
+
+## Economic Closure Map
+
+`A_Infra/api_vli_economic_closure.py` connects API_VLI to the wider Intelligent Emulation architecture:
+
+- trained fabric ByteModels in `A_Infra/vl_fabric_byte_model.py`
+- procedural byte transformers in `Procedural Architecture Generation/models/`
+- 500B/10T MathByte coordinates in `A_Infra/mathbyte_500b_model.py`
+- CPU, bit-predict, and RAI byte-coordinate sources
+- x402 receive, settlement, Bazaar, and funding-operation surfaces
+- guarded mining proof paths as signals only
+
+The governing predicate is:
+
+```text
+economic_closure = public_https_ready AND exists(external valid settled payment event with amount > 0)
+```
+
+Without that event the route produces a blocker map and proof receipt, not a revenue claim. Mining activation remains forbidden unless owned hardware, provider permission, positive expected value, and a payout route are all established.
 
 ## Byte Reservoir Interface
 
