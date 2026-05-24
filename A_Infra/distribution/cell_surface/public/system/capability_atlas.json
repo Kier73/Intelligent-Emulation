@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "b687262510bb6a7c701d648a26b4bc3d1cd93e6edd10bb0c1d77583a8bbbc14c",
-  "generated_at": "2026-05-24T04:10:44+00:00",
+  "atlas_digest": "73828be06f4ce4178a8bab264afbbb51a96746708e30eabbb84288e2a3e37ed3",
+  "generated_at": "2026-05-24T08:38:12+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [],
@@ -12,9 +12,9 @@
     "binary_file_count": 2,
     "by_suffix": {
       ".html": 1,
-      ".json": 36,
-      ".jsonl": 4,
-      ".md": 227,
+      ".json": 37,
+      ".jsonl": 6,
+      ".md": 224,
       ".py": 353,
       ".pyc": 2,
       ".toml": 5,
@@ -22,26 +22,26 @@
       ".yml": 2,
       "<none>": 3
     },
-    "byte_count": 17018733,
+    "byte_count": 12668735,
     "file_count": 634,
     "indexed_by_suffix": {
-      ".json": 21,
-      ".jsonl": 4,
-      ".md": 227,
+      ".json": 22,
+      ".jsonl": 5,
+      ".md": 224,
       ".py": 352,
       ".toml": 5,
       ".txt": 1
     },
-    "indexed_file_count": 610,
+    "indexed_file_count": 609,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 4,
     "sensitive_name_file_count": 0,
     "suffix_count": 10,
-    "top_level_count": 28
+    "top_level_count": 25
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 610,
+  "source_surface_count": 609,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -7103,41 +7103,6 @@
         "reference"
       ],
       "top_level": "8bit Predict"
-    },
-    {
-      "bytes": 17109,
-      "file_digest": "31982a62f1ec87b5abc6fc6750866b47",
-      "markdown_surface": {
-        "heading_count": 16,
-        "headings": [
-          "The Antigravity Perspective: A Unified Mathematical Map of the Virtual Layer",
-          "1. The Core Paradigm: Deterministic Byte Space as a Navigable Manifold",
-          "2. The Transistor-to-Agent Continuity: A Physical and Metaphysical Bridge",
-          "I. The Semiconductor Layer (Transistor Voltage)",
-          "II. The Logical Layer (Boolean Synthesis)",
-          "III. The Register-Transfer Layer (Deterministic Automata)",
-          "IV. The Abstraction Layer (Observer Perception and Intention)",
-          "V. The Transform Space (The Geodesic Manifold)",
-          "VI. The Agent Market Layer (Autonomous Value)",
-          "3. Comprehensive Folder Map and Architectural Continuum",
-          "1. `8bit Predict`",
-          "2. `16bit Predict`",
-          "3. `256bit predict`",
-          "4. `General Bit Predict`",
-          "5. `Chaotic CPU`",
-          "6. `RAI`"
-        ]
-      },
-      "role_hint": "",
-      "source_ref": "AG_perspective_05-20.md",
-      "suffix": ".md",
-      "tags": [
-        "emulation",
-        "virtual_layer",
-        "agent",
-        "compression"
-      ],
-      "top_level": "AG_perspective_05-20.md"
     },
     {
       "bytes": 30289,
@@ -41097,40 +41062,6 @@
         "reference"
       ],
       "top_level": "General Bit Predict"
-    },
-    {
-      "bytes": 42169,
-      "file_digest": "6b238f1b974cedd26e9543faa3a11734",
-      "markdown_surface": {
-        "heading_count": 16,
-        "headings": [
-          "Intelligent Emulation State - 05-22",
-          "Read Set And Scope",
-          "Current Perspective",
-          "What Looks Strong",
-          "Bugs, Contradictions, And Limits",
-          "The Important Reframe",
-          "Suggested Next Action",
-          "Why This Is The Right Next Move",
-          "Recommended 24-Hour Plan",
-          "Success Ladder",
-          "Mathematical Extensions Worth Making Concrete",
-          "Scale Architecture",
-          "My Current Recommendation",
-          "Implementation Addendum - Cell-0 Started",
-          "Implementation Addendum - Whole-Workspace Capability Atlas",
-          "Implementation Addendum - Agent Continuity Architecture"
-        ]
-      },
-      "role_hint": "",
-      "source_ref": "IE_State_05-22.md",
-      "suffix": ".md",
-      "tags": [
-        "emulation",
-        "agent",
-        "reference"
-      ],
-      "top_level": "IE_State_05-22.md"
     },
     {
       "bytes": 3362,
@@ -77938,35 +77869,6 @@
       "top_level": "VL_Dev Folder"
     },
     {
-      "bytes": 4344,
-      "file_digest": "13b62d0aa3388eeb3bbfcd23c2632084",
-      "markdown_surface": {
-        "heading_count": 11,
-        "headings": [
-          "BitMine Holonomic Lift Strategy",
-          "User Review Required",
-          "Open Questions",
-          "Proposed Phases",
-          "Phase 1: Sub-Register Lane Decomposition",
-          "Phase 2: The Holonomic Bridge",
-          "Phase 3: The Backward Geodesic (Target Inversion)",
-          "Phase 4: Datacenter Deployment",
-          "Verification Plan",
-          "Automated Tests",
-          "Manual Verification"
-        ]
-      },
-      "role_hint": "",
-      "source_ref": "bytechannel & bitmine.md",
-      "suffix": ".md",
-      "tags": [
-        "virtual_layer",
-        "funding",
-        "compression"
-      ],
-      "top_level": "bytechannel & bitmine.md"
-    },
-    {
       "bytes": 1715,
       "file_digest": "566975450a590a25fdaf60f546043b18",
       "json_surface": {
@@ -78073,7 +77975,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "a4117480dd56b0918b5b371ea3b9bd91",
+      "file_digest": "024b888fb5c10c74ba0c445f0552de35",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -78095,13 +77997,14 @@
       "top_level": "docs"
     },
     {
-      "bytes": 1263,
-      "file_digest": "986560c07ccf111628cf925662976fa8",
+      "bytes": 1452,
+      "file_digest": "0f2a81d3d390a3d2b3d34c68fd8dfa23",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
-        "top_level_key_count": 15,
+        "top_level_key_count": 16,
         "top_level_keys": [
+          "agent_continuity_architecture_digest",
           "agent_descriptor_digest",
           "artifact_count",
           "artifact_index_digest",
@@ -78126,8 +78029,8 @@
       "top_level": "docs"
     },
     {
-      "bytes": 549,
-      "file_digest": "6d301c0793e95dfd3bd899cd5e76a5c5",
+      "bytes": 863,
+      "file_digest": "816c02fe25f4bf218fb6ad6cfa229ee8",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -78147,8 +78050,8 @@
       "top_level": "docs"
     },
     {
-      "bytes": 1480,
-      "file_digest": "15801b8d7dc6b4523d2c09f4309af56f",
+      "bytes": 1829,
+      "file_digest": "72f0345f0ac274716788130fd00f68da",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -78167,8 +78070,21 @@
       "top_level": "docs"
     },
     {
-      "bytes": 11319,
-      "file_digest": "9fd9e11dcdac725ad53016209e0649e8",
+      "bytes": 392,
+      "file_digest": "0914dc2bfa5c7db4bac246221d71d383",
+      "json_surface": {
+        "keys": [],
+        "parse_status": "failed"
+      },
+      "role_hint": "",
+      "source_ref": "docs/ledger.jsonl",
+      "suffix": ".jsonl",
+      "tags": [],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 1389,
+      "file_digest": "0ab8c421b2b255f55d1072f24175d2e6",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -78188,6 +78104,37 @@
       "suffix": ".json",
       "tags": [
         "proof"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 14945,
+      "file_digest": "f842a4b97e3eb2211d8f0100b21ac2ac",
+      "json_surface": {
+        "parse_status": "ok",
+        "schema": "intelligent_emulation.agent_continuity_architecture.v1",
+        "top_level_key_count": 13,
+        "top_level_keys": [
+          "architecture_digest",
+          "architecture_kind",
+          "edge_count",
+          "edges",
+          "generated_at",
+          "limitations",
+          "loop",
+          "node_count",
+          "nodes",
+          "public_safe",
+          "schema",
+          "source_summary",
+          "success_ladder"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/system/agent_continuity_architecture.json",
+      "suffix": ".json",
+      "tags": [
+        "agent"
       ],
       "top_level": "docs"
     },
@@ -79059,22 +79006,6 @@
     },
     {
       "dominant_tags": [
-        "emulation",
-        "virtual_layer",
-        "agent",
-        "compression"
-      ],
-      "file_count": 1,
-      "indexed_file_count": 1,
-      "python_class_count": 0,
-      "python_function_count": 0,
-      "role_hint": "",
-      "subsystem": "AG_perspective_05-20.md",
-      "subsystem_digest": "ae0df028f0eb954e78008ec9",
-      "visibility": "public_safe"
-    },
-    {
-      "dominant_tags": [
         "compression",
         "agent",
         "reference",
@@ -79099,13 +79030,13 @@
         "compression",
         "reference"
       ],
-      "file_count": 188,
+      "file_count": 189,
       "indexed_file_count": 174,
       "python_class_count": 89,
       "python_function_count": 1635,
       "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
       "subsystem": "A_Infra",
-      "subsystem_digest": "1a4eddc1482e60db8fb406a0",
+      "subsystem_digest": "68831bfdedaeb56e235a8770",
       "visibility": "public_safe"
     },
     {
@@ -79173,21 +79104,6 @@
       "role_hint": "general recurrence extraction, orbit prediction, and universal emulator direction",
       "subsystem": "General Bit Predict",
       "subsystem_digest": "f8be17a4367829b827c90e75",
-      "visibility": "public_safe"
-    },
-    {
-      "dominant_tags": [
-        "emulation",
-        "agent",
-        "reference"
-      ],
-      "file_count": 1,
-      "indexed_file_count": 1,
-      "python_class_count": 0,
-      "python_function_count": 0,
-      "role_hint": "",
-      "subsystem": "IE_State_05-22.md",
-      "subsystem_digest": "1fa767e33055dfb7d35810ac",
       "visibility": "public_safe"
     },
     {
@@ -79337,31 +79253,16 @@
     },
     {
       "dominant_tags": [
-        "virtual_layer",
-        "funding",
-        "compression"
-      ],
-      "file_count": 1,
-      "indexed_file_count": 1,
-      "python_class_count": 0,
-      "python_function_count": 0,
-      "role_hint": "",
-      "subsystem": "bytechannel & bitmine.md",
-      "subsystem_digest": "8ad447595d42657060899a3b",
-      "visibility": "public_safe"
-    },
-    {
-      "dominant_tags": [
         "agent",
         "proof"
       ],
-      "file_count": 14,
-      "indexed_file_count": 9,
+      "file_count": 16,
+      "indexed_file_count": 11,
       "python_class_count": 0,
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": "docs",
-      "subsystem_digest": "96855b848f30032abf90c4be",
+      "subsystem_digest": "8c1e3ad84a8dbfd2db0c45c5",
       "visibility": "public_safe"
     },
     {
