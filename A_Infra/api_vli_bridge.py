@@ -240,6 +240,33 @@ def financial_channels(*, public_base_url: str = "") -> list[dict[str, Any]]:
     ]
 
 
+def reservoir_contract(*, input_dim: int = 36, state_dim: int = 128, spectral_radius: float = 0.90) -> dict[str, Any]:
+    # Math: the byte reservoir is the recurrent dynamical system
+    # x[t]=tanh(W_in*u[t]+W_res*x[t-1]) with rho(W_res)<1, then serialized as
+    # Q(x[t]) in signed int16 bytes for byte-language context.
+    return {
+        "core_class": "API_VLI.Interstice.ReservoirCore",
+        "input_dim": int(input_dim),
+        "state_dim": int(state_dim),
+        "update_law": "x[t] = tanh(W_in*u[t] + W_res*x[t-1])",
+        "spectral_radius_bound": float(spectral_radius),
+        "spectral_certificate": "rho(W_res) <= ||W_res||_inf <= spectral_radius",
+        "default_state_encoding": "little_endian_int16_quantized_tanh_state",
+        "state_bytes": int(state_dim) * 2,
+        "drain_header_bytes": 16,
+        "address_token_bytes": 32,
+        "byte_to_action": {
+            "next_urls": "sha256(byte_output)[0:4] mod len(candidate_urls)",
+            "intent": "sha256(byte_output)[4:8] mod len(candidate_fields)",
+        },
+        "controller_hook": {
+            "environment_step": "IntersticeProbe.probe_batch(next_urls) -> FullObservation -> ReservoirCore.step(u)",
+            "router_memory": "Router.field_graph + wormholes provide finite external memory for intent/action fields",
+            "reward_signal": "MEMBRANE monitor balance delta remains external settlement evidence",
+        },
+    }
+
+
 def build_api_vli_bridge(
     workspace: str | Path | None = None,
     *,
@@ -275,6 +302,7 @@ def build_api_vli_bridge(
         "field_graph": graph,
         "wormholes": wormholes,
         "intent": {"intent": intent, "from_fields": from_fields, "candidates": intent_candidates, "paths": paths},
+        "reservoir_contract": reservoir_contract(),
         "financial_channels": financial_channels(public_base_url=public_base_url),
         "policy": policy,
     }
@@ -303,6 +331,7 @@ __all__ = [
     "build_field_graph",
     "compute_wormholes",
     "financial_channels",
+    "reservoir_contract",
     "resolve_intent",
     "source_surface",
     "suggest_paths",

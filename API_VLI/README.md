@@ -28,8 +28,26 @@ The capability returns:
 
 - API_VLI source digests
 - deterministic field graph and wormhole routes
+- a byte-reservoir contract for `Interstice.ReservoirCore`
 - an intent route over API schema fields
 - financial channel blockers and next actions
 - no-human-loop safety flags
 
 This makes API_VLI saleable as receipt-backed API-intelligence work while keeping live account creation and settlement as explicit external gates.
+
+## Byte Reservoir Interface
+
+`Interstice.py` now separates snapshot readout from recurrent dynamics:
+
+```text
+ReservoirMatrix = CSV/readout matrix over observation vectors
+ReservoirCore   = echo-state recurrence + byte serialization
+```
+
+The governing update law is:
+
+```text
+x[t] = tanh(W_in * u[t] + W_res * x[t-1])
+```
+
+where `u[t]` is the 36-float INTERSTICE vector and `x[t]` is serialized as little-endian int16 bytes for byte-language context windows. `bytes_to_action()` maps byte model output back into finite action coordinates such as next probe URLs and Router intent fields.

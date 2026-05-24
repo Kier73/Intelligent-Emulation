@@ -1896,6 +1896,9 @@ def _call_api_vli_field_map_source(self: "AgentMachineAPI", payload: Mapping[str
         "status": summary.get("status", ""),
         "field_graph_nodes": summary.get("field_graph_nodes", 0),
         "wormhole_count": summary.get("wormhole_count", 0),
+        "reservoir_state_bytes": summary.get("reservoir_contract", {}).get("state_bytes", 0)
+        if isinstance(summary.get("reservoir_contract", {}), Mapping)
+        else 0,
         "source_surface_digest": summary.get("source_surface_digest", ""),
         "financial_channel_ids": [item.get("channel_id", "") for item in summary.get("financial_channels", []) if isinstance(item, Mapping)],
         "policy": policy,

@@ -48,6 +48,7 @@ import base64
 import hashlib
 import json
 import math
+import random
 import re
 import socket
 import ssl
@@ -55,7 +56,7 @@ import struct
 import time
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Any, Optional, Sequence
 from urllib.parse import urlparse
 
 import httpx
@@ -788,6 +789,154 @@ class IntersticeProbe:
 # reservoir computing — echo state, readout, or VL column law extraction
 # ═══════════════════════════════════════════════════════════════════════════════
 
+class ReservoirCore:
+    """
+    Echo-state reservoir for INTERSTICE vectors.
+
+    Dynamics:
+        x[t] = tanh(W_in u[t] + W_res x[t-1])
+
+    The recurrent matrix is sparse and row-normalized so
+        rho(W_res) <= ||W_res||_inf <= spectral_radius < 1
+    by the induced infinity norm bound. That gives the contraction prior needed
+    for echo-state memory while keeping the weights deterministic and portable.
+    """
+
+    MAGIC = b"RVCR"
+
+    def __init__(
+        self,
+        input_dim: int = 36,
+        state_dim: int = 128,
+        spectral_radius: float = 0.90,
+        input_scale: float = 0.35,
+        sparsity: float = 0.08,
+        seed: str | int = "api-vli-reservoir-core",
+        byte_encoding: str = "int16",
+    ):
+        # Math: W_in is fixed random projection U->X; W_res is a sparse
+        # contraction on X. Deterministic seed makes the reservoir addressable.
+        self.input_dim = max(1, int(input_dim))
+        self.state_dim = max(1, int(state_dim))
+        self.spectral_radius = max(0.0, min(0.999, float(spectral_radius)))
+        self.input_scale = abs(float(input_scale))
+        self.sparsity = max(0.0, min(1.0, float(sparsity)))
+        self.seed = str(seed)
+        self.byte_encoding = str(byte_encoding or "int16")
+        self.timestep = 0
+        self.state: list[float] = [0.0 for _ in range(self.state_dim)]
+        rng = random.Random(self.seed)
+        self.w_in = self._build_input_weights(rng)
+        self.w_res = self._build_recurrent_weights(rng)
+
+    def _build_input_weights(self, rng: random.Random) -> list[list[float]]:
+        # Math: W_in[i,j] ~ Uniform(-alpha, alpha), a random feature projection
+        # from 36 protocol channels into the reservoir state space X.
+        return [
+            [rng.uniform(-self.input_scale, self.input_scale) for _ in range(self.input_dim)]
+            for _ in range(self.state_dim)
+        ]
+
+    def _build_recurrent_weights(self, rng: random.Random) -> list[list[tuple[int, float]]]:
+        # Math: each row has ||row||_1 <= spectral_radius, so Gershgorin and the
+        # induced norm bound imply rho(W_res) <= spectral_radius.
+        fan_in = max(1, int(round(self.state_dim * self.sparsity)))
+        rows: list[list[tuple[int, float]]] = []
+        for _ in range(self.state_dim):
+            cols = rng.sample(range(self.state_dim), k=min(fan_in, self.state_dim))
+            raw = [(col, rng.uniform(-1.0, 1.0)) for col in cols]
+            scale = sum(abs(weight) for _, weight in raw) or 1.0
+            rows.append([(col, (weight / scale) * self.spectral_radius) for col, weight in raw])
+        return rows
+
+    @property
+    def recurrent_row_l1_max(self) -> float:
+        # Math: max_i sum_j |W_res[i,j]| is the infinity norm certificate used
+        # to bound the recurrent spectral radius.
+        return max((sum(abs(weight) for _, weight in row) for row in self.w_res), default=0.0)
+
+    def reset(self) -> None:
+        # Math: reset sets x[0]=0, giving a reproducible initial condition for
+        # comparing byte traces under the same input stream.
+        self.timestep = 0
+        self.state = [0.0 for _ in range(self.state_dim)]
+
+    def _normalise_input(self, u: Sequence[float]) -> list[float]:
+        # Math: u is projected to R^input_dim by truncation/padding, preserving
+        # a fixed vector space for every probe even when callers provide drift.
+        values = [float(item) for item in list(u)[: self.input_dim]]
+        if len(values) < self.input_dim:
+            values.extend([0.0] * (self.input_dim - len(values)))
+        return values
+
+    def step(self, u: Sequence[float]) -> bytes:
+        # Math: x[t]=tanh(W_in*u[t]+W_res*x[t-1]); the returned byte string is
+        # Q(x[t]), a quantized addressable state for byte-language context.
+        vector = self._normalise_input(u)
+        previous = self.state
+        next_state: list[float] = []
+        for row_index in range(self.state_dim):
+            drive = sum(weight * value for weight, value in zip(self.w_in[row_index], vector))
+            recur = sum(weight * previous[col] for col, weight in self.w_res[row_index])
+            next_state.append(math.tanh(drive + recur))
+        self.state = next_state
+        self.timestep += 1
+        return self.state_bytes()
+
+    def state_bytes(self, encoding: str | None = None) -> bytes:
+        # Math: Q_int16 maps x_i in [-1,1] to signed integers in [-32767,32767];
+        # Q_float32 keeps IEEE-754 bytes for easier numeric inspection.
+        active = str(encoding or self.byte_encoding)
+        if active == "float32":
+            return struct.pack("<" + "f" * self.state_dim, *self.state)
+        clipped = [max(-1.0, min(1.0, value)) for value in self.state]
+        quantized = [int(round(value * 32767.0)) for value in clipped]
+        return struct.pack("<" + "h" * self.state_dim, *quantized)
+
+    def drain(self, include_header: bool = True) -> bytes:
+        # Math: drain emits H||Q(x[t]); header H fixes dimensions and timestep,
+        # making the byte-LM context self-delimiting.
+        payload = self.state_bytes()
+        if not include_header:
+            return payload
+        header = struct.pack("<4sHHQ", self.MAGIC, self.input_dim, self.state_dim, self.timestep)
+        return header + payload
+
+    @staticmethod
+    def observation_token(obs: FullObservation) -> bytes:
+        # Math: a FullObservation address is a 256-bit vocabulary symbol; hex
+        # decoding maps the VL address directly into byte-language tokens.
+        return bytes.fromhex(obs.address)
+
+    def bytes_to_action(
+        self,
+        output_bytes: bytes,
+        *,
+        candidate_urls: Sequence[str] | None = None,
+        candidate_fields: Sequence[str] | None = None,
+        batch_size: int = 1,
+    ) -> dict[str, Any]:
+        # Math: action selection is a deterministic hash projection from byte
+        # output b to finite action sets U and F: index = H(b) mod |set|.
+        digest = hashlib.sha256(bytes(output_bytes)).digest()
+        urls = [str(item) for item in (candidate_urls or []) if str(item)]
+        fields = [str(item) for item in (candidate_fields or []) if str(item)]
+        selected_urls: list[str] = []
+        if urls:
+            count = max(1, min(int(batch_size), len(urls)))
+            start = int.from_bytes(digest[:4], "big") % len(urls)
+            selected_urls = [urls[(start + offset) % len(urls)] for offset in range(count)]
+        selected_field = ""
+        if fields:
+            selected_field = fields[int.from_bytes(digest[4:8], "big") % len(fields)]
+        return {
+            "next_urls": selected_urls,
+            "intent": selected_field,
+            "action_digest": hashlib.sha256(bytes(output_bytes)).hexdigest(),
+            "state_timestep": self.timestep,
+        }
+
+
 class ReservoirMatrix:
     """
     Builds the reservoir state matrix from a collection of observations.
@@ -808,6 +957,8 @@ class ReservoirMatrix:
         self.labels:       list[str]             = []   # url per row
 
     def add(self, obs: FullObservation):
+        # Math: snapshot row r_i = E(obs_i) keeps the non-recurrent readout
+        # basis for cosine search and CSV export.
         vec = obs.to_reservoir_vector()
         if len(vec) == 36:
             self.observations.append(obs)
@@ -815,11 +966,15 @@ class ReservoirMatrix:
             self.labels.append(obs.url)
 
     def add_batch(self, observations: list[FullObservation]):
+        # Math: batch addition preserves observation order, so rows define the
+        # same temporal input stream used by ReservoirCore.drive.
         for obs in observations:
             self.add(obs)
 
     def column_stats(self) -> dict:
         """Per-dimension mean and std across all observations."""
+        # Math: column moments estimate E[u_d] and Var[u_d] over the observed
+        # protocol substrate, useful as readout normalization statistics.
         if not self.matrix:
             return {}
         n   = len(self.matrix)
@@ -835,6 +990,8 @@ class ReservoirMatrix:
 
     def to_csv_rows(self) -> list[dict]:
         """Flat CSV-compatible rows, one per observation."""
+        # Math: row export materializes E(obs_i) as named scalar coordinates
+        # rv_00..rv_35 while retaining the original VL address token.
         rows = []
         for obs in self.observations:
             row  = obs.to_vli_row()
@@ -844,6 +1001,8 @@ class ReservoirMatrix:
         return rows
 
     def cosine_similarity(self, a: list[float], b: list[float]) -> float:
+        # Math: cos(a,b)=<a,b>/(||a|| ||b||), the linear readout proxy used
+        # before a trained byte model replaces nearest-neighbor search.
         dot  = sum(x * y for x, y in zip(a, b))
         na   = math.sqrt(sum(x * x for x in a))
         nb   = math.sqrt(sum(x * x for x in b))
@@ -853,6 +1012,8 @@ class ReservoirMatrix:
 
     def nearest(self, query_vec: list[float], top_k: int = 5) -> list[dict]:
         """Find observations whose reservoir vector is closest to query_vec."""
+        # Math: nearest returns arg top_k over cosine similarity on snapshot
+        # vectors; it is a readout approximation, not learned dynamics.
         scored = [
             {
                 "url":        self.labels[i],
@@ -862,6 +1023,12 @@ class ReservoirMatrix:
             for i in range(len(self.matrix))
         ]
         return sorted(scored, key=lambda x: -x["similarity"])[:top_k]
+
+    def drive_core(self, core: ReservoirCore | None = None) -> list[bytes]:
+        # Math: driving composes the snapshot stream u[1:T] with recurrent law
+        # x[t]=tanh(W_in*u[t]+W_res*x[t-1]), yielding byte states Q(x[t]).
+        active_core = core or ReservoirCore(input_dim=36)
+        return [active_core.step(row) for row in self.matrix]
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

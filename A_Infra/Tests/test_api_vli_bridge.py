@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import sys
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -13,6 +14,10 @@ from virtual_layer_service import ServiceSettings, create_app, service_manifest,
 
 A_INFRA = Path(__file__).resolve().parents[1]
 WORKSPACE = A_INFRA.parent
+if str(WORKSPACE) not in sys.path:
+    sys.path.insert(0, str(WORKSPACE))
+
+from API_VLI.Interstice import FullObservation, HTTPObservation, ReservoirCore, ReservoirMatrix
 
 
 def _fake_api_vli_project(tmp_path: Path) -> Path:
@@ -46,6 +51,8 @@ def test_api_vli_bridge_models_graph_finance_and_side_effect_policy(tmp_path: Pa
     assert summary["field_graph_nodes"] > 0
     assert summary["wormhole_count"] >= 2
     assert summary["evidence_digest"]
+    assert summary["reservoir_contract"]["update_law"] == "x[t] = tanh(W_in*u[t] + W_res*x[t-1])"
+    assert summary["reservoir_contract"]["state_bytes"] == 256
     assert all(item["present"] for item in summary["source_surface"])
     assert "api_vli_x402_field_map" in {item["channel_id"] for item in summary["financial_channels"]}
     assert summary["policy"]["live_network_attempted"] is False
@@ -81,6 +88,39 @@ def test_agent_machine_api_exposes_api_vli_field_map_receipt(tmp_path: Path) -> 
     assert "api_vli_x402_field_map" in {
         item["channel_id"] for item in result["result"]["financial_channels"]
     }
+    assert result["result"]["reservoir_contract"]["default_state_encoding"] == "little_endian_int16_quantized_tanh_state"
+
+
+def test_reservoir_core_recurrence_byte_drain_and_action_decode() -> None:
+    # Math: repeated equal inputs must still produce a different second byte
+    # state when W_res*x[t-1] contributes recurrent memory.
+    obs = FullObservation(url="https://api.example.test", session_id="unit")
+    obs.http = HTTPObservation(status=200, latency_ms=12.0, response_size_b=512, strict_transport=True)
+    obs.content.content_entropy = 4.0
+    vector = obs.to_reservoir_vector()
+    core = ReservoirCore(state_dim=16, spectral_radius=0.72, sparsity=0.25, seed="unit-reservoir")
+
+    first = core.step(vector)
+    second = core.step(vector)
+    action = core.bytes_to_action(
+        second,
+        candidate_urls=["https://a.example", "https://b.example"],
+        candidate_fields=["proof_digest", "price"],
+    )
+    matrix = ReservoirMatrix()
+    matrix.add(obs)
+    driven = matrix.drive_core(ReservoirCore(state_dim=8, seed="matrix-drive"))
+
+    assert len(first) == 32
+    assert len(second) == 32
+    assert first != second
+    assert core.recurrent_row_l1_max <= 0.720000000001
+    assert core.drain().startswith(b"RVCR")
+    assert len(ReservoirCore.observation_token(obs)) == 32
+    assert action["next_urls"][0] in {"https://a.example", "https://b.example"}
+    assert action["intent"] in {"proof_digest", "price"}
+    assert len(driven) == 1
+    assert len(driven[0]) == 16
 
 
 def test_api_vli_field_map_is_x402_payable(tmp_path: Path, monkeypatch) -> None:

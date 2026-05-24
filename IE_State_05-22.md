@@ -1340,3 +1340,55 @@ python -m pytest A_Infra/Tests/test_agent_machine_api.py -q
 python -m pytest A_Infra/Tests/test_virtual_layer_service.py -q
 30 passed
 ```
+
+## Implementation Addendum - API_VLI Byte Reservoir Closure
+
+The missing piece in API_VLI was recurrence. `ReservoirMatrix` was a row store:
+
+```text
+observation_i -> 36-float vector row_i
+```
+
+That is useful for nearest-neighbor readout, but it is not a dynamical
+reservoir because no prior state is carried forward.
+
+Added:
+
+```text
+API_VLI.Interstice.ReservoirCore
+```
+
+with the echo-state update:
+
+```text
+x[t] = tanh(W_in * u[t] + W_res * x[t-1])
+```
+
+where:
+
+```text
+u[t] = FullObservation.to_reservoir_vector()  # 36 floats
+x[t] = recurrent hidden state
+Q(x[t]) = little-endian int16 byte state for byte-language context
+```
+
+The recurrent matrix is sparse and row-normalized:
+
+```text
+rho(W_res) <= ||W_res||_inf <= spectral_radius < 1
+```
+
+This gives the reservoir an explicit contraction prior instead of only a
+snapshot accumulator. `ReservoirCore.drain()` emits a self-delimiting byte
+context, `observation_token()` maps each 256-bit VL address into a byte
+vocabulary token, and `bytes_to_action()` maps byte-model output back into
+finite actions:
+
+```text
+byte output -> next_urls
+byte output -> Router intent field
+```
+
+The API_VLI bridge now advertises this reservoir contract as part of the
+saleable `api_vli.field_map` capability, so buyers can see that the surface is
+connectable to byte-language control rather than only schema lookup.

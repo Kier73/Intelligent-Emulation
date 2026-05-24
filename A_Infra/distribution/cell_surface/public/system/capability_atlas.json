@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "2af7da2b87cfa925b765ed46559950f87ee941a0938869fb2ef46be581ce39fe",
-  "generated_at": "2026-05-24T02:01:52+00:00",
+  "atlas_digest": "27178614801e9402f57c126c0eece7b5a57ee33974dff03ee6e2ddac25e5935f",
+  "generated_at": "2026-05-24T02:13:21+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1480,34 +1480,34 @@
       ".html": 1,
       ".json": 34,
       ".jsonl": 4,
-      ".md": 225,
-      ".py": 345,
+      ".md": 226,
+      ".py": 351,
       ".pyc": 2,
       ".toml": 5,
       ".txt": 1,
       ".yml": 2,
-      "<none>": 2
+      "<none>": 3
     },
-    "byte_count": 16819731,
-    "file_count": 621,
+    "byte_count": 16974692,
+    "file_count": 629,
     "indexed_by_suffix": {
       ".json": 19,
       ".jsonl": 4,
-      ".md": 225,
-      ".py": 344,
+      ".md": 226,
+      ".py": 350,
       ".toml": 5,
       ".txt": 1
     },
-    "indexed_file_count": 598,
+    "indexed_file_count": 605,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 3,
     "sensitive_name_file_count": 0,
     "suffix_count": 10,
-    "top_level_count": 27
+    "top_level_count": 28
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 598,
+  "source_surface_count": 605,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -8606,6 +8606,1720 @@
       "top_level": "AG_perspective_05-20.md"
     },
     {
+      "bytes": 30289,
+      "file_digest": "b54372f04fbf3ec193038ff570f2465c",
+      "python_surface": {
+        "class_count": 4,
+        "function_count": 22,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 53,
+            "method_count": 5,
+            "name": "Explorer"
+          },
+          {
+            "kind": "method",
+            "line": 56,
+            "name": "__init__",
+            "owner": "Explorer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 61,
+            "name": "from_apis_guru",
+            "owner": "Explorer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 86,
+            "name": "from_public_apis",
+            "owner": "Explorer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 108,
+            "name": "from_common_crawl",
+            "owner": "Explorer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 148,
+            "name": "discover_all",
+            "owner": "Explorer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 177,
+            "method_count": 3,
+            "name": "Encoder"
+          },
+          {
+            "kind": "method",
+            "line": 192,
+            "name": "__init__",
+            "owner": "Encoder",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 196,
+            "name": "probe",
+            "owner": "Encoder",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 251,
+            "name": "sweep",
+            "owner": "Encoder",
+            "signature_shape": {
+              "async": true,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 260,
+            "name": "bounded",
+            "owner": "Encoder",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 276,
+            "method_count": 8,
+            "name": "Router"
+          },
+          {
+            "kind": "method",
+            "line": 286,
+            "name": "__init__",
+            "owner": "Router",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 294,
+            "name": "_flatten",
+            "owner": "Router",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 307,
+            "name": "_extract_schema_props",
+            "owner": "Router",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 325,
+            "name": "_fetch_spec",
+            "owner": "Router",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 336,
+            "name": "harvest",
+            "owner": "Router",
+            "signature_shape": {
+              "async": true,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 362,
+            "name": "bounded_fetch",
+            "owner": "Router",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 388,
+            "name": "_compute_wormholes",
+            "owner": "Router",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 412,
+            "name": "resolve",
+            "owner": "Router",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 424,
+            "name": "suggest_path",
+            "owner": "Router",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 452,
+            "method_count": 4,
+            "name": "VLI"
+          },
+          {
+            "kind": "method",
+            "line": 460,
+            "name": "__init__",
+            "owner": "VLI",
+            "signature_shape": {
+              "async": false,
+              "default_count": 7,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 8,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 487,
+            "name": "_write_csv",
+            "owner": "VLI",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 500,
+            "name": "_write_json",
+            "owner": "VLI",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 508,
+            "name": "run",
+            "owner": "VLI",
+            "signature_shape": {
+              "async": true,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "API_VLI/API_VLI.py",
+      "suffix": ".py",
+      "tags": [],
+      "top_level": "API_VLI"
+    },
+    {
+      "bytes": 51219,
+      "file_digest": "40768b36e727484ff71453564f23dec0",
+      "python_surface": {
+        "class_count": 16,
+        "function_count": 38,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 71,
+            "method_count": 0,
+            "name": "DNSObservation"
+          },
+          {
+            "kind": "class",
+            "line": 83,
+            "method_count": 0,
+            "name": "TCPObservation"
+          },
+          {
+            "kind": "class",
+            "line": 93,
+            "method_count": 0,
+            "name": "TLSObservation"
+          },
+          {
+            "kind": "class",
+            "line": 110,
+            "method_count": 0,
+            "name": "HTTPObservation"
+          },
+          {
+            "kind": "class",
+            "line": 136,
+            "method_count": 0,
+            "name": "ContentObservation"
+          },
+          {
+            "kind": "class",
+            "line": 158,
+            "method_count": 0,
+            "name": "TemporalObservation"
+          },
+          {
+            "kind": "class",
+            "line": 171,
+            "method_count": 3,
+            "name": "FullObservation"
+          },
+          {
+            "kind": "method",
+            "line": 184,
+            "name": "address",
+            "owner": "FullObservation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 204,
+            "name": "to_vli_row",
+            "owner": "FullObservation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 266,
+            "name": "to_reservoir_vector",
+            "owner": "FullObservation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 279,
+            "name": "safe_log",
+            "owner": "FullObservation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 280,
+            "name": "clip01",
+            "owner": "FullObservation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 351,
+            "method_count": 1,
+            "name": "DNSProbe"
+          },
+          {
+            "kind": "method",
+            "line": 353,
+            "name": "probe",
+            "owner": "DNSProbe",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 384,
+            "method_count": 1,
+            "name": "TCPProbe"
+          },
+          {
+            "kind": "method",
+            "line": 386,
+            "name": "probe",
+            "owner": "TCPProbe",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 408,
+            "method_count": 1,
+            "name": "TLSProbe"
+          },
+          {
+            "kind": "method",
+            "line": 410,
+            "name": "probe",
+            "owner": "TLSProbe",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 449,
+            "method_count": 1,
+            "name": "HTTPProbe"
+          },
+          {
+            "kind": "method",
+            "line": 463,
+            "name": "probe",
+            "owner": "HTTPProbe",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 524,
+            "method_count": 3,
+            "name": "ContentProbe"
+          },
+          {
+            "kind": "method",
+            "line": 539,
+            "name": "_shannon_entropy",
+            "owner": "ContentProbe",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 549,
+            "name": "_decode_jwt_header",
+            "owner": "ContentProbe",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 560,
+            "name": "probe",
+            "owner": "ContentProbe",
+            "signature_shape": {
+              "async": true,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 650,
+            "method_count": 1,
+            "name": "TemporalProbe"
+          },
+          {
+            "kind": "method",
+            "line": 652,
+            "name": "probe",
+            "owner": "TemporalProbe",
+            "signature_shape": {
+              "async": true,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 697,
+            "method_count": 3,
+            "name": "IntersticeProbe"
+          },
+          {
+            "kind": "method",
+            "line": 711,
+            "name": "__init__",
+            "owner": "IntersticeProbe",
+            "signature_shape": {
+              "async": false,
+              "default_count": 5,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 6,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 725,
+            "name": "probe_all",
+            "owner": "IntersticeProbe",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 770,
+            "name": "probe_batch",
+            "owner": "IntersticeProbe",
+            "signature_shape": {
+              "async": true,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 778,
+            "name": "bounded",
+            "owner": "IntersticeProbe",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 792,
+            "method_count": 11,
+            "name": "ReservoirCore"
+          },
+          {
+            "kind": "method",
+            "line": 807,
+            "name": "__init__",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 7,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 8,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 832,
+            "name": "_build_input_weights",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 840,
+            "name": "_build_recurrent_weights",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 853,
+            "name": "recurrent_row_l1_max",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 858,
+            "name": "reset",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 864,
+            "name": "_normalise_input",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 872,
+            "name": "step",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 886,
+            "name": "state_bytes",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 896,
+            "name": "drain",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 906,
+            "name": "redacted_symbol_bb62a8275c75312c",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 911,
+            "name": "bytes_to_action",
+            "owner": "ReservoirCore",
+            "signature_shape": {
+              "async": false,
+              "default_count": 3,
+              "keyword_only_count": 3,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 940,
+            "method_count": 8,
+            "name": "ReservoirMatrix"
+          },
+          {
+            "kind": "method",
+            "line": 954,
+            "name": "__init__",
+            "owner": "ReservoirMatrix",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 959,
+            "name": "add",
+            "owner": "ReservoirMatrix",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 968,
+            "name": "add_batch",
+            "owner": "ReservoirMatrix",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 974,
+            "name": "column_stats",
+            "owner": "ReservoirMatrix",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 991,
+            "name": "to_csv_rows",
+            "owner": "ReservoirMatrix",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1003,
+            "name": "cosine_similarity",
+            "owner": "ReservoirMatrix",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1013,
+            "name": "nearest",
+            "owner": "ReservoirMatrix",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1027,
+            "name": "drive_core",
+            "owner": "ReservoirMatrix",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1039,
+            "name": "enrich_vli_endpoints",
+            "owner": "",
+            "signature_shape": {
+              "async": true,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1119,
+            "name": "main",
+            "owner": "",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "API_VLI/Interstice.py",
+      "suffix": ".py",
+      "tags": [
+        "agent",
+        "compression",
+        "reference"
+      ],
+      "top_level": "API_VLI"
+    },
+    {
+      "bytes": 43770,
+      "file_digest": "2a98babba9fd0292fd0bedcfa9b7d415",
+      "python_surface": {
+        "class_count": 6,
+        "function_count": 45,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 73,
+            "method_count": 6,
+            "name": "KeypairLayer"
+          },
+          {
+            "kind": "method",
+            "line": 85,
+            "name": "__init__",
+            "owner": "KeypairLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 88,
+            "name": "_try_eth_account",
+            "owner": "KeypairLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 97,
+            "name": "generate",
+            "owner": "KeypairLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 103,
+            "name": "_generate_eth_account",
+            "owner": "KeypairLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 111,
+            "name": "_generate_minimal",
+            "owner": "KeypairLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 122,
+            "name": "point_add",
+            "owner": "KeypairLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 134,
+            "name": "point_mul",
+            "owner": "KeypairLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 171,
+            "name": "redacted_symbol_f338d4fefcb71cde",
+            "owner": "KeypairLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 187,
+            "method_count": 5,
+            "name": "IdentityLayer"
+          },
+          {
+            "kind": "method",
+            "line": 198,
+            "name": "__init__",
+            "owner": "IdentityLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 205,
+            "name": "available_domains",
+            "owner": "IdentityLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 215,
+            "name": "create",
+            "owner": "IdentityLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 258,
+            "name": "read_inbox",
+            "owner": "IdentityLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 272,
+            "name": "wait_for_message",
+            "owner": "IdentityLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 298,
+            "method_count": 9,
+            "name": "PublicationLayer"
+          },
+          {
+            "kind": "method",
+            "line": 315,
+            "name": "__init__",
+            "owner": "PublicationLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 321,
+            "name": "redacted_symbol_a5033c5e1a429a29",
+            "owner": "PublicationLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 326,
+            "name": "_stamp",
+            "owner": "PublicationLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 342,
+            "name": "_record",
+            "owner": "PublicationLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 5,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 355,
+            "name": "publish_anon",
+            "owner": "PublicationLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 5,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 381,
+            "name": "publish_paste",
+            "owner": "PublicationLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 406,
+            "name": "publish_gist",
+            "owner": "PublicationLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 6,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 463,
+            "name": "publish_all",
+            "owner": "PublicationLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 5,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 484,
+            "name": "build_wormhole_artifact",
+            "owner": "PublicationLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 560,
+            "method_count": 6,
+            "name": "MonitorLayer"
+          },
+          {
+            "kind": "method",
+            "line": 570,
+            "name": "__init__",
+            "owner": "MonitorLayer",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 576,
+            "name": "_rpc",
+            "owner": "MonitorLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 589,
+            "name": "get_balance_wei",
+            "owner": "MonitorLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 596,
+            "name": "get_balance_eth",
+            "owner": "MonitorLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 601,
+            "name": "check",
+            "owner": "MonitorLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 629,
+            "name": "watch",
+            "owner": "MonitorLayer",
+            "signature_shape": {
+              "async": true,
+              "default_count": 3,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 658,
+            "method_count": 11,
+            "name": "MembraneState"
+          },
+          {
+            "kind": "method",
+            "line": 690,
+            "name": "__init__",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 697,
+            "name": "_derive_key",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 706,
+            "name": "save",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 740,
+            "name": "load",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 778,
+            "name": "to_ipfs_manifest",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 805,
+            "name": "update_keypair",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 808,
+            "name": "update_identity",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 811,
+            "name": "add_publication",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 814,
+            "name": "add_metabolism_event",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 817,
+            "name": "update_observations",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 820,
+            "name": "set_session",
+            "owner": "MembraneState",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 829,
+            "method_count": 4,
+            "name": "Membrane"
+          },
+          {
+            "kind": "method",
+            "line": 845,
+            "name": "__init__",
+            "owner": "Membrane",
+            "signature_shape": {
+              "async": false,
+              "default_count": 4,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 5,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 860,
+            "name": "form",
+            "owner": "Membrane",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 933,
+            "name": "form_from_vli",
+            "owner": "Membrane",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 5,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 992,
+            "name": "watch_for_value",
+            "owner": "Membrane",
+            "signature_shape": {
+              "async": true,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1001,
+            "name": "on_receive",
+            "owner": "Membrane",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1060,
+            "name": "main",
+            "owner": "",
+            "signature_shape": {
+              "async": true,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "API_VLI/MEMBRANE.py",
+      "suffix": ".py",
+      "tags": [],
+      "top_level": "API_VLI"
+    },
+    {
+      "bytes": 2133,
+      "file_digest": "940f095da259b0006d660c4927ad738e",
+      "markdown_surface": {
+        "heading_count": 4,
+        "headings": [
+          "API_VLI",
+          "Safety Boundary",
+          "Revenue Surface",
+          "Byte Reservoir Interface"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "API_VLI/README.md",
+      "suffix": ".md",
+      "tags": [
+        "funding",
+        "compression"
+      ],
+      "top_level": "API_VLI"
+    },
+    {
+      "bytes": 275,
+      "file_digest": "f9495e3a5d25f4e441200c320d55bfd0",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 0,
+        "parse_status": "ok",
+        "symbols": []
+      },
+      "role_hint": "",
+      "source_ref": "API_VLI/__init__.py",
+      "suffix": ".py",
+      "tags": [],
+      "top_level": "API_VLI"
+    },
+    {
       "bytes": 5029,
       "file_digest": "6e7355088fbbccb740c493435ff278fd",
       "markdown_surface": {
@@ -9770,6 +11484,98 @@
       "top_level": "A_Infra"
     },
     {
+      "bytes": 7156,
+      "file_digest": "bb2c8495f7ce802bf7852e80be2a994f",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 5,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 23,
+            "name": "_fake_api_vli_project",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 35,
+            "name": "test_api_vli_bridge_models_graph_finance_and_side_effect_policy",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 66,
+            "name": "test_agent_machine_api_exposes_api_vli_field_map_receipt",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 94,
+            "name": "test_reservoir_core_recurrence_byte_drain_and_action_decode",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 126,
+            "name": "test_api_vli_field_map_is_x402_payable",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
+      "source_ref": "A_Infra/Tests/test_api_vli_bridge.py",
+      "suffix": ".py",
+      "tags": [
+        "agent",
+        "proof",
+        "funding",
+        "compression",
+        "reference"
+      ],
+      "top_level": "A_Infra"
+    },
+    {
       "bytes": 4481,
       "file_digest": "3ca0ff553f45b0302a58b9469e310dc0",
       "python_surface": {
@@ -10764,8 +12570,8 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 6690,
-      "file_digest": "b381380c004ce060567af67c312a84e1",
+      "bytes": 6752,
+      "file_digest": "8a6470fb0664b7b878250a55213d8b99",
       "python_surface": {
         "class_count": 0,
         "function_count": 8,
@@ -10843,7 +12649,7 @@
           },
           {
             "kind": "function",
-            "line": 105,
+            "line": 106,
             "name": "test_derive_funding_channels_reports_settlement_blocker",
             "owner": "",
             "signature_shape": {
@@ -10857,7 +12663,7 @@
           },
           {
             "kind": "function",
-            "line": 125,
+            "line": 126,
             "name": "test_agent_api_exposes_funding_operations_plan",
             "owner": "",
             "signature_shape": {
@@ -10871,7 +12677,7 @@
           },
           {
             "kind": "function",
-            "line": 146,
+            "line": 147,
             "name": "test_service_manifest_exposes_funding_operations_plan",
             "owner": "",
             "signature_shape": {
@@ -14154,8 +15960,8 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 111917,
-      "file_digest": "e058654f7afa5bd89a666f8f4338b230",
+      "bytes": 112096,
+      "file_digest": "adc803d054aa460c20f842209a27ce10",
       "python_surface": {
         "class_count": 0,
         "function_count": 70,
@@ -14989,7 +16795,7 @@
           },
           {
             "kind": "function",
-            "line": 1925,
+            "line": 1928,
             "name": "_call_navigational_capital_source",
             "owner": "",
             "signature_shape": {
@@ -15003,7 +16809,7 @@
           },
           {
             "kind": "function",
-            "line": 1960,
+            "line": 1963,
             "name": "_call_public_rpc_quorum_source",
             "owner": "",
             "signature_shape": {
@@ -15017,7 +16823,7 @@
           },
           {
             "kind": "function",
-            "line": 1996,
+            "line": 1999,
             "name": "_call_confirmed_ground_catalog_source",
             "owner": "",
             "signature_shape": {
@@ -15031,7 +16837,7 @@
           },
           {
             "kind": "function",
-            "line": 2024,
+            "line": 2027,
             "name": "_call_autonomous_revenue_router_source",
             "owner": "",
             "signature_shape": {
@@ -15045,7 +16851,7 @@
           },
           {
             "kind": "function",
-            "line": 2060,
+            "line": 2063,
             "name": "_call_funding_lead_engine_source",
             "owner": "",
             "signature_shape": {
@@ -15059,7 +16865,7 @@
           },
           {
             "kind": "function",
-            "line": 2096,
+            "line": 2099,
             "name": "_call_mining_signal_lab_source",
             "owner": "",
             "signature_shape": {
@@ -15073,7 +16879,7 @@
           },
           {
             "kind": "function",
-            "line": 2131,
+            "line": 2134,
             "name": "_call_institution_mission_lab_source",
             "owner": "",
             "signature_shape": {
@@ -15087,7 +16893,7 @@
           },
           {
             "kind": "function",
-            "line": 2162,
+            "line": 2165,
             "name": "_call_grand_challenge_lab_source",
             "owner": "",
             "signature_shape": {
@@ -15101,7 +16907,7 @@
           },
           {
             "kind": "function",
-            "line": 2193,
+            "line": 2196,
             "name": "_call_geometric_fast_forward_source",
             "owner": "",
             "signature_shape": {
@@ -15115,7 +16921,7 @@
           },
           {
             "kind": "function",
-            "line": 2259,
+            "line": 2262,
             "name": "_patched_call",
             "owner": "",
             "signature_shape": {
@@ -15129,7 +16935,7 @@
           },
           {
             "kind": "function",
-            "line": 2329,
+            "line": 2332,
             "name": "_write_receipt_compact",
             "owner": "",
             "signature_shape": {
@@ -16340,6 +18146,251 @@
         "agent",
         "proof",
         "funding"
+      ],
+      "top_level": "A_Infra"
+    },
+    {
+      "bytes": 14926,
+      "file_digest": "03d641c3fa3b772d80dd71ce5b3630f0",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 16,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 37,
+            "name": "jsonable",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 53,
+            "name": "canonical_json",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 58,
+            "name": "digest_payload",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 64,
+            "name": "utc_now",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 69,
+            "name": "project_root_from_workspace",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 75,
+            "name": "_write_json",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 82,
+            "name": "source_surface",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 109,
+            "name": "_field_type",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 126,
+            "name": "normalize_api_schemas",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 140,
+            "name": "build_field_graph",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 151,
+            "name": "compute_wormholes",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 167,
+            "name": "resolve_intent",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 192,
+            "name": "suggest_paths",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 211,
+            "name": "financial_channels",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 243,
+            "name": "reservoir_contract",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 3,
+              "keyword_only_count": 3,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 270,
+            "name": "build_api_vli_bridge",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 3,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
+      "source_ref": "A_Infra/api_vli_bridge.py",
+      "suffix": ".py",
+      "tags": [
+        "agent",
+        "proof",
+        "funding",
+        "compression"
       ],
       "top_level": "A_Infra"
     },
@@ -39981,8 +42032,8 @@
       "top_level": "General Bit Predict"
     },
     {
-      "bytes": 35042,
-      "file_digest": "8e1811f34690371dae964126343d5487",
+      "bytes": 38465,
+      "file_digest": "0522b22a164533aea2bdceb8b84779b8",
       "markdown_surface": {
         "heading_count": 16,
         "headings": [
@@ -78019,6 +80070,22 @@
     },
     {
       "dominant_tags": [
+        "compression",
+        "agent",
+        "reference",
+        "funding"
+      ],
+      "file_count": 6,
+      "indexed_file_count": 5,
+      "python_class_count": 26,
+      "python_function_count": 105,
+      "role_hint": "",
+      "subsystem": "API_VLI",
+      "subsystem_digest": "dcea2ac4306aab8c46eee38f",
+      "visibility": "public_safe"
+    },
+    {
+      "dominant_tags": [
         "agent",
         "proof",
         "funding",
@@ -78027,13 +80094,13 @@
         "compression",
         "reference"
       ],
-      "file_count": 181,
-      "indexed_file_count": 167,
+      "file_count": 183,
+      "indexed_file_count": 169,
       "python_class_count": 89,
-      "python_function_count": 1585,
+      "python_function_count": 1606,
       "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
       "subsystem": "A_Infra",
-      "subsystem_digest": "b7ea33bf5ed0d6a1c38dae59",
+      "subsystem_digest": "0f1f442e07e7b4cdf18ce2dc",
       "visibility": "public_safe"
     },
     {
