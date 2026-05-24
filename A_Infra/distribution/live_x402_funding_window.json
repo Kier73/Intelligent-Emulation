@@ -1,11 +1,11 @@
 {
   "schema": "intelligent_emulation.live_x402_funding_window.v1",
   "status": "ready_for_funded_payer_signature",
-  "opened_at": "2026-05-24T02:54:00Z",
-  "public_base_url": "https://switched-transmission-withdrawal-friendship.trycloudflare.com",
+  "opened_at": "2026-05-24T11:42:00Z",
+  "public_base_url": "https://ppm-environmental-hayes-sewing.trycloudflare.com",
   "first_dollar_offer": {
     "capability_id": "api_vli.economic_closure",
-    "resource": "https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/x402/call/api_vli.economic_closure",
+    "resource": "https://ppm-environmental-hayes-sewing.trycloudflare.com/v1/x402/call/api_vli.economic_closure",
     "price": "$1.000",
     "amount_atomic": "1000000",
     "asset": "USDC",
@@ -25,11 +25,11 @@
     "merchant_discovery_reason": "not_indexed_until_successful_settlement"
   },
   "latest_requirement_sample": {
-    "invoice_id": "x402_4ef5a247a25609fc009ea504",
+    "invoice_id": "x402_427bb8eef3619306a79e23c0",
     "price": "$1.000",
     "amount_atomic": "1000000",
     "pay_to": "0x51460A54743427D277F578D573abbab71464F845",
-    "resource": "https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/x402/call/api_vli.economic_closure",
+    "resource": "https://ppm-environmental-hayes-sewing.trycloudflare.com/v1/x402/call/api_vli.economic_closure",
     "bazaar_extension_present": true,
     "note": "sample invoices expire; buyers should request a fresh PAYMENT-REQUIRED vector"
   },

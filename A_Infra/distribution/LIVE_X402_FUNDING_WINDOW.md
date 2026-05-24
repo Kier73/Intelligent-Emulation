@@ -1,14 +1,14 @@
 # Live x402 Funding Window
 
 Status: ready for funded payer signature
-Opened: 2026-05-24T02:54Z
-Public origin: https://switched-transmission-withdrawal-friendship.trycloudflare.com
+Opened: 2026-05-24T11:42Z
+Public origin: https://ppm-environmental-hayes-sewing.trycloudflare.com
 
 ## First-Dollar Offer
 
 ```text
 capability_id = api_vli.economic_closure
-resource      = https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/x402/call/api_vli.economic_closure
+resource      = https://ppm-environmental-hayes-sewing.trycloudflare.com/v1/x402/call/api_vli.economic_closure
 price         = $1.000 USDC
 amount        = 1000000 atomic USDC
 network       = eip155:8453
@@ -33,7 +33,7 @@ Example request body:
 ```json
 {
   "workspace": ".",
-  "public_base_url": "https://switched-transmission-withdrawal-friendship.trycloudflare.com"
+  "public_base_url": "https://ppm-environmental-hayes-sewing.trycloudflare.com"
 }
 ```
 
@@ -52,7 +52,7 @@ merchant discovery: not indexed yet
 The most recent captured first-dollar requirement returned:
 
 ```text
-invoice_id = x402_4ef5a247a25609fc009ea504
+invoice_id = x402_427bb8eef3619306a79e23c0
 price      = $1.000
 amount     = 1000000
 bazaar_ext = true

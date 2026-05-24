@@ -1,15 +1,15 @@
 {
-  "created_at": "2026-05-24T03:02:28+00:00",
+  "created_at": "2026-05-24T11:44:55+00:00",
   "kind": "public_mathbyte_endpoint_model",
   "mathbyte_encoding": {
-    "basis_digest": "6bae345234e51423f4ca8a2c597585a61f3d6fbabfd29a1be308509c72b7719a",
+    "basis_digest": "a7823cfb234bf209d71e3426065a52e05a7940f6d9925e8a7492256a6a70d905",
     "byte_canvas": "canonical_json(public_endpoint_basis)",
     "byte_profile": {
-      "blake2b24": "a4371c36f7b414dd47ed2eed7fd753b374957860ef6339f3",
-      "byte_entropy": 5.178157297,
-      "byte_length": 7260,
+      "blake2b24": "0a99e5c2baf81e92f5c21c3c63ea88efd461b8005c5c585a",
+      "byte_entropy": 5.178231124,
+      "byte_length": 7208,
       "first_32_hex": "7b2262617a616172223a7b22636865636b6564223a66616c73652c22696e6465",
-      "sha256": "8b0475e4c6490872f3380980aeeb07e8e8aed9a054b7e04d1c573dba0a4f19b1",
+      "sha256": "e630793fdb869c6cf73c344faa55fd218791fa0cca4bce6bee518b1ee96e3228",
       "unique_byte_count": 69,
       "zero_ratio": 0.0
     },
@@ -21,7 +21,7 @@
       "bazaar_index"
     ]
   },
-  "model_digest": "ed289d6b139ae01de7c0cd8ff3f61f94d180af9438d48435b5bc5616d8c284fb",
+  "model_digest": "e8825bcfaef9ec88d77e9e351471db4dcf86b457bad5373536fdbdd3971f62d2",
   "non_claims": [
     "This model proves endpoint state shape and readiness, not revenue by itself.",
     "A funded x402 settlement requires a real payer PAYMENT-SIGNATURE.",
@@ -36,7 +36,7 @@
     },
     "funding_search": {
       "lead_count": 10,
-      "search_digest": "425a8384d8035aa8f2f8287c7d8ab31e9b827ab84b2b6321682d6205b183fb04",
+      "search_digest": "978917a9f4363738056fac3c9ab19fafc4c3d21bb04bb6e5a36bb64eaa4858e9",
       "top_leads": [
         {
           "evidence_refs": [
@@ -84,7 +84,7 @@
             },
             {
               "benchmark": "funding_evidence_bundle",
-              "evidence_digest": "df7fa9ca84b23c759ac55b44ec9ccadbe9b2bfe2d355104f69394717cdbecf63",
+              "evidence_digest": "b0e240ff9f278fd1559be920a4d8a3cd30038d30cf704f4f73d35215b3a78ce9",
               "passed": true,
               "path": ".benchmarks/funding_evidence_bundle/latest_summary.json"
             },
@@ -257,19 +257,19 @@
       "network": "eip155:8453",
       "pay_to": "0x51460A54743427D277F578D573abbab71464F845",
       "present": true,
-      "requirement_digest": "f0060b8e292f393f77c786d8493aa3d1f19eb7fd8d97e5092d760b447265470b",
-      "resource": "https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/x402/call/api_vli.economic_closure",
+      "requirement_digest": "458e738381dd5f9cdb423bc65585038b6658e21eb528a1873be7b577c80c935a",
+      "resource": "https://ppm-environmental-hayes-sewing.trycloudflare.com/v1/x402/call/api_vli.economic_closure",
       "status": 402
     },
-    "public_base_url": "https://switched-transmission-withdrawal-friendship.trycloudflare.com",
-    "public_endpoint_model_url": "https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/public-endpoint-model",
+    "public_base_url": "https://ppm-environmental-hayes-sewing.trycloudflare.com",
+    "public_endpoint_model_url": "https://ppm-environmental-hayes-sewing.trycloudflare.com/v1/public-endpoint-model",
     "settlement": {
       "present": false,
       "valid_live_settlement": false
     },
-    "state_digest": "74ff804fb5f7e27c497320511bb7ad3db9dfdeb40e75114a15f1bff36fb3115a",
+    "state_digest": "67821012c9e59776ed2fc155048a538efd4873b7f6fb4d49b1e236a8f21a1188",
     "status": "ready_for_funded_payer_signature",
-    "x402_manifest_url": "https://switched-transmission-withdrawal-friendship.trycloudflare.com/v1/x402/manifest"
+    "x402_manifest_url": "https://ppm-environmental-hayes-sewing.trycloudflare.com/v1/x402/manifest"
   },
   "routes": {
     "funding_operations_plan": "/v1/call/funding.operations_plan",
@@ -281,7 +281,7 @@
   "service": "The Virtual Layer",
   "status": "ready_for_funded_payer_signature",
   "versor_projection": {
-    "alignment_to_funded_endpoint": 0.840121127,
+    "alignment_to_funded_endpoint": 0.847561466,
     "basis": "versor_inspired_Cl_4_1_endpoint_projection",
     "bitmasked_kernel_samples": [
       {
@@ -313,16 +313,16 @@
       "coordinates_e1_e2_e3_einf_eo": [
         1.0,
         1.0,
-        0.59375,
-        1.176269531,
+        1.0,
+        1.5,
         1.0
       ],
       "x": [
         1.0,
         1.0,
-        0.59375
+        1.0
       ],
-      "x_norm_squared": 2.352539062
+      "x_norm_squared": 3.0
     },
     "feature_names": [
       "public_https_origin",
@@ -337,7 +337,7 @@
     "feature_vector": [
       1.0,
       1.0,
-      0.59375,
+      1.0,
       1.0,
       0.0,
       0.0,
