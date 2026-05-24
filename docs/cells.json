@@ -2,6 +2,7 @@
   "cells": [
     {
       "agent_card": "/.well-known/agent.json",
+      "agent_continuity_architecture": "/system/agent_continuity_architecture.json",
       "artifacts": "/artifacts/index.json",
       "capability_atlas": "/system/capability_atlas.json",
       "cell_id": "cell0_939cc5b670fcbb432541",
@@ -10,8 +11,15 @@
       "proofs": "/proofs/index.json"
     }
   ],
-  "edges": [],
-  "generated_at": "2026-05-22T21:38:50+00:00",
-  "graph_digest": "8a5dcd2215ad1e5b5ef519a85cd245dd8afbd4d7fe25eda4965c54a12f8b26d7",
+  "edges": [
+    {
+      "descriptor_digest": "d92c875b1ccd15e88f7cb57fa1551c7893828a3783b2a9a5557f155e889c7b8d",
+      "from": "cell0_939cc5b670fcbb432541",
+      "relation": "publishes",
+      "to": "agent_continuity_architecture"
+    }
+  ],
+  "generated_at": "2026-05-24T04:10:44+00:00",
+  "graph_digest": "d0ddeced5ba2e8606deb23cc0a0a3ef2d139ddd8e00d7826e9b3c3bd7b231a15",
   "schema": "intelligent_emulation.cell_surface.cells.v1"
 }
