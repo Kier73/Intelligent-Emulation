@@ -82,7 +82,7 @@ def test_funding_channels_keep_mining_inactive(tmp_path: Path) -> None:
     assert summary["failed_count"] == 0
     assert summary["spend_trade_or_key_export_attempted"] is False
     assert summary["buyer_packet"]["pay_to"] == "0x0000000000000000000000000000000000000001"
-    assert {"wasm.invoke", "chip.anf_compile", "gpu.process_run", "funding.operations_plan"} <= saleable_ids
+    assert {"wasm.invoke", "chip.anf_compile", "gpu.process_run", "api_vli.field_map", "funding.operations_plan"} <= saleable_ids
     assert summary["channels"][0]["channel_id"] in {"direct_agent_compute_contract", "x402_agent_paid_compute"}
     assert any(channel["channel_id"] == "crypto_pow_mining" for channel in summary["channels"])
     assert summary["mining"]["activated"] is False
@@ -98,6 +98,7 @@ def test_saleable_capability_catalog_prioritizes_closed_compute_surfaces(tmp_pat
     ids = [item["capability_id"] for item in catalog]
 
     assert ids[:4] == ["wasm.invoke", "chip.anf_compile", "gpu.process_run", "gpu.process_commit_mathbyte_state"]
+    assert ids[5] == "api_vli.field_map"
     assert all(item["route"] == f"/v1/x402/call/{item['capability_id']}" for item in catalog)
     assert all(item["proof_contract_present"] for item in catalog)
 

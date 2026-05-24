@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "b45c2c6a0a6d2e50ae7bd3e7e1f5721ba1fb880808c2c57f8d61cc561d4a3322",
-  "generated_at": "2026-05-23T21:36:43+00:00",
+  "atlas_digest": "2af7da2b87cfa925b765ed46559950f87ee941a0938869fb2ef46be581ce39fe",
+  "generated_at": "2026-05-24T02:01:52+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -21,6 +21,28 @@
           "virtual_layer",
           "agent",
           "compression"
+        ]
+      },
+      {
+        "capability_id": "api_vli.field_map",
+        "input_keys": [
+          "allow_live_network",
+          "api_schemas",
+          "from_fields",
+          "intent",
+          "output_root",
+          "public_base_url",
+          "workspace"
+        ],
+        "proof_keys": [
+          "proof"
+        ],
+        "purpose_digest": "570ef2f01aad1b0be36092e5",
+        "subsystem": "api_vli",
+        "tags": [
+          "agent",
+          "proof",
+          "funding"
         ]
       },
       {
@@ -1448,8 +1470,8 @@
         ]
       }
     ],
-    "capability_basis_digest": "fc1d66a80c875dd7b80e0b78ae1304d3af1bfc9d923598a1bf048219d21e02af",
-    "capability_count": 82,
+    "capability_basis_digest": "8fc20fe0431aa0957706487288760b82792fbe482b1954d4c98aa9c69a496da5",
+    "capability_count": 83,
     "status": "ok"
   },
   "scan_summary": {
@@ -1466,7 +1488,7 @@
       ".yml": 2,
       "<none>": 2
     },
-    "byte_count": 16814025,
+    "byte_count": 16819731,
     "file_count": 621,
     "indexed_by_suffix": {
       ".json": 19,
@@ -14132,11 +14154,11 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 107713,
-      "file_digest": "362680012eac7079d7322e80962e0aee",
+      "bytes": 111917,
+      "file_digest": "e058654f7afa5bd89a666f8f4338b230",
       "python_surface": {
         "class_count": 0,
-        "function_count": 68,
+        "function_count": 70,
         "parse_status": "ok",
         "symbols": [
           {
@@ -14464,6 +14486,20 @@
           {
             "kind": "function",
             "line": 696,
+            "name": "_api_vli_field_map_capability",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 731,
             "name": "_navigational_capital_capability",
             "owner": "",
             "signature_shape": {
@@ -14477,7 +14513,7 @@
           },
           {
             "kind": "function",
-            "line": 730,
+            "line": 765,
             "name": "_public_rpc_quorum_capability",
             "owner": "",
             "signature_shape": {
@@ -14491,7 +14527,7 @@
           },
           {
             "kind": "function",
-            "line": 761,
+            "line": 796,
             "name": "_confirmed_ground_catalog_capability",
             "owner": "",
             "signature_shape": {
@@ -14505,7 +14541,7 @@
           },
           {
             "kind": "function",
-            "line": 787,
+            "line": 822,
             "name": "_autonomous_revenue_router_capability",
             "owner": "",
             "signature_shape": {
@@ -14519,7 +14555,7 @@
           },
           {
             "kind": "function",
-            "line": 818,
+            "line": 853,
             "name": "_funding_lead_engine_capability",
             "owner": "",
             "signature_shape": {
@@ -14533,7 +14569,7 @@
           },
           {
             "kind": "function",
-            "line": 846,
+            "line": 881,
             "name": "_mining_signal_lab_capability",
             "owner": "",
             "signature_shape": {
@@ -14547,7 +14583,7 @@
           },
           {
             "kind": "function",
-            "line": 877,
+            "line": 912,
             "name": "_institution_mission_lab_capability",
             "owner": "",
             "signature_shape": {
@@ -14561,7 +14597,7 @@
           },
           {
             "kind": "function",
-            "line": 905,
+            "line": 940,
             "name": "_grand_challenge_lab_capability",
             "owner": "",
             "signature_shape": {
@@ -14575,7 +14611,7 @@
           },
           {
             "kind": "function",
-            "line": 937,
+            "line": 972,
             "name": "_capability_object",
             "owner": "",
             "signature_shape": {
@@ -14589,7 +14625,7 @@
           },
           {
             "kind": "function",
-            "line": 949,
+            "line": 984,
             "name": "_source_capability_summaries",
             "owner": "",
             "signature_shape": {
@@ -14603,7 +14639,7 @@
           },
           {
             "kind": "function",
-            "line": 986,
+            "line": 1022,
             "name": "_patched_capabilities",
             "owner": "",
             "signature_shape": {
@@ -14617,7 +14653,7 @@
           },
           {
             "kind": "function",
-            "line": 998,
+            "line": 1034,
             "name": "_patched_discover",
             "owner": "",
             "signature_shape": {
@@ -14631,7 +14667,7 @@
           },
           {
             "kind": "function",
-            "line": 1063,
+            "line": 1101,
             "name": "_call_vl_navigation_advantage_benchmark",
             "owner": "",
             "signature_shape": {
@@ -14645,7 +14681,7 @@
           },
           {
             "kind": "function",
-            "line": 1095,
+            "line": 1133,
             "name": "_call_vector_add_bigint_source",
             "owner": "",
             "signature_shape": {
@@ -14659,7 +14695,7 @@
           },
           {
             "kind": "function",
-            "line": 1142,
+            "line": 1180,
             "name": "_call_vector_add_mod_width_source",
             "owner": "",
             "signature_shape": {
@@ -14673,7 +14709,7 @@
           },
           {
             "kind": "function",
-            "line": 1175,
+            "line": 1213,
             "name": "_call_nvidia_gpu_benchmark_source",
             "owner": "",
             "signature_shape": {
@@ -14687,7 +14723,7 @@
           },
           {
             "kind": "function",
-            "line": 1207,
+            "line": 1245,
             "name": "_call_vl_gpu_fabric_source",
             "owner": "",
             "signature_shape": {
@@ -14701,7 +14737,7 @@
           },
           {
             "kind": "function",
-            "line": 1243,
+            "line": 1281,
             "name": "_call_distributed_agent_frame_source",
             "owner": "",
             "signature_shape": {
@@ -14715,7 +14751,7 @@
           },
           {
             "kind": "function",
-            "line": 1280,
+            "line": 1318,
             "name": "_call_post_ground_navigate_source",
             "owner": "",
             "signature_shape": {
@@ -14729,7 +14765,7 @@
           },
           {
             "kind": "function",
-            "line": 1314,
+            "line": 1352,
             "name": "_call_universal_compute_frontier_source",
             "owner": "",
             "signature_shape": {
@@ -14743,7 +14779,7 @@
           },
           {
             "kind": "function",
-            "line": 1341,
+            "line": 1379,
             "name": "_call_qemu_competition_source",
             "owner": "",
             "signature_shape": {
@@ -14757,7 +14793,7 @@
           },
           {
             "kind": "function",
-            "line": 1372,
+            "line": 1410,
             "name": "_call_qemu_gap_closure_source",
             "owner": "",
             "signature_shape": {
@@ -14771,7 +14807,7 @@
           },
           {
             "kind": "function",
-            "line": 1407,
+            "line": 1445,
             "name": "_call_training_closed_form_adapter_source",
             "owner": "",
             "signature_shape": {
@@ -14785,7 +14821,7 @@
           },
           {
             "kind": "function",
-            "line": 1435,
+            "line": 1473,
             "name": "_call_bitpredict_byte_trace_source",
             "owner": "",
             "signature_shape": {
@@ -14799,7 +14835,7 @@
           },
           {
             "kind": "function",
-            "line": 1465,
+            "line": 1503,
             "name": "_call_byte_task_runtime_source",
             "owner": "",
             "signature_shape": {
@@ -14813,7 +14849,7 @@
           },
           {
             "kind": "function",
-            "line": 1494,
+            "line": 1532,
             "name": "_call_byte_task_benchmark_source",
             "owner": "",
             "signature_shape": {
@@ -14827,7 +14863,7 @@
           },
           {
             "kind": "function",
-            "line": 1521,
+            "line": 1559,
             "name": "_call_fabric_bytemodel_source",
             "owner": "",
             "signature_shape": {
@@ -14841,7 +14877,7 @@
           },
           {
             "kind": "function",
-            "line": 1564,
+            "line": 1602,
             "name": "_call_byte_agent_fabric_source",
             "owner": "",
             "signature_shape": {
@@ -14855,7 +14891,7 @@
           },
           {
             "kind": "function",
-            "line": 1614,
+            "line": 1652,
             "name": "_call_byte_system_lab_source",
             "owner": "",
             "signature_shape": {
@@ -14869,7 +14905,7 @@
           },
           {
             "kind": "function",
-            "line": 1662,
+            "line": 1700,
             "name": "_call_world_change_lab_source",
             "owner": "",
             "signature_shape": {
@@ -14883,7 +14919,7 @@
           },
           {
             "kind": "function",
-            "line": 1709,
+            "line": 1747,
             "name": "_call_opportunity_radar_source",
             "owner": "",
             "signature_shape": {
@@ -14897,7 +14933,7 @@
           },
           {
             "kind": "function",
-            "line": 1742,
+            "line": 1780,
             "name": "_call_agent_usecase_lab_source",
             "owner": "",
             "signature_shape": {
@@ -14911,7 +14947,7 @@
           },
           {
             "kind": "function",
-            "line": 1773,
+            "line": 1811,
             "name": "_call_funding_evidence_bundle_source",
             "owner": "",
             "signature_shape": {
@@ -14925,7 +14961,7 @@
           },
           {
             "kind": "function",
-            "line": 1806,
+            "line": 1844,
             "name": "_call_funding_operations_plan_source",
             "owner": "",
             "signature_shape": {
@@ -14939,7 +14975,21 @@
           },
           {
             "kind": "function",
-            "line": 1842,
+            "line": 1880,
+            "name": "_call_api_vli_field_map_source",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1925,
             "name": "_call_navigational_capital_source",
             "owner": "",
             "signature_shape": {
@@ -14953,7 +15003,7 @@
           },
           {
             "kind": "function",
-            "line": 1877,
+            "line": 1960,
             "name": "_call_public_rpc_quorum_source",
             "owner": "",
             "signature_shape": {
@@ -14967,7 +15017,7 @@
           },
           {
             "kind": "function",
-            "line": 1913,
+            "line": 1996,
             "name": "_call_confirmed_ground_catalog_source",
             "owner": "",
             "signature_shape": {
@@ -14981,7 +15031,7 @@
           },
           {
             "kind": "function",
-            "line": 1941,
+            "line": 2024,
             "name": "_call_autonomous_revenue_router_source",
             "owner": "",
             "signature_shape": {
@@ -14995,7 +15045,7 @@
           },
           {
             "kind": "function",
-            "line": 1977,
+            "line": 2060,
             "name": "_call_funding_lead_engine_source",
             "owner": "",
             "signature_shape": {
@@ -15009,7 +15059,7 @@
           },
           {
             "kind": "function",
-            "line": 2013,
+            "line": 2096,
             "name": "_call_mining_signal_lab_source",
             "owner": "",
             "signature_shape": {
@@ -15023,7 +15073,7 @@
           },
           {
             "kind": "function",
-            "line": 2048,
+            "line": 2131,
             "name": "_call_institution_mission_lab_source",
             "owner": "",
             "signature_shape": {
@@ -15037,7 +15087,7 @@
           },
           {
             "kind": "function",
-            "line": 2079,
+            "line": 2162,
             "name": "_call_grand_challenge_lab_source",
             "owner": "",
             "signature_shape": {
@@ -15051,7 +15101,7 @@
           },
           {
             "kind": "function",
-            "line": 2110,
+            "line": 2193,
             "name": "_call_geometric_fast_forward_source",
             "owner": "",
             "signature_shape": {
@@ -15065,7 +15115,7 @@
           },
           {
             "kind": "function",
-            "line": 2176,
+            "line": 2259,
             "name": "_patched_call",
             "owner": "",
             "signature_shape": {
@@ -15079,7 +15129,7 @@
           },
           {
             "kind": "function",
-            "line": 2244,
+            "line": 2329,
             "name": "_write_receipt_compact",
             "owner": "",
             "signature_shape": {
@@ -19100,8 +19150,8 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 27548,
-      "file_digest": "3b7742f390f73cd92db704c32eb86a06",
+      "bytes": 27648,
+      "file_digest": "bc49bc07ab33a9852c45bb08a8367fe9",
       "python_surface": {
         "class_count": 0,
         "function_count": 21,
@@ -19347,7 +19397,7 @@
           },
           {
             "kind": "function",
-            "line": 397,
+            "line": 398,
             "name": "build_agent_buyer_packet",
             "owner": "",
             "signature_shape": {
@@ -19361,7 +19411,7 @@
           },
           {
             "kind": "function",
-            "line": 438,
+            "line": 440,
             "name": "append_private_operations_log",
             "owner": "",
             "signature_shape": {
@@ -19375,7 +19425,7 @@
           },
           {
             "kind": "function",
-            "line": 479,
+            "line": 481,
             "name": "build_funding_operations_plan",
             "owner": "",
             "signature_shape": {
@@ -19389,7 +19439,7 @@
           },
           {
             "kind": "function",
-            "line": 555,
+            "line": 557,
             "name": "main",
             "owner": "",
             "signature_shape": {
@@ -27091,8 +27141,8 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 28299,
-      "file_digest": "7775019ca3051b0196daaffa47a3226f",
+      "bytes": 28397,
+      "file_digest": "058ccfb3f8cb7d113fd4469fe34b88b5",
       "python_surface": {
         "class_count": 0,
         "function_count": 26,
@@ -27114,7 +27164,7 @@
           },
           {
             "kind": "function",
-            "line": 86,
+            "line": 87,
             "name": "x402_default_pricing_catalog",
             "owner": "",
             "signature_shape": {
@@ -27128,7 +27178,7 @@
           },
           {
             "kind": "function",
-            "line": 93,
+            "line": 94,
             "name": "service_manifest",
             "owner": "",
             "signature_shape": {
@@ -27142,7 +27192,7 @@
           },
           {
             "kind": "function",
-            "line": 165,
+            "line": 167,
             "name": "_default_service_settings",
             "owner": "",
             "signature_shape": {
@@ -27156,7 +27206,7 @@
           },
           {
             "kind": "function",
-            "line": 186,
+            "line": 188,
             "name": "_x402_module_path",
             "owner": "",
             "signature_shape": {
@@ -27170,7 +27220,7 @@
           },
           {
             "kind": "function",
-            "line": 192,
+            "line": 194,
             "name": "_x402_pricing_table",
             "owner": "",
             "signature_shape": {
@@ -27184,7 +27234,7 @@
           },
           {
             "kind": "function",
-            "line": 207,
+            "line": 209,
             "name": "_x402_receive_address_from_file",
             "owner": "",
             "signature_shape": {
@@ -27198,7 +27248,7 @@
           },
           {
             "kind": "function",
-            "line": 255,
+            "line": 257,
             "name": "_x402_pay_to",
             "owner": "",
             "signature_shape": {
@@ -27212,7 +27262,7 @@
           },
           {
             "kind": "function",
-            "line": 261,
+            "line": 263,
             "name": "_x402_dev_pay_enabled",
             "owner": "",
             "signature_shape": {
@@ -27226,7 +27276,7 @@
           },
           {
             "kind": "function",
-            "line": 271,
+            "line": 273,
             "name": "_load_x402_cdp_key",
             "owner": "",
             "signature_shape": {
@@ -27240,7 +27290,7 @@
           },
           {
             "kind": "function",
-            "line": 313,
+            "line": 315,
             "name": "_x402_gateway",
             "owner": "",
             "signature_shape": {
@@ -27254,7 +27304,7 @@
           },
           {
             "kind": "function",
-            "line": 340,
+            "line": 342,
             "name": "_capability_summary_map",
             "owner": "",
             "signature_shape": {
@@ -27268,7 +27318,7 @@
           },
           {
             "kind": "function",
-            "line": 350,
+            "line": 352,
             "name": "_service_digest_payload",
             "owner": "",
             "signature_shape": {
@@ -27282,7 +27332,7 @@
           },
           {
             "kind": "function",
-            "line": 357,
+            "line": 359,
             "name": "_service_byte_profile",
             "owner": "",
             "signature_shape": {
@@ -27296,7 +27346,7 @@
           },
           {
             "kind": "function",
-            "line": 371,
+            "line": 373,
             "name": "_public_endpoint_model_path",
             "owner": "",
             "signature_shape": {
@@ -27310,7 +27360,7 @@
           },
           {
             "kind": "function",
-            "line": 382,
+            "line": 384,
             "name": "_read_public_endpoint_model",
             "owner": "",
             "signature_shape": {
@@ -27324,7 +27374,7 @@
           },
           {
             "kind": "function",
-            "line": 393,
+            "line": 395,
             "name": "_install_x402_routes",
             "owner": "",
             "signature_shape": {
@@ -27338,7 +27388,7 @@
           },
           {
             "kind": "function",
-            "line": 406,
+            "line": 408,
             "name": "x402_manifest",
             "owner": "",
             "signature_shape": {
@@ -27352,7 +27402,7 @@
           },
           {
             "kind": "function",
-            "line": 432,
+            "line": 434,
             "name": "public_endpoint_model",
             "owner": "",
             "signature_shape": {
@@ -27366,7 +27416,7 @@
           },
           {
             "kind": "function",
-            "line": 474,
+            "line": 476,
             "name": "x402_dev_pay",
             "owner": "",
             "signature_shape": {
@@ -27380,7 +27430,7 @@
           },
           {
             "kind": "function",
-            "line": 487,
+            "line": 489,
             "name": "x402_call_capability",
             "owner": "",
             "signature_shape": {
@@ -27394,7 +27444,7 @@
           },
           {
             "kind": "function",
-            "line": 552,
+            "line": 554,
             "name": "_install_receipt_routes",
             "owner": "",
             "signature_shape": {
@@ -27408,7 +27458,7 @@
           },
           {
             "kind": "function",
-            "line": 563,
+            "line": 565,
             "name": "read_receipt",
             "owner": "",
             "signature_shape": {
@@ -27422,7 +27472,7 @@
           },
           {
             "kind": "function",
-            "line": 574,
+            "line": 576,
             "name": "replay_stored_receipt",
             "owner": "",
             "signature_shape": {
@@ -27436,7 +27486,7 @@
           },
           {
             "kind": "function",
-            "line": 586,
+            "line": 588,
             "name": "compare_receipt_set",
             "owner": "",
             "signature_shape": {
@@ -27450,7 +27500,7 @@
           },
           {
             "kind": "function",
-            "line": 600,
+            "line": 602,
             "name": "create_app",
             "owner": "",
             "signature_shape": {
@@ -77980,10 +78030,10 @@
       "file_count": 181,
       "indexed_file_count": 167,
       "python_class_count": 89,
-      "python_function_count": 1583,
+      "python_function_count": 1585,
       "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
       "subsystem": "A_Infra",
-      "subsystem_digest": "12293cb24cf13112d36e38b7",
+      "subsystem_digest": "b7ea33bf5ed0d6a1c38dae59",
       "visibility": "public_safe"
     },
     {

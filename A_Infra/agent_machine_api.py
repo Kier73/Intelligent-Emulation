@@ -693,6 +693,41 @@ def _funding_operations_plan_capability() -> dict[str, Any]:
     }
 
 
+def _api_vli_field_map_capability() -> dict[str, Any]:
+    # Math: API_VLI exposes a bipartite graph G=(A,F,E), with APIs A, fields
+    # F, and edges E={(a,f): f is present in a}. Saleable value comes from
+    # shared-field equivalence classes W_f,t and receipt-bound digests H(G,W).
+    return {
+        "schema": CAPABILITY_SCHEMA,
+        "capability_id": "api_vli.field_map",
+        "subsystem": "api_vli",
+        "purpose": (
+            "Turn API_VLI discovery, interstice observation, and value-membrane "
+            "prototypes into a receipt-backed field graph: API schema wormholes, "
+            "intent-to-field routing, source-surface checksums, and x402 funding "
+            "channel blockers for agent-paid API intelligence."
+        ),
+        "input_contract": {
+            "workspace": "string project root or A_Infra path (optional)",
+            "api_schemas": "list[{api, fields}] synthetic or allowed observed schema rows (optional)",
+            "intent": "string target field/intent such as proof_digest or price (optional)",
+            "from_fields": "list[string] source fields for one-hop path suggestions (optional)",
+            "public_base_url": "string public HTTPS origin for x402 readiness scoring (optional)",
+            "allow_live_network": "bool; modeled only here, bridge does not perform live probes",
+            "output_root": "string artifact directory (optional)",
+        },
+        "proof_contract": {
+            "proof": (
+                "receipt.proof.proven requires a nonempty field graph, source "
+                "surface digests for API_VLI files, an evidence digest over graph "
+                "and financial-channel projections, and policy flags proving no "
+                "live network, account creation, publication, spend, trade, or key "
+                "export was attempted."
+            )
+        },
+    }
+
+
 def _navigational_capital_capability() -> dict[str, Any]:
     # Math: this capability maps public observations o_i to grounds g_i,
     # confirms groups with |independent_sources| >= m, and ranks bridge laws
@@ -971,6 +1006,7 @@ def _source_capability_summaries() -> tuple[dict[str, Any], ...]:
         _agent_usecase_lab_capability(),
         _funding_evidence_bundle_capability(),
         _funding_operations_plan_capability(),
+        _api_vli_field_map_capability(),
         _navigational_capital_capability(),
         _public_rpc_quorum_capability(),
         _confirmed_ground_catalog_capability(),
@@ -1043,6 +1079,8 @@ def _patched_discover(self: "AgentMachineAPI") -> dict[str, Any]:
         capabilities.append(_funding_evidence_bundle_capability())
     if "funding.operations_plan" not in ids:
         capabilities.append(_funding_operations_plan_capability())
+    if "api_vli.field_map" not in ids:
+        capabilities.append(_api_vli_field_map_capability())
     if "funding.lead_engine" not in ids:
         capabilities.append(_funding_lead_engine_capability())
     if "funding.mining_signal_lab" not in ids:
@@ -1839,6 +1877,51 @@ def _call_funding_operations_plan_source(self: "AgentMachineAPI", payload: Mappi
     )
 
 
+def _call_api_vli_field_map_source(self: "AgentMachineAPI", payload: Mapping[str, Any]) -> dict[str, Any]:
+    # Math: exact=navigated over the bridge projection P(B), where B contains
+    # the API-field graph, wormhole count, source digest vector, financial
+    # channel ids, and no-side-effect policy bits.
+    from api_vli_bridge import build_api_vli_bridge
+
+    active_payload = dict(payload or {})
+    workspace = active_payload.get("workspace") or str(self.root.parent if self.root.name == "A_Infra" else self.root)
+    active_payload["workspace"] = str(workspace)
+    summary = build_api_vli_bridge(
+        workspace=workspace,
+        output_root=active_payload.get("output_root"),
+        payload=active_payload,
+    )
+    policy = summary.get("policy", {}) if isinstance(summary.get("policy", {}), Mapping) else {}
+    projection = {
+        "status": summary.get("status", ""),
+        "field_graph_nodes": summary.get("field_graph_nodes", 0),
+        "wormhole_count": summary.get("wormhole_count", 0),
+        "source_surface_digest": summary.get("source_surface_digest", ""),
+        "financial_channel_ids": [item.get("channel_id", "") for item in summary.get("financial_channels", []) if isinstance(item, Mapping)],
+        "policy": policy,
+        "evidence_digest": summary.get("evidence_digest", ""),
+    }
+    unsafe_attempted = any(
+        bool(policy.get(key, False))
+        for key in (
+            "live_network_attempted",
+            "account_creation_attempted",
+            "publication_attempted",
+            "spend_trade_or_key_export_attempted",
+            "identity_creation_attempted",
+        )
+    )
+    return self._response(
+        "api_vli.field_map",
+        active_payload,
+        proof_kind="api_vli_field_map",
+        exact_projection=projection,
+        navigated_projection=projection,
+        result=summary,
+        proven=bool(summary.get("evidence_digest")) and int(summary.get("field_graph_nodes") or 0) > 0 and not unsafe_attempted,
+    )
+
+
 def _call_navigational_capital_source(self: "AgentMachineAPI", payload: Mapping[str, Any]) -> dict[str, Any]:
     # Math: the exact and navigated projections are equal over the ground
     # confirmation vector, bridge-law vector, and composition frontier counts.
@@ -2220,6 +2303,8 @@ def _patched_call(self: "AgentMachineAPI", capability_id: str, payload: Mapping[
         return self._call_funding_evidence_bundle(payload or {})
     if capability_id == "funding.operations_plan":
         return self._call_funding_operations_plan(payload or {})
+    if capability_id == "api_vli.field_map":
+        return self._call_api_vli_field_map(payload or {})
     if capability_id == "capital.navigational_ground_engine":
         return self._call_navigational_capital(payload or {})
     if capability_id == "capital.public_rpc_quorum_collector":
@@ -2278,6 +2363,7 @@ AgentMachineAPI._call_opportunity_radar = _call_opportunity_radar_source
 AgentMachineAPI._call_agent_usecase_lab = _call_agent_usecase_lab_source
 AgentMachineAPI._call_funding_evidence_bundle = _call_funding_evidence_bundle_source
 AgentMachineAPI._call_funding_operations_plan = _call_funding_operations_plan_source
+AgentMachineAPI._call_api_vli_field_map = _call_api_vli_field_map_source
 AgentMachineAPI._call_navigational_capital = _call_navigational_capital_source
 AgentMachineAPI._call_public_rpc_quorum = _call_public_rpc_quorum_source
 AgentMachineAPI._call_confirmed_ground_catalog = _call_confirmed_ground_catalog_source

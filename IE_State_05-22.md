@@ -1269,3 +1269,74 @@ python -m pytest A_Infra/Tests/test_funding_operations.py A_Infra/Tests/test_x40
 python -m pytest A_Infra/Tests/test_virtual_layer_service.py -q
 30 passed
 ```
+
+## Implementation Addendum - API_VLI Revenue Bridge
+
+API_VLI has been connected as a safe, receipt-backed revenue surface rather
+than as an immediately live crawler or account-creation tool.
+
+The operational interpretation is:
+
+```text
+API schemas -> field graph G=(APIs, fields, edges)
+            -> shared-field wormholes W
+            -> intent/path projection
+            -> receipt digest
+            -> x402 paid route
+```
+
+The saleable capability is now:
+
+```text
+api_vli.field_map
+route: /v1/call/api_vli.field_map
+paid route: /v1/x402/call/api_vli.field_map
+default price: $0.006
+```
+
+The capability exposes the useful part of API_VLI first: API field topology,
+schema wormholes, source-surface checksums, and financial-channel blockers.
+It deliberately does not run live protocol probes, create disposable
+identities, publish gists, spend, trade, or export keys. Those coordinates are
+policy-gated because live revenue should be proven by settlement evidence, not
+by uncontrolled side effects.
+
+The bridge mathematics are explicit in `A_Infra/api_vli_bridge.py`:
+
+```text
+field_graph[f] = all API occurrences of field f
+wormhole(f,t) = APIs sharing field f with type t, where count >= 2
+evidence_digest = BLAKE2b(canonical_json(source, graph, wormholes, finance, policy))
+```
+
+Revenue closure state:
+
+```text
+ready:
+- AgentMachineAPI advertises api_vli.field_map
+- Virtual Layer service advertises route and x402 priced resource
+- funding_operations buyer packet prioritizes api_vli.field_map
+- x402 local dev payment path proves the paid-call receipt
+
+still gated:
+- public durable HTTPS origin
+- funded buyer PAYMENT-SIGNATURE
+- facilitator settlement evidence
+- Bazaar indexing after a real settlement
+```
+
+Verification:
+
+```text
+python -m pytest A_Infra/Tests/test_api_vli_bridge.py -q
+3 passed
+
+python -m pytest A_Infra/Tests/test_x402_service.py A_Infra/Tests/test_funding_operations.py -q
+11 passed
+
+python -m pytest A_Infra/Tests/test_agent_machine_api.py -q
+6 passed
+
+python -m pytest A_Infra/Tests/test_virtual_layer_service.py -q
+30 passed
+```
