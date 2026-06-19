@@ -1,53 +1,53 @@
 {
   "events": [
     {
-      "created_at": "2026-06-19T10:47:03+00:00",
-      "event_digest": "564af2de6a63508b6744219f793dd950",
+      "created_at": "2026-06-19T15:32:51+00:00",
+      "event_digest": "7f5a343d63862d2266625f249bda1106",
       "payload": {
         "cell_id": "cell0_939cc5b670fcbb432541",
-        "descriptor_digest": "7e32f01697c617921d0e56c219154d910612870d4eb72b919474ed5d9e4d8498"
+        "descriptor_digest": "045607745e54a387e6f972d1f84e5aea220c8c7b25ba881c29b1fc479540bbad"
       },
       "type": "cell_descriptor_generated"
     },
     {
-      "created_at": "2026-06-19T10:47:03+00:00",
-      "event_digest": "60d142ed072d8943b80d157313ba3c88",
+      "created_at": "2026-06-19T15:32:51+00:00",
+      "event_digest": "6cc75ea0c2821b4a7ac5d615cd83a3f2",
       "payload": {
-        "index_digest": "72e24dbbf5a3736754aed2841bac41c6b55fe3fc06c8c7129a24d88449995641",
+        "index_digest": "52b71942ead8541c2c553c9f3f98048fd33891f3ebbe706b4ef7443aae83f933",
         "proof_count": 2
       },
       "type": "proof_index_generated"
     },
     {
-      "created_at": "2026-06-19T10:47:03+00:00",
-      "event_digest": "a9defce71ddd9a007343e6d99be27f1e",
+      "created_at": "2026-06-19T15:32:51+00:00",
+      "event_digest": "57f69cce955be5bd1aff6af22f050b53",
       "payload": {
         "artifact_count": 5,
-        "index_digest": "6d2da86e62258ddd696ec7c8399cf5ac87a38e40dc24821b595303f7a8d0f6b9"
+        "index_digest": "da336b7da1d11f03c899a4100d89bd3b70c1a2d4cb8e6fcdfdb7ff00df03ce08"
       },
       "type": "artifact_index_generated"
     },
     {
-      "created_at": "2026-06-19T10:47:03+00:00",
-      "event_digest": "0deaa46fcc0dea5fb0dd85ba3bec50ee",
+      "created_at": "2026-06-19T15:32:51+00:00",
+      "event_digest": "6d7f2aa84bbbeeeae5e8cd472ebf56a6",
       "payload": {
-        "atlas_digest": "2f355d9491c34fb7548d22fd063c04f61f4d541d8a20574aa0fe8c1f5c13a738",
+        "atlas_digest": "891fb67acb4621b3481bb6cd6dbc6322fb70abd91d660e15064bdc6487f0b08a",
         "source_surface_count": 609
       },
       "type": "capability_atlas_generated"
     },
     {
-      "created_at": "2026-06-19T10:47:03+00:00",
-      "event_digest": "7d60e45f1b2dc4b91ca2390e37cc2c3f",
+      "created_at": "2026-06-19T15:32:51+00:00",
+      "event_digest": "07515062d74c13f68eef510006e6d9a7",
       "payload": {
-        "architecture_digest": "123ef74ee349774518311537e420dcbc1c4022a8644b3ed2f629f5004a1e7559",
+        "architecture_digest": "030e7b6a2d4ad917b48db4910bacf1f2c11b5678f01a6af757cf371eb42bf8c0",
         "edge_count": 8,
         "node_count": 8
       },
       "type": "agent_continuity_architecture_generated"
     }
   ],
-  "feed_digest": "93d89d305ecbd9f491eda0d524095eed42b9e0da4399b53bf239e0a7e002db54",
-  "generated_at": "2026-06-19T10:47:03+00:00",
+  "feed_digest": "cc716114a97f613dbbc3f28602f38aa9ed426a1716232eecac871b7c70f446b0",
+  "generated_at": "2026-06-19T15:32:51+00:00",
   "schema": "intelligent_emulation.cell_surface.feed.v1"
 }
