@@ -2,12 +2,12 @@
   "artifact_count": 5,
   "artifacts": [
     {
-      "artifact_id": "artifact_08c00f231df6b5f556143e4f",
+      "artifact_id": "artifact_068960f8e0c4ca39e53b0636",
       "artifact_kind": "distribution_manifest",
       "claim_class": "proof_bearing_artifact",
       "file_digest": "70a37b1381d5df781dc1fac0ac259b7666e0b2dba88673ea",
       "freshness": {
-        "age_seconds": 6,
+        "age_seconds": 5,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -28,12 +28,12 @@
       "source_ref": "A_Infra/distribution/live_x402_funding_window.json"
     },
     {
-      "artifact_id": "artifact_092687024557e60b434a10cd",
+      "artifact_id": "artifact_585751a129ead0cf77c649a5",
       "artifact_kind": "cell0_public_receipt",
       "claim_class": "exact_verified",
       "file_digest": "50008928bc779e43268b86d23902ba78e276bee0790e5c8f",
       "freshness": {
-        "age_seconds": 6,
+        "age_seconds": 5,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -402,12 +402,12 @@
       "source_ref": "A_Infra/distribution/cell_surface/public/receipts/cell0_byte_task_runtime_pulse.json"
     },
     {
-      "artifact_id": "artifact_006f67f97a0ff8f0af598c60",
+      "artifact_id": "artifact_57312774b3aa6c192e002164",
       "artifact_kind": "cell0_public_receipt",
       "claim_class": "exact_verified",
       "file_digest": "959a7375eaf5f84e3712b51753892bfd5473ff82224498a6",
       "freshness": {
-        "age_seconds": 6,
+        "age_seconds": 5,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
@@ -523,7 +523,7 @@
       "artifact_id": "system_capability_atlas",
       "artifact_kind": "system_capability_atlas",
       "claim_class": "proof_bearing_artifact",
-      "descriptor_digest": "1d425cb32cbc46798b99584c3d2c58fc5dc5cd84268c92eabb207186a62e7059",
+      "descriptor_digest": "785daf18948e94c45417f18308b1407282a2c52afe2f8d934c9da48faee88f21",
       "runtime_capability_count": 0,
       "schema": "intelligent_emulation.system_capability_atlas.v1",
       "source_ref": "/system/capability_atlas.json",
@@ -533,14 +533,14 @@
       "artifact_id": "agent_continuity_architecture",
       "artifact_kind": "agent_continuity_architecture",
       "claim_class": "proof_bearing_artifact",
-      "descriptor_digest": "53a89b1b006d833b202a2c8cf75366e810750fc8967fda98188ba69a508170ba",
+      "descriptor_digest": "ef3e0aef80264257c4826af8189ba25c1a8253dfd22402bbb98e6dfc393d6faf",
       "edge_count": 8,
       "node_count": 8,
       "schema": "intelligent_emulation.agent_continuity_architecture.v1",
       "source_ref": "/system/agent_continuity_architecture.json"
     }
   ],
-  "generated_at": "2026-07-10T14:40:37+00:00",
-  "index_digest": "b30314aff2ab73f3f3c15db72a1e39659756bbfeedf74a9290ab34df438a6290",
+  "generated_at": "2026-07-10T19:40:34+00:00",
+  "index_digest": "67455602428cef4f44db9fc4128212558f76afb8e85931fa4f5d6ca43764a69d",
   "schema": "intelligent_emulation.cell_surface.artifact_index.v1"
 }
