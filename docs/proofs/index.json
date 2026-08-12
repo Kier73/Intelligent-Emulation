@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-08-12T07:40:12+00:00",
-  "index_digest": "da90cd3fb38d382c94aa5467c37c12e818339e9f58a077388d9c6de18d8db57e",
+  "generated_at": "2026-08-12T13:21:30+00:00",
+  "index_digest": "d2abbc19fbeb79fa4648a85c82b94d37e6c18aad9d84c7e59b3b275981480b32",
   "proof_count": 2,
   "proofs": [
     {
@@ -8,12 +8,12 @@
       "exists": true,
       "file_digest": "50008928bc779e43268b86d23902ba78e276bee0790e5c8f",
       "freshness": {
-        "age_seconds": 5,
+        "age_seconds": 4,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_8eaef286e94b91434eef98b6",
+      "proof_id": "proof_f11ac8dfad49ece4dca6da9e",
       "source_ref": "A_Infra/distribution/cell_surface/public/receipts/cell0_byte_task_runtime_pulse.json",
       "status": {
         "failed_count": 0,
@@ -26,12 +26,12 @@
       "exists": true,
       "file_digest": "959a7375eaf5f84e3712b51753892bfd5473ff82224498a6",
       "freshness": {
-        "age_seconds": 5,
+        "age_seconds": 4,
         "fresh": true,
         "status": "fresh",
         "ttl_seconds": 604800
       },
-      "proof_id": "proof_8ec4e3098bd0f7dd56bcf954",
+      "proof_id": "proof_ae402d93afa155d0ac9b0134",
       "source_ref": "A_Infra/distribution/cell_surface/public/receipts/cell0_exact_route_pulse.json",
       "status": {
         "failed_count": 0,
