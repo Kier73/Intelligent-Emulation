@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "e355d8b3bf838cccd2b72fb1c566efe471dabe86d4f99dabce5563a1f7addf42",
-  "generated_at": "2026-08-28T10:50:58+00:00",
+  "atlas_digest": "8efad5c41fada4da3bc5c302e5ac73a211d447ce7043b2ab16cd92dd13f2ae59",
+  "generated_at": "2026-08-28T22:03:15+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [],
@@ -22,7 +22,7 @@
       ".yml": 2,
       "<none>": 3
     },
-    "byte_count": 12957579,
+    "byte_count": 12958363,
     "file_count": 634,
     "indexed_by_suffix": {
       ".json": 22,
@@ -77975,7 +77975,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "847844d7ecaece6e5a503ce4926de1c5",
+      "file_digest": "d86407c43ff14131b07d892f19646e4d",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -77998,7 +77998,7 @@
     },
     {
       "bytes": 1452,
-      "file_digest": "bed4e3070eda28d70e4f56062cd82188",
+      "file_digest": "d64e048cb22269925a3196b9b6b996b8",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -78030,7 +78030,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "e5e956e32ed89f0ced37d0ed3dc58615",
+      "file_digest": "86bd49874bd64703077e36ac17582d43",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -78051,7 +78051,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "228426f08a45553882f29530036a239e",
+      "file_digest": "d198625cca04662f5f00c70ceef76543",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -78070,8 +78070,8 @@
       "top_level": "docs"
     },
     {
-      "bytes": 148176,
-      "file_digest": "e1a6fd2e869473eb395e079a271b3542",
+      "bytes": 148568,
+      "file_digest": "97b8e5fe844296589d6a996c382b64c9",
       "json_surface": {
         "keys": [],
         "parse_status": "failed"
@@ -78084,7 +78084,7 @@
     },
     {
       "bytes": 1389,
-      "file_digest": "56bd8d5db5ea9bbbc434d62c1f2160b1",
+      "file_digest": "17cdb787490171a8cd3802e0daaca532",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -78109,7 +78109,7 @@
     },
     {
       "bytes": 14945,
-      "file_digest": "90eed1dd9efa963c125141573506a581",
+      "file_digest": "0df7ee8baf5149608f38a6ec46c16832",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
