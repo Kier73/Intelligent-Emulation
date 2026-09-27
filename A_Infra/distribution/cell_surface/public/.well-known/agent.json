@@ -9,8 +9,8 @@
     "x402_unlock_metadata_when_live"
   ],
   "cell_id": "cell0_939cc5b670fcbb432541",
-  "descriptor_digest": "d150b4b58d9e5cf651174012b057462ed76a61916a0a2fd2fa6c77b2ccddb29f",
-  "generated_at": "2026-09-27T16:45:10+00:00",
+  "descriptor_digest": "01d1668ce3e7da9b7233459de52a87fabb2f6ad7a3cf2419ce65a26e5be7d364",
+  "generated_at": "2026-09-27T21:10:41+00:00",
   "human_ui_required": false,
   "interfaces": {
     "agent_continuity_architecture": "/system/agent_continuity_architecture.json",
@@ -31,10 +31,10 @@
   "primary_value": "deterministic receipt-backed emulated compute for agents",
   "proof_policy": {
     "acceptance_rule": "trust only rows with explicit claim_class and verified digest fields",
-    "agent_continuity_architecture_digest": "b8a1111583e86346e664f9036b519ec437a4b84758582db84ad1d9dc1fbd86b3",
-    "artifact_index_digest": "0da28699eb4afc290d3cc7489a3284f7b75ea23cde2b6afd2820f5476fb96703",
-    "capability_atlas_digest": "2e03329fb42309da0dacefe691d3363d827e818aa0ddd9e37d935dfcbdd22471",
-    "proof_index_digest": "2f01e9e5cc9b89b4e8775b41746e3cea646a7d6d82d9366f2989197ebde8a5c1"
+    "agent_continuity_architecture_digest": "821806ac90b3aaea7ce872e9729df86c6efdf228c62fcd0aac5bb46b395637db",
+    "artifact_index_digest": "7d38efbe440882af48532584056f5405341a9bfaac953eff891e2181a00d0a8a",
+    "capability_atlas_digest": "55c074998c950f9f12e683822126f150a641c8d32b1c4e310ab1e2d83cd243be",
+    "proof_index_digest": "f05a6d2938eb7ccb1414e60c23836fa7fb61b24c94890ef415687c7ad248cf65"
   },
   "purpose": "public-safe proof-bearing transform and compute signaling membrane",
   "schema": "intelligent_emulation.cell_surface.agent_card.v1"
