@@ -1,15 +1,15 @@
 {
-  "agent_continuity_architecture_digest": "e98c97b1b196c14df8c84fa7b81da37e71e6e40262517e8579377f0afe92c623",
-  "agent_descriptor_digest": "4438402830512ec12ba4ada176552a0b166ca234e02a5a03b7f179e0361f2721",
+  "agent_continuity_architecture_digest": "51612c4866486786e811dce48e561f39b66f14c3ab28d5a190958d209d45aa46",
+  "agent_descriptor_digest": "e6020f348b1ec928699b92c76547c91e13ec883129ffda6877def6007c5ec3a3",
   "artifact_count": 5,
-  "artifact_index_digest": "56724394289d4fb4437e4a50f14d54cef3fec7f57222184294b3a072bbc6d447",
-  "capability_atlas_digest": "72e4af593460b940a40e705ec277d0d42f19299aeac36d3a912073d19a7c5be8",
-  "cells_graph_digest": "966a48d1fefb9fb00f8d88cabbac095ac021bf944b40e684e9ef61a8ff853542",
-  "feed_digest": "68e990d28107182a074ae2913a522cdf434755c2256d032efaf50a918b9d9577",
-  "generated_at": "2026-10-15T11:11:21+00:00",
-  "mcp_descriptor_digest": "137b7ed97cd5b2dfd6cb9571d53d158c08069dfcc9497f23cbd320c8981ec69f",
+  "artifact_index_digest": "fa57b248bde8b59a977e7ac632ed4384dd8cae6caa92c796526900cf1e616518",
+  "capability_atlas_digest": "d0855fbf5fd379fe5f1a0197594e027c998ff4c59de946d624ea610c0a2b7d3f",
+  "cells_graph_digest": "e1d0e42e768ee3315988c1f86fd7b1da31bb6c797a37e41e8d42b16ad4cff3c1",
+  "feed_digest": "c10fbee581429dd170ee1155e065e345d111ccbe2e204ff09defa120fe812f85",
+  "generated_at": "2026-10-15T16:42:17+00:00",
+  "mcp_descriptor_digest": "721904661a2146c95e465257321daec44318d43969c65ff2ba79fb60f1fcdbdb",
   "proof_count": 2,
-  "proof_index_digest": "a23412fc99ea9ef1c7e493e86c97f1e3a3cdf9b3e6d3dbe8d5ce47a3cd57e70b",
+  "proof_index_digest": "d2cd6ff56e03291727c7e9fe71379e58c838136cc777cdac3ce8f62b1de847f9",
   "public_refs": {
     "agent_card": "/.well-known/agent.json",
     "agent_continuity_architecture": "/system/agent_continuity_architecture.json",
@@ -23,5 +23,5 @@
   "runtime_capability_count": 0,
   "schema": "intelligent_emulation.cell_surface.v1",
   "source_surface_count": 609,
-  "surface_digest": "0bec862bb9e5745c6ddf1ad8b9ad3a91882c766efd2552d049f374e184c69c9c"
+  "surface_digest": "f5e7b5899f65666583405491ace9178235d5c372b3aa866c1c7a15b018892c7e"
 }
