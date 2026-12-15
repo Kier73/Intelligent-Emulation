@@ -112,7 +112,7 @@ jobs:
           ]
           patterns = [
               re.compile(r"(?i)\\b(api[_-]?key|bearer|secret|private[_-]?key|password)\\b\\s*[:=]\\s*['\\\"]?[A-Za-z0-9_./+:-]{8,}"),
-              re.compile(r"(?:[A-Za-z]:\\\\|/Users/|/home/)"),
+              re.compile(r"(?:[A-Za-z]:\\|/Users/|/home/)"),
           ]
           hits = []
           for root in roots:
@@ -126,7 +126,7 @@ jobs:
                       hits.append(str(path))
           if hits:
               print("PUBLIC SURFACE LEAK DETECTED")
-              print("\\n".join(hits))
+              print("\n".join(hits))
               sys.exit(1)
           print("No public surface leaks found")
           PY
