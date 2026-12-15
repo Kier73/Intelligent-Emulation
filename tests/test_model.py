@@ -149,3 +149,22 @@ def test_ground_rejects_duplicate_or_out_of_scope_edges() -> None:
             observations={"o": {"a": 0}},
             closed_world=True,
         )
+
+
+def test_open_world_positive_mismatch_is_not_a_counterexample_until_rows_are_complete() -> None:
+    ground = FiniteSystemGround(
+        ground_id="partial-positive-mismatch",
+        revision="1",
+        states=("s0", "s1", "x", "y"),
+        actions=("step",),
+        transitions=(
+            _edge("s0", "step", "x"),
+            _edge("s1", "step", "y"),
+        ),
+        observations={"coarse": {"s0": "same", "s1": "same", "x": "x", "y": "y"}},
+        closed_world=False,
+    )
+    report = ground.check_observer_congruence("coarse")
+    assert report.status == "indeterminate"
+    assert not report.witnesses
+    assert report.unknown_obligations
