@@ -170,6 +170,16 @@ This is the first closed loop between a known legacy machine, a receipt-verifiab
 - It rejects incompatible system/observation contracts, confirms exact deterministic replay, and otherwise reports the first divergent frame, differing receipt fields and a bounded set of differing byte offsets.
 - Added tests for identical replay, changed operation input and incompatible target systems.
 
+### CI evidence
+
+Workflow run `49594438110` passed:
+- 42 v2, byte-law, microVM, 6502, Genome and trace tests.
+- 11 scanner/organism tests.
+- 84 live AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- No public documentation leaks detected.
+
 ### Next
 
 Use this comparison primitive to build a differential corpus runner over multiple 6502 programs and parameter sets. The next extension should compare traces across adapters only when an explicit state/observation correspondence is supplied; byte equality alone must not be mistaken for semantic equivalence.
