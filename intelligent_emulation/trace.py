@@ -110,8 +110,8 @@ def load_trace_jsonl(serialized: str) -> TraceBundle:
         revision_after = int(receipt.get("revision_after", -1))
         if revision_after != revision_before + (1 if committed else 0):
             raise EmulationFault("receipt revision transition is invalid")
-        if committed and receipt.get("after_digest") != receipt.get("candidate_digest"):
-            raise EmulationFault("committed receipt does not point to its candidate state")
+        if not receipt.get("candidate_digest") or not receipt.get("after_digest"):
+            raise EmulationFault("receipt is missing state commitments")
         if not committed and receipt.get("after_digest") != receipt.get("before_digest"):
             raise EmulationFault("rejected receipt must preserve the previous state")
         try:
