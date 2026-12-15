@@ -84,6 +84,14 @@ class Evidence:
         if type(self.supports) is not bool or type(self.refutes) is not bool:
             raise ModelError("evidence coordinates must be exact booleans")
 
+    @classmethod
+    def unknown(cls) -> "Evidence":
+        return cls(False, False)
+
+    @classmethod
+    def conflict(cls) -> "Evidence":
+        return cls(True, True)
+
     @property
     def status(self) -> EvidenceStatus:
         if self.supports and self.refutes:
