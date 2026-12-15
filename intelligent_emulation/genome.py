@@ -18,11 +18,12 @@ from .kernel import EmulationFault, Invariant, Operation, SystemDefinition, dige
 SCHEMA = "intelligent_emulation.genome.v1"
 PRIMITIVES = {
     "set_input", "set_literal", "add", "xor", "increment",
-    "write_indexed", "read_indexed", "branch_if_zero", "set_true",
+    "write_indexed", "read_indexed", "read_memory_mapped", "write_memory_mapped",
+    "branch_if_zero", "set_true",
 }
 INVARIANTS = {
     "mapping_keys_exact", "all_int_range", "list_length", "int_range",
-    "bool", "equals",
+    "bool", "equals", "cursor_within_length",
 }
 
 
@@ -236,6 +237,55 @@ def _apply_primitive(state: dict[str, Any], inputs: Mapping[str, Any],
         if not isinstance(collection, (list, tuple)) or not 0 <= index < len(collection):
             raise EmulationFault("indexed read is outside the source list")
         _set_path(state, _resolve_path(step.get("target"), inputs), collection[index])
+    elif op in {"read_memory_mapped", "write_memory_mapped"}:
+        address_key = step.get("address_input", "address")
+        address = _integer(inputs.get(address_key), "memory-mapped address")
+        ports = step.get("ports", {})
+        if not isinstance(ports, Mapping):
+            raise EmulationFault("memory-mapped ports must be a mapping")
+        input_port = _integer(ports.get("input", 12), "input port")
+        output_port = _integer(ports.get("output", 13), "output port")
+        ready_port = _integer(ports.get("input_ready", 14), "input-ready port")
+        output_count_port = _integer(ports.get("output_count", 15), "output-count port")
+        memory = _get_path(state, _resolve_path(step.get("memory"), inputs))
+        if not isinstance(memory, list):
+            raise EmulationFault("memory-mapped memory must be a list")
+        if op == "write_memory_mapped":
+            value = _read_source(step.get("value"), state, inputs)
+            output = _get_path(state, _resolve_path(step.get("output_queue"), inputs))
+            if address == output_port:
+                if not isinstance(output, list):
+                    raise EmulationFault("output queue must be a list")
+                output.append(copy.deepcopy(value))
+            elif address >= input_port:
+                raise EmulationFault(f"memory-mapped port {address} is not writable")
+            elif 0 <= address < len(memory):
+                memory[address] = copy.deepcopy(value)
+            else:
+                raise EmulationFault("memory-mapped write is outside RAM")
+        else:
+            input_queue = _get_path(state, _resolve_path(step.get("input_queue"), inputs))
+            output_queue = _get_path(state, _resolve_path(step.get("output_queue"), inputs))
+            cursor_path = _resolve_path(step.get("input_cursor"), inputs)
+            cursor = _integer(_get_path(state, cursor_path), "input cursor")
+            if not isinstance(input_queue, list) or not isinstance(output_queue, list):
+                raise EmulationFault("I/O queues must be lists")
+            if address == input_port:
+                if cursor >= len(input_queue):
+                    raise EmulationFault("I/O input queue is exhausted")
+                value = input_queue[cursor]
+                _set_path(state, cursor_path, cursor + 1)
+            elif address == output_port:
+                raise EmulationFault("I/O output port is write-only")
+            elif address == ready_port:
+                value = int(cursor < len(input_queue))
+            elif address == output_count_port:
+                value = len(output_queue) & 0xFF
+            elif 0 <= address < len(memory):
+                value = memory[address]
+            else:
+                raise EmulationFault(f"reserved memory-mapped address: {address}")
+            _set_path(state, _resolve_path(step.get("target"), inputs), value)
     elif op == "branch_if_zero":
         target_path = _resolve_path(step.get("target"), inputs)
         condition = _integer(_read_source(step.get("condition"), state, inputs), "branch condition")
@@ -281,6 +331,10 @@ def _evaluate_invariant(state: Mapping[str, Any], spec: Mapping[str, Any]) -> bo
             return isinstance(value, bool)
         if kind == "equals":
             return value == spec.get("expected")
+        if kind == "cursor_within_length":
+            cursor = _integer(value, "cursor")
+            collection = _get_path(state, _resolve_path(spec.get("collection_path"), {}))
+            return isinstance(collection, (list, tuple)) and 0 <= cursor <= len(collection)
     except (KeyError, IndexError, TypeError, ValueError, EmulationFault):
         return False
     return False
