@@ -398,11 +398,14 @@ class OrganismLoop:
             if event_type not in {"payment_claimed", "payment_received"}:
                 continue
             claim_id = str(event.get("claim_id", ""))
-            if claim_id and any(
-                entry.details.get("claim_id") == claim_id
-                for entry in self.ledger.entries
-                if entry.event_type in {"payment_claimed", "payment_received"}
-            ):
+            prior_claims = [
+                entry for entry in self.ledger.entries
+                if claim_id and entry.details.get("claim_id") == claim_id
+                and entry.event_type in {"payment_claimed", "payment_received"}
+            ]
+            if any(entry.event_type == "payment_received" for entry in prior_claims):
+                continue
+            if event_type == "payment_claimed" and prior_claims:
                 continue
 
             artifact_id = str(event.get("artifact_id", ""))
