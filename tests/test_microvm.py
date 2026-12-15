@@ -129,3 +129,52 @@ def test_structured_microvm_rejects_reserved_bytecode_pc_metadata() -> None:
         assert "_pc_advance" in str(exc)
     else:
         raise AssertionError("reserved bytecode metadata must not alter instruction-list execution")
+
+
+def _io_program() -> list[Instruction]:
+    return [
+        Instruction("load", {"dst": "A", "address": 14}),
+        Instruction("load", {"dst": "B", "address": 12}),
+        Instruction("store", {"src": "B", "address": 13}),
+        Instruction("load", {"dst": "C", "address": 14}),
+        Instruction("load", {"dst": "D", "address": 15}),
+        Instruction("halt", {}),
+    ]
+
+
+def test_memory_mapped_io_is_replayable_and_receipted() -> None:
+    program = _io_program()
+    system = build_microvm_system(io_input=[65])
+    result = run_microvm(program, system=system)
+    expected, trace, reason = reference_run_microvm(program, io_input=[65])
+
+    assert result.stop_reason == reason == "halted"
+    assert dict(result.state.data) == expected
+    assert result.state.data["io_cursor"] == 1
+    assert result.state.data["io_output"] == [65]
+    assert result.state.data["registers"] == {"A": 1, "B": 65, "C": 0, "D": 1}
+    for index, receipt in enumerate(result.receipts):
+        assert receipt.after_digest == EmulatedState(index + 1, trace[index]).state_digest
+
+
+def test_bytecode_memory_mapped_io_matches_independent_reference() -> None:
+    bytecode = encode_program(_io_program())
+    result = run_bytecode_microvm(bytecode, io_input=bytes([65]))
+    expected, trace, reason = reference_run_bytecode_microvm(bytecode, io_input=bytes([65]))
+
+    assert result.stop_reason == reason == "halted"
+    assert dict(result.state.data) == expected
+    assert result.state.data["io_output"] == [65]
+    assert len(result.receipts) == len(trace)
+    for index, receipt in enumerate(result.receipts):
+        assert receipt.after_digest == EmulatedState(index + 1, trace[index]).state_digest
+
+
+def test_memory_mapped_input_exhaustion_is_explicit() -> None:
+    program = [Instruction("load", {"dst": "A", "address": 12})]
+    try:
+        run_microvm(program, system=build_microvm_system())
+    except EmulationFault as exc:
+        assert "input queue is exhausted" in str(exc)
+    else:
+        raise AssertionError("empty external input must not silently become zero")
