@@ -199,6 +199,8 @@ class ByteDaemon:
         Returns (m00, m01, m10, m11).
         O(log n).
         """
+        if n < 0:
+            raise ValueError("exponent must be non-negative")
         def mat_mul(A, B):
             return (
                 (A[0]*B[0] + A[1]*B[2]) % 256,
@@ -292,7 +294,15 @@ class GF256Daemon:
     def from_law(cls, c1: int, c2: int, a0: int, a1: int) -> 'GF256Daemon':
         lam, mu = GF256.char_poly_roots(c1, c2)
         A = B = None
-        if lam is not None and lam != mu:
+        if lam is not None and lam == mu:
+            A = a0 & 0xFF
+            if lam == 0:
+                # The nilpotent repeated-root case is represented directly by
+                # its two initial values; all later terms are zero.
+                B = a1 & 0xFF
+            else:
+                B = GF256.add(GF256.div(a1, lam), A)
+        elif lam is not None:
             denom = GF256.add(lam, mu)   # lam - mu = lam + mu in char 2
             if denom != 0:
                 A = GF256.div(GF256.add(a1, GF256.mul(mu, a0)), denom)
@@ -300,17 +310,19 @@ class GF256Daemon:
         return cls(c1=c1, c2=c2, lam=lam, mu=mu, A=A, B=B)
 
     def eval(self, n: int) -> Optional[int]:
-        """Evaluate a(n) in GF(2⁸). Returns None if Binet form not available."""
+        """Evaluate a(n) in GF(2⁸). Returns None if Binet form is unavailable."""
+        if n < 0:
+            raise ValueError("index must be non-negative")
         if self.A is None or self.lam is None:
             return None
         if self.lam == self.mu:
-            # Degenerate: a(n) = (A + B·n)·λⁿ — but n must be in GF(2⁸)
-            # Approximate: n mod 255 (order of GF(2⁸)*)
+            if self.lam == 0:
+                return self.A if n == 0 else self.B if n == 1 else 0
+            # In characteristic two, the integer coefficient n is projected
+            # into GF(2^8), so only its parity remains.
             lam_n = GF256.pow(self.lam, n)
-            # B·n in GF: if n >= 256, this needs care (n is integer, not field element)
-            n_gf = n & 0xFF
-            val = GF256.mul(GF256.add(self.A, GF256.mul(self.B, n_gf)), lam_n)
-            return val
+            n_gf = n & 1
+            return GF256.mul(GF256.add(self.A, GF256.mul(self.B, n_gf)), lam_n)
         lam_n = GF256.pow(self.lam, n)
         mu_n  = GF256.pow(self.mu,  n)
         return GF256.add(GF256.mul(self.A, lam_n), GF256.mul(self.B, mu_n))
