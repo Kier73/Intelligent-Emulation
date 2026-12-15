@@ -179,11 +179,12 @@ def run_microvm(
     program: Sequence[Instruction],
     *,
     max_steps: int = 256,
+    system: SystemDefinition | None = None,
 ) -> VMRun:
     """Execute instructions through the invariant-gated kernel."""
     if max_steps < 0:
         raise EmulationFault("max_steps cannot be negative")
-    system = build_microvm_system()
+    system = system or build_microvm_system()
     state = EmulatedState.initial(system)
     receipts: list[ExecutionReceipt] = []
     previous = ""
@@ -374,13 +375,18 @@ def decode_instruction(program: bytes, pc: int) -> Instruction:
     return Instruction(name, args)
 
 
-def run_bytecode_microvm(program: bytes, *, max_steps: int = 256) -> VMRun:
+def run_bytecode_microvm(
+    program: bytes,
+    *,
+    max_steps: int = 256,
+    system: SystemDefinition | None = None,
+) -> VMRun:
     """Execute a byte-addressed program through the same invariant-gated kernel."""
     if not isinstance(program, bytes):
         raise EmulationFault("program must be bytes")
     if max_steps < 0:
         raise EmulationFault("max_steps cannot be negative")
-    system = build_microvm_system()
+    system = system or build_microvm_system()
     state = EmulatedState.initial(system)
     receipts: list[ExecutionReceipt] = []
     previous = ""
@@ -479,3 +485,25 @@ def reference_run_bytecode_microvm(
 
         trace.append(copy.deepcopy(state))
     return state, tuple(trace), "halted"
+
+
+def run_genome_microvm(
+    program: Sequence[Instruction] | bytes,
+    genome: Any,
+    *,
+    max_steps: int = 256,
+    bytecode: bool = False,
+) -> VMRun:
+    """Execute the microVM using a portable data-only Emulation Genome."""
+    from .genome import EmulationGenome, compile_genome
+
+    if not isinstance(genome, EmulationGenome):
+        raise EmulationFault("genome must be an EmulationGenome")
+    system = compile_genome(genome)
+    if bytecode:
+        if not isinstance(program, bytes):
+            raise EmulationFault("bytecode=True requires a bytes program image")
+        return run_bytecode_microvm(program, max_steps=max_steps, system=system)
+    if isinstance(program, bytes):
+        raise EmulationFault("structured execution requires Instruction objects")
+    return run_microvm(program, max_steps=max_steps, system=system)
