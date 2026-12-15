@@ -324,3 +324,12 @@ The v2 callable kernel remains a bounded execution substrate, not the definition
 
 - Final run `49602949399` passed after all Ground, adapter, export and documentation changes.
 - 57 core/adapter/model tests and 16 legacy scanner/organism tests passed; 84 runtime capabilities, zero parse errors, 12/12 JSON files and the leak scan remained clean.
+
+## 2026-12-15 — Stage 12: relational Ground execution
+
+- Added `FiniteGroundRuntime` for finite relational Grounds.
+- Each step classifies the transition evidence as deterministic, nondeterministic, disabled, indeterminate or conflicted.
+- Nondeterministic supported successors remain separate branches; the runtime never chooses one on behalf of the caller.
+- Partial evidence can expose known candidate successors but cannot be treated as an executable complete branch set.
+- Each step emits a digest-bound receipt linked to the preceding receipt, and each successor branch inherits that receipt identity.
+- Added tests for nondeterministic branching, incomplete observations, conflicting edges, disabled actions and Ground revision identity.
