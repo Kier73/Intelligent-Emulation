@@ -241,3 +241,10 @@ Workflow run `49596690664` passed:
 - Public documentation leak scan clean.
 
 The 6502 trace test confirms the page-delta representation round-trips to the exact original 65,560-byte frames, rejects tampering, and remains equivalent to the full-snapshot representation.
+
+## 2026-12-15 — Trace storage promotion to main
+
+- Opened PR #2, “Compress large emulation traces with verified page deltas”.
+- Squash-merged to main as `f6e233ba5459f651a0a3939fc07d0b56bb39d458`.
+- Post-merge Cell-0 Pulse run `49597038446` passed: 46 v2 tests, 16 legacy scanner/organism tests, 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and no public-surface leaks.
+- Full and page-delta trace encodings are now both available on main; reconstructed snapshots are the comparison boundary.
