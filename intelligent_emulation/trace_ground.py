@@ -27,6 +27,7 @@ def ground_from_traces(
     serialized_traces: Sequence[str],
     *,
     observer_id: str = "verified-trace",
+    complete_rows: Sequence[tuple[str, str]] = (),
 ) -> FiniteSystemGround:
     """Aggregate verified JSONL traces into one open-world finite Ground.
 
@@ -133,4 +134,5 @@ def ground_from_traces(
         transitions=tuple(transitions.values()),
         observations={observer_id: observations},
         closed_world=False,
+        complete_rows=tuple(tuple(row) for row in complete_rows),
     )
