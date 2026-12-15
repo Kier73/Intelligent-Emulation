@@ -255,7 +255,7 @@ def run_microvm(
     io_input: Sequence[int] | bytes = (),
     capture_observations: bool = False,
 ) -> VMRun:
-    """Execute instructions through the invariant-gated kernel.""
+    """Execute instructions through the invariant-gated kernel."""
     if max_steps < 0:
         raise EmulationFault("max_steps cannot be negative")
     if system is not None and io_input:
@@ -486,7 +486,7 @@ def run_bytecode_microvm(
     io_input: Sequence[int] | bytes = (),
     capture_observations: bool = False,
 ) -> VMRun:
-    """Execute a byte-addressed program through the same invariant-gated kernel.""
+    """Execute a byte-addressed program through the same invariant-gated kernel."""
     if not isinstance(program, bytes):
         raise EmulationFault("program must be bytes")
     if max_steps < 0:
