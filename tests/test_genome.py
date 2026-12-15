@@ -86,6 +86,38 @@ def test_genome_invariants_reject_out_of_range_register_write() -> None:
     assert result.receipts[0].committed is False
 
 
+def _io_program() -> list[Instruction]:
+    return [
+        Instruction("load", {"dst": "A", "address": 14}),
+        Instruction("load", {"dst": "B", "address": 12}),
+        Instruction("store", {"src": "B", "address": 13}),
+        Instruction("load", {"dst": "C", "address": 14}),
+        Instruction("load", {"dst": "D", "address": 15}),
+        Instruction("halt", {}),
+    ]
+
+
+def test_genome_exposes_replayable_memory_mapped_io() -> None:
+    genome = _genome()
+    program = _io_program()
+    result = run_genome_microvm(program, genome, io_input=[65])
+    expected, _, reason = reference_run_microvm(program, io_input=[65])
+    assert result.stop_reason == reason == "halted"
+    assert dict(result.state.data) == expected
+    assert result.state.data["io_output"] == [65]
+    assert result.state.data["io_cursor"] == 1
+
+
+def test_genome_bytecode_io_matches_independent_reference() -> None:
+    genome = _genome()
+    bytecode = encode_program(_io_program())
+    result = run_genome_microvm(bytecode, genome, bytecode=True, io_input=[65])
+    expected, trace, reason = reference_run_bytecode_microvm(bytecode, io_input=[65])
+    assert result.stop_reason == reason == "halted"
+    assert dict(result.state.data) == expected
+    assert len(result.receipts) == len(trace)
+
+
 def test_genome_rejects_unknown_executable_primitive() -> None:
     document = json.loads(GENOME_PATH.read_text(encoding="utf-8"))
     document["operations"][0]["steps"][0]["op"] = "execute_python"
