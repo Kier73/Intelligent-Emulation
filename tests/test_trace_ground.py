@@ -85,3 +85,20 @@ def test_trace_derived_ground_does_not_claim_equivalence_from_one_observed_path(
     ))
     assert report.status == "indeterminate"
     assert report.unknown_obligations
+
+
+
+def test_trace_ground_accepts_explicit_row_completeness_attestations() -> None:
+    serialized = trace((
+        Instruction("load_imm", {"dst": "A", "value": 5}),
+        Instruction("halt", {}),
+    ))
+    observed = ground_from_traces((serialized,))
+    edge = observed.transitions[0]
+    declared = ground_from_traces(
+        (serialized,), complete_rows=((edge.source, edge.action),)
+    )
+    assert declared.edge_evidence(edge.source, edge.action, edge.target).status is EvidenceStatus.SUPPORT_ONLY
+    other_target = next(state for state in declared.states if state != edge.target)
+    assert declared.edge_evidence(edge.source, edge.action, other_target).status is EvidenceStatus.REFUTATION_ONLY
+    assert declared.edge_evidence(edge.target, edge.action, edge.source).status is EvidenceStatus.NEITHER
