@@ -25,8 +25,10 @@ def compile_finite_ground(
     """
     if not isinstance(ground, FiniteSystemGround):
         raise TypeError("ground must be a FiniteSystemGround")
-    if not ground.closed_world:
-        raise EmulationFault("finite Ground compilation requires a closed-world contract")
+    if not ground.fully_specified:
+        raise EmulationFault(
+            "finite Ground compilation requires every state/action row to be complete"
+        )
     start = initial_state if initial_state is not None else ground.states[0]
     if start not in ground.states:
         raise EmulationFault(f"initial state {start!r} is outside the Ground")
