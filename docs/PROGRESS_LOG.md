@@ -414,3 +414,21 @@ Completeness is a claim about the successor universe of a particular state/actio
 ### Research boundary
 
 The first experiment is a bounded, halted-program comparison. Its row-completeness attestations apply only to observed state/opcode rows under this fixed program and reference-check procedure. Both kernel paths still use the same transition kernel; the reference interpreters are separate implementations but not formal proof objects. The next research target is to relate the 6502 adapter to a higher-level program model through an explicit instruction/state observer rather than assuming the two machines share a state layout.
+
+
+## 2026-12-15 — Stage 17: microVM ↔ MOS 6502 macro-step correspondence
+
+### Implemented
+
+- Added a bounded compiler for microVM immediate loads, 8-bit add, XOR, RAM load/store, conditional zero branch and halt into MOS 6502 blocks.
+- Relocated microVM instruction-index branch targets to 6502 signed relative offsets.
+- Mapped the microVM register file and RAM into declared zero-page regions.
+- Captured and verified full 6502 receipt traces, then projected only at compiled macro-instruction boundaries.
+- Built semantic state observations retaining registers, RAM, microVM PC and halted state while abstracting implementation-specific 6502 scratch registers, flags, stack, cycles and code storage.
+- Compared each projected macro state against the independent microVM reference interpreter.
+- Constructed Grounds with observed macro-row completeness and ran the state-scoped correspondence checker.
+- Added tests for arithmetic, RAM, branch relocation and deliberate machine-code mutation.
+
+### Research boundary
+
+This is a compiler for a limited instruction subset and a program-specific macro-step abstraction. It does not establish general 6502/microVM equivalence, nor does it yet model interrupts, stack-visible behaviour, arbitrary 6502 programs or external I/O. The full 6502 trace remains available as evidence even though the current correspondence observer intentionally hides its internal micro-steps.

@@ -289,3 +289,14 @@ A global action map applies every mapped action to every related state pair. Thi
 The experiment currently requires both runs to halt within the supplied step bound. It supports the present microVM instruction set, including relocated conditional branches and memory-mapped I/O. A supplied alternate bytecode image can be used to test whether the verifier finds a semantic divergence.
 
 Completeness is deliberately narrow: only concrete observed state/opcode rows in this fixed-program experiment are marked complete, after the respective kernel run has been checked against its reference interpreter. This is not a proof of global ISA completeness, and the two kernel realizer paths still share the execution kernel. The independent reference interpreters reduce shared implementation risk but do not constitute a formal proof of correctness.
+
+
+## 13. Cross-abstraction bridge: microVM to MOS 6502
+
+`microvm_6502_correspondence.py` introduces a small compiler from a declared microVM subset to MOS 6502 machine code. The supported operations are immediate register loads, 8-bit addition, XOR, loads/stores over the microVM's 16-byte RAM, conditional zero branches, and halt.
+
+The compiler maps the microVM register file to four zero-page bytes and its RAM to a separate 16-byte zero-page region. It maps each microVM instruction to a short 6502 block. The comparison runner captures the 6502's full receipt-bound trace but only projects states at compiled block boundaries. Its semantic projection retains the microVM registers, RAM, instruction-index PC and halted flag, while deliberately abstracting away the 6502 accumulator scratch value, status flags, stack pointer, cycle count, instruction count, code storage and internal micro-steps.
+
+The microVM's separately implemented reference interpreter supplies the expected semantic state after each abstract instruction. The 6502 macro-boundary projections are compared against those states, then represented as finite Grounds and checked with state-scoped action correspondence. A deliberately altered 6502 immediate operand should produce a transition mismatch witness.
+
+This is a genuine cross-ISA experiment, but the current compiler is intentionally a small subset. It does not yet support interrupts, stack semantics, general 6502 addressing modes, external I/O, arbitrary memory maps, or all microVM instructions. The projection is a program-specific abstraction contract, not an assertion that the full 6502 and microVM state spaces are equivalent.
