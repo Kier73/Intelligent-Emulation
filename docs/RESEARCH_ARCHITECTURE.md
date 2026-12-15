@@ -317,3 +317,21 @@ The result is a new closed-world quotient Ground, a source-state-to-class mappin
 This capability adapts the exact finite future-observation quotient developed in Structural Vision, specifically src/structural_vision/quotient.py and src/structural_vision/finite_observer.py at Structural Vision commit 2d725811cf7b5b518cf500de58539accdfdddd8f. The Intelligent Emulation adapter uses its own Ground and four-valued evidence contracts; it does not add a runtime dependency on Structural Vision.
 
 The quotient is observer-relative. It retains only the selected observer projection, because another observer may distinguish states that this observer intentionally merges. A different projection produces a different quotient. This is exact finite minimization, not approximate latent clustering.
+
+
+## 15. Task sufficiency, derived coordinates and adaptive measurement
+
+The measurement module separates four operations that must not be conflated:
+
+1. A source observer provides a projection over Ground states.
+2. Multiple source observers can be composed into a joint observation.
+3. A composer can derive a new coordinate (currently tuple and binary XOR) from already acquired values.
+4. A task-sufficiency checker determines whether the current observation fibers uniquely determine a named task result.
+
+A task is sufficient when every pair of states with the same selected observation has the same required result. A concrete pair with equal observations and different task results is retained as a counterexample. This check does not require a complete transition model; it is a statement about the supplied task-output mapping and observation fibers.
+
+Task sufficiency is not transition congruence. assess_composed_observer returns both the task-sufficiency report and the selected observer's transition-congruence report. A derived coordinate may exactly answer one task while remaining unsafe as a reusable state for continued navigation. Conversely, a richer joint source observation may be transition-congruent and suitable for repeated transitions.
+
+plan_observer_acquisition enumerates every subset of up to twelve offered observer projections. It chooses the lowest declared cost, then fewest added observers, then lexical observer IDs, subject to an optional total-cost budget. The planner reports the exact subset checks, fiber counts and counterexamples. It plans over already supplied finite projections; it does not itself read a sensor or acquire external evidence.
+
+This adapts the compositional measurement experiment in In-Formation-Space experiments/compositional-measurement-formation (DCP-002) at commit 2d16ac0dafa9612e61256dd8daa9a745e4d09f99. Its cost-aware exact subset search also draws on the verified adaptive policy direction in Navigable-Compute navigable_compute/adaptive_attention.py and adaptive_attention_verify.py at commit f217cf73daf0ad9b54d39002690d52cfce92195f. No runtime dependency on either repository is introduced.
