@@ -76,3 +76,16 @@ def test_byte_trace_recovers_exact_second_order_recurrence() -> None:
     for _ in range(18):
         a, b = b, (3 * b + 5 * a) & 255
     assert model.predict(19)["bytes"] == bytes([b]).hex()
+
+
+def test_second_order_search_respects_lane_budget() -> None:
+    left = [7, 11]
+    right = [19, 23]
+    for _ in range(12):
+        left.append((3 * left[-1] + 5 * left[-2]) & 255)
+        right.append((3 * right[-1] + 5 * right[-2]) & 255)
+    snapshots = [bytes([left[i], right[i]]) for i in range(len(left))]
+    model = infer_byte_trace(snapshots, holdout=2, max_recurrence_lanes=1)
+    assert model.lanes[0] is not None
+    assert model.lanes[1] is None
+    assert model.max_recurrence_lanes == 1
