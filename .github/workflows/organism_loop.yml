@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: organism-loop-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   organism:
     runs-on: ubuntu-latest
