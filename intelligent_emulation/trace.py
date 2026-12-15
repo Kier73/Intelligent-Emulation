@@ -133,3 +133,95 @@ def load_trace_jsonl(serialized: str) -> TraceBundle:
     if digest(trace_entries) != header.get("trace_digest"):
         raise EmulationFault("trace root digest verification failed")
     return TraceBundle(header=header, frames=tuple(verified_frames))
+
+
+@dataclass(frozen=True)
+class TraceComparison:
+    compatible: bool
+    equivalent: bool
+    first_divergence: int | None
+    divergent_receipt_fields: tuple[str, ...] = ()
+    differing_observation_offsets: tuple[int, ...] = ()
+    reason: str = ""
+
+
+def compare_trace_bundles(
+    left: TraceBundle,
+    right: TraceBundle,
+    *,
+    max_offsets: int = 16,
+) -> TraceComparison:
+    """Compare two already-verified traces and locate their first divergence."""
+    if max_offsets < 0:
+        raise EmulationFault("max_offsets cannot be negative")
+    identity_fields = (
+        "system_id", "system_version", "contract_digest",
+        "observation_width", "observation_encoding",
+    )
+    identity_differences = tuple(
+        field for field in identity_fields
+        if left.header.get(field) != right.header.get(field)
+    )
+    if identity_differences:
+        return TraceComparison(
+            compatible=False,
+            equivalent=False,
+            first_divergence=0,
+            divergent_receipt_fields=identity_differences,
+            reason="trace system or observation contracts differ",
+        )
+
+    left_snapshots = left.snapshots
+    right_snapshots = right.snapshots
+    receipt_fields = (
+        "operation_id", "inputs_digest", "before_digest", "candidate_digest",
+        "after_digest", "committed", "invariant_results", "previous_receipt_digest",
+        "receipt_digest",
+    )
+    for index, (left_frame, right_frame, left_observation, right_observation) in enumerate(
+        zip(left.frames, right.frames, left_snapshots, right_snapshots)
+    ):
+        left_receipt = left_frame["receipt"]
+        right_receipt = right_frame["receipt"]
+        differences = tuple(
+            field for field in receipt_fields
+            if left_receipt.get(field) != right_receipt.get(field)
+        )
+        if left_frame.get("observation_digest") != right_frame.get("observation_digest"):
+            differences += ("observation_digest",)
+        offsets = tuple(
+            offset for offset, (a, b) in enumerate(zip(left_observation, right_observation))
+            if a != b
+        )[:max_offsets]
+        if differences or offsets:
+            return TraceComparison(
+                compatible=True,
+                equivalent=False,
+                first_divergence=index,
+                divergent_receipt_fields=differences,
+                differing_observation_offsets=offsets,
+                reason="first divergent execution frame",
+            )
+
+    if len(left.frames) != len(right.frames):
+        return TraceComparison(
+            compatible=True,
+            equivalent=False,
+            first_divergence=min(len(left.frames), len(right.frames)),
+            divergent_receipt_fields=("frame_count",),
+            reason="trace lengths differ",
+        )
+    if left.header.get("stop_reason") != right.header.get("stop_reason"):
+        return TraceComparison(
+            compatible=True,
+            equivalent=False,
+            first_divergence=len(left.frames),
+            divergent_receipt_fields=("stop_reason",),
+            reason="execution stop reasons differ",
+        )
+    return TraceComparison(
+        compatible=True,
+        equivalent=True,
+        first_divergence=None,
+        reason="all receipts and observations match",
+    )
