@@ -495,3 +495,11 @@ This planner is exact over the supplied finite Ground, observer projections, tas
 ### Verification
 
 Pending CI on research/active-ground-discrimination. Next: connect trace-derived candidates and the microVM/6502 cross-realizer family without collapsing conjectured transitions into observed evidence.
+
+
+### CI and integration result
+
+- The first post-merge CI attempt exposed a malformed literal newline in the package export import. The Cell-0 source scanner caught it before the Python test stage; the import was repaired and the package export list checked.
+- Added a pull-request trigger to Cell-0 Pulse and included the active Ground test module in the core test command, so subsequent emulation changes receive the same validation before merge.
+- Main workflow run 49636778775 succeeded: **110 core/research tests**, 16 legacy scanner/organism tests, 84 live runtime capabilities, zero Python parse errors, 12/12 documentation JSON files valid, and no public documentation leaks.
+- The active Ground capability is merged on main. The run includes compilation and the new eight-test active-discrimination suite.
