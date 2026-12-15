@@ -232,8 +232,8 @@ The economic organism's strategy state is not yet rehydrated across process rest
 
 ### CI evidence
 
-Workflow run `49596421714` passed:
-- 45 v2, byte-law, microVM, 6502, Genome and trace tests.
+Workflow run `49596690664` passed:
+- 46 v2, byte-law, microVM, 6502, Genome and trace tests.
 - 16 legacy scanner/organism tests.
 - 84 live AgentMachineAPI capabilities.
 - Zero repository-wide Python parse errors.
