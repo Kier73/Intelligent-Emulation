@@ -74,7 +74,7 @@ See [the revival audit](docs/REVIVAL_AUDIT.md), [v2 architecture](docs/INTELLIGE
 The v2 core has no third-party runtime dependency. Run:
 
 ```bash
-python -m pytest tests/test_emulation_v2.py -q
+python -m pytest tests/test_emulation_v2.py tests/test_legacy_byte_orbit.py -q
 python -m compileall -q intelligent_emulation
 ```
 
