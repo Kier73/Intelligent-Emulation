@@ -125,7 +125,15 @@ If the transition evidence is incomplete, the result is indeterminate; an appare
 
 This is the first concrete bridge between Structural Vision's observer contracts, VL-Math's observer quotient/refinement algebra, and In-Formation-Space's transition-congruence checker.
 
-### 6. Model correspondence
+### 6. Active hypothesis discrimination
+
+A finite family of candidate transition models may be consistent with current observations while predicting different future outputs. In this case the next useful operation is not another passive projection: it is an action sequence chosen to separate the candidates.
+
+`intelligent_emulation.active_ground` represents complete deterministic candidates separately from evidence-bearing Grounds, ranks bounded action words by exact output-partition quality and declared cost, and binds each proposed probe to the candidate digests. An externally supplied observation eliminates inconsistent candidates. If every candidate is eliminated, the contradiction is retained. One remaining candidate is still a hypothesis, not a proof of target equivalence.
+
+The first version assumes a shared resettable initial state and a finite deterministic candidate family. Intervention-aware adaptive policies, hypothesis-set revision, and checkpoint/recovery are separate next stages; they should draw on In-Formation-Space's intervention-aware attention, VL-Dynamics' inquiry planners and revision ledger, and E-CPU's navigable computation checkpoints.
+
+### 7. Model correspondence
 
 Two models at different abstraction levels should be compared through explicit maps and commuting obligations, not embedding similarity alone.
 
@@ -139,7 +147,7 @@ A correspondence candidate declares:
 
 Similarity may route a search. It does not establish equivalence. The existing Structural Equivalence Protocol remains a useful seed, but its witness obligations need to be brought into executable contracts.
 
-### 7. Realizer and execution
+### 8. Realizer and execution
 
 A realizer declares its implementation identity, version, semantics, capabilities, and evidence tier. Execution records:
 - exact model and realizer digests;
@@ -152,7 +160,7 @@ A realizer declares its implementation identity, version, semantics, capabilitie
 
 The existing kernel and Emulation Genome are useful for bounded deterministic execution. They are not yet a general sandbox or a complete system description language.
 
-### 8. Evidence, receipts, and recovery
+### 9. Evidence, receipts, and recovery
 
 Use the E-CPU recovery work as a reference for the distinction between:
 - operation intent;
