@@ -111,7 +111,7 @@ def test_conflict_is_not_flattened_into_a_transition_mismatch() -> None:
     )
     target = FiniteSystemGround(
         ground_id="target", revision="1", states=("x", "y"),
-        actions=("advance",), transitions=(edge("x", "advance", "y"), edge("y", "advance", "x")),
+        actions=("advance",), transitions=(),
         observations={"o": {"x": 0, "y": 1}}, closed_world=True,
     )
     report = verify_correspondence(GroundCorrespondence(
