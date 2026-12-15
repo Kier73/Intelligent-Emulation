@@ -57,8 +57,8 @@ No changes have been merged into `main` at this stage.
 
 ### Verification in progress
 
-The new CI workflow includes the four microVM tests. Runs `49590274473`, `49590282889` and `49590324757` completed successfully with 16 v2/byte-law/microVM tests and 11 scanner/organism tests passing. Each run also confirmed 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and a clean leak scan.
+The new CI workflow includes the four microVM tests. Runs `49590274473`, `49590282889` and `49590324757` completed successfully with 16 v2/byte-law/microVM tests and 11 scanner/organism tests passing. Run `49590815670` then validated the byte-addressed interpreter: 19 v2/byte-law/microVM tests and 11 scanner/organism tests passed, with 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and a clean leak scan. Each run also confirmed 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and a clean leak scan.
 
 ### Next
 
-The microVM is intentionally a register-level first target. Next, add a byte-addressed program image, instruction fetch/decode, explicit memory map and observable I/O boundary. Then compare the same program against an independently implemented bytecode interpreter and begin an adapter to the existing 6502 reference.
+The microVM now has both a structured instruction path and a byte-addressed program image with independent fetch/decode. Next, add an explicit memory-mapped I/O boundary and a bridge to the existing 6502 reference, then compare execution traces across both machine abstractions.
