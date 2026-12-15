@@ -44,9 +44,9 @@ A candidate state is committed only when every declared invariant passes. A reje
 
 The operation handler is ordinary trusted Python code. This kernel is **not** a sandbox. Untrusted programs require a separate isolated interpreter, WASM runtime, VM, or constrained instruction language.
 
-## 3. Emulation Genome — next schema
+## 3. Emulation Genome — first schema implemented
 
-The next portable system description should be a declarative Emulation Genome:
+The first portable system description is now implemented in `intelligent_emulation/genome.py`, with a concrete example at `examples/microvm8_genome.json`. A Genome is data, not a Python module:
 
 ```text
 Genome = (
@@ -57,7 +57,9 @@ Genome = (
 
 A Genome should be data, not a Python module. A runtime adapter interprets its operations. This allows one execution kernel to host different target systems without coupling the kernel to a particular CPU, byte model, geometric representation or agent framework.
 
-The first v2 kernel is deliberately a stepping stone: it uses Python callables as trusted operation adapters while the declarative operation language is designed.
+The first schema includes an allow-listed primitive language: set input/literal, add, XOR, increment, indexed read/write, conditional branch and set-true. Invariants are also declarative (integer ranges, byte ranges, exact mapping keys, list lengths, booleans and equality). Dynamic path segments can refer to named operation inputs.
+
+`compile_genome` turns this data into trusted kernel adapters. No `eval`, dynamic import or source execution is permitted. The same microVM program now runs through both the original Python-handler system and the compiled Genome, in both structured-instruction and bytecode forms. The tests compare final states and the independent bytecode reference. This is an initial operation language, not yet a claim of universal system expressiveness.
 
 ## 4. Verification and evidence
 
