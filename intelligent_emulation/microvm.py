@@ -7,6 +7,7 @@ per-instruction state can be compared without sharing the kernel handlers.
 from __future__ import annotations
 
 import copy
+import hashlib
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
@@ -82,6 +83,21 @@ def _normalize_io_input(values: Sequence[int] | bytes) -> list[int]:
     if any(isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 255 for value in result):
         raise EmulationFault("I/O input observations must be bytes")
     return result
+
+def _pack_microvm_observation(state: Mapping[str, Any]) -> bytes:
+    """Fixed-width projection of registers, PC, RAM and I/O commitments."""
+    registers = bytes(int(state["registers"][name]) for name in REGISTERS)
+    pc = int(state["pc"]).to_bytes(8, "little", signed=False)
+    halted = bytes((int(bool(state["halted"])),))
+    cursor = int(state["io_cursor"]).to_bytes(8, "little", signed=False)
+    input_len = len(state["io_input"]).to_bytes(8, "little", signed=False)
+    output_len = len(state["io_output"]).to_bytes(8, "little", signed=False)
+    memory = bytes(state["memory"])
+    input_digest = hashlib.sha256(bytes(state["io_input"])).digest()
+    output_digest = hashlib.sha256(bytes(state["io_output"])).digest()
+    return registers + pc + halted + cursor + input_len + output_len + memory + input_digest + output_digest
+
+
 
 
 def _next(state: Mapping[str, Any]) -> dict[str, Any]:
@@ -237,8 +253,9 @@ def run_microvm(
     max_steps: int = 256,
     system: SystemDefinition | None = None,
     io_input: Sequence[int] | bytes = (),
+    capture_observations: bool = False,
 ) -> VMRun:
-    """Execute instructions through the invariant-gated kernel."""
+    """Execute instructions through the invariant-gated kernel.""
     if max_steps < 0:
         raise EmulationFault("max_steps cannot be negative")
     if system is not None and io_input:
@@ -246,14 +263,15 @@ def run_microvm(
     system = system or build_microvm_system(io_input)
     state = EmulatedState.initial(system)
     receipts: list[ExecutionReceipt] = []
+    observations: list[bytes] = []
     previous = ""
 
     while not bool(state.data["halted"]):
         pc = int(state.data["pc"])
         if pc >= len(program):
-            return VMRun(state, tuple(receipts), "program_end")
+            return VMRun(state, tuple(receipts), "program_end", tuple(observations), system.system_id, system.version, system.contract_digest)
         if len(receipts) >= max_steps:
-            return VMRun(state, tuple(receipts), "step_limit")
+            return VMRun(state, tuple(receipts), "step_limit", tuple(observations), system.system_id, system.version, system.contract_digest)
 
         instruction = program[pc]
         if "_pc_advance" in instruction.arguments:
@@ -269,11 +287,15 @@ def run_microvm(
         )
         receipts.append(result.receipt)
         if not result.receipt.committed:
-            return VMRun(state, tuple(receipts), "invariant_rejected")
+            if capture_observations:
+                observations.append(_pack_microvm_observation(state.data))
+            return VMRun(state, tuple(receipts), "invariant_rejected", tuple(observations), system.system_id, system.version, system.contract_digest)
         state = result.state
         previous = result.receipt.receipt_digest
+        if capture_observations:
+            observations.append(_pack_microvm_observation(state.data))
 
-    return VMRun(state, tuple(receipts), "halted")
+    return VMRun(state, tuple(receipts), "halted", tuple(observations), system.system_id, system.version, system.contract_digest)
 
 
 def reference_run_microvm(
@@ -462,8 +484,9 @@ def run_bytecode_microvm(
     max_steps: int = 256,
     system: SystemDefinition | None = None,
     io_input: Sequence[int] | bytes = (),
+    capture_observations: bool = False,
 ) -> VMRun:
-    """Execute a byte-addressed program through the same invariant-gated kernel."""
+    """Execute a byte-addressed program through the same invariant-gated kernel.""
     if not isinstance(program, bytes):
         raise EmulationFault("program must be bytes")
     if max_steps < 0:
@@ -473,14 +496,15 @@ def run_bytecode_microvm(
     system = system or build_microvm_system(io_input)
     state = EmulatedState.initial(system)
     receipts: list[ExecutionReceipt] = []
+    observations: list[bytes] = []
     previous = ""
 
     while not bool(state.data["halted"]):
         pc = int(state.data["pc"])
         if pc >= len(program):
-            return VMRun(state, tuple(receipts), "program_end")
+            return VMRun(state, tuple(receipts), "program_end", tuple(observations), system.system_id, system.version, system.contract_digest)
         if len(receipts) >= max_steps:
-            return VMRun(state, tuple(receipts), "step_limit")
+            return VMRun(state, tuple(receipts), "step_limit", tuple(observations), system.system_id, system.version, system.contract_digest)
         instruction = decode_instruction(program, pc)
         result = execute_step(
             system, state, instruction.opcode, instruction.arguments,
@@ -488,10 +512,14 @@ def run_bytecode_microvm(
         )
         receipts.append(result.receipt)
         if not result.receipt.committed:
-            return VMRun(state, tuple(receipts), "invariant_rejected")
+            if capture_observations:
+                observations.append(_pack_microvm_observation(state.data))
+            return VMRun(state, tuple(receipts), "invariant_rejected", tuple(observations), system.system_id, system.version, system.contract_digest)
         state = result.state
         previous = result.receipt.receipt_digest
-    return VMRun(state, tuple(receipts), "halted")
+        if capture_observations:
+            observations.append(_pack_microvm_observation(state.data))
+    return VMRun(state, tuple(receipts), "halted", tuple(observations), system.system_id, system.version, system.contract_digest)
 
 
 def reference_run_bytecode_microvm(
@@ -598,6 +626,7 @@ def run_genome_microvm(
     max_steps: int = 256,
     bytecode: bool = False,
     io_input: Sequence[int] | bytes | None = None,
+    capture_observations: bool = False,
 ) -> VMRun:
     """Execute the microVM using a portable data-only Emulation Genome."""
     from .genome import EmulationGenome, compile_genome
@@ -612,7 +641,7 @@ def run_genome_microvm(
     if bytecode:
         if not isinstance(program, bytes):
             raise EmulationFault("bytecode=True requires a bytes program image")
-        return run_bytecode_microvm(program, max_steps=max_steps, system=system)
+        return run_bytecode_microvm(program, max_steps=max_steps, system=system, capture_observations=capture_observations)
     if isinstance(program, bytes):
         raise EmulationFault("structured execution requires Instruction objects")
-    return run_microvm(program, max_steps=max_steps, system=system)
+    return run_microvm(program, max_steps=max_steps, system=system, capture_observations=capture_observations)
