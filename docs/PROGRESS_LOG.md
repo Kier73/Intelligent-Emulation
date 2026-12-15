@@ -1,0 +1,45 @@
+# Revival progress log
+
+## 2026-12-15 — Stage 1: source audit and operational foundation
+
+**Working branch:** `revival/intelligent-emulation-v2`  
+**Base observed:** `main` at `ae883932ce008eae169b6e154e628a71650e15f2`
+
+### Audit findings
+
+- Repository inventory: 634 files, 353 Python files, 224 Markdown files, 25 top-level subsystems.
+- Four Python parser failures were found and repaired: one f-string compatibility issue and three UTF-8 BOM prefixes.
+- The Cell-0 runtime probe originally failed because the workflow used Python 3.11 while the recovered API implementation is CPython 3.14 bytecode.
+- The recovered API now loads under Python 3.14 and exposes 84 capabilities.
+- The scheduled Organism Loop runs every six hours, writes to `main`, and previously hid failures with `|| true`. Its production path generated no artifacts, while the “dry” cycle still wrote a ledger event and applied a non-persistent in-memory mutation.
+- The legacy byte recurrence estimator used an approximate real least-squares fallback for singular modular systems and did not verify both equations. The fallback has been replaced by exact modular solving with unique-solution admission.
+- The 8-bit predictor previously included hold-last fallback lanes in its reported byte accuracy. It now scores only lanes with a fitted, sufficiently matching model.
+
+### Implemented
+
+- Added `intelligent_emulation/kernel.py`: explicit system definitions, operations, state revisions, invariant-gated atomic transitions, bounded program execution and chained receipts.
+- Added `intelligent_emulation/byte_language.py`: per-lane constant, affine, periodic and second-order recurrence discovery, exact held-out validation, modular fast-forward and an explicit recurrence-search lane budget.
+- Added tests for commit/reject semantics, receipt chaining, step limits, byte-law discovery, ambiguous modular recovery and degenerate GF(2⁸) roots.
+- Repaired four Python parse failures and hardened byte-daemon input boundaries.
+- Added repository README, architecture, byte-language plan, audit and automation policy.
+- Updated Cell-0 Pulse CI to use Python 3.14, run tests, compile revived modules, probe AgentMachineAPI, require live Cell-0 capability discovery and validate public JSON.
+- Updated the scheduled Organism Loop so the economic organism is manual opt-in; the scheduled lane is limited to observation and Cell-0 publication. Runtime discovery and JSON validation are hard gates.
+
+### CI evidence
+
+- Workflow run `49589550057`: runtime probe returned 84 capabilities; initial v2 and legacy tests passed; 12/12 docs JSON files validated; leak scan clean.
+- Workflow run `49589643434`: 11 v2/byte-law tests passed and 11 scanner/organism tests passed; runtime probe returned 84 capabilities.
+- Workflow run `49589798509`: 12 v2/byte-law tests passed and 11 scanner/organism tests passed; runtime probe returned 84 capabilities; 12/12 docs JSON files validated; leak scan clean.
+
+The repository-wide Python parse-error gate was added after the latest completed run above. Its next CI result will establish whether the full tracked Python surface is clean.
+
+### Next stage
+
+1. Confirm the latest CI run with the repository-wide parse-error gate.
+2. Build the first independent-reference virtual machine and compare every transition.
+3. Add a portable Emulation Genome schema and an interpreter adapter layer.
+4. Add cross-byte dependencies and conditional laws without weakening held-out verification.
+5. Integrate one legacy CPU target and one VM target through thin adapters.
+6. Add recovery/replay support from E-CPU/RAI receipts after execution semantics stabilize.
+
+No changes have been merged into `main` at this stage.
