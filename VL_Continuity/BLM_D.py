@@ -122,41 +122,43 @@ class ByteOrbitEstimator:
     Extracts the orbit key (c₁, c₂) from a byte sequence using
     consecutive 4-byte windows.
 
-    Works over ℤ/256ℤ (integer arithmetic mod 256). Uses integer least
-    squares when the 2×2 system is singular mod 256 (i.e., when the
-    byte values are not coprime to 256).
+    Works over ℤ/256ℤ (integer arithmetic mod 256). Singular systems are
+    searched exactly and rejected when the observations do not identify a
+    unique coefficient pair.
     """
 
     def estimate(self, a0: int, a1: int, a2: int, a3: int
                  ) -> Optional[Tuple[int, int]]:
         """
-        Solve [[a1, a0], [a2, a1]] [c1, c2]^T = [a2, a3]^T  mod 256.
+        Solve the two recurrence equations over Z/256Z.
 
-        Returns (c1, c2) if solvable, else None.
+        A solution is returned only when the four observations determine one
+        unique coefficient pair. Singular modular systems are not approximated
+        with real least squares: that can satisfy one equation while violating
+        the other, or conceal multiple valid laws.
         """
-        # Try integer solution first, then reduce mod 256
-        A = np.array([[a1, a0], [a2, a1]], dtype=np.int64)
-        b = np.array([a2, a3], dtype=np.int64)
-        det = int(A[0,0]*A[1,1] - A[0,1]*A[1,0])
-        if det % 2 == 0:
-            # Determinant even → not invertible mod 256
-            # Use least-squares over ℝ as an approximation
-            try:
-                sol = np.linalg.lstsq(A.astype(float), b.astype(float),
-                                      rcond=None)[0]
-                c1 = int(round(sol[0])) % 256
-                c2 = int(round(sol[1])) % 256
-                # Verify
-                if (c1*a1 + c2*a0) % 256 == a2 % 256:
-                    return c1, c2
-            except Exception:
-                pass
+        a0, a1, a2, a3 = (int(v) & 0xFF for v in (a0, a1, a2, a3))
+        det = (a1 * a1 - a0 * a2) & 0xFF
+
+        if det & 1:
+            det_inv = pow(det, -1, 256)
+            c1 = ((a1 * a2 - a0 * a3) * det_inv) & 0xFF
+            c2 = ((a1 * a3 - a2 * a2) * det_inv) & 0xFF
+            if ((c1 * a1 + c2 * a0) & 0xFF) == a2 and ((c1 * a2 + c2 * a1) & 0xFF) == a3:
+                return c1, c2
             return None
-        # det is odd → invertible mod 256 (Bezout)
-        det_inv = pow(det % 256, -1, 256)
-        c1 = int((A[1,1]*b[0] - A[0,1]*b[1]) * det_inv) % 256
-        c2 = int((A[0,0]*b[1] - A[1,0]*b[0]) * det_inv) % 256
-        return c1, c2
+
+        solution = None
+        for c1 in range(256):
+            for c2 in range(256):
+                if ((c1 * a1 + c2 * a0) & 0xFF) != a2:
+                    continue
+                if ((c1 * a2 + c2 * a1) & 0xFF) != a3:
+                    continue
+                if solution is not None:
+                    return None
+                solution = (c1, c2)
+        return solution
 
     def sliding(self, data: bytes, step: int = 1) -> List[Optional[Tuple[int,int]]]:
         """
