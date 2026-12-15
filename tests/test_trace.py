@@ -6,7 +6,7 @@ import json
 from intelligent_emulation.byte_language import infer_byte_trace
 from intelligent_emulation.cpu6502_adapter import run_cpu6502_program
 from intelligent_emulation.kernel import EmulationFault
-from intelligent_emulation.trace import load_trace_jsonl, trace_to_jsonl
+from intelligent_emulation.trace import compare_trace_bundles, load_trace_jsonl, trace_to_jsonl
 from intelligent_emulation.microvm import Instruction, run_microvm
 
 
@@ -88,3 +88,48 @@ def test_microvm_trace_capture_is_fixed_width_and_exportable() -> None:
     bundle = load_trace_jsonl(trace_to_jsonl(result))
     assert bundle.snapshots == result.observations
     assert bundle.header["system_id"] == "intelligent_emulation.microvm8"
+
+
+def _microvm_bundle(value: int):
+    run = run_microvm(
+        [
+            Instruction("load_imm", {"dst": "A", "value": value}),
+            Instruction("halt", {}),
+        ],
+        capture_observations=True,
+    )
+    return load_trace_jsonl(trace_to_jsonl(run))
+
+
+def test_trace_comparison_confirms_deterministic_replay() -> None:
+    left = _microvm_bundle(9)
+    right = _microvm_bundle(9)
+    comparison = compare_trace_bundles(left, right)
+    assert comparison.compatible is True
+    assert comparison.equivalent is True
+    assert comparison.first_divergence is None
+
+
+def test_trace_comparison_locates_first_divergent_transition() -> None:
+    left = _microvm_bundle(9)
+    right = _microvm_bundle(10)
+    comparison = compare_trace_bundles(left, right, max_offsets=4)
+    assert comparison.compatible is True
+    assert comparison.equivalent is False
+    assert comparison.first_divergence == 0
+    assert "inputs_digest" in comparison.divergent_receipt_fields
+    assert comparison.differing_observation_offsets
+    assert len(comparison.differing_observation_offsets) <= 4
+
+
+def test_trace_comparison_rejects_incompatible_system_contracts() -> None:
+    left = load_trace_jsonl(trace_to_jsonl(_captured_run()))
+    right = load_trace_jsonl(trace_to_jsonl(run_cpu6502_program(
+        bytes([0xA9, 0x06, 0x69, 0x03, 0x85, 0x10]),
+        max_steps=3,
+        capture_observations=True,
+    )))
+    comparison = compare_trace_bundles(left, right)
+    assert comparison.compatible is False
+    assert comparison.equivalent is False
+    assert "system_id" in comparison.divergent_receipt_fields
