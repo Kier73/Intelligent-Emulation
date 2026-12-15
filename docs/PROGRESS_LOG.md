@@ -451,3 +451,23 @@ This is a compiler for a limited instruction subset and a program-specific macro
 ### Research boundary
 
 The quotient is exact only for the selected finite observer, complete deterministic action rows and declared state universe. Other observers may require finer quotients. Partial, nondeterministic, disabled or conflicting rows remain outside this first minimizer and are refused until a suitable relational quotient algorithm is implemented.
+
+
+## 2026-12-15 — Stage 19: task sufficiency and adaptive observer acquisition
+
+### Implemented
+
+- Added tuple composition and binary XOR composition over existing complete observer projections.
+- Added exact task-sufficiency checking over observation fibers, with concrete state-pair witnesses whenever equal observations imply different task results.
+- Added an exhaustive cost-aware acquisition planner over up to twelve offered observers.
+- Planner objective: minimum declared cost, then fewest new observers, then lexical observer IDs.
+- Added optional total-cost budget and separate insufficient versus budget-exhausted outcomes.
+- Added a combined assessment that reports task sufficiency and transition congruence independently.
+- Tested the DCP-002 finite example: A alone answers current-x, B is the minimum additional measurement for next-x, and B+C are required for the mixed result.
+- Verified that D_AB = A XOR B can be task-sufficient but not transition-congruent, while the joint AB observation is reusable under the finite actions.
+- Tested XOR associativity, derived-coordinate information boundaries, wrong-composition witnesses and plan tampering.
+- Recorded pinned In-Formation-Space and Navigable-Compute source revisions without adding runtime dependencies.
+
+### Research boundary
+
+This planner is exact over the supplied finite Ground, observer projections, task-output mapping and declared costs. It does not infer task truth, authenticate measurements, execute external acquisition, or claim that a derived coordinate contains more source information than its inputs. The twelve-offer cap bounds exhaustive subset enumeration.
