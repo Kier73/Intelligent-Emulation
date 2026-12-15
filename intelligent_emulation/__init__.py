@@ -76,5 +76,7 @@ __all__ = [
     "MeasurementCandidate", "ObserverMeasurementPlan", "TaskObserverAssessment",
     "compose_observer", "check_task_sufficiency", "plan_observer_acquisition",
     "assess_composed_observer",
+    "GroundHypothesis", "HypothesisError", "ActiveGroundSession",
+    "plan_distinguishing_probe",
 ]
 
