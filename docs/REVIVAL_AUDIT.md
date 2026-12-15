@@ -100,7 +100,7 @@ The initial workflow did not enforce these boundaries: it could treat any paymen
 The latest completed Cell-0 Pulse run reports:
 
 - **42 v2, byte-law, microVM, 6502, Genome and trace tests passed.**
-- The legacy scanner/organism suite is being expanded with payment-evidence and ledger-recovery tests; its current branch run is the final gate for this audit revision.
+- **16 legacy scanner/organism tests passed**, including payment-claim idempotency, proof-linked verification, claim upgrades and corrupt-ledger fail-closed behavior.
 - 84 live AgentMachineAPI capabilities discovered.
 - Cell-0 runtime status `ok` with 84 capabilities.
 - Zero Python parse errors across the tracked source inventory.
