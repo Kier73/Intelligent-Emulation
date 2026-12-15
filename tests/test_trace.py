@@ -185,3 +185,20 @@ def test_trace_loader_requires_boolean_commit_status() -> None:
         assert "committed flag must be boolean" in str(exc)
     else:
         raise AssertionError("non-boolean commit status must be rejected")
+
+
+def test_verified_trace_bundle_is_deeply_immutable() -> None:
+    bundle = load_trace_jsonl(trace_to_jsonl(_captured_run()))
+    try:
+        bundle.header["trace_digest"] = "0" * 64
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("trace header must be immutable")
+
+    try:
+        bundle.frames[0]["receipt"]["operation_id"] = "tampered"
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("nested receipt data must be immutable")
