@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 
 from intelligent_emulation.byte_language import infer_byte_trace
@@ -58,3 +59,16 @@ def test_6502_trace_snapshots_feed_byte_language_discovery() -> None:
     modeled = sum(lane is not None for lane in model.lanes)
     assert len(model.lanes) == 65560
     assert modeled > 65000
+
+
+def test_trace_loader_rejects_observation_tampering() -> None:
+    lines = trace_to_jsonl(_captured_run()).splitlines()
+    frame = json.loads(lines[1])
+    frame["observation_b64"] = base64.b64encode(bytes([0]) * 65560).decode("ascii")
+    lines[1] = json.dumps(frame)
+    try:
+        load_trace_jsonl("\\n".join(lines))
+    except EmulationFault as exc:
+        assert "observation digest verification failed" in str(exc)
+    else:
+        raise AssertionError("tampered observation must not verify")
