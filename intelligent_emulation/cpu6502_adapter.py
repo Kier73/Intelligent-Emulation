@@ -63,6 +63,17 @@ def _valid_state(state: Mapping[str, Any]) -> bool:
     return isinstance(state.get("halted"), bool)
 
 
+def pack_cpu6502_observation(state: Mapping[str, Any]) -> bytes:
+    """Pack registers, counters and the complete memory image into a fixed-width frame."""
+    registers = bytes(int(state[key]) for key in ("a", "x", "y", "sp", "p"))
+    pc = int(state["pc"]).to_bytes(2, "little", signed=False)
+    cycles = int(state["cycles"]).to_bytes(8, "little", signed=False)
+    instruction_count = int(state["instruction_count"]).to_bytes(8, "little", signed=False)
+    halted = bytes((int(bool(state["halted"])),))
+    memory = bytes.fromhex(str(state["memory_hex"]))
+    return registers + pc + cycles + instruction_count + halted + memory
+
+
 def build_cpu6502_system(program: bytes, *, load_address: int = 0x0600) -> SystemDefinition:
     """Build a 6502 system whose complete mutable memory is explicit state."""
     if not isinstance(program, bytes):
@@ -102,6 +113,7 @@ def run_cpu6502_program(
     *,
     load_address: int = 0x0600,
     max_steps: int = 10000,
+    capture_observations: bool = False,
 ) -> VMRun:
     """Run the existing CPU6502 through the v2 receipt and invariant kernel."""
     if max_steps < 0:
@@ -109,17 +121,22 @@ def run_cpu6502_program(
     system = build_cpu6502_system(program, load_address=load_address)
     state = EmulatedState.initial(system)
     receipts: list[ExecutionReceipt] = []
+    observations: list[bytes] = []
     previous = ""
 
     while not bool(state.data["halted"]):
         if len(receipts) >= max_steps:
-            return VMRun(state, tuple(receipts), "step_limit")
+            return VMRun(state, tuple(receipts), "step_limit", tuple(observations), system.system_id, system.version, system.contract_digest)
         result = execute_step(
             system, state, "step", {}, previous_receipt_digest=previous,
         )
         receipts.append(result.receipt)
         if not result.receipt.committed:
-            return VMRun(state, tuple(receipts), "invariant_rejected")
+            if capture_observations:
+                observations.append(pack_cpu6502_observation(state.data))
+            return VMRun(state, tuple(receipts), "invariant_rejected", tuple(observations), system.system_id, system.version, system.contract_digest)
         state = result.state
         previous = result.receipt.receipt_digest
-    return VMRun(state, tuple(receipts), "halted")
+        if capture_observations:
+            observations.append(pack_cpu6502_observation(state.data))
+    return VMRun(state, tuple(receipts), "halted", tuple(observations), system.system_id, system.version, system.contract_digest)
