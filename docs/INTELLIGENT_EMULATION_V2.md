@@ -79,7 +79,7 @@ The existing VL Math four-valued evidence idea is a good future fit: retain supp
 Do not merge all historical modules into the kernel. Add thin adapters around proven, bounded components:
 
 - `VL_Continuity/BLM_D.py`: exact modular recurrence and byte-law primitives.
-- `8bit Predict/emu6502.py`: concrete CPU reference target.
+- `intelligent_emulation/cpu6502_adapter.py`: full-state adapter around the existing `8bit Predict/emu6502.py` implementation.
 - `General Bit Predict/isa_adapters.py`: instruction-set and state-layout bridges.
 - `A_Infra/vl_OS Full/`: process, syscall, VM and hypervisor target systems.
 - `RAI/rai/checkpoints.py` and continuity modules: recovery and resumable execution.
@@ -101,11 +101,17 @@ The same ISA now has a byte-addressed encoding with explicit fetch/decode, varia
 
 This is the first concrete proof that the kernel can host both an abstract instruction representation and a byte-level executable representation. It remains a deliberately small machine; the next target is an explicit memory-mapped I/O boundary and a bridge to an existing 6502 reference.
 
-### B. Byte trace law discovery
+### B. Existing 6502 adapter — implemented
+
+The repository's existing `CPU6502` is now wrapped as a v2 `SystemDefinition`. The complete 64 KiB memory image is part of the state, not just the seven-register/zero-page convenience snapshot. Each instruction is a bounded kernel transition with an invariant gate and a full-state receipt digest. A small LDA/ADC/STA program is checked against independently constructed expected states after each instruction.
+
+This is a correctness-first adapter. Hashing and serializing the full memory image on each step is intentionally expensive; a later optimized representation may use verified memory-page deltas while retaining a full-state commitment.
+
+### C. Byte trace law discovery
 
 Observe fixed-width state snapshots. Infer candidate per-lane laws, validate on held-out snapshots, and report coverage. Unknown lanes remain unknown rather than being silently filled and scored as predictions.
 
-### C. Cross-representation equivalence
+### D. Cross-representation equivalence
 
 Represent one finite system in two different state encodings. Define an explicit correspondence relation and test whether both representations preserve the same observable transitions and invariants.
 
