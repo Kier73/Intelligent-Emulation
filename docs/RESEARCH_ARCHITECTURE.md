@@ -107,7 +107,7 @@ The model must not assume all systems are deterministic functions. It should be 
 - unknown or conflicting transition evidence;
 - time-dependent or context-dependent actions.
 
-The first executable general model in `intelligent_emulation/model.py` is deliberately narrower: a finite state/action universe with explicit edge evidence and observer projections. `intelligent_emulation/adapters.py` compiles only complete, deterministic, closed-world Grounds into the current execution kernel; it refuses incomplete, nondeterministic and conflicting models instead of silently flattening them. This is a foundation for quotient testing and realizer composition, not the final general transition language.
+The first executable general model in `intelligent_emulation/model.py` is deliberately narrower: a finite state/action universe with explicit edge evidence and observer projections. `intelligent_emulation/adapters.py` compiles only complete, deterministic, closed-world Grounds into the current execution kernel; it refuses incomplete, nondeterministic and conflicting models instead of silently flattening them. `intelligent_emulation/relational.py` provides a finite relational runtime that preserves multiple supported successors as separate branches. It refuses to branch as if the result were complete when transitions are unknown or conflicting. This is a foundation for quotient testing and realizer composition, not the final general transition language.
 
 ### 5. Observer quotient and congruence
 
