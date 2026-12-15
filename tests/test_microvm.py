@@ -29,6 +29,13 @@ def _program() -> list[Instruction]:
     ]
 
 
+def _bytecode_program() -> bytes:
+    instructions = _program()
+    instructions[6] = Instruction("jump_if_zero", {"reg": "A", "target": 31})
+    instructions[8] = Instruction("jump_if_zero", {"reg": "B", "target": 34})
+    return encode_program(instructions)
+
+
 def test_microvm_matches_independent_reference_after_every_instruction() -> None:
     program = _program()
     vm = run_microvm(program)
@@ -77,7 +84,7 @@ def test_microvm_contract_is_versioned_and_stable() -> None:
 
 
 def test_bytecode_microvm_matches_independent_reference_per_instruction() -> None:
-    bytecode = encode_program(_program())
+    bytecode = _bytecode_program()
     vm = run_bytecode_microvm(bytecode)
     reference, reference_trace, reason = reference_run_bytecode_microvm(bytecode)
 
