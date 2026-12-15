@@ -148,3 +148,12 @@ CI run `49602949399` passed after adding the Ground-to-realizer adapter:
 - Public-surface leak scan clean.
 
 This stage is a conceptual reorganization and a small executable proof-of-interface. It is not yet a general symbolic, probabilistic or learned transition engine.
+
+
+## Stage 12 — Relational finite Ground runtime
+
+Added `intelligent_emulation/relational.py` as a separate realizer for partial and nondeterministic finite Grounds. It distinguishes deterministic, nondeterministic, disabled, indeterminate and conflicted transitions. Supported nondeterministic successors are preserved as separate branches. Unknown or conflicting evidence prevents branch commitment, while receipts bind each step to the Ground digest and predecessor receipt.
+
+The deterministic kernel adapter remains intentionally stricter: it accepts only complete deterministic closed-world Grounds.
+
+Validation: workflow `49603579044` passed 60 core/adapter/model tests, 16 legacy tests, 84 runtime capabilities, zero parse errors, 12/12 checked JSON files and the leak scan.
