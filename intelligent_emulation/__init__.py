@@ -46,7 +46,9 @@ from .observer_quotient import (
     minimize_observer_ground,
 )
 
-from .active_ground import ActiveGroundSession, GroundHypothesis, HypothesisError, plan_distinguishing_probe\n\nfrom .measurement import (
+from .active_ground import ActiveGroundSession, GroundHypothesis, HypothesisError, plan_distinguishing_probe
+
+from .measurement import (
     ObserverComposition, TaskSufficiencyWitness, TaskSufficiencyReport,
     MeasurementCandidate, ObserverMeasurementPlan, TaskObserverAssessment,
     compose_observer, check_task_sufficiency, plan_observer_acquisition,
