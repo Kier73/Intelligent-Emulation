@@ -211,7 +211,8 @@ def _apply_primitive(state: dict[str, Any], inputs: Mapping[str, Any],
     elif op == "increment":
         path = _resolve_path(step.get("target"), inputs)
         current = _integer(_get_path(state, path), "increment target")
-        amount = _integer(step.get("amount", 1), "increment amount")
+        amount_value = inputs.get(step["amount_input"]) if "amount_input" in step else step.get("amount", 1)
+        amount = _integer(amount_value, "increment amount")
         value = current + amount
         modulus = step.get("modulus")
         if modulus is not None:
@@ -244,7 +245,11 @@ def _apply_primitive(state: dict[str, Any], inputs: Mapping[str, Any],
             _set_path(state, target_path, target)
         else:
             current = _integer(_get_path(state, target_path), "branch pc")
-            increment = _integer(step.get("else_increment", 1), "branch increment")
+            increment_value = (
+                inputs.get(step["else_increment_input"])
+                if "else_increment_input" in step else step.get("else_increment", 1)
+            )
+            increment = _integer(increment_value, "branch increment")
             _set_path(state, target_path, current + increment)
     elif op == "set_true":
         _set_path(state, _resolve_path(step.get("target"), inputs), True)
