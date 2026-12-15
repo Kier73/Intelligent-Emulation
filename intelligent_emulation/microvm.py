@@ -69,10 +69,17 @@ def _next(state: Mapping[str, Any]) -> dict[str, Any]:
     return copy.deepcopy(dict(state))
 
 
+def _advance_pc(state: Mapping[str, Any], args: Mapping[str, Any]) -> int:
+    advance = args.get("_pc_advance", 1)
+    if isinstance(advance, bool) or not isinstance(advance, int) or advance < 1:
+        raise EmulationFault("_pc_advance must be a positive integer")
+    return int(state["pc"]) + advance
+
+
 def _load_imm(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
     result = _next(state)
     result["registers"][_reg(args, "dst")] = _byte(args, "value")
-    result["pc"] = int(state["pc"]) + 1
+    result["pc"] = _advance_pc(state, args)
     return result
 
 
@@ -273,4 +280,200 @@ def reference_run_microvm(
 
         trace.append(copy.deepcopy(state))
 
+    return state, tuple(trace), "halted"
+
+
+# Byte-addressed encoding. PC coordinates are byte offsets in this format.
+BYTE_OPCODES = {
+    "load_imm": 0x01,
+    "add": 0x02,
+    "xor": 0x03,
+    "store": 0x04,
+    "load": 0x05,
+    "jump_if_zero": 0x06,
+    "halt": 0xFF,
+}
+OPCODE_NAMES = {value: key for key, value in BYTE_OPCODES.items()}
+REGISTER_IDS = {name: index for index, name in enumerate(REGISTERS)}
+ID_REGISTERS = {value: key for key, value in REGISTER_IDS.items()}
+
+
+def encode_instruction(instruction: Instruction) -> bytes:
+    """Encode one instruction into the v1 bytecode format."""
+    op = instruction.opcode
+    args = instruction.arguments
+    if op == "load_imm":
+        return bytes((BYTE_OPCODES[op], REGISTER_IDS[_reg(args, "dst")], _byte(args, "value")))
+    if op in {"add", "xor"}:
+        return bytes((
+            BYTE_OPCODES[op],
+            REGISTER_IDS[_reg(args, "dst")],
+            REGISTER_IDS[_reg(args, "left")],
+            REGISTER_IDS[_reg(args, "right")],
+        ))
+    if op == "store":
+        return bytes((BYTE_OPCODES[op], REGISTER_IDS[_reg(args, "src")], _address(args)))
+    if op == "load":
+        return bytes((BYTE_OPCODES[op], REGISTER_IDS[_reg(args, "dst")], _address(args)))
+    if op == "jump_if_zero":
+        reg = REGISTER_IDS[_reg(args, "reg")]
+        target = args.get("target")
+        if isinstance(target, bool) or not isinstance(target, int) or not 0 <= target <= 0xFFFF:
+            raise EmulationFault("bytecode branch target must be in [0, 65535]")
+        return bytes((BYTE_OPCODES[op], reg, target & 0xFF, (target >> 8) & 0xFF))
+    if op == "halt":
+        return bytes((BYTE_OPCODES[op],))
+    raise EmulationFault(f"unknown opcode for bytecode encoding: {op}")
+
+
+def encode_program(instructions: Sequence[Instruction]) -> bytes:
+    """Concatenate encoded instructions into one immutable byte image."""
+    return b"".join(encode_instruction(instruction) for instruction in instructions)
+
+
+def decode_instruction(program: bytes, pc: int) -> Instruction:
+    """Decode one bytecode instruction at a byte-addressed program counter."""
+    if not isinstance(program, bytes):
+        raise EmulationFault("program must be bytes")
+    if pc < 0 or pc >= len(program):
+        raise EmulationFault("program counter is outside the bytecode image")
+    opcode = program[pc]
+    name = OPCODE_NAMES.get(opcode)
+    if name is None:
+        raise EmulationFault(f"unknown bytecode opcode: 0x{opcode:02x}")
+
+    widths = {
+        "load_imm": 3, "add": 4, "xor": 4, "store": 3,
+        "load": 3, "jump_if_zero": 4, "halt": 1,
+    }
+    width = widths[name]
+    if pc + width > len(program):
+        raise EmulationFault(f"truncated {name} instruction at byte offset {pc}")
+    raw = program[pc:pc + width]
+
+    def register(index: int) -> str:
+        if index not in ID_REGISTERS:
+            raise EmulationFault(f"invalid register id: {index}")
+        return ID_REGISTERS[index]
+
+    if name == "load_imm":
+        args = {"dst": register(raw[1]), "value": raw[2]}
+    elif name in {"add", "xor"}:
+        args = {"dst": register(raw[1]), "left": register(raw[2]), "right": register(raw[3])}
+    elif name == "store":
+        args = {"src": register(raw[1]), "address": raw[2]}
+    elif name == "load":
+        args = {"dst": register(raw[1]), "address": raw[2]}
+    elif name == "jump_if_zero":
+        args = {"reg": register(raw[1]), "target": raw[2] | (raw[3] << 8)}
+    else:
+        args = {}
+    args["_pc_advance"] = width
+    return Instruction(name, args)
+
+
+def run_bytecode_microvm(program: bytes, *, max_steps: int = 256) -> VMRun:
+    """Execute a byte-addressed program through the same invariant-gated kernel."""
+    if not isinstance(program, bytes):
+        raise EmulationFault("program must be bytes")
+    if max_steps < 0:
+        raise EmulationFault("max_steps cannot be negative")
+    system = build_microvm_system()
+    state = EmulatedState.initial(system)
+    receipts: list[ExecutionReceipt] = []
+    previous = ""
+
+    while not bool(state.data["halted"]):
+        pc = int(state.data["pc"])
+        if pc >= len(program):
+            return VMRun(state, tuple(receipts), "program_end")
+        if len(receipts) >= max_steps:
+            return VMRun(state, tuple(receipts), "step_limit")
+        instruction = decode_instruction(program, pc)
+        result = execute_step(
+            system, state, instruction.opcode, instruction.arguments,
+            previous_receipt_digest=previous,
+        )
+        receipts.append(result.receipt)
+        if not result.receipt.committed:
+            return VMRun(state, tuple(receipts), "invariant_rejected")
+        state = result.state
+        previous = result.receipt.receipt_digest
+    return VMRun(state, tuple(receipts), "halted")
+
+
+def reference_run_bytecode_microvm(
+    program: bytes,
+    *,
+    max_steps: int = 256,
+) -> tuple[dict[str, Any], tuple[dict[str, Any], ...], str]:
+    """Independent byte-fetch/decode interpreter for differential checking."""
+    if not isinstance(program, bytes):
+        raise ValueError("program must be bytes")
+    if max_steps < 0:
+        raise ValueError("max_steps cannot be negative")
+    state = copy.deepcopy(INITIAL_STATE)
+    trace: list[dict[str, Any]] = []
+
+    while not state["halted"]:
+        pc = state["pc"]
+        if pc >= len(program):
+            return state, tuple(trace), "program_end"
+        if len(trace) >= max_steps:
+            return state, tuple(trace), "step_limit"
+        opcode = program[pc]
+        registers = state["registers"]
+        memory = state["memory"]
+
+        if opcode == 0x01:
+            if pc + 3 > len(program):
+                raise ValueError("truncated load_imm")
+            dst_id, value = program[pc + 1], program[pc + 2]
+            if dst_id not in ID_REGISTERS:
+                raise ValueError("invalid register id")
+            registers[ID_REGISTERS[dst_id]] = value
+            state["pc"] += 3
+        elif opcode in (0x02, 0x03):
+            if pc + 4 > len(program):
+                raise ValueError("truncated binary operation")
+            dst_id, left_id, right_id = program[pc + 1:pc + 4]
+            if any(item not in ID_REGISTERS for item in (dst_id, left_id, right_id)):
+                raise ValueError("invalid register id")
+            dst, left, right = (ID_REGISTERS[item] for item in (dst_id, left_id, right_id))
+            if opcode == 0x02:
+                registers[dst] = (registers[left] + registers[right]) & 0xFF
+            else:
+                registers[dst] = registers[left] ^ registers[right]
+            state["pc"] += 4
+        elif opcode == 0x04:
+            if pc + 3 > len(program):
+                raise ValueError("truncated store")
+            src_id, address = program[pc + 1:pc + 3]
+            if src_id not in ID_REGISTERS or address >= MEMORY_SIZE:
+                raise ValueError("invalid store operand")
+            memory[address] = registers[ID_REGISTERS[src_id]]
+            state["pc"] += 3
+        elif opcode == 0x05:
+            if pc + 3 > len(program):
+                raise ValueError("truncated load")
+            dst_id, address = program[pc + 1:pc + 3]
+            if dst_id not in ID_REGISTERS or address >= MEMORY_SIZE:
+                raise ValueError("invalid load operand")
+            registers[ID_REGISTERS[dst_id]] = memory[address]
+            state["pc"] += 3
+        elif opcode == 0x06:
+            if pc + 4 > len(program):
+                raise ValueError("truncated conditional branch")
+            reg_id = program[pc + 1]
+            if reg_id not in ID_REGISTERS:
+                raise ValueError("invalid branch register")
+            target = program[pc + 2] | (program[pc + 3] << 8)
+            state["pc"] = target if registers[ID_REGISTERS[reg_id]] == 0 else pc + 4
+        elif opcode == 0xFF:
+            state["halted"] = True
+            state["pc"] += 1
+        else:
+            raise ValueError(f"unknown bytecode opcode: 0x{opcode:02x}")
+
+        trace.append(copy.deepcopy(state))
     return state, tuple(trace), "halted"
