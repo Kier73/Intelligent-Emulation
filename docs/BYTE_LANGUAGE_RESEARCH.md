@@ -34,6 +34,17 @@ The observed sequence is split into a training prefix and a held-out suffix. A m
 
 The recurrence evaluator uses exponentiation by squaring over the byte ring, so large target indices do not require sequential iteration. Exhaustive second-order coefficient search is capped at 128 lanes per call by default; callers can lower or raise that explicit budget. Lanes beyond the budget may still receive constant, affine or periodic models, but are not subjected to the exhaustive recurrence search.
 
+## Known-bytecode bridge
+
+The first microVM now has a byte-addressed instruction format alongside its structured-instruction form. The bytecode interpreter performs explicit fetch/decode, uses variable-width instructions, and treats branch targets as byte offsets. Its independent reference interpreter decodes the raw byte stream separately from the kernel adapter.
+
+This creates a useful separation for the research:
+
+- **Known language:** an explicit ISA with specified opcodes, operands, widths and state transitions. It can be emulated and compared instruction-by-instruction.
+- **Unknown language:** an observed byte stream whose boundaries, grammar and transition laws must be inferred. It remains a hypothesis until controlled observations and held-out tests support it.
+
+The known microVM is a controlled ground target for testing byte segmentation, decoder correctness, program-counter semantics, state receipts and later grammar induction. It is not evidence that arbitrary binary files have been decoded.
+
 ## What the model does not yet capture
 
 Independent byte lanes are only a first projection. Real systems commonly have coupled structure:
