@@ -3,7 +3,8 @@
 **Audit date:** 2026-12-15  
 **Working branch:** `revival/intelligent-emulation-v2`  
 **Base branch:** `main`  
-**Merged:** PR #1, squash commit `40ffff69a267baca840e10eb98f22baa85b959a8`
+**Merged core:** PR #1, squash commit `40ffff69a267baca840e10eb98f22baa85b959a8`  
+**Trace-storage follow-up:** `revival/trace-page-deltas`
 
 ## Executive finding
 
@@ -95,12 +96,13 @@ The initial workflow did not enforce these boundaries: it could treat any paymen
 17. Reworked the scheduled Organism Loop so the economic organism is manual opt-in, added a publication leak scan, and tested the legacy automation boundaries.
 18. Corrected legacy payment closure, ledger corruption handling, append durability and claim idempotency.
 19. Added the audit, architecture, byte-language research and progress documents.
+20. Added adaptive page-delta trace storage with verified reconstruction, full/delta comparison equivalence and a dedicated trace-format specification.
 
 ## Validation achieved on this branch
 
-The merged main-branch Cell-0 Pulse run (`49595989809`) reports:
+The latest trace-page-delta branch Cell-0 Pulse run (`49596690664`) reports:
 
-- **42 v2, byte-law, microVM, 6502, Genome and trace tests passed.**
+- **46 v2, byte-law, microVM, 6502, Genome and trace tests passed.**
 - **16 legacy scanner/organism tests passed**, including payment-claim idempotency, proof-linked verification, claim upgrades and corrupt-ledger fail-closed behavior.
 - 84 live AgentMachineAPI capabilities discovered.
 - Cell-0 runtime status `ok` with 84 capabilities.
@@ -108,7 +110,7 @@ The merged main-branch Cell-0 Pulse run (`49595989809`) reports:
 - 12/12 checked documentation JSON files valid.
 - Public documentation leak scan clean.
 
-The most recent completed trace run confirmed fixed-width observation export, receipt and trace-root verification, deterministic replay comparison, and first-divergence localization. The v2 kernel is still a bounded execution framework, not a sandbox or a universal emulator.
+The latest trace run also confirms page-delta storage: the first frame is full, later frames store changed 256-byte pages, and reconstruction reproduces the exact 65,560-byte 6502 observations. Tampered page deltas and malformed receipt field types are rejected. Full and page-delta representations compare as semantically equivalent when their reconstructed traces match. The v2 kernel is still a bounded execution framework, not a sandbox or a universal emulator.
 
 ## Not yet established
 
