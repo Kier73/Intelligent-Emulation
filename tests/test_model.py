@@ -22,6 +22,7 @@ def test_four_valued_evidence_preserves_conflict_and_join_is_idempotent() -> Non
     assert conflict.status is EvidenceStatus.CONFLICT
     assert conflict.join(positive) == conflict
     assert Evidence.unknown().status is EvidenceStatus.NEITHER
+    assert Evidence.conflict().status is EvidenceStatus.CONFLICT
 
 
 def test_observational_similarity_is_not_enough_for_a_transition_quotient() -> None:
