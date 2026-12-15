@@ -30,8 +30,9 @@
 - Workflow run `49589550057`: runtime probe returned 84 capabilities; initial v2 and legacy tests passed; 12/12 docs JSON files validated; leak scan clean.
 - Workflow run `49589643434`: 11 v2/byte-law tests passed and 11 scanner/organism tests passed; runtime probe returned 84 capabilities.
 - Workflow run `49589798509`: 12 v2/byte-law tests passed and 11 scanner/organism tests passed; runtime probe returned 84 capabilities; 12/12 docs JSON files validated; leak scan clean.
+- Workflow run `49589891029`: 12 v2/byte-law tests passed, 11 scanner/organism tests passed, 84 runtime capabilities discovered, **zero Python parse errors**, 12/12 docs JSON files validated, leak scan clean.
 
-The repository-wide Python parse-error gate was added after the latest completed run above. Its next CI result will establish whether the full tracked Python surface is clean.
+The repository-wide Python parse-error gate is now confirmed clean: the capability atlas reported zero Python parse errors across the tracked source inventory.
 
 ### Next stage
 
