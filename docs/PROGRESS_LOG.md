@@ -183,3 +183,31 @@ Workflow run `49594438110` passed:
 ### Next
 
 Use this comparison primitive to build a differential corpus runner over multiple 6502 programs and parameter sets. The next extension should compare traces across adapters only when an explicit state/observation correspondence is supplied; byte equality alone must not be mistaken for semantic equivalence.
+
+## 2026-12-15 — Stage 7: isolate and harden the legacy automatic action
+
+### Implemented
+
+- Kept the six-hour scheduled action for static Cell-0 observation and public descriptor regeneration.
+- Made the legacy economic-organism cycle manual opt-in only; the workflow input defaults to false.
+- Added a concurrency group so scheduled publication runs cannot overlap.
+- Added legacy scanner/organism tests before publication and a leak scan over generated public descriptors and documentation.
+- Changed payment JSON ingestion to record unverified files as `payment_claimed`. A trusted verifier must be explicitly injected before a claim can become a payment.
+- Required a positive amount, unique payment ID, generated artifact, matching published proof digest and verifier receipt digest before metabolic closure.
+- Allowed a previously recorded claim to advance to verified status later, without double-counting repeated claims.
+- Made malformed ledger rows fail closed and changed appends to flush/fsync before in-memory state advances.
+- Added tests for claim-only behavior, idempotency, verified proof matching, claim upgrades and corrupt-ledger refusal.
+
+### CI evidence
+
+Workflow run `49595565205` passed:
+- 42 v2, byte-law, microVM, 6502, Genome and trace tests.
+- 16 legacy scanner/organism tests.
+- 84 live AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- Public documentation leak scan clean.
+
+### Remaining boundary
+
+The economic organism's strategy state is not yet rehydrated across process restarts, and no production payment-provider verifier is configured. Therefore it remains manual experimental code; the scheduled action only scans and republishes the static public Cell-0 surface.
