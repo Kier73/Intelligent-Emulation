@@ -471,3 +471,27 @@ The quotient is exact only for the selected finite observer, complete determinis
 ### Research boundary
 
 This planner is exact over the supplied finite Ground, observer projections, task-output mapping and declared costs. It does not infer task truth, authenticate measurements, execute external acquisition, or claim that a derived coordinate contains more source information than its inputs. The twelve-offer cap bounds exhaustive subset enumeration.
+
+
+## 2026-12-15 — Stage 6: active discrimination of Ground hypotheses
+
+### Cross-repository examination
+
+- VL-64 already contains bounded action-trace synthesis and active action-conditioned Ground discrimination. Its learner constructs candidate finite machines from resettable action/output traces; unobserved transitions remain conjectural. Its planner chooses a short action word by predicted output partition and declared cost.
+- E-CPU reinforces the separation of proposed work, actual observation, receiver authority, committed operation, and result delivery. Its continuous-session and DAG work suggests a later persistence adapter, not coupling the first planner to remote execution.
+- In-Formation-Space and Navigable-Compute supply task-shaped measurement/acquisition ideas. Intelligent Emulation's existing measurement module selects passive observer coordinates; active Ground discrimination selects interventions that distinguish candidate dynamics.
+- Structural Vision and VL-Math motivate observer-relative equivalence and explicit unknown/conflict semantics. Candidate prediction is deliberately kept outside the evidence-bearing FiniteSystemGround type.
+
+### Implemented
+
+- Added intelligent_emulation/active_ground.py with complete deterministic finite GroundHypothesis candidates and canonical digests.
+- Added exact bounded action-word search, ranking partitions by class count, worst-case survivor count, squared class-size sum, declared cost, word length, and lexical order.
+- Added content-addressed probe plans bound to the exact candidate family.
+- Added ActiveGroundSession to apply externally supplied observations, eliminate inconsistent candidates, reject stale/tampered plans, and retain observations even when all candidates are contradicted.
+- The session has no host callback or action execution path. A survivor is not promoted to an equivalent or verified Ground.
+- Added tests for discrimination, refinement, contradiction, stale-plan rejection, tampering, unresolved discrimination, and malformed candidate contracts.
+- Added docs/ACTIVE_GROUND_DISCRIMINATION.md.
+
+### Verification
+
+Pending CI on research/active-ground-discrimination. Next: connect trace-derived candidates and the microVM/6502 cross-realizer family without collapsing conjectured transitions into observed evidence.
