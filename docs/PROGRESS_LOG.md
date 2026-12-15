@@ -311,3 +311,11 @@ The v2 callable kernel remains a bounded execution substrate, not the definition
 - The first pulse exposed a missing explicit constructor for unknown evidence; added `Evidence.unknown()` and `Evidence.conflict()` and reran the full workflow.
 - Final run `49602564002` passed: 55 core/adapter/model tests, 16 legacy scanner/organism tests, 84 live AgentMachineAPI capabilities, zero Python parse errors, 12/12 JSON documents valid, and no public-surface leaks.
 - The quotient checker regression now confirms that a mismatch between observed positive successors is not a counterexample while either transition row remains incomplete.
+
+## 2026-12-15 — Stage 11: Ground-to-realizer bridge
+
+- Added `compile_finite_ground` to adapt a complete deterministic closed-world Ground into the bounded execution kernel.
+- The adapter binds the Ground digest into the resulting SystemDefinition and preserves the initial state identity.
+- It refuses open-world, incomplete, nondeterministic, or conflicting transition tables rather than guessing a successor.
+- Added tests for a finite toggle machine executing through the kernel and for refusal of partial/nondeterministic inputs.
+- Exported the adapter and documented its scope in the research architecture.
