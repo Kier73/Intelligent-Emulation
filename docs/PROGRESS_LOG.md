@@ -218,3 +218,26 @@ The economic organism's strategy state is not yet rehydrated across process rest
 - Squash-merged to main as `40ffff69a267baca840e10eb98f22baa85b959a8`.
 - Post-merge Cell-0 Pulse run `49595989809` passed: 42 v2 tests, 16 legacy scanner/organism tests, 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and no public-surface leaks.
 - The six-hour static Cell-0 publication workflow is now installed on main. The economic-organism cycle remains manual opt-in.
+
+## 2026-12-15 — Stage 8: page-delta trace storage
+
+### Implemented
+
+- Added automatic page-delta encoding for large fixed-width observations.
+- The first frame remains a full snapshot; subsequent frames store only changed 256-byte pages.
+- The exporter selects page deltas only when changed-page bytes are less than half the full-snapshot cost; small observations retain full base64 encoding.
+- The loader reconstructs snapshots and verifies observation digests, receipt chains and the trace root.
+- Trace comparison now treats full and page-delta encodings as equivalent storage forms when their reconstructed observations and receipts match.
+- Added a trace-format document covering encoding, reconstruction, integrity and the distinction between hash integrity and authenticated provenance.
+
+### CI evidence
+
+Workflow run `49596421714` passed:
+- 45 v2, byte-law, microVM, 6502, Genome and trace tests.
+- 16 legacy scanner/organism tests.
+- 84 live AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- Public documentation leak scan clean.
+
+The 6502 trace test confirms the page-delta representation round-trips to the exact original 65,560-byte frames, rejects tampering, and remains equivalent to the full-snapshot representation.
