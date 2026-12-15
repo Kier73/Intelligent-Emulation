@@ -57,7 +57,7 @@ No changes have been merged into `main` at this stage.
 
 ### Verification in progress
 
-The new CI workflow now includes the four microVM tests. The latest run is being checked before this stage is marked green.
+The new CI workflow includes the four microVM tests. Runs `49590274473`, `49590282889` and `49590324757` completed successfully with 16 v2/byte-law/microVM tests and 11 scanner/organism tests passing. Each run also confirmed 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and a clean leak scan.
 
 ### Next
 
