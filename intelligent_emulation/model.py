@@ -288,6 +288,7 @@ class FiniteSystemGround:
         """
         partition = self.observer_partition(observer_id)
         class_of = {state: self.observation_key(observer_id, state) for state in self.states}
+        edge_index = self.transition_index
         witnesses: list[CongruenceWitness] = []
         unknown: list[str] = []
         conflicts: list[str] = []
@@ -308,7 +309,9 @@ class FiniteSystemGround:
                     for source in (representative, other):
                         successor_classes: set[str] = set()
                         for target in self.states:
-                            evidence = self.edge_evidence(source, action, target)
+                            evidence = edge_index.get((source, action, target))
+                            if evidence is None:
+                                evidence = Evidence(refutes=True) if self.closed_world else Evidence.unknown()
                             if evidence.status == EvidenceStatus.CONFLICT:
                                 row_conflict = True
                             elif evidence.status == EvidenceStatus.NEITHER:
