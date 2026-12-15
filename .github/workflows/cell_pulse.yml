@@ -61,9 +61,12 @@ jobs:
           atlas = json.loads(path.read_text(encoding="utf-8"))
           runtime = atlas.get("runtime_capabilities", {})
           count = int(runtime.get("capability_count", 0))
-          print(f"Cell-0 runtime status={runtime.get('status')!r}, capabilities={count}")
+          parse_errors = int(atlas.get("scan_summary", {}).get("python_parse_error_count", 0))
+          print(f"Cell-0 runtime status={runtime.get('status')!r}, capabilities={count}, Python parse errors={parse_errors}")
           if runtime.get("status") != "ok" or count < 1:
               raise SystemExit("Cell-0 did not publish a live capability basis")
+          if parse_errors:
+              raise SystemExit(f"capability atlas found {parse_errors} Python parse errors")
           PY
 
       - name: Compile revived Python surfaces
