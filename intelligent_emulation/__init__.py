@@ -12,9 +12,11 @@ from .kernel import (
     run_program,
 )
 from .byte_language import ByteTraceModel, infer_byte_trace
+from .microvm import Instruction, VMRun, build_microvm_system, reference_run_microvm, run_microvm
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
     "Operation", "StepResult", "SystemDefinition", "execute_step",
-    "run_program", "ByteTraceModel", "infer_byte_trace",
+    "run_program", "ByteTraceModel", "infer_byte_trace", "Instruction", "VMRun",
+    "build_microvm_system", "reference_run_microvm", "run_microvm",
 ]
