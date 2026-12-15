@@ -95,3 +95,37 @@ The first Genome CI attempts exposed a mismatch between bytecode instruction wid
 2. Add an execution trace importer for the existing 6502 emulator so real CPU traces can become training/evaluation material for byte-language laws.
 3. Expand Genome state schemas and invariants, then add resource budgets and observer declarations.
 4. Introduce a memory-page delta receipt while retaining a full-state commitment for large address spaces.
+
+## 2026-12-15 — Stage 4: deterministic memory-mapped I/O and evidence binding
+
+### Implemented
+
+- Extended the 8-bit VM with replayable I/O state: observed input queue, input cursor and output queue.
+- Defined a compact memory map: addresses 0–11 are RAM; 12 reads/consumes input; 13 writes/appends output; 14 reports input-ready; 15 reports output count.
+- Empty input is an explicit operation fault. It is never silently substituted with zero.
+- Added matching independent reference semantics for structured instructions and raw bytecode.
+- Added Genome primitives `read_memory_mapped` and `write_memory_mapped`, plus a cursor-within-input invariant. The same I/O program runs through the Python-handler VM, bytecode VM and declarative Genome.
+- Added `inputs_digest` to every execution receipt so the exact operation arguments are bound into the receipt chain.
+- Versioned the microVM and Genome I/O contract as 1.1.0.
+- Deep-froze SystemDefinition contract data and cached its digest, preventing caller mutation from silently changing a contract after its digest has been established.
+
+### CI evidence
+
+Workflow run `49592979095` passed:
+- 33 v2, byte-law, microVM, 6502 adapter and Genome tests.
+- 11 scanner/organism tests.
+- 84 live AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- No public documentation leaks detected.
+
+### Design note
+
+The I/O queues are part of the emulated state. A run can therefore be replayed from the same initial observation sequence, and receipts commit to both the queue/cursor transitions and the operation inputs. This provides the first explicit boundary between an emulator's internal computation and the external information it observes or emits.
+
+### Next
+
+1. Add trace import/export for the 6502 adapter and use the resulting instruction/state stream as a known-ground-truth byte-language corpus.
+2. Introduce page-delta state receipts for large address spaces while retaining a full-state commitment.
+3. Add an observation adapter interface so Structural Vision, FileVisor and other sources can feed typed observations without embedding their acquisition logic in the emulator.
+4. Expand the Genome language only when a concrete target requires a new primitive; keep the allow-list small and verifiable.
