@@ -117,3 +117,15 @@ def test_bytecode_decoder_rejects_truncated_and_unknown_instructions() -> None:
             pass
         else:
             raise AssertionError("invalid bytecode should be rejected")
+
+
+def test_structured_microvm_rejects_reserved_bytecode_pc_metadata() -> None:
+    program = [
+        Instruction("load_imm", {"dst": "A", "value": 1, "_pc_advance": 2}),
+    ]
+    try:
+        run_microvm(program)
+    except EmulationFault as exc:
+        assert "_pc_advance" in str(exc)
+    else:
+        raise AssertionError("reserved bytecode metadata must not alter instruction-list execution")
