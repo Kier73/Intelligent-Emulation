@@ -34,6 +34,8 @@ from .microvm import (
     run_bytecode_microvm, reference_run_bytecode_microvm, run_genome_microvm,
 )
 
+from .microvm_correspondence import MicroVMRealizerComparison, compare_microvm_realizers
+
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
     "Operation", "StepResult", "SystemDefinition", "execute_step",
@@ -51,4 +53,3 @@ __all__ = [
     "MicroVMRealizerComparison", "compare_microvm_realizers",
 ]
 
-from .microvm_correspondence import MicroVMRealizerComparison, compare_microvm_realizers
