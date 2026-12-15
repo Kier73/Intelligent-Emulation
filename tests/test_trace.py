@@ -132,4 +132,4 @@ def test_trace_comparison_rejects_incompatible_system_contracts() -> None:
     comparison = compare_trace_bundles(left, right)
     assert comparison.compatible is False
     assert comparison.equivalent is False
-    assert "system_id" in comparison.divergent_receipt_fields
+    assert "contract_digest" in comparison.divergent_receipt_fields
