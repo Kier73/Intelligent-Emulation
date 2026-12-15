@@ -248,3 +248,21 @@ The 6502 trace test confirms the page-delta representation round-trips to the ex
 - Squash-merged to main as `f6e233ba5459f651a0a3939fc07d0b56bb39d458`.
 - Post-merge Cell-0 Pulse run `49597038446` passed: 46 v2 tests, 16 legacy scanner/organism tests, 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and no public-surface leaks.
 - Full and page-delta trace encodings are now both available on main; reconstructed snapshots are the comparison boundary.
+
+## 2026-12-15 — Stage 9: immutable verified trace bundles
+
+### Implemented
+
+- Deep-froze the trace header, frame records, nested receipt mappings and page-delta records when a trace is loaded.
+- Kept reconstructed snapshots as immutable byte strings.
+- This prevents a caller from mutating a trace after verification and then accidentally treating the modified object as a verified artifact.
+
+### CI evidence
+
+Workflow run `49597317834` passed:
+- 47 v2, byte-law, microVM, 6502, Genome and trace tests.
+- 16 legacy scanner/organism tests.
+- 84 live AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- Public documentation leak scan clean.

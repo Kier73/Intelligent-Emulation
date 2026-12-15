@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 from dataclasses import asdict, dataclass, field
+from types import MappingProxyType
 from typing import Any, Mapping
 
 from .kernel import EmulationFault, digest
@@ -17,11 +18,31 @@ FULL_ENCODING = "base64"
 PAGE_DELTA_ENCODING = "page-delta-v1"
 
 
+def _freeze_json(value: Any) -> Any:
+    if isinstance(value, Mapping):
+        return MappingProxyType({key: _freeze_json(item) for key, item in value.items()})
+    if isinstance(value, list):
+        return tuple(_freeze_json(item) for item in value)
+    if isinstance(value, tuple):
+        return tuple(_freeze_json(item) for item in value)
+    return value
+
+
 @dataclass(frozen=True)
 class TraceBundle:
     header: Mapping[str, Any]
     frames: tuple[Mapping[str, Any], ...]
     _snapshots: tuple[bytes, ...] = field(default=(), repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        frozen_header = _freeze_json(self.header)
+        frozen_frames = tuple(_freeze_json(frame) for frame in self.frames)
+        snapshots = tuple(bytes(snapshot) for snapshot in self._snapshots)
+        if len(snapshots) != len(frozen_frames):
+            raise EmulationFault("trace bundle frames and verified snapshots are misaligned")
+        object.__setattr__(self, "header", frozen_header)
+        object.__setattr__(self, "frames", frozen_frames)
+        object.__setattr__(self, "_snapshots", snapshots)
 
     @property
     def snapshots(self) -> tuple[bytes, ...]:
