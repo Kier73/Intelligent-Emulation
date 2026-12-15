@@ -300,3 +300,20 @@ The compiler maps the microVM register file to four zero-page bytes and its RAM 
 The microVM's separately implemented reference interpreter supplies the expected semantic state after each abstract instruction. The 6502 macro-boundary projections are compared against those states, then represented as finite Grounds and checked with state-scoped action correspondence. A deliberately altered 6502 immediate operand should produce a transition mismatch witness.
 
 This is a genuine cross-ISA experiment, but the current compiler is intentionally a small subset. It does not yet support interrupts, stack semantics, general 6502 addressing modes, external I/O, arbitrary memory maps, or all microVM instructions. The projection is a program-specific abstraction contract, not an assertion that the full 6502 and microVM state spaces are equivalent.
+
+
+## 14. Exact observer-relative Ground minimization
+
+observer_quotient.minimize_observer_ground constructs the coarsest future-observation quotient for a selected observer over a finite deterministic Ground. It begins with classes grouped by current observer output, then repeatedly refines each class by the classes reached under every declared action. States are merged only when both present observations and all future action-labelled observations agree.
+
+Admission is intentionally strict:
+- every state/action row must be explicitly complete, globally or row-by-row;
+- every row must have exactly one supported successor;
+- conflicts, unknown edges, disabled rows and nondeterministic successor sets are refused;
+- every source state must have a value for the selected observer.
+
+The result is a new closed-world quotient Ground, a source-state-to-class mapping, representative states, refinement-round count, and a many-to-one source correspondence. The correspondence verifier independently checks observation preservation and both-direction successor matching over the complete declared state/action scope. The result can replay its construction and correspondence through verify(source).
+
+This capability adapts the exact finite future-observation quotient developed in Structural Vision, specifically src/structural_vision/quotient.py and src/structural_vision/finite_observer.py at Structural Vision commit 2d725811cf7b5b518cf500de58539accdfdddd8f. The Intelligent Emulation adapter uses its own Ground and four-valued evidence contracts; it does not add a runtime dependency on Structural Vision.
+
+The quotient is observer-relative. It retains only the selected observer projection, because another observer may distinguish states that this observer intentionally merges. A different projection produces a different quotient. This is exact finite minimization, not approximate latent clustering.

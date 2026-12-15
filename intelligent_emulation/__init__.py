@@ -41,6 +41,11 @@ from .microvm_6502_correspondence import (
     compile_microvm_subset_to_6502,
 )
 
+from .observer_quotient import (
+    ObserverGroundQuotient, ObserverGroundQuotientRefused,
+    minimize_observer_ground,
+)
+
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
     "Operation", "StepResult", "SystemDefinition", "execute_step",
@@ -58,5 +63,7 @@ __all__ = [
     "MicroVMRealizerComparison", "compare_microvm_realizers",
     "MicroVM6502Comparison", "compare_microvm_to_6502",
     "compile_microvm_subset_to_6502",
+    "ObserverGroundQuotient", "ObserverGroundQuotientRefused",
+    "minimize_observer_ground",
 ]
 
