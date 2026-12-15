@@ -17,7 +17,6 @@ def test_microvm_and_6502_correspond_at_macro_instruction_boundaries() -> None:
         Instruction("halt", {}),
     )
     report = compare_microvm_to_6502(program)
-    print("MICROVM_6502_DIAGNOSTIC", report.to_dict())
     assert report.status == "equivalent", report.to_dict()
     assert report.correspondence.status == "equivalent", report.to_dict()
     assert report.microvm_steps == 6
