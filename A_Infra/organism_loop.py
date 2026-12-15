@@ -12,12 +12,11 @@ where:
 The loop runs indefinitely. It is the "while True" from Section 7
 of the Stigmergy document.
 
-Success is not measured by revenue. It is measured by metabolic closure:
-    ∃ event e:
-        e.kind = external_value_received
-        ∧ e.artifact_id ∈ artifacts
-        ∧ proof(e.artifact_id).passed
-        ∧ policy_after(e) ≠ policy_before(e)
+Success is not measured by revenue. The current closure predicate is deliberately
+stricter than a payment-file sighting: a trusted verifier must confirm a positive,
+unique payment tied to a generated artifact, its published proof digest, and a
+verification receipt digest. Strategy persistence/adaptation after closure is
+not yet implemented and is not claimed by this module.
 """
 from __future__ import annotations
 
@@ -194,8 +193,8 @@ class OrganismState:
         Level 1: first artifact generated
         Level 2: first proof published
         Level 3: first external attention (non-owner interaction)
-        Level 4: first economic signal (payment attempt)
-        Level 5: first metabolism (value received, behavior changes)
+        Level 4: first economic signal (unverified payment claim or verified payment)
+        Level 5: verified value linked to a generated artifact and published proof
         Level 6: first reproduction (pattern reused for new artifact class)
         """
         if self.metabolic_closure:
