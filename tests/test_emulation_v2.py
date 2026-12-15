@@ -89,3 +89,30 @@ def test_second_order_search_respects_lane_budget() -> None:
     assert model.lanes[0] is not None
     assert model.lanes[1] is None
     assert model.max_recurrence_lanes == 1
+
+
+def test_system_contract_is_deeply_immutable_and_digest_cached() -> None:
+    from intelligent_emulation import EmulatedState, Operation, SystemDefinition
+
+    initial = {"nested": {"value": 1}, "items": [1, 2]}
+    system = SystemDefinition(
+        system_id="immutable-contract",
+        version="1",
+        initial_state=initial,
+        operations={"noop": Operation("noop", lambda state, args: state)},
+    )
+    contract_digest = system.contract_digest
+    initial["nested"]["value"] = 9
+    initial["items"][0] = 9
+
+    assert system.contract_digest == contract_digest
+    assert system.initial_state["nested"]["value"] == 1
+    assert system.initial_state["items"] == (1, 2)
+    assert EmulatedState.initial(system).data == {"nested": {"value": 1}, "items": [1, 2]}
+
+    try:
+        system.initial_state["nested"]["value"] = 2
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("nested contract data must be immutable")
