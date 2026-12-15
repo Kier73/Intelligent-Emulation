@@ -26,7 +26,7 @@ An emulation contract names the system and version and declares:
 - **Reference boundary:** an independent implementation, captured trace, or declared oracle against which behaviour can be compared.
 - **Evidence policy:** which observations are exact, approximate, heuristic, contradictory, or absent.
 
-The first implementation provides the state, operation, invariant and step-budget portions. Observation and resource contracts will be added as explicit types rather than implicit conventions.
+The first implementation provides state, operation, invariant, step-budget, memory-mapped I/O and trace-observation mechanisms. A general resource-budget schema and richer typed observer declarations remain future work.
 
 ## 2. Execution kernel
 
@@ -76,7 +76,15 @@ These statuses must not be collapsed into one generic `proven` boolean. A byte d
 
 The existing VL Math four-valued evidence idea is a good future fit: retain support, refutation, neither, and conflict rather than overwriting disagreement with a single confidence score.
 
-## 5. Adapter strategy
+## 5. Trace capture and export
+
+`VMRun` can optionally capture one fixed-width byte observation after every committed transition. The 6502 adapter's frame includes registers, PC, cycle and instruction counters, halt state and the complete 64 KiB memory image. The compact microVM frame includes registers, PC, RAM, I/O cursor/counts and digests of the input/output queues.
+
+`trace_to_jsonl` exports observations alongside execution receipts. Each frame has an observation digest, and the header commits to the ordered receipt/observation pairs with a trace-root digest. `load_trace_jsonl` verifies receipt digests, receipt-chain continuity, revision transitions, observation digests and the trace root before exposing snapshots.
+
+The resulting 6502 snapshots can be passed directly to `infer_byte_trace`. This creates a practical bridge from a known executable system to byte-language discovery without treating an unverified learned model as the CPU itself.
+
+## 6. Adapter strategy
 
 Do not merge all historical modules into the kernel. Add thin adapters around proven, bounded components:
 
@@ -91,7 +99,7 @@ Do not merge all historical modules into the kernel. Add thin adapters around pr
 
 Each adapter must declare the target version, state encoding, transition semantics, reference implementation, resource limits and proof policy. A sibling repository is a source of an adapter, not an implicit runtime dependency.
 
-## 6. First demonstration targets
+## 7. First demonstration targets
 
 ### A. Tiny virtual machine — implemented first target
 
@@ -103,7 +111,9 @@ The machine now also has a replayable memory-mapped I/O boundary. Addresses 0–
 
 The same ISA now has a byte-addressed encoding with explicit fetch/decode, variable instruction widths and 16-bit byte-addressed branch targets. A second reference interpreter independently fetches and decodes the byte stream. The test suite compares every post-instruction state digest across both implementations, including control-flow changes.
 
-This is the first concrete proof that the kernel can host both an abstract instruction representation and a byte-level executable representation. It remains a deliberately small machine; the next target is an explicit memory-mapped I/O boundary and a bridge to an existing 6502 reference.
+Optional observation capture emits fixed-width state frames for both microVM representations. These frames can be exported as JSONL with receipt and observation digests, then re-ingested as byte-language snapshots.
+
+This is the first concrete proof that the kernel can host both an abstract instruction representation and a byte-level executable representation. It remains a deliberately small machine; the next target is memory-page delta receipts and a more general device/observer interface.
 
 ### B. Existing 6502 adapter — implemented
 
@@ -113,13 +123,13 @@ This is a correctness-first adapter. Hashing and serializing the full memory ima
 
 ### C. Byte trace law discovery
 
-Observe fixed-width state snapshots. Infer candidate per-lane laws, validate on held-out snapshots, and report coverage. Unknown lanes remain unknown rather than being silently filled and scored as predictions.
+Observe fixed-width state snapshots. Infer candidate per-lane laws, validate on held-out snapshots, and report coverage. Unknown lanes remain unknown rather than being silently filled and scored as predictions. The 6502 adapter now emits fixed-width frames containing the full memory image, and those frames can be passed directly to `infer_byte_trace`.
 
 ### D. Cross-representation equivalence
 
 Represent one finite system in two different state encodings. Define an explicit correspondence relation and test whether both representations preserve the same observable transitions and invariants.
 
-## 7. Scope and limits
+## 8. Scope and limits
 
 No finite architecture can emulate every arbitrary system in the strong universal sense without qualifications. Some systems are undecidable, partially observable, nondeterministic, resource-unbounded, or dependent on external state. Intelligent Emulation must make the scope of each claim explicit.
 
