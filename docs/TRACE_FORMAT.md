@@ -53,7 +53,7 @@ The loader rejects:
 - Invalid revision transitions or rejected transitions that alter committed state.
 - Observation digest mismatches or a trace-root mismatch.
 
-The trace comparison utility operates on reconstructed snapshots, so full and page-delta encodings can compare as equivalent when their receipts and observations match.
+The loader returns a deeply immutable TraceBundle: the header, frame records, nested receipts and page-delta entries cannot be changed after verification. Reconstructed snapshots are immutable bytes. The trace comparison utility operates on those snapshots, so full and page-delta encodings can compare as equivalent when their receipts and observations match.
 
 ## Trust boundary
 
