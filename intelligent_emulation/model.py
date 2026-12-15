@@ -48,7 +48,9 @@ def _digest(value: Any) -> str:
 
 def _freeze(value: Any) -> Any:
     if isinstance(value, Mapping):
-        return MappingProxyType({str(k): _freeze(v) for k, v in value.items()})
+        if any(type(key) is not str for key in value):
+            raise ModelError("model mapping keys must be strings")
+        return MappingProxyType({key: _freeze(v) for key, v in value.items()})
     if isinstance(value, (list, tuple)):
         return tuple(_freeze(v) for v in value)
     if value is None or type(value) in (str, int, float, bool):
@@ -244,6 +246,7 @@ class FiniteSystemGround:
         object.__setattr__(self, "actions", actions)
         object.__setattr__(self, "transitions", transitions)
         object.__setattr__(self, "observations", MappingProxyType(frozen_observations))
+        _canonical(self.to_dict())
 
     @property
     def transition_index(self) -> Mapping[tuple[str, str, str], Evidence]:
