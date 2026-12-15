@@ -44,3 +44,21 @@ The repository-wide Python parse-error gate is now confirmed clean: the capabili
 6. Add recovery/replay support from E-CPU/RAI receipts after execution semantics stabilize.
 
 No changes have been merged into `main` at this stage.
+
+## 2026-12-15 — Stage 2: first reference-backed machine
+
+### Implemented
+
+- Added `intelligent_emulation/microvm.py`, a bounded 8-bit virtual machine with four registers, 16 bytes of memory, program counter, halt state, immediate load, modular addition, XOR, memory load/store, conditional branch and halt.
+- Added an independent reference interpreter that does not call the kernel's operation handlers.
+- Added instruction-by-instruction post-state digest comparison, not merely final-output comparison.
+- Added tests for negative branch rejection, execution step limits and stable machine contract identity.
+- Exported the microVM API from the package and added the tests to both CI workflows.
+
+### Verification in progress
+
+The new CI workflow now includes the four microVM tests. The latest run is being checked before this stage is marked green.
+
+### Next
+
+The microVM is intentionally a register-level first target. Next, add a byte-addressed program image, instruction fetch/decode, explicit memory map and observable I/O boundary. Then compare the same program against an independently implemented bytecode interpreter and begin an adapter to the existing 6502 reference.
