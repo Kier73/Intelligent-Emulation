@@ -89,7 +89,7 @@ def _add(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
     result["registers"][dst] = (
         int(state["registers"][left]) + int(state["registers"][right])
     ) & 0xFF
-    result["pc"] = int(state["pc"]) + 1
+    result["pc"] = _advance_pc(state, args)
     return result
 
 
@@ -99,7 +99,7 @@ def _xor(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
     result["registers"][dst] = (
         int(state["registers"][left]) ^ int(state["registers"][right])
     )
-    result["pc"] = int(state["pc"]) + 1
+    result["pc"] = _advance_pc(state, args)
     return result
 
 
@@ -107,7 +107,7 @@ def _store(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
     result = _next(state)
     src = _reg(args, "src")
     result["memory"][_address(args)] = int(state["registers"][src])
-    result["pc"] = int(state["pc"]) + 1
+    result["pc"] = _advance_pc(state, args)
     return result
 
 
@@ -115,7 +115,7 @@ def _load(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
     result = _next(state)
     dst = _reg(args, "dst")
     result["registers"][dst] = int(state["memory"][_address(args)])
-    result["pc"] = int(state["pc"]) + 1
+    result["pc"] = _advance_pc(state, args)
     return result
 
 
@@ -125,14 +125,14 @@ def _jump_if_zero(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, A
     target = args.get("target")
     if isinstance(target, bool) or not isinstance(target, int):
         raise EmulationFault("target must be an integer")
-    result["pc"] = target if int(state["registers"][reg]) == 0 else int(state["pc"]) + 1
+    result["pc"] = target if int(state["registers"][reg]) == 0 else _advance_pc(state, args)
     return result
 
 
 def _halt(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
     result = _next(state)
     result["halted"] = True
-    result["pc"] = int(state["pc"]) + 1
+    result["pc"] = _advance_pc(state, args)
     return result
 
 
