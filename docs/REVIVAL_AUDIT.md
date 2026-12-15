@@ -80,9 +80,10 @@ The workflow also suppresses failures with `|| true` in the organism, Cell-0 gen
 6. Corrected the 8-bit predictor's byte-accuracy calculation so fallback bytes do not count as successful model predictions.
 7. Bounded exhaustive second-order byte-law discovery to a configurable maximum of 128 lanes per call by default.
 8. Repaired repeated-root and zero-root GF(2⁸) daemon evaluation and added degenerate-case tests.
-9. Reworked Cell-0 Pulse CI to run under Python 3.14, probe the recovered API, require a live capability basis, compile the repaired source files, and run actual tests without suppressing failures.
-10. Reworked the scheduled Organism Loop so the legacy economic organism is manual opt-in; scheduled runs retain observation and Cell-0 publication, and malformed JSON/runtime discovery failures now fail the job.
-11. Added this audit and the v2 architecture/research documents.
+9. Added a reference-backed 8-bit microVM with instruction-by-instruction state digest comparison, invariant rejection and step-budget tests.
+10. Reworked Cell-0 Pulse CI to run under Python 3.14, probe the recovered API, require a live capability basis, compile the repaired source files, and run actual tests without suppressing failures.
+11. Reworked the scheduled Organism Loop so the legacy economic organism is manual opt-in; scheduled runs retain observation and Cell-0 publication, and malformed JSON/runtime discovery failures now fail the job.
+12. Added this audit and the v2 architecture/research documents.
 
 ## Not yet established
 
