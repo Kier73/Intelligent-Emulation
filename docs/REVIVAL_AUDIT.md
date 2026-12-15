@@ -68,7 +68,7 @@ The workflow also suppresses failures with `|| true` in the organism, Cell-0 gen
 
 ## Runtime discovery failure
 
-`A_Infra/agent_machine_api.py` is a source wrapper around a recovered bytecode module named `agent_machine_api_impl.cpython-314.pyc`. The scheduled workflow currently sets up Python 3.11. This version mismatch is a strong candidate explanation for the observed `ImportError` and zero capability count. It must be confirmed by running the discovery step under the matching interpreter and capturing the exact exception before the capability atlas is treated as operational.
+`A_Infra/agent_machine_api.py` is a source wrapper around a recovered bytecode module named `agent_machine_api_impl.cpython-314.pyc`. The scheduled workflow currently sets up Python 3.11. This version mismatch was confirmed as the cause: the legacy workflow used Python 3.11 while the recovered implementation is CPython 3.14 bytecode. Under Python 3.14, the new CI probe loads `AgentMachineAPI` and discovers 84 live capabilities; Cell-0 reports `status: ok` and the same count.
 
 ## Changes made on this branch
 
@@ -78,7 +78,11 @@ The workflow also suppresses failures with `|| true` in the organism, Cell-0 gen
 4. Repaired the four identified Python parse failures.
 5. Replaced approximate singular modular recurrence fitting in `VL_Continuity/BLM_D.py` with exact modular equation checks and unique-solution admission.
 6. Corrected the 8-bit predictor's byte-accuracy calculation so fallback bytes do not count as successful model predictions.
-7. Added this audit and the v2 architecture/research documents.
+7. Bounded exhaustive second-order byte-law discovery to a configurable maximum of 128 lanes per call by default.
+8. Repaired repeated-root and zero-root GF(2⁸) daemon evaluation and added degenerate-case tests.
+9. Reworked Cell-0 Pulse CI to run under Python 3.14, probe the recovered API, require a live capability basis, compile the repaired source files, and run actual tests without suppressing failures.
+10. Reworked the scheduled Organism Loop so the legacy economic organism is manual opt-in; scheduled runs retain observation and Cell-0 publication, and malformed JSON/runtime discovery failures now fail the job.
+11. Added this audit and the v2 architecture/research documents.
 
 ## Not yet established
 
