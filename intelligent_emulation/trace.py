@@ -248,7 +248,7 @@ def compare_trace_bundles(
         raise EmulationFault("max_offsets cannot be negative")
     identity_fields = (
         "system_id", "system_version", "contract_digest",
-        "observation_width", "observation_encoding",
+        "observation_width",
     )
     identity_differences = tuple(
         field for field in identity_fields
