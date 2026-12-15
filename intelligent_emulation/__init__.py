@@ -48,4 +48,7 @@ __all__ = [
     "run_bytecode_microvm", "reference_run_bytecode_microvm", "run_genome_microvm",
     "EmulationGenome", "compile_genome", "TraceBundle", "TraceComparison", "compare_trace_bundles", "load_trace_jsonl", "trace_to_jsonl",
     "build_cpu6502_system", "run_cpu6502_program", "ground_from_traces",
+    "MicroVMRealizerComparison", "compare_microvm_realizers",
 ]
+
+from .microvm_correspondence import MicroVMRealizerComparison, compare_microvm_realizers
