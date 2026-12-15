@@ -97,12 +97,13 @@ The initial workflow did not enforce these boundaries: it could treat any paymen
 18. Corrected legacy payment closure, ledger corruption handling, append durability and claim idempotency.
 19. Added the audit, architecture, byte-language research and progress documents.
 20. Added adaptive page-delta trace storage with verified reconstruction, full/delta comparison equivalence and a dedicated trace-format specification.
+21. Deep-froze validated TraceBundle headers, frames, nested receipts and page-delta entries so verification cannot be invalidated by caller mutation.
 
 ## Validation achieved on this branch
 
-The post-merge main-branch Cell-0 Pulse run (`49597038446`) reports:
+The latest trace-immutability branch Cell-0 Pulse run (`49597317834`) reports:
 
-- **46 v2, byte-law, microVM, 6502, Genome and trace tests passed.**
+- **47 v2, byte-law, microVM, 6502, Genome and trace tests passed.**
 - **16 legacy scanner/organism tests passed**, including payment-claim idempotency, proof-linked verification, claim upgrades and corrupt-ledger fail-closed behavior.
 - 84 live AgentMachineAPI capabilities discovered.
 - Cell-0 runtime status `ok` with 84 capabilities.
