@@ -321,13 +321,31 @@ def reference_run_microvm(
             src, address = str(args["src"]), int(args["address"])
             if src not in REGISTERS or not 0 <= address < MEMORY_SIZE:
                 raise ValueError("invalid store")
-            memory[address] = registers[src]
+            if address == IO_OUTPUT_PORT:
+                state["io_output"].append(registers[src])
+            elif address >= IO_INPUT_PORT:
+                raise ValueError("write to read-only or reserved I/O port")
+            else:
+                memory[address] = registers[src]
             state["pc"] += 1
         elif op == "load":
             dst, address = str(args["dst"]), int(args["address"])
             if dst not in REGISTERS or not 0 <= address < MEMORY_SIZE:
                 raise ValueError("invalid load")
-            registers[dst] = memory[address]
+            if address == IO_INPUT_PORT:
+                cursor = state["io_cursor"]
+                if cursor >= len(state["io_input"]):
+                    raise ValueError("I/O input queue exhausted")
+                registers[dst] = state["io_input"][cursor]
+                state["io_cursor"] += 1
+            elif address == IO_OUTPUT_PORT:
+                raise ValueError("read from write-only I/O port")
+            elif address == IO_READY_PORT:
+                registers[dst] = int(state["io_cursor"] < len(state["io_input"]))
+            elif address == IO_OUTPUT_COUNT_PORT:
+                registers[dst] = len(state["io_output"]) & 0xFF
+            else:
+                registers[dst] = memory[address]
             state["pc"] += 1
         elif op == "jump_if_zero":
             reg, target = str(args["reg"]), int(args["target"])
@@ -439,13 +457,16 @@ def run_bytecode_microvm(
     *,
     max_steps: int = 256,
     system: SystemDefinition | None = None,
+    io_input: Sequence[int] | bytes = (),
 ) -> VMRun:
     """Execute a byte-addressed program through the same invariant-gated kernel."""
     if not isinstance(program, bytes):
         raise EmulationFault("program must be bytes")
     if max_steps < 0:
         raise EmulationFault("max_steps cannot be negative")
-    system = system or build_microvm_system()
+    if system is not None and io_input:
+        raise EmulationFault("provide I/O observations through the supplied system state")
+    system = system or build_microvm_system(io_input)
     state = EmulatedState.initial(system)
     receipts: list[ExecutionReceipt] = []
     previous = ""
@@ -473,6 +494,7 @@ def reference_run_bytecode_microvm(
     program: bytes,
     *,
     max_steps: int = 256,
+    io_input: Sequence[int] | bytes = (),
 ) -> tuple[dict[str, Any], tuple[dict[str, Any], ...], str]:
     """Independent byte-fetch/decode interpreter for differential checking."""
     if not isinstance(program, bytes):
@@ -480,6 +502,7 @@ def reference_run_bytecode_microvm(
     if max_steps < 0:
         raise ValueError("max_steps cannot be negative")
     state = copy.deepcopy(INITIAL_STATE)
+    state["io_input"] = _normalize_io_input(io_input)
     trace: list[dict[str, Any]] = []
 
     while not state["halted"]:
@@ -518,7 +541,12 @@ def reference_run_bytecode_microvm(
             src_id, address = program[pc + 1:pc + 3]
             if src_id not in ID_REGISTERS or address >= MEMORY_SIZE:
                 raise ValueError("invalid store operand")
-            memory[address] = registers[ID_REGISTERS[src_id]]
+            if address == IO_OUTPUT_PORT:
+                state["io_output"].append(registers[ID_REGISTERS[src_id]])
+            elif address >= IO_INPUT_PORT:
+                raise ValueError("write to read-only or reserved I/O port")
+            else:
+                memory[address] = registers[ID_REGISTERS[src_id]]
             state["pc"] += 3
         elif opcode == 0x05:
             if pc + 3 > len(program):
@@ -526,7 +554,20 @@ def reference_run_bytecode_microvm(
             dst_id, address = program[pc + 1:pc + 3]
             if dst_id not in ID_REGISTERS or address >= MEMORY_SIZE:
                 raise ValueError("invalid load operand")
-            registers[ID_REGISTERS[dst_id]] = memory[address]
+            if address == IO_INPUT_PORT:
+                cursor = state["io_cursor"]
+                if cursor >= len(state["io_input"]):
+                    raise ValueError("I/O input queue exhausted")
+                registers[ID_REGISTERS[dst_id]] = state["io_input"][cursor]
+                state["io_cursor"] += 1
+            elif address == IO_OUTPUT_PORT:
+                raise ValueError("read from write-only I/O port")
+            elif address == IO_READY_PORT:
+                registers[ID_REGISTERS[dst_id]] = int(state["io_cursor"] < len(state["io_input"]))
+            elif address == IO_OUTPUT_COUNT_PORT:
+                registers[ID_REGISTERS[dst_id]] = len(state["io_output"]) & 0xFF
+            else:
+                registers[ID_REGISTERS[dst_id]] = memory[address]
             state["pc"] += 3
         elif opcode == 0x06:
             if pc + 4 > len(program):
@@ -552,12 +593,17 @@ def run_genome_microvm(
     *,
     max_steps: int = 256,
     bytecode: bool = False,
+    io_input: Sequence[int] | bytes | None = None,
 ) -> VMRun:
     """Execute the microVM using a portable data-only Emulation Genome."""
     from .genome import EmulationGenome, compile_genome
 
     if not isinstance(genome, EmulationGenome):
         raise EmulationFault("genome must be an EmulationGenome")
+    if io_input is not None:
+        document = genome.to_dict()
+        document["initial_state"]["io_input"] = _normalize_io_input(io_input)
+        genome = EmulationGenome.from_dict(document)
     system = compile_genome(genome)
     if bytecode:
         if not isinstance(program, bytes):
