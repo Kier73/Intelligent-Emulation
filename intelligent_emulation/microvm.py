@@ -199,11 +199,13 @@ def run_microvm(
         instruction = program[pc]
         if "_pc_advance" in instruction.arguments:
             raise EmulationFault("_pc_advance is reserved for the bytecode decoder")
+        execution_arguments = dict(instruction.arguments)
+        execution_arguments["_pc_advance"] = 1
         result = execute_step(
             system,
             state,
             instruction.opcode,
-            instruction.arguments,
+            execution_arguments,
             previous_receipt_digest=previous,
         )
         receipts.append(result.receipt)
