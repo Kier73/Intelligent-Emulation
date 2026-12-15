@@ -85,9 +85,10 @@ The workflow also suppresses failures with `|| true` in the organism, Cell-0 gen
 11. Added a data-only Emulation Genome schema, safe primitive compiler and portable microVM example that can run in structured and bytecode modes.
 12. Added deterministic memory-mapped I/O ports, replayable input/output queues, declarative Genome I/O primitives and input-digest-bound execution receipts.
 13. Added fixed-width 6502 and microVM observation capture, JSONL trace export, receipt-chain verification and trace-root/observation integrity checks.
-14. Reworked Cell-0 Pulse CI to run under Python 3.14, probe the recovered API, require a live capability basis, compile the repaired source files, and run actual tests without suppressing failures.
-15. Reworked the scheduled Organism Loop so the legacy economic organism is manual opt-in; scheduled runs retain observation and Cell-0 publication, and malformed JSON/runtime discovery failures now fail the job.
-16. Added this audit and the v2 architecture/research documents.
+14. Added cross-run trace comparison, deterministic replay checks and first-divergence byte-offset reporting.
+15. Reworked Cell-0 Pulse CI to run under Python 3.14, probe the recovered API, require a live capability basis, compile the repaired source files, and run actual tests without suppressing failures.
+16. Reworked the scheduled Organism Loop so the legacy economic organism is manual opt-in; scheduled runs retain observation and Cell-0 publication, and malformed JSON/runtime discovery failures now fail the job.
+17. Added this audit and the v2 architecture/research documents.
 
 ## Validation achieved on this branch
 
