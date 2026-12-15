@@ -32,6 +32,40 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install pytest numpy
 
+      - name: Probe recovered AgentMachineAPI runtime
+        working-directory: A_Infra
+        run: |
+          python - <<'PY'
+          import tempfile
+          from pathlib import Path
+          from agent_machine_api import AgentMachineAPI
+
+          with tempfile.TemporaryDirectory(prefix="ie_runtime_probe_") as tempdir:
+              api = AgentMachineAPI(root=Path(".").resolve(), state_root=Path(tempdir))
+              discovery = api.discover()
+          capabilities = discovery.get("capabilities", [])
+          print(f"runtime capabilities: {len(capabilities)}")
+          if not capabilities:
+              raise SystemExit("AgentMachineAPI returned no runtime capabilities")
+          PY
+
+      - name: Regenerate and verify Cell-0 capability surface
+        working-directory: A_Infra
+        run: |
+          python cell_surface.py --workspace .
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("distribution/cell_surface/public/system/capability_atlas.json")
+          atlas = json.loads(path.read_text(encoding="utf-8"))
+          runtime = atlas.get("runtime_capabilities", {})
+          count = int(runtime.get("capability_count", 0))
+          print(f"Cell-0 runtime status={runtime.get('status')!r}, capabilities={count}")
+          if runtime.get("status") != "ok" or count < 1:
+              raise SystemExit("Cell-0 did not publish a live capability basis")
+          PY
+
       - name: Compile revived Python surfaces
         run: |
           python -m compileall -q intelligent_emulation
