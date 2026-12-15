@@ -19,9 +19,10 @@ def compile_finite_ground(
 ) -> SystemDefinition:
     """Compile a complete deterministic finite Ground into kernel operations.
 
-    This adapter refuses open-world, incomplete, nondeterministic, and
-    conflicting transition tables. It does not silently choose one successor
-    or interpret missing evidence as a disabled transition.
+    This adapter requires every declared state/action row to be complete,
+    whether completeness comes from the global closed-world declaration or
+    explicit row-scoped declarations. It refuses nondeterministic and
+    conflicting rows rather than silently choosing a successor.
     """
     if not isinstance(ground, FiniteSystemGround):
         raise TypeError("ground must be a FiniteSystemGround")
