@@ -37,8 +37,10 @@ def ground_from_traces(
     so differently parameterized calls are not accidentally merged.
 
     Repeated observed edges are deduplicated. Distinct observed successors
-    remain distinct supported edges. All absent edges remain unknown because
+    remain distinct supported edges. Absent edges remain unknown by default:
     a finite trace corpus is not evidence of behavioural completeness.
+    Callers may explicitly declare selected (state_digest, action_id) rows
+    complete when an independent finite contract establishes their coverage.
     """
     if isinstance(serialized_traces, (str, bytes)) or not isinstance(serialized_traces, Sequence):
         raise ModelError("serialized_traces must be a sequence of trace documents")
