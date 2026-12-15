@@ -85,9 +85,23 @@ The workflow also suppresses failures with `|| true` in the organism, Cell-0 gen
 11. Reworked the scheduled Organism Loop so the legacy economic organism is manual opt-in; scheduled runs retain observation and Cell-0 publication, and malformed JSON/runtime discovery failures now fail the job.
 12. Added this audit and the v2 architecture/research documents.
 
+## Validation achieved on this branch
+
+The Cell-0 Pulse workflow has passed on the revival branch under Python 3.14. The latest completed source-inventory run reported:
+
+- 12 v2 and legacy byte-law tests passed.
+- 11 existing scanner and organism-loop tests passed.
+- 84 live AgentMachineAPI capabilities discovered.
+- Cell-0 runtime status `ok` with 84 capabilities.
+- Zero Python parse errors across the tracked source inventory.
+- 12/12 checked documentation JSON files valid.
+- Public documentation leak scan clean.
+
+The new reference-backed microVM and its tests have since been added; their CI result is being collected.
+
 ## Not yet established
 
-- The v2 tests have been added but have not yet run in GitHub Actions from this branch.
-- The new runtime is not yet integrated with the legacy CPU, VM, RAI, or Cell-0 systems.
-- The live AgentMachineAPI capability probe has not yet been repaired or confirmed.
-- The automatic workflow changes are still pending; the current main-branch workflow remains unchanged until the branch's CI is ready.
+- The v2 runtime is not yet integrated with the legacy 6502/65816/RV32 targets, the VM/hypervisor suite, RAI, Structural Vision or FileVisor.
+- The kernel is not yet a sandbox and does not yet interpret a declarative Emulation Genome.
+- Cross-byte dependencies, state-conditioned laws, variable-width streams and multimodal observation remain future research stages.
+- The branch has not been merged into `main`; the revised scheduled workflow becomes active on `main` only after promotion.
