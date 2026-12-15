@@ -126,14 +126,17 @@ def load_trace_jsonl(serialized: str) -> TraceBundle:
     encoding = header.get("observation_encoding")
     if header.get("schema") != TRACE_SCHEMA or encoding not in {FULL_ENCODING, PAGE_DELTA_ENCODING}:
         raise EmulationFault("unsupported trace schema or observation encoding")
-    if int(header.get("frame_count", -1)) != len(frames):
+    frame_count = header.get("frame_count")
+    width = header.get("observation_width")
+    if isinstance(frame_count, bool) or not isinstance(frame_count, int) or frame_count != len(frames):
         raise EmulationFault("trace frame count does not match its header")
-    width = int(header.get("observation_width", -1))
-    if width <= 0:
-        raise EmulationFault("trace observation width must be positive")
-    page_size = int(header.get("page_size", 0)) if encoding == PAGE_DELTA_ENCODING else 0
-    if encoding == PAGE_DELTA_ENCODING and page_size <= 0:
-        raise EmulationFault("page-delta trace is missing a valid page size")
+    if isinstance(width, bool) or not isinstance(width, int) or width <= 0:
+        raise EmulationFault("trace observation width must be a positive integer")
+    page_size = 0
+    if encoding == PAGE_DELTA_ENCODING:
+        page_size = header.get("page_size")
+        if isinstance(page_size, bool) or not isinstance(page_size, int) or page_size <= 0:
+            raise EmulationFault("page-delta trace is missing a valid page size")
 
     previous_receipt = ""
     previous_snapshot: bytes | None = None
@@ -156,9 +159,16 @@ def load_trace_jsonl(serialized: str) -> TraceBundle:
         payload = {key: value for key, value in receipt.items() if key != "receipt_digest"}
         if digest(payload) != receipt.get("receipt_digest"):
             raise EmulationFault("receipt digest verification failed")
-        committed = bool(receipt.get("committed"))
-        revision_before = int(receipt.get("revision_before", -1))
-        revision_after = int(receipt.get("revision_after", -1))
+        committed = receipt.get("committed")
+        revision_before = receipt.get("revision_before")
+        revision_after = receipt.get("revision_after")
+        if not isinstance(committed, bool):
+            raise EmulationFault("receipt committed flag must be boolean")
+        if (
+            isinstance(revision_before, bool) or not isinstance(revision_before, int)
+            or isinstance(revision_after, bool) or not isinstance(revision_after, int)
+        ):
+            raise EmulationFault("receipt revisions must be integers")
         if revision_after != revision_before + (1 if committed else 0):
             raise EmulationFault("receipt revision transition is invalid")
         if not receipt.get("candidate_digest") or not receipt.get("after_digest"):
