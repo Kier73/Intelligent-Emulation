@@ -129,3 +129,35 @@ The I/O queues are part of the emulated state. A run can therefore be replayed f
 2. Introduce page-delta state receipts for large address spaces while retaining a full-state commitment.
 3. Add an observation adapter interface so Structural Vision, FileVisor and other sources can feed typed observations without embedding their acquisition logic in the emulator.
 4. Expand the Genome language only when a concrete target requires a new primitive; keep the allow-list small and verifiable.
+
+## 2026-12-15 — Stage 5: trace artifacts and byte-language bridge
+
+### Implemented
+
+- Added optional fixed-width observation capture to structured and bytecode microVM execution.
+- Added fixed-width full-state observations to the 6502 adapter: registers, PC, cycle/instruction counters, halt flag and all 64 KiB of memory.
+- Added `intelligent_emulation/trace.py` with JSONL trace export/import.
+- Each trace frame carries the complete execution receipt and an observation digest. The header commits to the ordered receipt/observation pairs with a trace-root digest.
+- The loader verifies receipt digests, receipt-chain continuity, revision transitions, observation digests, frame widths and the trace root before exposing snapshots.
+- Connected 6502 trace snapshots directly to `infer_byte_trace`; a short trace models more than 65,000 of its 65,560 byte lanes.
+
+### CI evidence
+
+Workflow run `49593976354` passed:
+- 39 v2, byte-law, microVM, 6502, Genome and trace tests.
+- 11 scanner/organism tests.
+- 84 live AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- No public documentation leaks detected.
+
+### Research value
+
+This is the first closed loop between a known legacy machine, a receipt-verifiable execution trace, and the byte-language discovery machinery. The learned lane models remain descriptive hypotheses with held-out checks; they do not replace the 6502 emulator or claim semantic recovery of the full instruction set.
+
+### Next
+
+1. Add trace import/export for the full 6502 program execution path with optional memory-page deltas to reduce trace size.
+2. Add cross-run trace comparison and a differential corpus harness for 6502 programs.
+3. Add an adapter contract for external observation sources (Structural Vision/FileVisor) that preserves acquisition provenance and timing.
+4. Explore cross-byte and state-conditioned laws using the verified traces as ground truth.
