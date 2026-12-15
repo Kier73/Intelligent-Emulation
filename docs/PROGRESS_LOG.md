@@ -211,3 +211,10 @@ Workflow run `49595565205` passed:
 ### Remaining boundary
 
 The economic organism's strategy state is not yet rehydrated across process restarts, and no production payment-provider verifier is configured. Therefore it remains manual experimental code; the scheduled action only scans and republishes the static public Cell-0 surface.
+
+## 2026-12-15 — Promotion to main
+
+- Opened PR #1, “Revive Intelligent Emulation as a Virtual Layer execution driver”.
+- Squash-merged to main as `40ffff69a267baca840e10eb98f22baa85b959a8`.
+- Post-merge Cell-0 Pulse run `49595989809` passed: 42 v2 tests, 16 legacy scanner/organism tests, 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and no public-surface leaks.
+- The six-hour static Cell-0 publication workflow is now installed on main. The economic-organism cycle remains manual opt-in.
