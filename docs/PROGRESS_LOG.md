@@ -432,3 +432,22 @@ The first experiment is a bounded, halted-program comparison. Its row-completene
 ### Research boundary
 
 This is a compiler for a limited instruction subset and a program-specific macro-step abstraction. It does not establish general 6502/microVM equivalence, nor does it yet model interrupts, stack-visible behaviour, arbitrary 6502 programs or external I/O. The full 6502 trace remains available as evidence even though the current correspondence observer intentionally hides its internal micro-steps.
+
+
+## 2026-12-15 — Stage 18: exact observer-relative Ground minimization
+
+### Implemented
+
+- Adapted Structural Vision's exact finite future-observation quotient method to Intelligent Emulation's FiniteSystemGround and four-valued edge evidence.
+- Added partition refinement from present observer values through action-labelled successor classes.
+- Requires complete rows and exactly one supported successor per state/action pair.
+- Explicitly refuses unknown, conflicted, disabled and nondeterministic rows rather than flattening them.
+- Emits a minimized closed-world Ground, source-state-to-class map, representatives and refinement-round count.
+- Builds and verifies a total many-to-one GroundCorrespondence between source and quotient.
+- Adds replay verification through the result's verify(source) method.
+- Tests mergeable duplicated states, future distinctions, row-scoped completeness, and all refusal conditions.
+- Records the Structural Vision source path and pinned upstream commit as design provenance without adding a runtime dependency.
+
+### Research boundary
+
+The quotient is exact only for the selected finite observer, complete deterministic action rows and declared state universe. Other observers may require finer quotients. Partial, nondeterministic, disabled or conflicting rows remain outside this first minimizer and are refused until a suitable relational quotient algorithm is implemented.
