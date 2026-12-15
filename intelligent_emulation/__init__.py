@@ -36,6 +36,11 @@ from .microvm import (
 
 from .microvm_correspondence import MicroVMRealizerComparison, compare_microvm_realizers
 
+from .microvm_6502_correspondence import (
+    MicroVM6502Comparison, compare_microvm_to_6502,
+    compile_microvm_subset_to_6502,
+)
+
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
     "Operation", "StepResult", "SystemDefinition", "execute_step",
@@ -51,5 +56,7 @@ __all__ = [
     "EmulationGenome", "compile_genome", "TraceBundle", "TraceComparison", "compare_trace_bundles", "load_trace_jsonl", "trace_to_jsonl",
     "build_cpu6502_system", "run_cpu6502_program", "ground_from_traces",
     "MicroVMRealizerComparison", "compare_microvm_realizers",
+    "MicroVM6502Comparison", "compare_microvm_to_6502",
+    "compile_microvm_subset_to_6502",
 ]
 
