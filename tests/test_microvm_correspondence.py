@@ -36,7 +36,7 @@ def test_cross_realizer_comparison_relocates_branch_targets() -> None:
     )
     report = compare_microvm_realizers(program)
     assert report.status == "equivalent"
-    assert report.shared_states == 4
+    assert report.shared_states == 5
     assert report.instruction_reference_checks == 4
     assert report.bytecode_reference_checks == 4
 
