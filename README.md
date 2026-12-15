@@ -14,7 +14,7 @@ The project contains several generations of experiments. The new execution core 
 4. **Compare** predicted behaviour against held-out observations or an independent implementation.
 5. **Refine** the model only when evidence identifies a missing distinction.
 
-The first kernel is intentionally small and deterministic. A tiny 8-bit virtual machine now runs through it and is compared instruction-by-instruction with an independent reference interpreter. This is a bounded demonstration, not a claim that arbitrary unknown systems can be emulated automatically. The kernel does not execute untrusted Python handlers in a sandbox.
+The first kernel is intentionally small and deterministic. A tiny 8-bit virtual machine now runs through it in both structured-instruction and byte-addressed bytecode forms, each compared instruction-by-instruction with an independent reference interpreter. This is a bounded demonstration, not a claim that arbitrary unknown systems can be emulated automatically. The kernel does not execute untrusted Python handlers in a sandbox.
 
 ## Quick start
 
