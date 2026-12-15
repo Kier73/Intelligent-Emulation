@@ -14,7 +14,7 @@ The project contains several generations of experiments. The new execution core 
 4. **Compare** predicted behaviour against held-out observations or an independent implementation.
 5. **Refine** the model only when evidence identifies a missing distinction.
 
-The first kernel is intentionally small and deterministic. It does not claim that arbitrary unknown systems can be emulated automatically, and it does not execute untrusted Python handlers in a sandbox.
+The first kernel is intentionally small and deterministic. A tiny 8-bit virtual machine now runs through it and is compared instruction-by-instruction with an independent reference interpreter. This is a bounded demonstration, not a claim that arbitrary unknown systems can be emulated automatically. The kernel does not execute untrusted Python handlers in a sandbox.
 
 ## Quick start
 
@@ -58,7 +58,8 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 ## Repository map
 
 - `intelligent_emulation/` — new bounded execution kernel and byte-trace model.
-- `tests/` — tests for the v2 kernel and byte-law discovery.
+- `intelligent_emulation/microvm.py` — first 8-bit VM adapter with an independent reference interpreter.
+- `tests/` — tests for the v2 kernel, byte-law discovery and microVM equivalence.
 - `VL_Continuity/` — byte daemon, recurrence and geometric continuity research.
 - `8bit Predict/` — 6502 byte-state prediction experiments.
 - `General Bit Predict/` — generalized recurrence, ISA and atlas experiments.
@@ -74,7 +75,7 @@ See [the revival audit](docs/REVIVAL_AUDIT.md), [v2 architecture](docs/INTELLIGE
 The v2 core has no third-party runtime dependency. Run:
 
 ```bash
-python -m pytest tests/test_emulation_v2.py tests/test_legacy_byte_orbit.py -q
+python -m pytest tests/test_emulation_v2.py tests/test_legacy_byte_orbit.py tests/test_microvm.py -q
 python -m compileall -q intelligent_emulation
 ```
 
