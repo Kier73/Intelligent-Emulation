@@ -48,6 +48,7 @@ class ByteTraceModel:
     width: int
     training_count: int
     holdout_count: int
+    max_recurrence_lanes: int
     lanes: tuple[LaneModel | None, ...]
 
     @property
@@ -108,7 +109,7 @@ def _fits(values: Sequence[int], c1: int, c2: int) -> bool:
 
 
 def _infer_lane(values: Sequence[int], position: int, holdout: int,
-                max_period: int) -> LaneModel | None:
+                max_period: int, allow_recurrence: bool) -> LaneModel | None:
     if len(values) <= holdout:
         return None
     split = len(values) - holdout
@@ -142,7 +143,7 @@ def _infer_lane(values: Sequence[int], position: int, holdout: int,
             if model:
                 return model
 
-    if len(train) >= 4:
+    if allow_recurrence and len(train) >= 4:
         candidates: list[tuple[int, int]] = []
         for c1 in range(256):
             for c2 in range(256):
@@ -182,6 +183,7 @@ def infer_byte_trace(
     *,
     holdout: int = 2,
     max_period: int = 8,
+    max_recurrence_lanes: int = 128,
 ) -> ByteTraceModel:
     """Infer independent lane laws from equal-width byte snapshots."""
     data = tuple(bytes(item) for item in snapshots)
@@ -196,16 +198,22 @@ def infer_byte_trace(
         raise ValueError("holdout must be >= 1 and smaller than snapshot count")
     if max_period < 1:
         raise ValueError("max_period must be positive")
+    if max_recurrence_lanes < 0:
+        raise ValueError("max_recurrence_lanes cannot be negative")
 
     lanes: list[LaneModel | None] = []
     for position in range(width):
         values = [snapshot[position] for snapshot in data]
-        lanes.append(_infer_lane(values, position, holdout, max_period))
+        lanes.append(_infer_lane(
+            values, position, holdout, max_period,
+            allow_recurrence=position < max_recurrence_lanes,
+        ))
     return ByteTraceModel(
         schema="intelligent_emulation.byte_trace_model.v1",
         snapshot_count=len(data),
         width=width,
         training_count=len(data) - holdout,
         holdout_count=holdout,
+        max_recurrence_lanes=max_recurrence_lanes,
         lanes=tuple(lanes),
     )
