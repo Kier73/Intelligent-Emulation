@@ -333,3 +333,7 @@ The v2 callable kernel remains a bounded execution substrate, not the definition
 - Partial evidence can expose known candidate successors but cannot be treated as an executable complete branch set.
 - Each step emits a digest-bound receipt linked to the preceding receipt, and each successor branch inherits that receipt identity.
 - Added tests for nondeterministic branching, incomplete observations, conflicting edges, disabled actions and Ground revision identity.
+
+### Relational runtime validation
+
+- Latest workflow run `49603579044` passed: 60 core/adapter/model tests, 16 legacy scanner/organism tests, 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid, and leak scan clean.
