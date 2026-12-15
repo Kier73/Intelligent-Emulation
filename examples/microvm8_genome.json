@@ -28,7 +28,10 @@
       0
     ],
     "pc": 0,
-    "halted": false
+    "halted": false,
+    "io_input": [],
+    "io_cursor": 0,
+    "io_output": []
   },
   "operations": [
     {
@@ -128,17 +131,26 @@
       "description": "Store a register in 16-byte memory.",
       "steps": [
         {
-          "op": "write_indexed",
-          "collection": [
+          "op": "write_memory_mapped",
+          "memory": [
             "memory"
           ],
-          "index_input": "address",
+          "address_input": "address",
           "value": [
             "registers",
             {
               "input": "src"
             }
-          ]
+          ],
+          "output_queue": [
+            "io_output"
+          ],
+          "ports": {
+            "input": 12,
+            "output": 13,
+            "input_ready": 14,
+            "output_count": 15
+          }
         },
         {
           "op": "increment",
@@ -154,17 +166,32 @@
       "description": "Load a memory byte into a register.",
       "steps": [
         {
-          "op": "read_indexed",
+          "op": "read_memory_mapped",
           "target": [
             "registers",
             {
               "input": "dst"
             }
           ],
-          "collection": [
+          "memory": [
             "memory"
           ],
-          "index_input": "address"
+          "address_input": "address",
+          "input_queue": [
+            "io_input"
+          ],
+          "input_cursor": [
+            "io_cursor"
+          ],
+          "output_queue": [
+            "io_output"
+          ],
+          "ports": {
+            "input": 12,
+            "output": 13,
+            "input_ready": 14,
+            "output_count": 15
+          }
         },
         {
           "op": "increment",
@@ -269,6 +296,43 @@
       "kind": "bool",
       "path": [
         "halted"
+      ]
+    },
+    {
+      "id": "io_input_bytes",
+      "kind": "all_int_range",
+      "path": [
+        "io_input"
+      ],
+      "minimum": 0,
+      "maximum": 255
+    },
+    {
+      "id": "io_output_bytes",
+      "kind": "all_int_range",
+      "path": [
+        "io_output"
+      ],
+      "minimum": 0,
+      "maximum": 255
+    },
+    {
+      "id": "io_cursor_range",
+      "kind": "int_range",
+      "path": [
+        "io_cursor"
+      ],
+      "minimum": 0,
+      "maximum": 65535
+    },
+    {
+      "id": "io_cursor_bounded",
+      "kind": "cursor_within_length",
+      "path": [
+        "io_cursor"
+      ],
+      "collection_path": [
+        "io_input"
       ]
     }
   ]
