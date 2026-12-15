@@ -231,3 +231,16 @@ A useful conceptual result can remain in research status without being promoted.
 - No treating missing evidence as negative evidence.
 - No executing arbitrary untrusted source through the trusted kernel.
 - No making the Virtual Layer itself synonymous with one emulator, byte model, CPU, or neural architecture.
+
+
+## 9. Executable finite Ground correspondence
+
+`intelligent_emulation.correspondence` turns the model-correspondence requirement into a finite, executable contract. A candidate supplies two Ground revisions, a relation between their states, and an explicit source-action to target-action map. The state relation is genuinely relational: it need not be one-to-one, and several source actions may map to the same target action.
+
+For every related state pair and mapped action, the verifier checks both directions of successor matching. Every supported successor on either side must have a supported successor on the other side that is related by the declared state relation. This is a strong-bisimulation-style obligation over the finite declared scope; it is not inferred from equal byte layouts, labels, or embeddings.
+
+Optional observer IDs add an exact observation-preservation obligation for every related pair. Missing observations remain unknown. Incomplete transition rows make the relevant obligation indeterminate rather than turning a visible mismatch into a counterexample. Conflicting evidence remains conflicted. Complete mismatches produce structured witnesses.
+
+The default claim covers only the explicitly listed state pairs and action pairs. `require_total_coverage=True` additionally requires every state in both Grounds to participate in the relation. The report binds both Ground digests and the correspondence digest; its report digest detects later alteration but, like the other local hash receipts, does not authenticate who produced it.
+
+This first checker is intentionally finite and exact. It does not yet perform automatic correspondence discovery, approximate metric matching, temporal stuttering refinement, action splitting, probabilistic coupling, or symbolic proof. Those should be separate relation types with their own proof obligations rather than weakening this exact checker.

@@ -57,13 +57,13 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 
 ## Repository map
 
-- `intelligent_emulation/` — bounded execution kernel, byte-trace model, observer-relative finite Ground model, deterministic adapter and evidence-aware relational runtime.
+- `intelligent_emulation/` — bounded execution kernel, byte-trace model, observer-relative finite Grounds, deterministic and relational runtimes, and finite cross-abstraction correspondence proofs.
 - `intelligent_emulation/microvm.py` — bytecode and structured-instruction VM with an independent reference interpreter.
 - `intelligent_emulation/cpu6502_adapter.py` — adapter for the repository's existing 6502 emulator, with full 64 KiB state receipts.
 - `intelligent_emulation/genome.py` and `examples/microvm8_genome.json` — portable data-only system description and allow-listed primitive compiler.
 - `intelligent_emulation/trace.py` — receipt- and observation-digest-verified JSONL traces, page-delta compression and deterministic replay comparison.
 - `docs/TRACE_FORMAT.md` — trace encoding, reconstruction and integrity contract.
-- `tests/` — tests for the v2 kernel, byte-law discovery, microVM equivalence, observer quotients and Ground compilation.
+- `tests/` — tests for the v2 kernel, byte-law discovery, microVM equivalence, observer quotients, Ground compilation, and cross-abstraction correspondence.
 - `VL_Continuity/` — byte daemon, recurrence and geometric continuity research.
 - `8bit Predict/` — 6502 byte-state prediction experiments.
 - `General Bit Predict/` — generalized recurrence, ISA and atlas experiments.
