@@ -217,13 +217,13 @@ def build_microvm_system(io_input: Sequence[int] | bytes = ()) -> SystemDefiniti
     }
     return SystemDefinition(
         system_id="intelligent_emulation.microvm8",
-        version="1.0.0",
+        version="1.1.0",
         initial_state=initial_state,
         operations=operations,
         invariants=(
             Invariant("machine_state_well_formed", valid_state),
         ),
-        implementation_digest="microvm8-reference-adapter-v1",
+        implementation_digest="microvm8-reference-adapter-v1.1.0",
     )
 
 
