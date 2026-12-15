@@ -13,7 +13,7 @@ from .kernel import (
 )
 from .byte_language import ByteTraceModel, infer_byte_trace
 from .adapters import compile_finite_ground
-from .relational import (
+from .correspondence import (\n    CorrespondenceReport, CorrespondenceWitness, GroundCorrespondence,\n    verify_correspondence,\n)\nfrom .relational import (
     FiniteGroundRuntime, GroundRuntimeState, GroundStepReceipt, GroundStepResult,
 )
 from .model import (
@@ -35,7 +35,7 @@ __all__ = [
     "run_program", "ByteTraceModel", "infer_byte_trace",
     "Evidence", "EvidenceStatus", "TransitionEvidence", "FiniteSystemGround",
     "CongruenceWitness", "CongruenceReport", "ModelError", "compile_finite_ground",
-    "FiniteGroundRuntime", "GroundRuntimeState", "GroundStepReceipt", "GroundStepResult",
+    "FiniteGroundRuntime", "GroundRuntimeState", "GroundStepReceipt", "GroundStepResult",\n    "GroundCorrespondence", "CorrespondenceWitness", "CorrespondenceReport", "verify_correspondence",
     "Instruction", "VMRun",
     "build_microvm_system", "reference_run_microvm", "run_microvm",
     "encode_instruction", "encode_program", "decode_instruction",
