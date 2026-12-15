@@ -98,10 +98,11 @@ The initial workflow did not enforce these boundaries: it could treat any paymen
 19. Added the audit, architecture, byte-language research and progress documents.
 20. Added adaptive page-delta trace storage with verified reconstruction, full/delta comparison equivalence and a dedicated trace-format specification.
 21. Deep-froze validated TraceBundle headers, frames, nested receipts and page-delta entries so verification cannot be invalidated by caller mutation.
+21. Deep-froze validated TraceBundle headers, frames, nested receipts and page-delta entries so verification cannot be invalidated by caller mutation.
 
 ## Validation achieved on this branch
 
-The latest trace-immutability branch Cell-0 Pulse run (`49597317834`) reports:
+The post-merge main-branch Cell-0 Pulse run (`49597664191`) reports:
 
 - **47 v2, byte-law, microVM, 6502, Genome and trace tests passed.**
 - **16 legacy scanner/organism tests passed**, including payment-claim idempotency, proof-linked verification, claim upgrades and corrupt-ledger fail-closed behavior.
