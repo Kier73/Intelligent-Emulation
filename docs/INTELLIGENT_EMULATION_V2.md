@@ -97,7 +97,9 @@ Each adapter must declare the target version, state encoding, transition semanti
 
 A separate reference interpreter implements the ISA directly. Tests compare the final state and every intermediate post-instruction state digest, not just the final output. Additional tests verify invariant rejection for a negative branch target and enforcement of the step budget.
 
-This is the first concrete proof that the kernel can host an executable system model. It is deliberately small; the next target should add instruction fetch/decode from byte memory and an explicit program representation.
+The same ISA now has a byte-addressed encoding with explicit fetch/decode, variable instruction widths and 16-bit byte-addressed branch targets. A second reference interpreter independently fetches and decodes the byte stream. The test suite compares every post-instruction state digest across both implementations, including control-flow changes.
+
+This is the first concrete proof that the kernel can host both an abstract instruction representation and a byte-level executable representation. It remains a deliberately small machine; the next target is an explicit memory-mapped I/O boundary and a bridge to an existing 6502 reference.
 
 ### B. Byte trace law discovery
 
