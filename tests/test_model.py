@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import pytest
 
+from intelligent_emulation.adapters import compile_finite_ground
+from intelligent_emulation.kernel import EmulationFault, run_program
 from intelligent_emulation.model import (
     Evidence,
     EvidenceStatus,
@@ -169,3 +171,54 @@ def test_open_world_positive_mismatch_is_not_a_counterexample_until_rows_are_com
     assert report.status == "indeterminate"
     assert not report.witnesses
     assert report.unknown_obligations
+
+
+def test_complete_deterministic_ground_compiles_into_execution_kernel() -> None:
+    ground = FiniteSystemGround(
+        ground_id="toggle-machine",
+        revision="1",
+        states=("off", "on"),
+        actions=("toggle",),
+        transitions=(
+            _edge("off", "toggle", "on"),
+            _edge("on", "toggle", "off"),
+        ),
+        observations={"lamp": {"off": False, "on": True}},
+        closed_world=True,
+    )
+    system = compile_finite_ground(ground, initial_state="off")
+    final_state, receipts = run_program(
+        system,
+        [("toggle", {}), ("toggle", {}), ("toggle", {})],
+    )
+    assert final_state.data == {"state_id": "on"}
+    assert len(receipts) == 3
+    assert all(receipt.committed for receipt in receipts)
+    assert system.implementation_digest == ground.ground_digest
+
+
+def test_finite_ground_compiler_refuses_incomplete_or_nondeterministic_models() -> None:
+    partial = FiniteSystemGround(
+        ground_id="partial",
+        revision="1",
+        states=("a", "b"),
+        actions=("go",),
+        transitions=(_edge("a", "go", "b"),),
+        observations={"o": {"a": 0, "b": 1}},
+        closed_world=False,
+    )
+    with pytest.raises(EmulationFault, match="closed-world"):
+        compile_finite_ground(partial)
+
+    nondeterministic = FiniteSystemGround(
+        ground_id="nondeterministic",
+        revision="1",
+        states=("a", "b", "c"),
+        actions=("go",),
+        transitions=(_edge("a", "go", "b"), _edge("a", "go", "c"),
+                     _edge("b", "go", "b"), _edge("c", "go", "c")),
+        observations={"o": {"a": 0, "b": 1, "c": 2}},
+        closed_world=True,
+    )
+    with pytest.raises(EmulationFault, match="exactly one successor"):
+        compile_finite_ground(nondeterministic)
