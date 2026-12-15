@@ -6,11 +6,35 @@ from pathlib import Path
 from intelligent_emulation.genome import EmulationGenome, compile_genome
 from intelligent_emulation.kernel import EmulationFault
 from intelligent_emulation.microvm import (
+    Instruction,
+    encode_program,
     reference_run_bytecode_microvm,
     reference_run_microvm,
     run_genome_microvm,
 )
-from test_microvm import _bytecode_program, _program
+
+
+def _program() -> list[Instruction]:
+    return [
+        Instruction("load_imm", {"dst": "A", "value": 7}),
+        Instruction("load_imm", {"dst": "B", "value": 5}),
+        Instruction("add", {"dst": "C", "left": "A", "right": "B"}),
+        Instruction("store", {"src": "C", "address": 3}),
+        Instruction("xor", {"dst": "D", "left": "A", "right": "B"}),
+        Instruction("load", {"dst": "A", "address": 3}),
+        Instruction("jump_if_zero", {"reg": "A", "target": 9}),
+        Instruction("load_imm", {"dst": "B", "value": 0}),
+        Instruction("jump_if_zero", {"reg": "B", "target": 10}),
+        Instruction("load_imm", {"dst": "D", "value": 255}),
+        Instruction("halt", {}),
+    ]
+
+
+def _bytecode_program() -> bytes:
+    instructions = _program()
+    instructions[6] = Instruction("jump_if_zero", {"reg": "A", "target": 31})
+    instructions[8] = Instruction("jump_if_zero", {"reg": "B", "target": 34})
+    return encode_program(instructions)
 
 
 GENOME_PATH = Path(__file__).resolve().parents[1] / "examples" / "microvm8_genome.json"
@@ -52,8 +76,6 @@ def test_declarative_genome_matches_bytecode_reference() -> None:
 
 def test_genome_invariants_reject_out_of_range_register_write() -> None:
     genome = _genome()
-    from intelligent_emulation.microvm import Instruction
-
     result = run_genome_microvm(
         [Instruction("load_imm", {"dst": "A", "value": 256})],
         genome,
