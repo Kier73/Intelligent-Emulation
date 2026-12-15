@@ -342,4 +342,9 @@ def verify_correspondence(candidate: GroundCorrespondence) -> CorrespondenceRepo
         unknown_obligations=tuple(unknown),
         conflicts=tuple(conflicts),
         witnesses=tuple(witnesses),
+        scope=(
+            "finite-declared-ground-pairs-and-state-scoped-actions"
+            if candidate.scoped_action_map
+            else "finite-declared-ground-pairs-and-mapped-actions"
+        ),
     )
