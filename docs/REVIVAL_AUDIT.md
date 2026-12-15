@@ -1,0 +1,88 @@
+# Intelligent Emulation revival — source audit
+
+**Audit date:** 2026-12-15  
+**Working branch:** `revival/intelligent-emulation-v2`  
+**Base branch:** `main`
+
+## Executive finding
+
+This repository is not a small abandoned prototype. The latest published capability inventory describes 634 files, including 353 Python files and 224 Markdown files, across 25 top-level subsystems. It contains several distinct emulation approaches: CPU instruction emulators, byte recurrence daemons, geometric/Feistel projections, VM and hypervisor models, byte-latent transformer scaffolds, RAI continuity machinery, and an agent-facing API.
+
+The problem is not a lack of ideas. It is that these ideas are not yet organized around one narrow, executable contract. The new v2 core is therefore additive: it creates a clean execution and evidence boundary without deleting the older experiments.
+
+## Inventory observations
+
+The latest committed `docs/system/capability_atlas.json` was generated at 2026-12-15 09:53 UTC. Its scan reports:
+
+- 634 total files and 609 indexed source/document surfaces.
+- 353 Python files, 224 Markdown files, 37 JSON files and 6 JSONL files.
+- Four Python parse failures.
+- The live runtime capability probe reports `status: failed`, `error: ImportError`, and zero discovered capabilities.
+
+The four Python parse failures were identified as:
+
+- `Intelligent Emulator/vl_master.py`
+- `Procedural Architecture Generation/models/codon_io.py`
+- `Procedural Architecture Generation/models/procedural_blt.py`
+- `Procedural Architecture Generation/utils/hardware_math.py`
+
+The three Procedural Architecture files began with a UTF-8 BOM that the source scanner did not accept. `vl_master.py` contained an f-string expression with backslash escapes that is rejected by the Python 3.11 parser. Those source-level issues have been repaired on this branch. The generated capability atlas has not yet been regenerated to confirm the new count.
+
+## Existing emulation families
+
+| Area | Existing contribution | Current limitation / integration direction |
+|---|---|---|
+| `8bit Predict/` | 6502 state traces, per-byte recurrence fitting, S³ projections and Feistel experiments | Prediction scoring previously counted hold-last fallback bytes as predictions; now separated from modeled-lane accuracy. |
+| `VL_Continuity/BLM_D.py` | Exact matrix evaluation over Z/256Z, GF(2⁸) operations, sliding signatures and tower analysis | Singular modular recovery used real least-squares and checked only one equation; replaced with exact, unique-solution modular recovery. |
+| `VL_Continuity/VL_D.md` | Formal daemon and meta-orbit vocabulary | Several claims need explicit domains, singular cases, and held-out validation conditions before becoming runtime guarantees. |
+| `General Bit Predict/` | General recurrence extraction, ISA adapters, atlas and geometric navigation | Best adapter layer for future generalization; should not be imported wholesale into the kernel. |
+| `A_Infra/vl_OS Full/` | VM, process, hypervisor and application-level demonstrations | Useful concrete system targets; require independent reference comparison and bounded resource contracts. |
+| `Procedural Architecture Generation/` | Byte-latent transformer, codonic encoder/decoder and systolic layers | Research scaffolds, not yet a universal interpreter or proof of hardware equivalence. |
+| `Intelligent Emulator/` | Neural/manifold training and recursive refinement experiments | Some orchestration imports and model assumptions are coupled to the old workspace layout. |
+| `RAI/` | Byte substrate, state coordinates, checkpoint and continuity concepts | Strong source of receipt/recovery adapters after the v2 kernel stabilizes. |
+
+## Automatic workflow audit
+
+Two GitHub Actions workflows exist:
+
+- `.github/workflows/organism_loop.yml`
+- `.github/workflows/cell_pulse.yml`
+
+The Organism Loop workflow runs every six hours and can also be manually dispatched. It has `contents: write` permission, runs the scanner, runs one legacy organism cycle, regenerates Cell-0 descriptors, copies the public surface into `docs/`, and commits the resulting changes to `main`.
+
+The inspected 2026-12-15 run completed successfully, but its own output reported:
+
+- zero artifacts generated;
+- zero proofs published;
+- no metabolic closure;
+- one strategy mutation;
+- runtime capability count zero.
+
+The workflow labels the organism step “dry”, but the current `OrganismLoop.run_cycle` still appends a ledger event and applies an in-memory strategy mutation. It does not fetch candidate URLs: when `test_content` is absent, the production branch explicitly skips generation. The strategy is recreated for every process run, so its price/target mutation is not persistent adaptation across scheduled cycles.
+
+The payment-event path reads every JSON file in the payment directory and marks metabolic closure when a `payment_received` event is seen. It does not currently bind that event to a verified artifact proof or deduplicate already-processed evidence. These are not appropriate semantics for the new emulation engine.
+
+The workflow also suppresses failures with `|| true` in the organism, Cell-0 generation, copy, and push steps. Its JSON validation counts successfully parsed files but does not fail when files are malformed. The companion Cell-0 Pulse workflow suppresses its only test command with `|| true`.
+
+**Decision:** preserve the scheduled observation/publication lane, but make the legacy organism cycle an explicit manual experiment. New emulation execution must never inherit the organism's unbounded or economically oriented control loop.
+
+## Runtime discovery failure
+
+`A_Infra/agent_machine_api.py` is a source wrapper around a recovered bytecode module named `agent_machine_api_impl.cpython-314.pyc`. The scheduled workflow currently sets up Python 3.11. This version mismatch is a strong candidate explanation for the observed `ImportError` and zero capability count. It must be confirmed by running the discovery step under the matching interpreter and capturing the exact exception before the capability atlas is treated as operational.
+
+## Changes made on this branch
+
+1. Added `intelligent_emulation.kernel`: a bounded transition executor with atomic invariant gates and chained receipts.
+2. Added `intelligent_emulation.byte_language`: conservative byte-lane law discovery with exact held-out verification.
+3. Added tests for execution, invariant rejection, step bounds, affine/periodic traces and second-order recurrence recovery.
+4. Repaired the four identified Python parse failures.
+5. Replaced approximate singular modular recurrence fitting in `VL_Continuity/BLM_D.py` with exact modular equation checks and unique-solution admission.
+6. Corrected the 8-bit predictor's byte-accuracy calculation so fallback bytes do not count as successful model predictions.
+7. Added this audit and the v2 architecture/research documents.
+
+## Not yet established
+
+- The v2 tests have been added but have not yet run in GitHub Actions from this branch.
+- The new runtime is not yet integrated with the legacy CPU, VM, RAI, or Cell-0 systems.
+- The live AgentMachineAPI capability probe has not yet been repaired or confirmed.
+- The automatic workflow changes are still pending; the current main-branch workflow remains unchanged until the branch's CI is ready.
