@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+from intelligent_emulation.byte_language import infer_byte_trace
 from intelligent_emulation.cpu6502_adapter import run_cpu6502_program
 from intelligent_emulation.kernel import EmulationFault
 from intelligent_emulation.trace import load_trace_jsonl, trace_to_jsonl
@@ -49,3 +50,11 @@ def test_trace_export_requires_complete_observation_alignment() -> None:
         assert "one observation for every receipt" in str(exc)
     else:
         raise AssertionError("trace export must require captured observations")
+
+
+def test_6502_trace_snapshots_feed_byte_language_discovery() -> None:
+    bundle = load_trace_jsonl(trace_to_jsonl(_captured_run()))
+    model = infer_byte_trace(bundle.snapshots, holdout=1, max_recurrence_lanes=0)
+    modeled = sum(lane is not None for lane in model.lanes)
+    assert len(model.lanes) == 65560
+    assert modeled > 65000
