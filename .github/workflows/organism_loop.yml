@@ -65,9 +65,12 @@ jobs:
           runtime = atlas.get("runtime_capabilities", {})
           count = int(runtime.get("capability_count", 0))
           status = runtime.get("status")
-          print(f"runtime discovery status={status!r}, capabilities={count}")
+          parse_errors = int(atlas.get("scan_summary", {}).get("python_parse_error_count", 0))
+          print(f"runtime discovery status={status!r}, capabilities={count}, Python parse errors={parse_errors}")
           if status != "ok" or count < 1:
               raise SystemExit("runtime capability discovery did not produce a live capability basis")
+          if parse_errors:
+              raise SystemExit(f"capability atlas found {parse_errors} Python parse errors")
           PY
 
       - name: Copy public Cell-0 surface to docs
