@@ -80,7 +80,7 @@ The existing VL Math four-valued evidence idea is a good future fit: retain supp
 
 `VMRun` can optionally capture one fixed-width byte observation after every committed transition. The 6502 adapter's frame includes registers, PC, cycle and instruction counters, halt state and the complete 64 KiB memory image. The compact microVM frame includes registers, PC, RAM, I/O cursor/counts and digests of the input/output queues.
 
-`trace_to_jsonl` exports observations alongside execution receipts. Each frame has an observation digest, and the header commits to the ordered receipt/observation pairs with a trace-root digest. `load_trace_jsonl` verifies receipt digests, receipt-chain continuity, revision transitions, observation digests and the trace root before exposing snapshots.
+`trace_to_jsonl` exports observations alongside execution receipts. Each frame has an observation digest, and the header commits to the ordered receipt/observation pairs with a trace-root digest. `load_trace_jsonl` verifies receipt digests, receipt-chain continuity, revision transitions, observation digests and the trace root before exposing snapshots. `compare_trace_bundles` then compares compatible runs, confirms deterministic replay or identifies the first divergent transition and differing byte offsets.
 
 The resulting 6502 snapshots can be passed directly to `infer_byte_trace`. This creates a practical bridge from a known executable system to byte-language discovery without treating an unverified learned model as the CPU itself.
 
