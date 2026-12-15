@@ -14,6 +14,13 @@ on:
       - 'Intelligent Emulator/**'
       - 'Procedural Architecture Generation/**'
       - '.github/workflows/**'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'intelligent_emulation/**'
+      - 'tests/**'
+      - 'docs/**'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:
