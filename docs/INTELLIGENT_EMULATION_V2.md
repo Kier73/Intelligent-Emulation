@@ -91,9 +91,13 @@ Each adapter must declare the target version, state encoding, transition semanti
 
 ## 6. First demonstration targets
 
-### A. Tiny virtual machine
+### A. Tiny virtual machine — implemented first target
 
-Define registers, memory, program counter, a small instruction set, and invariants. Execute a finite program and compare every transition against a deliberately simple independent reference interpreter.
+`intelligent_emulation/microvm.py` now provides a bounded 8-bit machine with four registers, 16 bytes of memory, a program counter, a halt state, immediate loads, modular addition, XOR, memory load/store, conditional branch and halt. Every instruction executes through the v2 kernel and the machine-state invariant.
+
+A separate reference interpreter implements the ISA directly. Tests compare the final state and every intermediate post-instruction state digest, not just the final output. Additional tests verify invariant rejection for a negative branch target and enforcement of the step budget.
+
+This is the first concrete proof that the kernel can host an executable system model. It is deliberately small; the next target should add instruction fetch/decode from byte memory and an explicit program representation.
 
 ### B. Byte trace law discovery
 
