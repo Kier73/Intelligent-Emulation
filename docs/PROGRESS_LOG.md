@@ -305,3 +305,9 @@ The v2 callable kernel remains a bounded execution substrate, not the definition
 - `intelligent_emulation/model.py`
 - `tests/test_model.py`
 - `examples/finite_ground_observer.json`
+
+### CI validation
+
+- The first pulse exposed a missing explicit constructor for unknown evidence; added `Evidence.unknown()` and `Evidence.conflict()` and reran the full workflow.
+- Final run `49602564002` passed: 55 core/adapter/model tests, 16 legacy scanner/organism tests, 84 live AgentMachineAPI capabilities, zero Python parse errors, 12/12 JSON documents valid, and no public-surface leaks.
+- The quotient checker regression now confirms that a mismatch between observed positive successors is not a counterexample while either transition row remains incomplete.
