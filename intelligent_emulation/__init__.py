@@ -46,6 +46,13 @@ from .observer_quotient import (
     minimize_observer_ground,
 )
 
+from .measurement import (
+    ObserverComposition, TaskSufficiencyWitness, TaskSufficiencyReport,
+    MeasurementCandidate, ObserverMeasurementPlan, TaskObserverAssessment,
+    compose_observer, check_task_sufficiency, plan_observer_acquisition,
+    assess_composed_observer,
+)
+
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
     "Operation", "StepResult", "SystemDefinition", "execute_step",
@@ -65,5 +72,9 @@ __all__ = [
     "compile_microvm_subset_to_6502",
     "ObserverGroundQuotient", "ObserverGroundQuotientRefused",
     "minimize_observer_ground",
+    "ObserverComposition", "TaskSufficiencyWitness", "TaskSufficiencyReport",
+    "MeasurementCandidate", "ObserverMeasurementPlan", "TaskObserverAssessment",
+    "compose_observer", "check_task_sufficiency", "plan_observer_acquisition",
+    "assess_composed_observer",
 ]
 
