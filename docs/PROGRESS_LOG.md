@@ -64,3 +64,34 @@ The first bytecode test run exposed two useful errors: the kernel handlers initi
 ### Next
 
 The microVM now has both a structured instruction path and a byte-addressed program image with independent fetch/decode. Next, add an explicit memory-mapped I/O boundary and a bridge to the existing 6502 reference, then compare execution traces across both machine abstractions.
+
+## 2026-12-15 — Stage 3: declarative Emulation Genome
+
+### Implemented
+
+- Added `intelligent_emulation/genome.py` and the portable example `examples/microvm8_genome.json`.
+- Defined a JSON-only system contract with named operations, sequences of allow-listed primitives, initial state and declarative invariants.
+- Added safe primitives for input/literal assignment, addition, XOR, increment, indexed reads/writes, conditional branches and boolean state changes.
+- Added dynamic path segments that resolve from explicit operation inputs.
+- Compiled Genome operations into kernel adapters without `eval`, dynamic import or source execution.
+- Bound the Genome's instruction pointer movement to the decoder's trusted instruction width. Structured instructions receive a kernel-supplied width of one; bytecode instructions carry the width produced by the decoder.
+- Ran the same microVM program through the original Python-handler system and the declarative Genome, in both structured and bytecode forms.
+
+### CI evidence
+
+Workflow run `49592182893` passed:
+- 27 v2, byte-law, microVM, 6502 adapter and Genome tests.
+- 11 scanner/organism tests.
+- 84 AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- No public documentation leaks detected.
+
+The first Genome CI attempts exposed a mismatch between bytecode instruction widths and the Genome's fixed one-unit PC increment. The operation language was extended to consume a decoder-supplied width, and the same program now passes both structured and bytecode reference comparisons.
+
+### Next
+
+1. Add a declarative I/O boundary to the microVM: memory-mapped input/output ports, explicit device observations and deterministic replay of external inputs.
+2. Add an execution trace importer for the existing 6502 emulator so real CPU traces can become training/evaluation material for byte-language laws.
+3. Expand Genome state schemas and invariants, then add resource budgets and observer declarations.
+4. Introduce a memory-page delta receipt while retaining a full-state commitment for large address spaces.
