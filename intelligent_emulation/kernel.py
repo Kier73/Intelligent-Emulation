@@ -9,7 +9,9 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from functools import cached_property
+from types import MappingProxyType
 from typing import Any, Callable, Mapping, Sequence
 
 
@@ -31,6 +33,24 @@ def canonical_bytes(value: Any) -> bytes:
 
 def digest(value: Any) -> str:
     return hashlib.sha256(canonical_bytes(value)).hexdigest()
+
+
+def _freeze(value: Any) -> Any:
+    """Recursively freeze contract data so cached contract digests stay valid."""
+    if isinstance(value, Mapping):
+        return MappingProxyType({key: _freeze(item) for key, item in value.items()})
+    if isinstance(value, (list, tuple)):
+        return tuple(_freeze(item) for item in value)
+    return copy.deepcopy(value)
+
+
+def _thaw(value: Any) -> Any:
+    """Return ordinary JSON-shaped containers from frozen contract data."""
+    if isinstance(value, Mapping):
+        return {key: _thaw(item) for key, item in value.items()}
+    if isinstance(value, tuple):
+        return [_thaw(item) for item in value]
+    return copy.deepcopy(value)
 
 
 class EmulationFault(ValueError):
@@ -71,14 +91,17 @@ class SystemDefinition:
         invariant_ids = [item.invariant_id for item in self.invariants]
         if len(invariant_ids) != len(set(invariant_ids)):
             raise EmulationFault("invariant identifiers must be unique")
+        object.__setattr__(self, "initial_state", _freeze(self.initial_state))
+        object.__setattr__(self, "operations", MappingProxyType(dict(self.operations)))
+        object.__setattr__(self, "invariants", tuple(self.invariants))
 
-    @property
+    @cached_property
     def contract_digest(self) -> str:
-        """Digest of the declared contract, not of opaque Python callables."""
+        """Cached digest of immutable contract data, excluding opaque callables."""
         return digest({
             "system_id": self.system_id,
             "version": self.version,
-            "initial_state": dict(self.initial_state),
+            "initial_state": _thaw(self.initial_state),
             "operations": sorted(self.operations),
             "invariants": [
                 {"id": item.invariant_id, "description": item.description}
@@ -95,7 +118,7 @@ class EmulatedState:
 
     @classmethod
     def initial(cls, system: SystemDefinition) -> "EmulatedState":
-        return cls(revision=0, data=copy.deepcopy(dict(system.initial_state)))
+        return cls(revision=0, data=_thaw(system.initial_state))
 
     @property
     def state_digest(self) -> str:
