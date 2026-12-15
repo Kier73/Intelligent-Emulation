@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 from dataclasses import asdict, dataclass
 from typing import Any, Mapping
@@ -36,6 +37,21 @@ def trace_to_jsonl(run: VMRun) -> str:
     if len(widths) != 1:
         raise EmulationFault("trace observations must have a fixed width")
 
+    frames = []
+    for receipt, observation in zip(run.receipts, run.observations):
+        frames.append({
+            "type": "frame",
+            "receipt": asdict(receipt),
+            "observation_b64": base64.b64encode(observation).decode("ascii"),
+            "observation_digest": hashlib.sha256(observation).hexdigest(),
+        })
+    trace_digest = digest([
+        {
+            "receipt_digest": frame["receipt"]["receipt_digest"],
+            "observation_digest": frame["observation_digest"],
+        }
+        for frame in frames
+    ])
     header = {
         "schema": TRACE_SCHEMA,
         "system_id": run.system_id,
@@ -45,15 +61,10 @@ def trace_to_jsonl(run: VMRun) -> str:
         "frame_count": len(run.receipts),
         "observation_width": next(iter(widths)),
         "observation_encoding": "base64",
+        "trace_digest": trace_digest,
     }
     lines = [json.dumps(header, sort_keys=True, separators=(",", ":"), allow_nan=False)]
-    for receipt, observation in zip(run.receipts, run.observations):
-        frame = {
-            "type": "frame",
-            "receipt": asdict(receipt),
-            "observation_b64": base64.b64encode(observation).decode("ascii"),
-        }
-        lines.append(json.dumps(frame, sort_keys=True, separators=(",", ":"), allow_nan=False))
+    lines.extend(json.dumps(frame, sort_keys=True, separators=(",", ":"), allow_nan=False) for frame in frames)
     return "\n".join(lines) + "\n"
 
 
@@ -77,6 +88,7 @@ def load_trace_jsonl(serialized: str) -> TraceBundle:
     width = int(header.get("observation_width", -1))
     previous = ""
     verified_frames: list[Mapping[str, Any]] = []
+    trace_entries: list[dict[str, str]] = []
 
     for frame in frames:
         if frame.get("type") != "frame":
@@ -108,7 +120,16 @@ def load_trace_jsonl(serialized: str) -> TraceBundle:
             raise EmulationFault("invalid base64 observation") from exc
         if len(observation) != width:
             raise EmulationFault("observation width does not match trace header")
+        observation_digest = hashlib.sha256(observation).hexdigest()
+        if observation_digest != frame.get("observation_digest"):
+            raise EmulationFault("observation digest verification failed")
         previous = str(receipt.get("receipt_digest", ""))
+        trace_entries.append({
+            "receipt_digest": previous,
+            "observation_digest": observation_digest,
+        })
         verified_frames.append(frame)
 
+    if digest(trace_entries) != header.get("trace_digest"):
+        raise EmulationFault("trace root digest verification failed")
     return TraceBundle(header=header, frames=tuple(verified_frames))
