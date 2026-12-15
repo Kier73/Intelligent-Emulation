@@ -57,7 +57,9 @@ No changes have been merged into `main` at this stage.
 
 ### Verification in progress
 
-The new CI workflow includes the four microVM tests. Runs `49590274473`, `49590282889` and `49590324757` completed successfully with 16 v2/byte-law/microVM tests and 11 scanner/organism tests passing. Run `49590815670` then validated the byte-addressed interpreter: 19 v2/byte-law/microVM tests and 11 scanner/organism tests passed, with 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and a clean leak scan. Each run also confirmed 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and a clean leak scan.
+The new CI workflow includes the four microVM tests. Runs `49590274473`, `49590282889` and `49590324757` completed successfully with 16 v2/byte-law/microVM tests and 11 scanner/organism tests passing. Run `49590815670` validated the first byte-addressed interpreter: 19 v2/byte-law/microVM tests and 11 scanner/organism tests passed. Run `49590955081` then validated the final bytecode PC/branch-coordinate fixes and reserved-metadata guard: **20 v2/byte-law/microVM tests** and 11 scanner/organism tests passed, with 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and a clean leak scan.
+
+The first bytecode test run exposed two useful errors: the kernel handlers initially advanced by one instruction-list unit instead of the encoded byte width, and branch targets in the bytecode test were instruction indices rather than byte offsets. Both were corrected and the independent reference comparison now passes. Each run also confirmed 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and a clean leak scan.
 
 ### Next
 
