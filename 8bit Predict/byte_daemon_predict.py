@@ -66,7 +66,7 @@ class BytePositionDaemon:
 
 @dataclass
 class BytePrediction:
-    """Prediction result for one snapshot."""
+    """Prediction result; byte_total counts modeled lanes only."""
     target_cycle: int
     predicted_bytes: bytes
     actual_bytes: bytes
@@ -158,6 +158,8 @@ class ByteDaemonPredictor:
             - If daemon exists and match_rate > threshold: use daemon.eval(target_index)
             - Else: use the last known value (zero-order hold)
         """
+        if target_index < 0:
+            raise ValueError("target_index must be non-negative")
         predicted = bytearray()
 
         for pd in self.position_daemons:
@@ -181,6 +183,10 @@ class ByteDaemonPredictor:
         """
         if target_index < 0:
             raise ValueError("target_index must be non-negative")
+        if not self.position_daemons:
+            raise ValueError("ingest snapshots before predicting")
+        if len(actual_bytes) != len(self.position_daemons):
+            raise ValueError("actual_bytes width must match the ingested snapshots")
         predicted = self.predict_bytes(target_index)
 
         # Score only lanes backed by a fitted law; zero-order fallback bytes are
