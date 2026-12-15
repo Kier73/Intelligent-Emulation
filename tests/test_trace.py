@@ -7,6 +7,7 @@ from intelligent_emulation.byte_language import infer_byte_trace
 from intelligent_emulation.cpu6502_adapter import run_cpu6502_program
 from intelligent_emulation.kernel import EmulationFault
 from intelligent_emulation.trace import load_trace_jsonl, trace_to_jsonl
+from intelligent_emulation.microvm import Instruction, run_microvm
 
 
 def _captured_run():
@@ -72,3 +73,18 @@ def test_trace_loader_rejects_observation_tampering() -> None:
         assert "observation digest verification failed" in str(exc)
     else:
         raise AssertionError("tampered observation must not verify")
+
+
+def test_microvm_trace_capture_is_fixed_width_and_exportable() -> None:
+    result = run_microvm(
+        [
+            Instruction("load_imm", {"dst": "A", "value": 9}),
+            Instruction("halt", {}),
+        ],
+        capture_observations=True,
+    )
+    assert len(result.observations) == 2
+    assert {len(frame) for frame in result.observations} == {117}
+    bundle = load_trace_jsonl(trace_to_jsonl(result))
+    assert bundle.snapshots == result.observations
+    assert bundle.header["system_id"] == "intelligent_emulation.microvm8"
