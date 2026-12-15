@@ -23,9 +23,17 @@ from .kernel import (
 
 REGISTERS = ("A", "B", "C", "D")
 MEMORY_SIZE = 16
+IO_INPUT_PORT = 12
+IO_OUTPUT_PORT = 13
+IO_READY_PORT = 14
+IO_OUTPUT_COUNT_PORT = 15
+
 INITIAL_STATE: dict[str, Any] = {
     "registers": {name: 0 for name in REGISTERS},
     "memory": [0] * MEMORY_SIZE,
+    "io_input": [],
+    "io_cursor": 0,
+    "io_output": [],
     "pc": 0,
     "halted": False,
 }
@@ -63,6 +71,13 @@ def _address(arguments: Mapping[str, Any]) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value < MEMORY_SIZE:
         raise EmulationFault(f"address must be an integer in [0, {MEMORY_SIZE - 1}]")
     return value
+
+
+def _normalize_io_input(values: Sequence[int] | bytes) -> list[int]:
+    result = list(values)
+    if any(isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 255 for value in result):
+        raise EmulationFault("I/O input observations must be bytes")
+    return result
 
 
 def _next(state: Mapping[str, Any]) -> dict[str, Any]:
@@ -106,7 +121,14 @@ def _xor(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
 def _store(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
     result = _next(state)
     src = _reg(args, "src")
-    result["memory"][_address(args)] = int(state["registers"][src])
+    address = _address(args)
+    value = int(state["registers"][src])
+    if address == IO_OUTPUT_PORT:
+        result["io_output"].append(value)
+    elif address >= IO_INPUT_PORT:
+        raise EmulationFault(f"I/O port {address} is not writable")
+    else:
+        result["memory"][address] = value
     result["pc"] = _advance_pc(state, args)
     return result
 
@@ -114,7 +136,24 @@ def _store(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
 def _load(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
     result = _next(state)
     dst = _reg(args, "dst")
-    result["registers"][dst] = int(state["memory"][_address(args)])
+    address = _address(args)
+    if address == IO_INPUT_PORT:
+        cursor = int(state["io_cursor"])
+        if cursor >= len(state["io_input"]):
+            raise EmulationFault("I/O input queue is exhausted")
+        value = int(state["io_input"][cursor])
+        result["io_cursor"] = cursor + 1
+    elif address == IO_OUTPUT_PORT:
+        raise EmulationFault("I/O output port is write-only")
+    elif address == IO_READY_PORT:
+        value = int(int(state["io_cursor"]) < len(state["io_input"]))
+    elif address == IO_OUTPUT_COUNT_PORT:
+        value = len(state["io_output"]) & 0xFF
+    elif address < IO_INPUT_PORT:
+        value = int(state["memory"][address])
+    else:
+        raise EmulationFault(f"reserved I/O port {address}")
+    result["registers"][dst] = value
     result["pc"] = _advance_pc(state, args)
     return result
 
@@ -136,18 +175,31 @@ def _halt(state: dict[str, Any], args: dict[str, Any]) -> Mapping[str, Any]:
     return result
 
 
-def build_microvm_system() -> SystemDefinition:
-    """Return the v1 8-bit machine contract."""
+def build_microvm_system(io_input: Sequence[int] | bytes = ()) -> SystemDefinition:
+    """Return the 8-bit machine contract with replayable memory-mapped I/O."""
+    input_observations = _normalize_io_input(io_input)
+    initial_state = copy.deepcopy(INITIAL_STATE)
+    initial_state["io_input"] = input_observations
+
     def valid_state(state: Mapping[str, Any]) -> bool:
         registers = state.get("registers")
         memory = state.get("memory")
+        io_input_state = state.get("io_input")
+        io_output_state = state.get("io_output")
+        io_cursor = state.get("io_cursor")
         return (
             isinstance(registers, Mapping)
             and set(registers) == set(REGISTERS)
-            and all(isinstance(v, int) and 0 <= v <= 255 for v in registers.values())
+            and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in registers.values())
             and isinstance(memory, list)
             and len(memory) == MEMORY_SIZE
-            and all(isinstance(v, int) and 0 <= v <= 255 for v in memory)
+            and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in memory)
+            and isinstance(io_input_state, list)
+            and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in io_input_state)
+            and isinstance(io_output_state, list)
+            and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in io_output_state)
+            and isinstance(io_cursor, int) and not isinstance(io_cursor, bool)
+            and 0 <= io_cursor <= len(io_input_state)
             and isinstance(state.get("pc"), int)
             and not isinstance(state.get("pc"), bool)
             and state["pc"] >= 0
@@ -158,15 +210,15 @@ def build_microvm_system() -> SystemDefinition:
         "load_imm": Operation("load_imm", _load_imm, "Load an 8-bit immediate into a register."),
         "add": Operation("add", _add, "Add two registers modulo 256."),
         "xor": Operation("xor", _xor, "XOR two registers."),
-        "store": Operation("store", _store, "Store a register in 16-byte memory."),
-        "load": Operation("load", _load, "Load a memory byte into a register."),
+        "store": Operation("store", _store, "Write RAM or the output device port."),
+        "load": Operation("load", _load, "Read RAM or an observed input/status port."),
         "jump_if_zero": Operation("jump_if_zero", _jump_if_zero, "Branch when a register is zero."),
         "halt": Operation("halt", _halt, "Stop execution."),
     }
     return SystemDefinition(
         system_id="intelligent_emulation.microvm8",
         version="1.0.0",
-        initial_state=INITIAL_STATE,
+        initial_state=initial_state,
         operations=operations,
         invariants=(
             Invariant("machine_state_well_formed", valid_state),
@@ -180,11 +232,14 @@ def run_microvm(
     *,
     max_steps: int = 256,
     system: SystemDefinition | None = None,
+    io_input: Sequence[int] | bytes = (),
 ) -> VMRun:
     """Execute instructions through the invariant-gated kernel."""
     if max_steps < 0:
         raise EmulationFault("max_steps cannot be negative")
-    system = system or build_microvm_system()
+    if system is not None and io_input:
+        raise EmulationFault("provide I/O observations through the supplied system state")
+    system = system or build_microvm_system(io_input)
     state = EmulatedState.initial(system)
     receipts: list[ExecutionReceipt] = []
     previous = ""
@@ -221,11 +276,13 @@ def reference_run_microvm(
     program: Sequence[Instruction],
     *,
     max_steps: int = 256,
+    io_input: Sequence[int] | bytes = (),
 ) -> tuple[dict[str, Any], tuple[dict[str, Any], ...], str]:
     """Independent reference interpreter; it does not call kernel handlers."""
     if max_steps < 0:
         raise ValueError("max_steps cannot be negative")
     state = copy.deepcopy(INITIAL_STATE)
+    state["io_input"] = _normalize_io_input(io_input)
     trace: list[dict[str, Any]] = []
 
     while not state["halted"]:
