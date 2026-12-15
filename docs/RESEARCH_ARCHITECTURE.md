@@ -244,3 +244,14 @@ Optional observer IDs add an exact observation-preservation obligation for every
 The default claim covers only the explicitly listed state pairs and action pairs. `require_total_coverage=True` additionally requires every state in both Grounds to participate in the relation. The report binds both Ground digests and the correspondence digest; its report digest detects later alteration but, like the other local hash receipts, does not authenticate who produced it.
 
 This first checker is intentionally finite and exact. It does not yet perform automatic correspondence discovery, approximate metric matching, temporal stuttering refinement, action splitting, probabilistic coupling, or symbolic proof. Those should be separate relation types with their own proof obligations rather than weakening this exact checker.
+
+
+## 10. Verified trace corpora as Ground evidence
+
+`intelligent_emulation.trace_ground.ground_from_traces` converts one or more verified JSONL execution traces into a finite Ground. It first uses the trace loader, so receipt digests, receipt-chain continuity, observation digests, fixed widths, and trace roots are checked before any transition evidence is admitted.
+
+The converter identifies states by the execution receipts' before/after state digests. It identifies actions by operation ID **and** input digest, preventing parameterized calls from being collapsed into one action. It deduplicates repeated observed edges and combines multiple traces only when system identity, version, contract digest, and observation width agree.
+
+Most importantly, the resulting Ground is always open-world. Recorded transitions are supported; absent transitions remain unknown. A finite trace is evidence of what happened, not proof that nothing else could happen. Therefore, running the exact correspondence checker against a single trace-derived Ground may correctly return indeterminate even when comparing the Ground with itself. To obtain an equivalence result, the evidence domain must be completed by an explicit source contract or other independent evidence.
+
+This creates a practical bridge from microVM/6502 trace artifacts into observer-relative Grounds and then into cross-abstraction correspondence. It does not infer hidden transitions or authenticate trace producers.

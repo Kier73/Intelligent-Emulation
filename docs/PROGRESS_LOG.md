@@ -362,3 +362,20 @@ The v2 callable kernel remains a bounded execution substrate, not the definition
 ### Research boundary
 
 This is the first executable cross-abstraction proof contract. It does not discover mappings automatically and does not yet cover approximate correspondence, temporal stuttering, probabilistic coupling, or symbolic/infinite Grounds. Those require distinct semantics and must not be smuggled into exact finite equivalence.
+
+
+## 2026-12-15 — Stage 14: verified trace-to-Ground bridge
+
+### Implemented
+
+- Added `ground_from_traces`, which verifies serialized trace bundles before converting their receipt/observation sequences into a finite Ground.
+- Uses committed before/after state digests as state identities and binds actions to both operation IDs and input digests.
+- Aggregates compatible traces, deduplicates repeated observed edges, and preserves different observed successors.
+- Requires compatible system identity, version, contract digest and observation width across the corpus.
+- Keeps every trace-derived Ground open-world: recorded edges are supported, absent edges remain unknown.
+- Added tests for trace conversion, corpus aggregation, parameterized action separation, incompatible contracts and the fact that one observed path cannot establish equivalence.
+- Exported the conversion API and added its tests to Cell-0 Pulse CI.
+
+### Research boundary
+
+This adapter promotes verified trace artifacts into evidence-bearing model inputs. It does not infer unobserved transitions, treat a trace as a complete specification, or authenticate the trace producer. The next useful experiment is to construct paired traces from different realizers and see which state/action relations can be established from their overlapping evidence.
