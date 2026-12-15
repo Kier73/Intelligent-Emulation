@@ -1,0 +1,49 @@
+{
+  "schema": "intelligent_emulation.finite-ground.v1",
+  "ground_id": "two-state-hidden-controller",
+  "revision": "1",
+  "states": [
+    "idle-a",
+    "idle-b",
+    "done-red",
+    "done-blue"
+  ],
+  "actions": [
+    "advance"
+  ],
+  "transitions": [
+    {
+      "source": "idle-a",
+      "action": "advance",
+      "target": "done-red",
+      "evidence": {
+        "supports": true,
+        "refutes": false
+      }
+    },
+    {
+      "source": "idle-b",
+      "action": "advance",
+      "target": "done-blue",
+      "evidence": {
+        "supports": true,
+        "refutes": false
+      }
+    }
+  ],
+  "observations": {
+    "coarse": {
+      "idle-a": "idle",
+      "idle-b": "idle",
+      "done-red": "red",
+      "done-blue": "blue"
+    },
+    "detailed": {
+      "idle-a": "idle-a",
+      "idle-b": "idle-b",
+      "done-red": "red",
+      "done-blue": "blue"
+    }
+  },
+  "closed_world": true
+}\n

@@ -10,7 +10,7 @@
 
 This repository is not a small abandoned prototype. The latest published capability inventory describes 634 files, including 353 Python files and 224 Markdown files, across 25 top-level subsystems. It contains several distinct emulation approaches: CPU instruction emulators, byte recurrence daemons, geometric/Feistel projections, VM and hypervisor models, byte-latent transformer scaffolds, RAI continuity machinery, and an agent-facing API.
 
-The problem is not a lack of ideas. It is that these ideas were not organized around one narrow, executable contract. The v2 core is additive: it creates a clean execution and evidence boundary without deleting the older experiments.
+The problem is not a lack of ideas. It is that several different theories of emulation were accumulated without a common distinction between target, Ground, observer, candidate model, realizer and evidence. The v2 kernel is a useful bounded execution substrate, but it is not the complete architecture. The research architecture now gives the older ideas a shared conceptual frame and a path to selective promotion.
 
 ## Inventory observations
 
@@ -122,3 +122,29 @@ The merged trace implementation confirms page-delta storage: the first frame is 
 - Cross-byte dependencies, state-conditioned laws, variable-width unknown streams and multimodal observations remain future research.
 - The legacy economic organism still lacks durable strategy-state recovery and a production payment-provider verifier.
 - The revised scheduled workflow is now present on `main`; its next scheduled run will exercise the publication gate.
+
+
+## Stage 10 — Concept-first research architecture
+
+The user clarified that the original concepts and goals take precedence over the existing implementation. The repository should be freely refactored, reorganized and rebuilt; old code is retained only where it is functional or preserves unique research value.
+
+Added:
+
+- `docs/RESEARCH_ARCHITECTURE.md`: separates target, Ground, candidate model, observer family, realizer, evidence, correspondence, execution and recovery. Defines a family of model classes rather than a universal CPU/byte algorithm.
+- `docs/LEGACY_RESEARCH_MAP.md`: maps historical subsystems to their original ambitions, limitations, and retain/adapt/rebuild/quarantine dispositions. Maps newer Structural Vision, VL-Math, VLD, In-Formation-Space, E-CPU, Navigable-Compute, FileVisor, V.I.P and R-CPU resources to the intended architecture.
+- `intelligent_emulation/model.py`: first dependency-light finite Ground implementation with four-valued transition evidence, open-/closed-world semantics, multiple observers, observer partitions and finite transition-congruence checks.
+- `intelligent_emulation/adapters.py`: a strict bridge that compiles only complete deterministic closed-world Grounds into the v2 kernel and refuses incomplete, nondeterministic or conflicting models.
+- `tests/test_model.py` and `examples/finite_ground_observer.json`.
+- The v2 architecture document and README now explicitly identify v2 as a bounded implementation inside the wider programme.
+
+The transition-congruence checker is deliberately conservative: it does not turn missing edges into false edges, and it only emits a mismatch witness when both compared transition rows are complete and conflict-free.
+
+CI run `49602949399` passed after adding the Ground-to-realizer adapter:
+- 57 core, adapter, Genome, trace and Ground tests.
+- 16 legacy scanner/organism tests.
+- 84 runtime capabilities.
+- Zero Python parse errors.
+- 12/12 checked JSON files valid.
+- Public-surface leak scan clean.
+
+This stage is a conceptual reorganization and a small executable proof-of-interface. It is not yet a general symbolic, probabilistic or learned transition engine.

@@ -273,3 +273,54 @@ Workflow run `49597317834` passed:
 - Squash-merged to main as `40affc58f45611c612dc1c5e101f93adeb1275bf`.
 - Post-merge Cell-0 Pulse run `49597664191` passed: 47 v2 tests, 16 legacy scanner/organism tests, 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and no public-surface leaks.
 - Verified TraceBundle objects are now deeply immutable after loading and verification.
+
+## 2026-12-15 — Stage 10: observer-relative finite Grounds
+
+### Conceptual refactor
+
+The v2 callable kernel remains a bounded execution substrate, not the definition of the whole research programme. Added a research architecture that separates target, Ground, candidate model, observer family, realizer and evidence. Added a disposition map for the historical repository and its relationship to newer Virtual Layer repositories.
+
+### Implemented
+
+- Added `intelligent_emulation.model`: immutable finite Ground contracts, observer projections, explicit open-/closed-world transition evidence, and four-valued evidence.
+- Added observer-induced partitions and finite transition-congruence checks over supported successor observer classes.
+- The checker reports indeterminate when evidence is incomplete and conflict when positive and negative evidence coexist. It only emits a non-congruence witness when both compared transition rows are complete and conflict-free.
+- Exported the new model API from the package.
+- Added a finite hidden-controller example and seven focused model tests plus an incomplete-positive-mismatch regression.
+- Added the new model test file to the Cell-0 pulse test command.
+
+### Research architecture decisions
+
+- The target is not synonymous with its Ground, candidate model, or realizer.
+- Multiple observers and model classes must coexist.
+- Byte, geometric, algebraic, neural, ISA and physical-signal approaches are different model families, not one universal inference algorithm.
+- Similarity routes hypotheses; structural equivalence requires a replayable witness.
+- A finite exact result is scoped to its declared states, actions, observers and evidence.
+- Historical implementations will be retained, adapted, rebuilt or quarantined according to capability and evidence—not historical age or code volume.
+
+### Files
+
+- `docs/RESEARCH_ARCHITECTURE.md`
+- `docs/LEGACY_RESEARCH_MAP.md`
+- `intelligent_emulation/model.py`
+- `tests/test_model.py`
+- `examples/finite_ground_observer.json`
+
+### CI validation
+
+- The first pulse exposed a missing explicit constructor for unknown evidence; added `Evidence.unknown()` and `Evidence.conflict()` and reran the full workflow.
+- Final run `49602564002` passed: 55 core/adapter/model tests, 16 legacy scanner/organism tests, 84 live AgentMachineAPI capabilities, zero Python parse errors, 12/12 JSON documents valid, and no public-surface leaks.
+- The quotient checker regression now confirms that a mismatch between observed positive successors is not a counterexample while either transition row remains incomplete.
+
+## 2026-12-15 — Stage 11: Ground-to-realizer bridge
+
+- Added `compile_finite_ground` to adapt a complete deterministic closed-world Ground into the bounded execution kernel.
+- The adapter binds the Ground digest into the resulting SystemDefinition and preserves the initial state identity.
+- It refuses open-world, incomplete, nondeterministic, or conflicting transition tables rather than guessing a successor.
+- Added tests for a finite toggle machine executing through the kernel and for refusal of partial/nondeterministic inputs.
+- Exported the adapter and documented its scope in the research architecture.
+
+### Ground adapter CI confirmation
+
+- Final run `49602949399` passed after all Ground, adapter, export and documentation changes.
+- 57 core/adapter/model tests and 16 legacy scanner/organism tests passed; 84 runtime capabilities, zero parse errors, 12/12 JSON files and the leak scan remained clean.
