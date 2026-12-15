@@ -5,7 +5,7 @@ import json
 
 from intelligent_emulation.byte_language import infer_byte_trace
 from intelligent_emulation.cpu6502_adapter import run_cpu6502_program
-from intelligent_emulation.kernel import EmulationFault
+from intelligent_emulation.kernel import EmulationFault, digest
 from intelligent_emulation.trace import compare_trace_bundles, load_trace_jsonl, trace_to_jsonl
 from intelligent_emulation.microvm import Instruction, run_microvm
 
@@ -169,3 +169,19 @@ def test_trace_comparison_ignores_full_vs_delta_storage_choice() -> None:
     comparison = compare_trace_bundles(compact, full)
     assert comparison.compatible is True
     assert comparison.equivalent is True
+
+
+def test_trace_loader_requires_boolean_commit_status() -> None:
+    lines = trace_to_jsonl(_captured_run()).splitlines()
+    frame = json.loads(lines[1])
+    receipt = frame["receipt"]
+    receipt["committed"] = "true"
+    payload = {key: value for key, value in receipt.items() if key != "receipt_digest"}
+    receipt["receipt_digest"] = digest(payload)
+    lines[1] = json.dumps(frame)
+    try:
+        load_trace_jsonl("\n".join(lines))
+    except EmulationFault as exc:
+        assert "committed flag must be boolean" in str(exc)
+    else:
+        raise AssertionError("non-boolean commit status must be rejected")
