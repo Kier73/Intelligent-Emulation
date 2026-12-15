@@ -133,3 +133,39 @@ def test_trace_comparison_rejects_incompatible_system_contracts() -> None:
     assert comparison.compatible is False
     assert comparison.equivalent is False
     assert "contract_digest" in comparison.divergent_receipt_fields
+
+
+def test_large_6502_trace_uses_page_deltas_and_round_trips() -> None:
+    run = _captured_run()
+    serialized = trace_to_jsonl(run)
+    bundle = load_trace_jsonl(serialized)
+    assert bundle.header["observation_encoding"] == "page-delta-v1"
+    assert bundle.header["page_size"] == 256
+    assert "observation_b64" in bundle.frames[0]
+    assert "page_deltas" in bundle.frames[1]
+    assert bundle.snapshots == run.observations
+    assert len(serialized) < 120000
+
+
+def test_trace_loader_rejects_tampered_page_delta() -> None:
+    lines = trace_to_jsonl(_captured_run()).splitlines()
+    frame = json.loads(lines[2])
+    frame["page_deltas"][0]["data_b64"] = base64.b64encode(bytes([0]) * 256).decode("ascii")
+    lines[2] = json.dumps(frame)
+    try:
+        load_trace_jsonl("\n".join(lines))
+    except EmulationFault as exc:
+        assert "observation digest verification failed" in str(exc)
+    else:
+        raise AssertionError("tampered page delta must not verify")
+
+
+def test_trace_comparison_ignores_full_vs_delta_storage_choice() -> None:
+    run = _captured_run()
+    compact = load_trace_jsonl(trace_to_jsonl(run))
+    full = load_trace_jsonl(trace_to_jsonl(run, page_size=65536))
+    assert compact.header["observation_encoding"] == "page-delta-v1"
+    assert full.header["observation_encoding"] == "base64"
+    comparison = compare_trace_bundles(compact, full)
+    assert comparison.compatible is True
+    assert comparison.equivalent is True
