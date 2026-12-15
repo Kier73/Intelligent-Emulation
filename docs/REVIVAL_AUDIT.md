@@ -2,7 +2,8 @@
 
 **Audit date:** 2026-12-15  
 **Working branch:** `revival/intelligent-emulation-v2`  
-**Base branch:** `main`
+**Base branch:** `main`  
+**Merged:** PR #1, squash commit `40ffff69a267baca840e10eb98f22baa85b959a8`
 
 ## Executive finding
 
@@ -97,7 +98,7 @@ The initial workflow did not enforce these boundaries: it could treat any paymen
 
 ## Validation achieved on this branch
 
-The latest completed Cell-0 Pulse run reports:
+The merged main-branch Cell-0 Pulse run (`49595989809`) reports:
 
 - **42 v2, byte-law, microVM, 6502, Genome and trace tests passed.**
 - **16 legacy scanner/organism tests passed**, including payment-claim idempotency, proof-linked verification, claim upgrades and corrupt-ledger fail-closed behavior.
@@ -116,4 +117,4 @@ The most recent completed trace run confirmed fixed-width observation export, re
 - The Genome is a deliberately small, allow-listed operation language, not a universal system description.
 - Cross-byte dependencies, state-conditioned laws, variable-width unknown streams and multimodal observations remain future research.
 - The legacy economic organism still lacks durable strategy-state recovery and a production payment-provider verifier.
-- The branch has not yet been merged into `main`; the revised scheduled workflow becomes active on `main` only after promotion.
+- The revised scheduled workflow is now present on `main`; its next scheduled run will exercise the publication gate.
