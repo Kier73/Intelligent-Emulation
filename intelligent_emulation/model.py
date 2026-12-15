@@ -325,13 +325,17 @@ class FiniteSystemGround:
                     obligation = f"{representative}~{other} under {action}"
                     if row_conflict:
                         conflicts.append(obligation)
-                    if rows[0] != rows[1]:
+                    if row_unknown:
+                        unknown.append(obligation)
+                    # An apparent successor-set mismatch is not decisive when
+                    # either row is incomplete: unknown edges may still add
+                    # the missing observer classes. Only complete, conflict-
+                    # free rows can yield a counterexample witness.
+                    if not row_unknown and not row_conflict and rows[0] != rows[1]:
                         witnesses.append(CongruenceWitness(
                             representative, other, action,
                             tuple(sorted(rows[0])), tuple(sorted(rows[1])),
                         ))
-                    elif row_unknown:
-                        unknown.append(obligation)
 
         if witnesses:
             status = "not_congruent"
