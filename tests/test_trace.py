@@ -34,7 +34,7 @@ def test_trace_loader_rejects_receipt_tampering() -> None:
     frame["receipt"]["inputs_digest"] = "0" * 64
     lines[1] = json.dumps(frame)
     try:
-        load_trace_jsonl("\\n".join(lines))
+        load_trace_jsonl("\n".join(lines))
     except EmulationFault as exc:
         assert "receipt digest verification failed" in str(exc)
     else:
