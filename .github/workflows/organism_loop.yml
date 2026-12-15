@@ -2,9 +2,15 @@ name: Organism Loop
 
 on:
   schedule:
-    # Run every 6 hours
+    # Observe and regenerate the public Cell-0 surface every six hours.
     - cron: '0 */6 * * *'
   workflow_dispatch:
+    inputs:
+      run_legacy_organism:
+        description: 'Run one legacy economic-organism cycle (writes its own ledger).'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -18,47 +24,82 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.14'
 
-      - name: Install dependencies
-        run: pip install pytest
+      - name: Install test dependencies
+        run: python -m pip install pytest numpy
 
-      - name: Run scanner
+      - name: Compile and test emulation core
+        run: |
+          python -m compileall -q intelligent_emulation
+          python -m py_compile "VL_Continuity/BLM_D.py"
+          python -m pytest tests/test_emulation_v2.py tests/test_legacy_byte_orbit.py -q --tb=short
+
+      - name: Run public-surface scanner
         working-directory: A_Infra
         run: |
           python autonomous_scanner.py --output ../docs/api/scan_results.json --top 10
 
-      - name: Run one organism cycle (dry)
+      - name: Run legacy organism cycle (manual opt-in only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_legacy_organism }}
         working-directory: A_Infra
         run: |
-          python organism_loop.py --workspace .. --cycles 1 || true
+          python organism_loop.py --workspace .. --cycles 1
 
       - name: Regenerate Cell-0 surface
         working-directory: A_Infra
         run: |
-          python cell_surface.py --workspace . || true
+          python cell_surface.py --workspace .
 
-      - name: Copy updated surface to docs
+      - name: Require live runtime capability discovery
         run: |
-          cp -r A_Infra/distribution/cell_surface/public/* docs/ 2>/dev/null || true
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
 
-      - name: Validate docs
+          path = Path("A_Infra/distribution/cell_surface/public/system/capability_atlas.json")
+          if not path.exists():
+              raise SystemExit(f"missing capability atlas: {path}")
+          atlas = json.loads(path.read_text(encoding="utf-8"))
+          runtime = atlas.get("runtime_capabilities", {})
+          count = int(runtime.get("capability_count", 0))
+          status = runtime.get("status")
+          print(f"runtime discovery status={status!r}, capabilities={count}")
+          if status != "ok" or count < 1:
+              raise SystemExit("runtime capability discovery did not produce a live capability basis")
+          PY
+
+      - name: Copy public Cell-0 surface to docs
         run: |
-          python -c "
-          import json, glob
-          ok = 0
-          for f in glob.glob('docs/**/*.json', recursive=True):
+          mkdir -p docs
+          cp -a A_Infra/distribution/cell_surface/public/. docs/
+
+      - name: Validate all docs JSON
+        run: |
+          python - <<'PY'
+          import glob
+          import json
+          import sys
+
+          files = sorted(glob.glob("docs/**/*.json", recursive=True))
+          errors = []
+          for path in files:
               try:
-                  json.load(open(f, encoding='utf-8'))
-                  ok += 1
-              except: pass
-          print(f'json_ok {ok}')
-          "
+                  with open(path, encoding="utf-8") as handle:
+                      json.load(handle)
+              except Exception as exc:
+                  errors.append((path, str(exc)))
+          print(f"validated {len(files) - len(errors)}/{len(files)} JSON files")
+          for path, error in errors:
+              print(f"FAIL: {path}: {error}")
+          sys.exit(1 if errors else 0)
+          PY
 
-      - name: Commit changes
+      - name: Commit generated public evidence
         run: |
           git config user.name "Cell-0 Organism"
           git config user.email "cell0@intelligent-emulation.local"
           git add docs/ A_Infra/distribution/cell_surface/
           git diff --staged --quiet || git commit -m "Cell-0 organism cycle $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          git push || true
+          git push
