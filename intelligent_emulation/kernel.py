@@ -131,6 +131,7 @@ class ExecutionReceipt:
     system_id: str
     contract_digest: str
     operation_id: str
+    inputs_digest: str
     revision_before: int
     revision_after: int
     before_digest: str
@@ -200,6 +201,7 @@ def execute_step(
         system_id=system.system_id,
         contract_digest=system.contract_digest,
         operation_id=operation_id,
+        inputs_digest=digest(arguments),
         revision_before=state.revision,
         revision_after=next_state.revision,
         before_digest=state.state_digest,
