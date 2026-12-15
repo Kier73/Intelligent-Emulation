@@ -99,7 +99,7 @@ The Cell-0 Pulse workflow has passed on the revival branch under Python 3.14. Th
 - 12/12 checked documentation JSON files valid.
 - Public documentation leak scan clean.
 
-The reference-backed microVM now includes a byte-addressed instruction stream and independent raw-byte reference interpreter. The latest completed bytecode run reports 20 v2/byte-law/microVM tests passed and 11 scanner/organism tests passed. The 6502 adapter tests have since been added and are awaiting their CI run, alongside the 84-capability runtime probe, zero Python parse errors, 12/12 JSON validation and clean leak scan.
+The reference-backed microVM now includes a byte-addressed instruction stream and independent raw-byte reference interpreter. The latest completed Genome run reports **27 v2/byte-law/microVM/6502/Genome tests passed** and 11 scanner/organism tests passed, alongside the 84-capability runtime probe, zero Python parse errors, 12/12 JSON validation and clean leak scan. The Genome tests confirm that the same microVM executes through both Python-handler and declarative-Genome systems, in structured and bytecode forms.
 
 ## Not yet established
 
