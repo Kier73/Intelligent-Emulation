@@ -72,8 +72,8 @@ def compile_microvm_subset_to_6502(
         raise ModelError("halt may appear only as the final microVM instruction")
     if isinstance(load_address, bool) or not isinstance(load_address, int):
         raise ModelError("load_address must be an integer")
-    if not 0 <= load_address <= 0xFFFF:
-        raise ModelError("load_address must fit in 16 bits")
+    if not 0x30 <= load_address <= 0xFFFF:
+        raise ModelError("load_address must be outside the reserved zero-page abstraction")
 
     widths = tuple(_block_width(instruction) for instruction in program)
     offsets: list[int] = []
@@ -126,8 +126,9 @@ def compile_microvm_subset_to_6502(
     boundary_map = {
         load_address + offset: index for index, offset in enumerate(offsets)
     }
-    # BRK in this emulator advances PC twice; its halted successor is end + 1.
-    boundary_map[load_address + len(code) + 1] = len(program)
+    # This emulator transfers BRK to the IRQ vector; its default vector is 0.
+    # The compiler never writes the vector, so the halted macro-state maps to PC 0.
+    boundary_map[0] = len(program)
     return code, boundary_map
 
 
