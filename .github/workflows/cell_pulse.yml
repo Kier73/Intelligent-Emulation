@@ -2,15 +2,21 @@ name: Cell-0 Pulse
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, 'revival/**']
     paths:
       - 'A_Infra/**'
       - 'docs/**'
+      - 'intelligent_emulation/**'
+      - 'tests/**'
+      - 'VL_Continuity/**'
+      - '8bit Predict/**'
+      - 'Intelligent Emulator/**'
+      - 'Procedural Architecture Generation/**'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pages: write
+  contents: read
 
 jobs:
   pulse:
@@ -21,31 +27,49 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.14'
 
-      - name: Install dependencies
-        run: |
-          pip install pytest
+      - name: Install test dependencies
+        run: python -m pip install pytest numpy
 
-      - name: Run Cell-0 tests
-        working-directory: A_Infra
+      - name: Compile revived Python surfaces
         run: |
-          python -m pytest Tests/test_latent_tool_extractor.py -q --tb=short 2>&1 || true
+          python -m compileall -q intelligent_emulation
+          python -m py_compile "Intelligent Emulator/vl_master.py"
+          python -m py_compile "Procedural Architecture Generation/models/codon_io.py"
+          python -m py_compile "Procedural Architecture Generation/models/procedural_blt.py"
+          python -m py_compile "Procedural Architecture Generation/utils/hardware_math.py"
+          python -m py_compile "VL_Continuity/BLM_D.py"
+          python -m py_compile "8bit Predict/byte_daemon_predict.py"
 
-      - name: Validate docs/ JSON
+      - name: Test v2 emulation and legacy byte laws
         run: |
-          python -c "
-          import json, glob, sys
-          errors = 0
-          for f in glob.glob('docs/**/*.json', recursive=True):
+          python -m pytest tests/test_emulation_v2.py tests/test_legacy_byte_orbit.py -q --tb=short
+
+      - name: Test legacy scanner and organism boundaries
+        run: |
+          python -m pytest A_Infra/Tests/test_autonomous_scanner.py A_Infra/Tests/test_organism_loop.py -q --tb=short
+
+      - name: Validate docs JSON
+        run: |
+          python - <<'PY'
+          import glob
+          import json
+          import sys
+
+          files = sorted(glob.glob("docs/**/*.json", recursive=True))
+          errors = []
+          for path in files:
               try:
-                  json.load(open(f, encoding='utf-8'))
-              except Exception as e:
-                  print(f'FAIL: {f}: {e}')
-                  errors += 1
-          print(f'json_ok {len(glob.glob(\"docs/**/*.json\", recursive=True)) - errors}')
+                  with open(path, encoding="utf-8") as handle:
+                      json.load(handle)
+              except Exception as exc:
+                  errors.append((path, str(exc)))
+          print(f"validated {len(files) - len(errors)}/{len(files)} JSON files")
+          for path, error in errors:
+              print(f"FAIL: {path}: {error}")
           sys.exit(1 if errors else 0)
-          "
+          PY
 
       - name: Leak scan
         run: |
