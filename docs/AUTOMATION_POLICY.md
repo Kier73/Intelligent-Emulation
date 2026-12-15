@@ -7,8 +7,11 @@ The existing scheduled Organism Loop is a legacy economic/distribution experimen
 The following boundaries apply while Intelligent Emulation v2 is developed:
 
 - Scheduled runs may observe and regenerate public-safe descriptors.
-- The legacy economic organism cycle remains a manual experiment unless its state persistence, evidence verification and idempotency are repaired.
-- No payment event may be treated as verified closure without a matching artifact identity and independently validated proof receipt.
+- The scheduled workflow runs the public scanner and static Cell-0 regeneration only. The legacy economic organism cycle is manual opt-in and remains an experiment unless strategy-state recovery and idempotency are repaired.
+- Payment JSON files are claims only. Without an explicitly injected trusted verifier, they are recorded as `payment_claimed` and cannot close the loop.
+- A verified payment must have a unique payment ID, positive amount, matching generated artifact, matching published proof digest and a verifier-issued receipt digest. The ledger rechecks these links before reporting metabolic closure.
+- Corrupt ledger rows fail closed; they are never silently skipped or treated as an empty history.
+- Ledger appends are flushed to disk before the in-memory history advances.
 - A process restart must not silently reset strategy state while claiming persistent adaptation.
 - Failed tests, malformed JSON, failed publication and failed pushes must remain visible as failed workflow steps.
 - The legacy workflow must not be allowed to mutate or rewrite v2 source code.
