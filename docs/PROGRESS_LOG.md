@@ -319,3 +319,8 @@ The v2 callable kernel remains a bounded execution substrate, not the definition
 - It refuses open-world, incomplete, nondeterministic, or conflicting transition tables rather than guessing a successor.
 - Added tests for a finite toggle machine executing through the kernel and for refusal of partial/nondeterministic inputs.
 - Exported the adapter and documented its scope in the research architecture.
+
+### Ground adapter CI confirmation
+
+- Final run `49602949399` passed after all Ground, adapter, export and documentation changes.
+- 57 core/adapter/model tests and 16 legacy scanner/organism tests passed; 84 runtime capabilities, zero parse errors, 12/12 JSON files and the leak scan remained clean.
