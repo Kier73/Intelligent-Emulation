@@ -82,7 +82,7 @@ jobs:
 
       - name: Test v2 emulation and legacy byte laws
         run: |
-          python -m pytest tests/test_emulation_v2.py tests/test_legacy_byte_orbit.py tests/test_microvm.py tests/test_cpu6502_adapter.py tests/test_genome.py -q --tb=short
+          python -m pytest tests/test_emulation_v2.py tests/test_legacy_byte_orbit.py tests/test_microvm.py tests/test_cpu6502_adapter.py tests/test_genome.py tests/test_trace.py -q --tb=short
 
       - name: Test legacy scanner and organism boundaries
         run: |
