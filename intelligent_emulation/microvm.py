@@ -196,6 +196,8 @@ def run_microvm(
             return VMRun(state, tuple(receipts), "step_limit")
 
         instruction = program[pc]
+        if "_pc_advance" in instruction.arguments:
+            raise EmulationFault("_pc_advance is reserved for the bytecode decoder")
         result = execute_step(
             system,
             state,
