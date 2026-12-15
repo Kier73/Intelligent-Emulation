@@ -141,3 +141,50 @@ def test_total_coverage_is_explicit_and_checked() -> None:
             source, target, (("a", "x"),), (("step", "advance"),),
             require_total_coverage=True,
         )
+
+
+
+def test_state_scoped_action_map_limits_obligations_to_enabled_contextual_actions() -> None:
+    source = FiniteSystemGround(
+        ground_id="instruction-stream", revision="1",
+        states=("pc0", "pc1"), actions=("load", "halt"),
+        transitions=(edge("pc0", "load", "pc1"), edge("pc1", "halt", "pc1")),
+        observations={"state": {"pc0": 0, "pc1": 1}}, closed_world=True,
+    )
+    target = FiniteSystemGround(
+        ground_id="byte-stream", revision="1",
+        states=("b0", "b1"), actions=("fetch_load", "stop"),
+        transitions=(edge("b0", "fetch_load", "b1"), edge("b1", "stop", "b1")),
+        observations={"state": {"b0": 0, "b1": 1}}, closed_world=True,
+    )
+    candidate = GroundCorrespondence(
+        source, target, (("pc0", "b0"), ("pc1", "b1")),
+        source_observer="state", target_observer="state",
+        scoped_action_map=(
+            ("pc0", "b0", "load", "fetch_load"),
+            ("pc1", "b1", "halt", "stop"),
+        ),
+    )
+    report = verify_correspondence(candidate)
+    assert report.status == "equivalent"
+    assert report.checked_action_pairs == 2
+    assert report.scope == "finite-declared-ground-pairs-and-state-scoped-actions"
+
+
+def test_correspondence_rejects_mixing_global_and_scoped_action_maps() -> None:
+    import pytest
+    from intelligent_emulation.model import ModelError
+
+    source = FiniteSystemGround(
+        ground_id="s", revision="1", states=("a",), actions=("step",),
+        transitions=(), observations={"o": {"a": 0}}, closed_world=True,
+    )
+    target = FiniteSystemGround(
+        ground_id="t", revision="1", states=("x",), actions=("go",),
+        transitions=(), observations={"o": {"x": 0}}, closed_world=True,
+    )
+    with pytest.raises(ModelError, match="either a global action_map or a scoped_action_map"):
+        GroundCorrespondence(
+            source, target, (("a", "x"),), (("step", "go"),),
+            scoped_action_map=(("a", "x", "step", "go"),),
+        )
