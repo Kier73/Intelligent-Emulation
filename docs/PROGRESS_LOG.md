@@ -266,3 +266,10 @@ Workflow run `49597317834` passed:
 - Zero repository-wide Python parse errors.
 - 12/12 documentation JSON files valid.
 - Public documentation leak scan clean.
+
+## 2026-12-15 — Trace immutability promotion to main
+
+- Opened PR #3, “Make verified emulation trace bundles immutable”.
+- Squash-merged to main as `40affc58f45611c612dc1c5e101f93adeb1275bf`.
+- Post-merge Cell-0 Pulse run `49597664191` passed: 47 v2 tests, 16 legacy scanner/organism tests, 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and no public-surface leaks.
+- Verified TraceBundle objects are now deeply immutable after loading and verification.
