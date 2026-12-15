@@ -1,11 +1,15 @@
 from __future__ import annotations
 
-from intelligent_emulation.kernel import EmulatedState
+from intelligent_emulation.kernel import EmulatedState, EmulationFault
 from intelligent_emulation.microvm import (
     Instruction,
     build_microvm_system,
     reference_run_microvm,
     run_microvm,
+    encode_program,
+    decode_instruction,
+    run_bytecode_microvm,
+    reference_run_bytecode_microvm,
 )
 
 
@@ -70,3 +74,39 @@ def test_microvm_contract_is_versioned_and_stable() -> None:
     assert system.system_id == "intelligent_emulation.microvm8"
     assert system.version == "1.0.0"
     assert len(system.contract_digest) == 64
+
+
+def test_bytecode_microvm_matches_independent_reference_per_instruction() -> None:
+    bytecode = encode_program(_program())
+    vm = run_bytecode_microvm(bytecode)
+    reference, reference_trace, reason = reference_run_bytecode_microvm(bytecode)
+
+    assert vm.stop_reason == reason == "halted"
+    assert dict(vm.state.data) == reference
+    assert len(vm.receipts) == len(reference_trace)
+    assert vm.state.data["pc"] == len(bytecode)
+
+    for index, receipt in enumerate(vm.receipts):
+        reference_state = EmulatedState(revision=index + 1, data=reference_trace[index])
+        assert receipt.after_digest == reference_state.state_digest
+        assert receipt.committed is True
+
+
+def test_bytecode_decoder_uses_byte_offsets() -> None:
+    bytecode = encode_program(_program())
+    first = decode_instruction(bytecode, 0)
+    second = decode_instruction(bytecode, 3)
+    assert first.opcode == "load_imm"
+    assert first.arguments["_pc_advance"] == 3
+    assert second.opcode == "load_imm"
+    assert second.arguments["_pc_advance"] == 3
+
+
+def test_bytecode_decoder_rejects_truncated_and_unknown_instructions() -> None:
+    for bytecode in (b"\\x01\\x00", b"\\x7f"):
+        try:
+            run_bytecode_microvm(bytecode)
+        except EmulationFault:
+            pass
+        else:
+            raise AssertionError("invalid bytecode should be rejected")
