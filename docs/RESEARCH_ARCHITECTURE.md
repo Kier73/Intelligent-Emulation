@@ -121,7 +121,7 @@ s sim_O s' implies F(s,a) sim_O F(s',a)
 
 for every admitted action (a). For a nondeterministic system, the successor classes must satisfy the declared relational equivalence (the finite reference checker currently compares sets of supported successor observer classes).
 
-If the transition evidence is incomplete, the result is indeterminate. If evidence conflicts, the conflict is retained. A finite checker proves only the finite declared instance.
+If the transition evidence is incomplete, the result is indeterminate; an apparent mismatch cannot become a counterexample until both compared rows are complete. If evidence conflicts, the conflict is retained. A finite checker proves only the finite declared instance.
 
 This is the first concrete bridge between Structural Vision's observer contracts, VL-Math's observer quotient/refinement algebra, and In-Formation-Space's transition-congruence checker.
 
