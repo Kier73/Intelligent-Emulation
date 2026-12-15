@@ -81,9 +81,10 @@ The workflow also suppresses failures with `|| true` in the organism, Cell-0 gen
 7. Bounded exhaustive second-order byte-law discovery to a configurable maximum of 128 lanes per call by default.
 8. Repaired repeated-root and zero-root GF(2⁸) daemon evaluation and added degenerate-case tests.
 9. Added a reference-backed 8-bit microVM with instruction-by-instruction state digest comparison, invariant rejection and step-budget tests.
-10. Reworked Cell-0 Pulse CI to run under Python 3.14, probe the recovered API, require a live capability basis, compile the repaired source files, and run actual tests without suppressing failures.
-11. Reworked the scheduled Organism Loop so the legacy economic organism is manual opt-in; scheduled runs retain observation and Cell-0 publication, and malformed JSON/runtime discovery failures now fail the job.
-12. Added this audit and the v2 architecture/research documents.
+10. Added a full-state adapter around the existing 6502 emulator; all 64 KiB of memory participates in the state digest and instruction receipts.
+11. Reworked Cell-0 Pulse CI to run under Python 3.14, probe the recovered API, require a live capability basis, compile the repaired source files, and run actual tests without suppressing failures.
+12. Reworked the scheduled Organism Loop so the legacy economic organism is manual opt-in; scheduled runs retain observation and Cell-0 publication, and malformed JSON/runtime discovery failures now fail the job.
+13. Added this audit and the v2 architecture/research documents.
 
 ## Validation achieved on this branch
 
@@ -97,7 +98,7 @@ The Cell-0 Pulse workflow has passed on the revival branch under Python 3.14. Th
 - 12/12 checked documentation JSON files valid.
 - Public documentation leak scan clean.
 
-The reference-backed microVM now includes a byte-addressed instruction stream and independent raw-byte reference interpreter. The latest completed bytecode run reports 20 v2/byte-law/microVM tests passed and 11 scanner/organism tests passed, alongside the 84-capability runtime probe, zero Python parse errors, 12/12 JSON validation and clean leak scan.
+The reference-backed microVM now includes a byte-addressed instruction stream and independent raw-byte reference interpreter. The latest completed bytecode run reports 20 v2/byte-law/microVM tests passed and 11 scanner/organism tests passed. The 6502 adapter tests have since been added and are awaiting their CI run, alongside the 84-capability runtime probe, zero Python parse errors, 12/12 JSON validation and clean leak scan.
 
 ## Not yet established
 
