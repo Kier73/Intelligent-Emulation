@@ -161,3 +161,15 @@ This is the first closed loop between a known legacy machine, a receipt-verifiab
 2. Add cross-run trace comparison and a differential corpus harness for 6502 programs.
 3. Add an adapter contract for external observation sources (Structural Vision/FileVisor) that preserves acquisition provenance and timing.
 4. Explore cross-byte and state-conditioned laws using the verified traces as ground truth.
+
+## 2026-12-15 — Stage 6: differential trace corpus harness
+
+### Implemented
+
+- Added `compare_trace_bundles` for already-verified trace artifacts.
+- It rejects incompatible system/observation contracts, confirms exact deterministic replay, and otherwise reports the first divergent frame, differing receipt fields and a bounded set of differing byte offsets.
+- Added tests for identical replay, changed operation input and incompatible target systems.
+
+### Next
+
+Use this comparison primitive to build a differential corpus runner over multiple 6502 programs and parameter sets. The next extension should compare traces across adapters only when an explicit state/observation correspondence is supplied; byte equality alone must not be mistaken for semantic equivalence.
