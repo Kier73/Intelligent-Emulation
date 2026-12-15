@@ -1,0 +1,85 @@
+# Intelligent Emulation
+
+**Intelligent Emulation** is being revived as a focused system-emulation driver for the Virtual Layer.
+
+Its central task is to construct operational models of systems at their natural abstraction level, execute those models, compare behaviour with observations or independent references, and refine the model while preserving evidence.
+
+The project contains several generations of experiments. The new execution core lives in `intelligent_emulation/`; the older CPU, byte-daemon, geometric, BLT, RAI, and Cell-0 work remains available as research material and adapter candidates.
+
+## Current direction
+
+1. **Describe** a system: state, operations, boundaries, observations, and invariants.
+2. **Execute** a bounded model under an explicit contract.
+3. **Record** each accepted or rejected transition in a digest-bound receipt chain.
+4. **Compare** predicted behaviour against held-out observations or an independent implementation.
+5. **Refine** the model only when evidence identifies a missing distinction.
+
+The first kernel is intentionally small and deterministic. A tiny 8-bit virtual machine now runs through it in structured-instruction and byte-addressed bytecode forms, with deterministic memory-mapped I/O and instruction-by-instruction comparison against independent reference interpreters. This is a bounded demonstration, not a claim that arbitrary unknown systems can be emulated automatically. The kernel does not execute untrusted Python handlers in a sandbox.
+
+## Quick start
+
+```python
+from intelligent_emulation import (
+    Invariant, Operation, SystemDefinition, run_program,
+)
+
+counter = SystemDefinition(
+    system_id="counter",
+    version="1",
+    initial_state={"value": 0},
+    operations={
+        "add": Operation(
+            "add",
+            lambda state, args: {
+                "value": state["value"] + int(args["amount"])
+            },
+        )
+    },
+    invariants=(
+        Invariant("nonnegative", lambda state: state["value"] >= 0),
+    ),
+)
+
+final_state, receipts = run_program(
+    counter,
+    [("add", {"amount": 4}), ("add", {"amount": 6})],
+)
+
+assert final_state.data["value"] == 10
+assert all(receipt.committed for receipt in receipts)
+```
+
+## Byte-language research
+
+`intelligent_emulation.byte_language` currently discovers constant, affine, periodic, and second-order recurrence laws independently for each byte lane. A candidate must fit a training prefix and predict a held-out suffix exactly before it is exposed as a model.
+
+A held-out match is evidence about the observed trace. It is not a proof of indefinite future behaviour, and independent byte lanes do not yet capture cross-byte carry, shared control state, or variable-width transitions.
+
+## Repository map
+
+- `intelligent_emulation/` — new bounded execution kernel and byte-trace model.
+- `intelligent_emulation/microvm.py` — bytecode and structured-instruction VM with an independent reference interpreter.
+- `intelligent_emulation/cpu6502_adapter.py` — adapter for the repository's existing 6502 emulator, with full 64 KiB state receipts.
+- `intelligent_emulation/genome.py` and `examples/microvm8_genome.json` — portable data-only system description and allow-listed primitive compiler.
+- `intelligent_emulation/trace.py` — receipt- and observation-digest-verified JSONL traces plus deterministic replay comparison.
+- `tests/` — tests for the v2 kernel, byte-law discovery and microVM equivalence.
+- `VL_Continuity/` — byte daemon, recurrence and geometric continuity research.
+- `8bit Predict/` — 6502 byte-state prediction experiments.
+- `General Bit Predict/` — generalized recurrence, ISA and atlas experiments.
+- `A_Infra/` — agent-facing runtime, receipts, Cell-0 surface and legacy organism automation.
+- `Intelligent Emulator/` — earlier neural/manifold emulation experiments.
+- `Procedural Architecture Generation/` — codonic I/O and byte-latent model scaffolding.
+- `RAI/` — recursive continuity, byte substrate and verification experiments.
+
+See [the revival audit](docs/REVIVAL_AUDIT.md), [v2 architecture](docs/INTELLIGENT_EMULATION_V2.md), and [byte-language research plan](docs/BYTE_LANGUAGE_RESEARCH.md).
+
+## Development
+
+The v2 core has no third-party runtime dependency. Run:
+
+```bash
+python -m pytest tests/test_emulation_v2.py tests/test_legacy_byte_orbit.py tests/test_microvm.py -q
+python -m compileall -q intelligent_emulation
+```
+
+The legacy research areas have their own dependencies and should be tested in isolated environments before they are promoted into the core.

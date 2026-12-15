@@ -57,7 +57,9 @@ class GF256:
 
     @staticmethod
     def pow(a: int, n: int) -> int:
-        """Fast exponentiation O(log n)."""
+        """Fast exponentiation O(log n) for non-negative exponents."""
+        if n < 0:
+            raise ValueError("exponent must be non-negative")
         result = 1
         base = a & 0xFF
         while n > 0:
@@ -122,47 +124,51 @@ class ByteOrbitEstimator:
     Extracts the orbit key (c₁, c₂) from a byte sequence using
     consecutive 4-byte windows.
 
-    Works over ℤ/256ℤ (integer arithmetic mod 256). Uses integer least
-    squares when the 2×2 system is singular mod 256 (i.e., when the
-    byte values are not coprime to 256).
+    Works over ℤ/256ℤ (integer arithmetic mod 256). Singular systems are
+    searched exactly and rejected when the observations do not identify a
+    unique coefficient pair.
     """
 
     def estimate(self, a0: int, a1: int, a2: int, a3: int
                  ) -> Optional[Tuple[int, int]]:
         """
-        Solve [[a1, a0], [a2, a1]] [c1, c2]^T = [a2, a3]^T  mod 256.
+        Solve the two recurrence equations over Z/256Z.
 
-        Returns (c1, c2) if solvable, else None.
+        A solution is returned only when the four observations determine one
+        unique coefficient pair. Singular modular systems are not approximated
+        with real least squares: that can satisfy one equation while violating
+        the other, or conceal multiple valid laws.
         """
-        # Try integer solution first, then reduce mod 256
-        A = np.array([[a1, a0], [a2, a1]], dtype=np.int64)
-        b = np.array([a2, a3], dtype=np.int64)
-        det = int(A[0,0]*A[1,1] - A[0,1]*A[1,0])
-        if det % 2 == 0:
-            # Determinant even → not invertible mod 256
-            # Use least-squares over ℝ as an approximation
-            try:
-                sol = np.linalg.lstsq(A.astype(float), b.astype(float),
-                                      rcond=None)[0]
-                c1 = int(round(sol[0])) % 256
-                c2 = int(round(sol[1])) % 256
-                # Verify
-                if (c1*a1 + c2*a0) % 256 == a2 % 256:
-                    return c1, c2
-            except Exception:
-                pass
+        a0, a1, a2, a3 = (int(v) & 0xFF for v in (a0, a1, a2, a3))
+        det = (a1 * a1 - a0 * a2) & 0xFF
+
+        if det & 1:
+            det_inv = pow(det, -1, 256)
+            c1 = ((a1 * a2 - a0 * a3) * det_inv) & 0xFF
+            c2 = ((a1 * a3 - a2 * a2) * det_inv) & 0xFF
+            if ((c1 * a1 + c2 * a0) & 0xFF) == a2 and ((c1 * a2 + c2 * a1) & 0xFF) == a3:
+                return c1, c2
             return None
-        # det is odd → invertible mod 256 (Bezout)
-        det_inv = pow(det % 256, -1, 256)
-        c1 = int((A[1,1]*b[0] - A[0,1]*b[1]) * det_inv) % 256
-        c2 = int((A[0,0]*b[1] - A[1,0]*b[0]) * det_inv) % 256
-        return c1, c2
+
+        solution = None
+        for c1 in range(256):
+            for c2 in range(256):
+                if ((c1 * a1 + c2 * a0) & 0xFF) != a2:
+                    continue
+                if ((c1 * a2 + c2 * a1) & 0xFF) != a3:
+                    continue
+                if solution is not None:
+                    return None
+                solution = (c1, c2)
+        return solution
 
     def sliding(self, data: bytes, step: int = 1) -> List[Optional[Tuple[int,int]]]:
         """
         Apply the estimator to every consecutive 4-byte window.
         Returns a list of (c1, c2) or None per window.
         """
+        if step <= 0:
+            raise ValueError("step must be positive")
         out = []
         for i in range(0, len(data) - 3, step):
             out.append(self.estimate(data[i], data[i+1], data[i+2], data[i+3]))
@@ -193,6 +199,8 @@ class ByteDaemon:
         Returns (m00, m01, m10, m11).
         O(log n).
         """
+        if n < 0:
+            raise ValueError("exponent must be non-negative")
         def mat_mul(A, B):
             return (
                 (A[0]*B[0] + A[1]*B[2]) % 256,
@@ -211,6 +219,8 @@ class ByteDaemon:
 
     def eval(self, n: int) -> int:
         """Evaluate a(n) mod 256 in O(log n). Exact."""
+        if n < 0:
+            raise ValueError("index must be non-negative")
         if n == 0: return self.a0 % 256
         if n == 1: return self.a1 % 256
         m = self._mat_pow_mod(n - 1)
@@ -221,6 +231,10 @@ class ByteDaemon:
         Generate `length` bytes of the daemon's sequence starting at a(start_n).
         O(length · log(start_n)) worst case; O(length) if start_n is small.
         """
+        if length < 0 or start_n < 0:
+            raise ValueError("length and start_n must be non-negative")
+        if length == 0:
+            return b""
         out = bytearray()
         a, b = self.eval(start_n), self.eval(start_n + 1)
         out.append(a); out.append(b)
@@ -280,7 +294,15 @@ class GF256Daemon:
     def from_law(cls, c1: int, c2: int, a0: int, a1: int) -> 'GF256Daemon':
         lam, mu = GF256.char_poly_roots(c1, c2)
         A = B = None
-        if lam is not None and lam != mu:
+        if lam is not None and lam == mu:
+            A = a0 & 0xFF
+            if lam == 0:
+                # The nilpotent repeated-root case is represented directly by
+                # its two initial values; all later terms are zero.
+                B = a1 & 0xFF
+            else:
+                B = GF256.add(GF256.div(a1, lam), A)
+        elif lam is not None:
             denom = GF256.add(lam, mu)   # lam - mu = lam + mu in char 2
             if denom != 0:
                 A = GF256.div(GF256.add(a1, GF256.mul(mu, a0)), denom)
@@ -288,17 +310,19 @@ class GF256Daemon:
         return cls(c1=c1, c2=c2, lam=lam, mu=mu, A=A, B=B)
 
     def eval(self, n: int) -> Optional[int]:
-        """Evaluate a(n) in GF(2⁸). Returns None if Binet form not available."""
+        """Evaluate a(n) in GF(2⁸). Returns None if Binet form is unavailable."""
+        if n < 0:
+            raise ValueError("index must be non-negative")
         if self.A is None or self.lam is None:
             return None
         if self.lam == self.mu:
-            # Degenerate: a(n) = (A + B·n)·λⁿ — but n must be in GF(2⁸)
-            # Approximate: n mod 255 (order of GF(2⁸)*)
+            if self.lam == 0:
+                return self.A if n == 0 else self.B if n == 1 else 0
+            # In characteristic two, the integer coefficient n is projected
+            # into GF(2^8), so only its parity remains.
             lam_n = GF256.pow(self.lam, n)
-            # B·n in GF: if n >= 256, this needs care (n is integer, not field element)
-            n_gf = n & 0xFF
-            val = GF256.mul(GF256.add(self.A, GF256.mul(self.B, n_gf)), lam_n)
-            return val
+            n_gf = n & 1
+            return GF256.mul(GF256.add(self.A, GF256.mul(self.B, n_gf)), lam_n)
         lam_n = GF256.pow(self.lam, n)
         mu_n  = GF256.pow(self.mu,  n)
         return GF256.add(GF256.mul(self.A, lam_n), GF256.mul(self.B, mu_n))

@@ -1,0 +1,213 @@
+# Revival progress log
+
+## 2026-12-15 — Stage 1: source audit and operational foundation
+
+**Working branch:** `revival/intelligent-emulation-v2`  
+**Base observed:** `main` at `ae883932ce008eae169b6e154e628a71650e15f2`
+
+### Audit findings
+
+- Repository inventory: 634 files, 353 Python files, 224 Markdown files, 25 top-level subsystems.
+- Four Python parser failures were found and repaired: one f-string compatibility issue and three UTF-8 BOM prefixes.
+- The Cell-0 runtime probe originally failed because the workflow used Python 3.11 while the recovered API implementation is CPython 3.14 bytecode.
+- The recovered API now loads under Python 3.14 and exposes 84 capabilities.
+- The scheduled Organism Loop runs every six hours, writes to `main`, and previously hid failures with `|| true`. Its production path generated no artifacts, while the “dry” cycle still wrote a ledger event and applied a non-persistent in-memory mutation.
+- The legacy byte recurrence estimator used an approximate real least-squares fallback for singular modular systems and did not verify both equations. The fallback has been replaced by exact modular solving with unique-solution admission.
+- The 8-bit predictor previously included hold-last fallback lanes in its reported byte accuracy. It now scores only lanes with a fitted, sufficiently matching model.
+
+### Implemented
+
+- Added `intelligent_emulation/kernel.py`: explicit system definitions, operations, state revisions, invariant-gated atomic transitions, bounded program execution and chained receipts.
+- Added `intelligent_emulation/byte_language.py`: per-lane constant, affine, periodic and second-order recurrence discovery, exact held-out validation, modular fast-forward and an explicit recurrence-search lane budget.
+- Added tests for commit/reject semantics, receipt chaining, step limits, byte-law discovery, ambiguous modular recovery and degenerate GF(2⁸) roots.
+- Repaired four Python parse failures and hardened byte-daemon input boundaries.
+- Added repository README, architecture, byte-language plan, audit and automation policy.
+- Updated Cell-0 Pulse CI to use Python 3.14, run tests, compile revived modules, probe AgentMachineAPI, require live Cell-0 capability discovery and validate public JSON.
+- Updated the scheduled Organism Loop so the economic organism is manual opt-in; the scheduled lane is limited to observation and Cell-0 publication. Runtime discovery and JSON validation are hard gates.
+
+### CI evidence
+
+- Workflow run `49589550057`: runtime probe returned 84 capabilities; initial v2 and legacy tests passed; 12/12 docs JSON files validated; leak scan clean.
+- Workflow run `49589643434`: 11 v2/byte-law tests passed and 11 scanner/organism tests passed; runtime probe returned 84 capabilities.
+- Workflow run `49589798509`: 12 v2/byte-law tests passed and 11 scanner/organism tests passed; runtime probe returned 84 capabilities; 12/12 docs JSON files validated; leak scan clean.
+- Workflow run `49589891029`: 12 v2/byte-law tests passed, 11 scanner/organism tests passed, 84 runtime capabilities discovered, **zero Python parse errors**, 12/12 docs JSON files validated, leak scan clean.
+
+The repository-wide Python parse-error gate is now confirmed clean: the capability atlas reported zero Python parse errors across the tracked source inventory.
+
+### Next stage
+
+1. Confirm the latest CI run with the repository-wide parse-error gate.
+2. Build the first independent-reference virtual machine and compare every transition.
+3. Add a portable Emulation Genome schema and an interpreter adapter layer.
+4. Add cross-byte dependencies and conditional laws without weakening held-out verification.
+5. Integrate one legacy CPU target and one VM target through thin adapters.
+6. Add recovery/replay support from E-CPU/RAI receipts after execution semantics stabilize.
+
+No changes have been merged into `main` at this stage.
+
+## 2026-12-15 — Stage 2: first reference-backed machine
+
+### Implemented
+
+- Added `intelligent_emulation/microvm.py`, a bounded 8-bit virtual machine with four registers, 16 bytes of memory, program counter, halt state, immediate load, modular addition, XOR, memory load/store, conditional branch and halt.
+- Added an independent reference interpreter that does not call the kernel's operation handlers.
+- Added instruction-by-instruction post-state digest comparison, not merely final-output comparison.
+- Added tests for negative branch rejection, execution step limits and stable machine contract identity.
+- Exported the microVM API from the package and added the tests to both CI workflows.
+
+### Verification in progress
+
+The new CI workflow includes the four microVM tests. Runs `49590274473`, `49590282889` and `49590324757` completed successfully with 16 v2/byte-law/microVM tests and 11 scanner/organism tests passing. Run `49590815670` validated the first byte-addressed interpreter: 19 v2/byte-law/microVM tests and 11 scanner/organism tests passed. Run `49590955081` then validated the final bytecode PC/branch-coordinate fixes and reserved-metadata guard: **20 v2/byte-law/microVM tests** and 11 scanner/organism tests passed, with 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and a clean leak scan.
+
+The first bytecode test run exposed two useful errors: the kernel handlers initially advanced by one instruction-list unit instead of the encoded byte width, and branch targets in the bytecode test were instruction indices rather than byte offsets. Both were corrected and the independent reference comparison now passes. Each run also confirmed 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid and a clean leak scan.
+
+### Next
+
+The microVM now has both a structured instruction path and a byte-addressed program image with independent fetch/decode. Next, add an explicit memory-mapped I/O boundary and a bridge to the existing 6502 reference, then compare execution traces across both machine abstractions.
+
+## 2026-12-15 — Stage 3: declarative Emulation Genome
+
+### Implemented
+
+- Added `intelligent_emulation/genome.py` and the portable example `examples/microvm8_genome.json`.
+- Defined a JSON-only system contract with named operations, sequences of allow-listed primitives, initial state and declarative invariants.
+- Added safe primitives for input/literal assignment, addition, XOR, increment, indexed reads/writes, conditional branches and boolean state changes.
+- Added dynamic path segments that resolve from explicit operation inputs.
+- Compiled Genome operations into kernel adapters without `eval`, dynamic import or source execution.
+- Bound the Genome's instruction pointer movement to the decoder's trusted instruction width. Structured instructions receive a kernel-supplied width of one; bytecode instructions carry the width produced by the decoder.
+- Ran the same microVM program through the original Python-handler system and the declarative Genome, in both structured and bytecode forms.
+
+### CI evidence
+
+Workflow run `49592182893` passed:
+- 27 v2, byte-law, microVM, 6502 adapter and Genome tests.
+- 11 scanner/organism tests.
+- 84 AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- No public documentation leaks detected.
+
+The first Genome CI attempts exposed a mismatch between bytecode instruction widths and the Genome's fixed one-unit PC increment. The operation language was extended to consume a decoder-supplied width, and the same program now passes both structured and bytecode reference comparisons.
+
+### Next
+
+1. Add a declarative I/O boundary to the microVM: memory-mapped input/output ports, explicit device observations and deterministic replay of external inputs.
+2. Add an execution trace importer for the existing 6502 emulator so real CPU traces can become training/evaluation material for byte-language laws.
+3. Expand Genome state schemas and invariants, then add resource budgets and observer declarations.
+4. Introduce a memory-page delta receipt while retaining a full-state commitment for large address spaces.
+
+## 2026-12-15 — Stage 4: deterministic memory-mapped I/O and evidence binding
+
+### Implemented
+
+- Extended the 8-bit VM with replayable I/O state: observed input queue, input cursor and output queue.
+- Defined a compact memory map: addresses 0–11 are RAM; 12 reads/consumes input; 13 writes/appends output; 14 reports input-ready; 15 reports output count.
+- Empty input is an explicit operation fault. It is never silently substituted with zero.
+- Added matching independent reference semantics for structured instructions and raw bytecode.
+- Added Genome primitives `read_memory_mapped` and `write_memory_mapped`, plus a cursor-within-input invariant. The same I/O program runs through the Python-handler VM, bytecode VM and declarative Genome.
+- Added `inputs_digest` to every execution receipt so the exact operation arguments are bound into the receipt chain.
+- Versioned the microVM and Genome I/O contract as 1.1.0.
+- Deep-froze SystemDefinition contract data and cached its digest, preventing caller mutation from silently changing a contract after its digest has been established.
+
+### CI evidence
+
+Workflow run `49592979095` passed:
+- 33 v2, byte-law, microVM, 6502 adapter and Genome tests.
+- 11 scanner/organism tests.
+- 84 live AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- No public documentation leaks detected.
+
+### Design note
+
+The I/O queues are part of the emulated state. A run can therefore be replayed from the same initial observation sequence, and receipts commit to both the queue/cursor transitions and the operation inputs. This provides the first explicit boundary between an emulator's internal computation and the external information it observes or emits.
+
+### Next
+
+1. Add trace import/export for the 6502 adapter and use the resulting instruction/state stream as a known-ground-truth byte-language corpus.
+2. Introduce page-delta state receipts for large address spaces while retaining a full-state commitment.
+3. Add an observation adapter interface so Structural Vision, FileVisor and other sources can feed typed observations without embedding their acquisition logic in the emulator.
+4. Expand the Genome language only when a concrete target requires a new primitive; keep the allow-list small and verifiable.
+
+## 2026-12-15 — Stage 5: trace artifacts and byte-language bridge
+
+### Implemented
+
+- Added optional fixed-width observation capture to structured and bytecode microVM execution.
+- Added fixed-width full-state observations to the 6502 adapter: registers, PC, cycle/instruction counters, halt flag and all 64 KiB of memory.
+- Added `intelligent_emulation/trace.py` with JSONL trace export/import.
+- Each trace frame carries the complete execution receipt and an observation digest. The header commits to the ordered receipt/observation pairs with a trace-root digest.
+- The loader verifies receipt digests, receipt-chain continuity, revision transitions, observation digests, frame widths and the trace root before exposing snapshots.
+- Connected 6502 trace snapshots directly to `infer_byte_trace`; a short trace models more than 65,000 of its 65,560 byte lanes.
+
+### CI evidence
+
+Workflow run `49593976354` passed:
+- 39 v2, byte-law, microVM, 6502, Genome and trace tests.
+- 11 scanner/organism tests.
+- 84 live AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- No public documentation leaks detected.
+
+### Research value
+
+This is the first closed loop between a known legacy machine, a receipt-verifiable execution trace, and the byte-language discovery machinery. The learned lane models remain descriptive hypotheses with held-out checks; they do not replace the 6502 emulator or claim semantic recovery of the full instruction set.
+
+### Next
+
+1. Add trace import/export for the full 6502 program execution path with optional memory-page deltas to reduce trace size.
+2. Add cross-run trace comparison and a differential corpus harness for 6502 programs.
+3. Add an adapter contract for external observation sources (Structural Vision/FileVisor) that preserves acquisition provenance and timing.
+4. Explore cross-byte and state-conditioned laws using the verified traces as ground truth.
+
+## 2026-12-15 — Stage 6: differential trace corpus harness
+
+### Implemented
+
+- Added `compare_trace_bundles` for already-verified trace artifacts.
+- It rejects incompatible system/observation contracts, confirms exact deterministic replay, and otherwise reports the first divergent frame, differing receipt fields and a bounded set of differing byte offsets.
+- Added tests for identical replay, changed operation input and incompatible target systems.
+
+### CI evidence
+
+Workflow run `49594438110` passed:
+- 42 v2, byte-law, microVM, 6502, Genome and trace tests.
+- 11 scanner/organism tests.
+- 84 live AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- No public documentation leaks detected.
+
+### Next
+
+Use this comparison primitive to build a differential corpus runner over multiple 6502 programs and parameter sets. The next extension should compare traces across adapters only when an explicit state/observation correspondence is supplied; byte equality alone must not be mistaken for semantic equivalence.
+
+## 2026-12-15 — Stage 7: isolate and harden the legacy automatic action
+
+### Implemented
+
+- Kept the six-hour scheduled action for static Cell-0 observation and public descriptor regeneration.
+- Made the legacy economic-organism cycle manual opt-in only; the workflow input defaults to false.
+- Added a concurrency group so scheduled publication runs cannot overlap.
+- Added legacy scanner/organism tests before publication and a leak scan over generated public descriptors and documentation.
+- Changed payment JSON ingestion to record unverified files as `payment_claimed`. A trusted verifier must be explicitly injected before a claim can become a payment.
+- Required a positive amount, unique payment ID, generated artifact, matching published proof digest and verifier receipt digest before metabolic closure.
+- Allowed a previously recorded claim to advance to verified status later, without double-counting repeated claims.
+- Made malformed ledger rows fail closed and changed appends to flush/fsync before in-memory state advances.
+- Added tests for claim-only behavior, idempotency, verified proof matching, claim upgrades and corrupt-ledger refusal.
+
+### CI evidence
+
+Workflow run `49595565205` passed:
+- 42 v2, byte-law, microVM, 6502, Genome and trace tests.
+- 16 legacy scanner/organism tests.
+- 84 live AgentMachineAPI capabilities.
+- Zero repository-wide Python parse errors.
+- 12/12 documentation JSON files valid.
+- Public documentation leak scan clean.
+
+### Remaining boundary
+
+The economic organism's strategy state is not yet rehydrated across process restarts, and no production payment-provider verifier is configured. Therefore it remains manual experimental code; the scheduled action only scans and republishes the static public Cell-0 surface.

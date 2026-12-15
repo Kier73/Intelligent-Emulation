@@ -101,7 +101,8 @@ class VirtualLayerMaster:
         matching_bytes = sum(1 for predicted_byte, exact_byte in zip(predicted, exact_state) if predicted_byte == exact_byte)
         byte_accuracy = matching_bytes / max(1, len(exact_state))
         match = predicted == exact_state
-        print(f"  Emulation Result: {'\033[1;32mMATCH\033[0m' if match else '\033[1;31mDRIFT\033[0m'}")
+        status_label = "MATCH" if match else "DRIFT"
+        print(f"  Emulation Result: {status_label}")
         print(f"  Byte Accuracy: {byte_accuracy:.2%} ({matching_bytes}/{len(exact_state)})")
         print(f"  Prediction: {pred_state.hex()}")
         print(f"  Exact:      {exact_state.hex()}")

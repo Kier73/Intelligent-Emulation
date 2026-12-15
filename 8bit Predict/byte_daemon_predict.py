@@ -66,7 +66,7 @@ class BytePositionDaemon:
 
 @dataclass
 class BytePrediction:
-    """Prediction result for one snapshot."""
+    """Prediction result; byte_total counts modeled lanes only."""
     target_cycle: int
     predicted_bytes: bytes
     actual_bytes: bytes
@@ -75,6 +75,8 @@ class BytePrediction:
     byte_accuracy: float
     positions_with_daemon: int
     geodesic_error: float
+    modeled_positions: int = 0
+    unknown_positions: int = 0
 
 
 class ByteDaemonPredictor:
@@ -105,7 +107,12 @@ class ByteDaemonPredictor:
         return self._daemon
 
     def ingest(self, snapshots: List[bytes]) -> None:
-        """Store snapshots and fit a daemon to each byte position."""
+        """Store equal-width snapshots and fit a daemon to each byte position."""
+        if not snapshots:
+            raise ValueError("at least one snapshot is required")
+        width = len(snapshots[0])
+        if width == 0 or any(len(snapshot) != width for snapshot in snapshots):
+            raise ValueError("snapshots must have one shared, non-zero width")
         self.snapshots = snapshots
         self._ensure_daemon(snapshots[0])
 
@@ -151,6 +158,8 @@ class ByteDaemonPredictor:
             - If daemon exists and match_rate > threshold: use daemon.eval(target_index)
             - Else: use the last known value (zero-order hold)
         """
+        if target_index < 0:
+            raise ValueError("target_index must be non-negative")
         predicted = bytearray()
 
         for pd in self.position_daemons:
@@ -172,11 +181,22 @@ class ByteDaemonPredictor:
         Predict and compare against actual CPU state.
         Also compute geodesic error on S3 for the predicted vs actual state.
         """
+        if target_index < 0:
+            raise ValueError("target_index must be non-negative")
+        if not self.position_daemons:
+            raise ValueError("ingest snapshots before predicting")
+        if len(actual_bytes) != len(self.position_daemons):
+            raise ValueError("actual_bytes width must match the ingested snapshots")
         predicted = self.predict_bytes(target_index)
 
-        # Byte-level comparison
-        min_len = min(len(predicted), len(actual_bytes))
-        matches = sum(1 for i in range(min_len) if predicted[i] == actual_bytes[i])
+        # Score only lanes backed by a fitted law; zero-order fallback bytes are
+        # placeholders, not model predictions, and must not inflate accuracy.
+        modeled = [
+            pd.position for pd in self.position_daemons
+            if pd.daemon is not None and pd.match_rate > 0.8 and pd.position < len(actual_bytes)
+        ]
+        matches = sum(1 for i in modeled if predicted[i] == actual_bytes[i])
+        modeled_count = len(modeled)
 
         # S3 geodesic error
         daemon = self._ensure_daemon(self.snapshots[0])
@@ -195,10 +215,12 @@ class ByteDaemonPredictor:
             predicted_bytes=predicted,
             actual_bytes=actual_bytes,
             byte_match_count=matches,
-            byte_total=min_len,
-            byte_accuracy=matches / min_len if min_len > 0 else 0.0,
+            byte_total=modeled_count,
+            byte_accuracy=matches / modeled_count if modeled_count > 0 else 0.0,
             positions_with_daemon=positions_with_daemon,
             geodesic_error=geo_err,
+            modeled_positions=modeled_count,
+            unknown_positions=max(0, len(self.position_daemons) - modeled_count),
         )
 
     def signature_profile(self) -> Dict:
