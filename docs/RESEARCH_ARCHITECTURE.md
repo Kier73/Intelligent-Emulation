@@ -1,0 +1,233 @@
+# Intelligent Emulation — research architecture
+
+**Status:** target architecture and implementation boundary  
+**Revision:** 2026-12-15
+
+## Purpose
+
+Intelligent Emulation develops operational models of systems at the abstraction level that best exposes their behaviour. It should be able to work from a specification, implementation, byte stream, trace, remote resource, physical signal, or partial set of observations.
+
+The objective is not to claim that every system can be inferred or accelerated. The objective is to make the path from evidence to a useful executable model general, composable, measurable, and honest about uncertainty.
+
+The project is therefore a research driver with an executable core. Existing code is retained only when it contributes a useful capability or a testable hypothesis.
+
+## Central distinction: target, ground, model, realizer
+
+These are four different things and must not be collapsed.
+
+- **Target:** the system being investigated. It may be software, hardware, a protocol, a physical process, a data format, or an abstract machine.
+- **Ground:** the versioned statement of what is currently known about the target: its declared state universe or state-space language, actions, transition evidence, observations, invariants, source scope, and resource boundaries.
+- **Model:** a candidate operational explanation of some declared part of the target. It may be exact, bounded, approximate, heuristic, incomplete, or contradicted.
+- **Realizer:** an implementation that executes or evaluates a model: a Python reference interpreter, bytecode VM, symbolic engine, WASM module, native implementation, hardware fabric, or external process.
+
+A model is not the target. A model's output is not automatically evidence that the target would produce the same output. A realizer is not automatically a trusted oracle.
+
+## Research cycle
+
+```text
+target/source
+    |
+    v
+acquire observations + provenance
+    |
+    v
+form or refine a Ground
+    |
+    v
+construct candidate model(s)
+    |
+    v
+select a realizer and explicit execution contract
+    |
+    v
+execute / predict / navigate
+    |
+    v
+compare with independent evidence
+    |
+    +---- agreement ----> strengthen only within tested scope
+    |
+    +---- divergence ---> counterexample + model refinement
+    |
+    +---- insufficient -> preserve unknown / request a discriminating observation
+```
+
+The cycle must support branching hypotheses. A failed model is useful evidence; it must not be silently overwritten by the model that happens to fit the latest sample.
+
+## Core conceptual objects
+
+### 1. Ground
+
+A Ground is a versioned, content-addressed contract. At minimum it identifies:
+
+- target identity and revision;
+- state-space description, including whether the state set is finite, bounded, symbolic, or partially known;
+- action or intervention alphabet;
+- transition semantics and their domain;
+- observation families and their scopes;
+- invariants and assumptions;
+- evidence attached to each claim;
+- resource and authority boundaries.
+
+A Ground may be incomplete. Completeness must be declared per domain; it must not be inferred from a finite capture.
+
+### 2. Observer family
+
+An observer is a projection of system state into information relevant to a task. Multiple observers may coexist:
+
+- a byte observer sees addresses, lanes, fields, instruction boundaries, and memory changes;
+- a structural observer sees relations, features, regions, and transition signatures;
+- a visual observer sees pixel or region observations;
+- a protocol observer sees messages, sessions, and causal order;
+- a physical observer sees sampled signals and calibrated features.
+
+Observers are not interchangeable. Their equivalence relations can be composed, refined, or coarsened. The same target can have multiple useful observer quotients for different intentions.
+
+### 3. Evidence
+
+Positive and negative evidence are accumulated independently. The four states are:
+
+| Support | Refutation | Meaning |
+|---|---|---|
+| no | no | neither / unknown |
+| yes | no | supported |
+| no | yes | refuted |
+| yes | yes | conflict |
+
+Evidence is not authority and is not authorization. A supported transition is not permission to cause a real-world effect. Authority, freshness, resource admission, and commit ownership remain separate.
+
+### 4. Transition model
+
+The model must not assume all systems are deterministic functions. It should be able to represent:
+
+- deterministic transitions;
+- nondeterministic relations;
+- partial transitions;
+- probabilistic or distributional transitions;
+- unknown or conflicting transition evidence;
+- time-dependent or context-dependent actions.
+
+The first executable general model in `intelligent_emulation/model.py` is deliberately narrower: a finite state/action universe with explicit edge evidence and observer projections. It is a foundation for quotient testing, not the final general transition language.
+
+### 5. Observer quotient and congruence
+
+Two states may look identical to an observer now and still behave differently after an action. Therefore, current observational equality is not sufficient to merge states.
+
+For a deterministic transition function, a partition is transition-stable when:
+
+[
+s sim_O s' implies F(s,a) sim_O F(s',a)
+]
+
+for every admitted action (a). For a nondeterministic system, the successor classes must satisfy the declared relational equivalence (the finite reference checker currently compares sets of supported successor observer classes).
+
+If the transition evidence is incomplete, the result is indeterminate. If evidence conflicts, the conflict is retained. A finite checker proves only the finite declared instance.
+
+This is the first concrete bridge between Structural Vision's observer contracts, VL-Math's observer quotient/refinement algebra, and In-Formation-Space's transition-congruence checker.
+
+### 6. Model correspondence
+
+Two models at different abstraction levels should be compared through explicit maps and commuting obligations, not embedding similarity alone.
+
+A correspondence candidate declares:
+- source and target Ground digests;
+- a mapping between states, actions, observations, or traces;
+- the relation expected to be preserved;
+- the invariants expected to survive;
+- a finite or formal witness domain;
+- replayable counterexamples and proof results.
+
+Similarity may route a search. It does not establish equivalence. The existing Structural Equivalence Protocol remains a useful seed, but its witness obligations need to be brought into executable contracts.
+
+### 7. Realizer and execution
+
+A realizer declares its implementation identity, version, semantics, capabilities, and evidence tier. Execution records:
+- exact model and realizer digests;
+- inputs and initial state;
+- resource budget and measured use;
+- outputs and observed transitions;
+- invariant results;
+- independent comparison results;
+- stop reason and failure scope.
+
+The existing kernel and Emulation Genome are useful for bounded deterministic execution. They are not yet a general sandbox or a complete system description language.
+
+### 8. Evidence, receipts, and recovery
+
+Use the E-CPU recovery work as a reference for the distinction between:
+- operation intent;
+- operation commit;
+- result delivery;
+- retry identity;
+- source revalidation;
+- replaying an already committed operation versus executing it again.
+
+A receipt chain proves integrity relative to its root; it does not authenticate the producer by itself. A checkpoint must bind the model, realizer, evidence catalogue, dependencies, and pending execution frontier.
+
+## Architectural layers
+
+| Layer | Responsibility | Candidate source material |
+|---|---|---|
+| Acquisition | Read bytes, traces, files, pixels, signals, protocols | FileVisor, Structural Vision, legacy adapters |
+| Ground construction | Identity, source scope, state/action/observer declarations | Structural Vision contracts |
+| Structural discovery | Segmentation, feature discovery, candidate relations and laws | General Bit Predict, VL_Continuity, In-Formation-Space |
+| Model construction | Transition systems, algebraic laws, symbolic models, learned models | Emulation Genome, VL-Math, Math Exploration |
+| Realization | Interpreters, VMs, native/WASM/hardware adapters | v2 kernel, microVM, CPU adapters, E-CPU |
+| Observation and comparison | Quotients, congruence, differential traces, independent oracles | Structural Vision, In-Formation-Space, Navigable-Compute |
+| Refinement | Counterexample-guided model revision, observer refinement | VL-Math, In-Formation-Space, RAI |
+| Persistence and recovery | Receipts, checkpoints, lineage, replay | E-CPU, FileVisor, trace subsystem |
+
+These are logical boundaries, not mandatory packages or process boundaries. A small finite model may use only a subset.
+
+## Model classes to support
+
+Do not force every target into a CPU/byte recurrence. The architecture should admit multiple model classes behind a common Ground and evidence interface:
+
+1. **Finite transition systems:** explicit states and actions; useful for protocols, controllers, small VMs, and observer quotient experiments.
+2. **Symbolic transition systems:** state variables, guards, assignments, invariants, and bounded symbolic exploration.
+3. **Algebraic dynamical systems:** affine maps, modular recurrences, matrix actions, finite groups, and proven closed-form navigation.
+4. **Program/ISA emulators:** fetch/decode/execute semantics, memory, registers, I/O, interrupts, and instruction traces.
+5. **Data/byte languages:** grammar, boundaries, typed fields, cross-lane dependencies, stateful decoders, and learned candidate operators.
+6. **Signal and physical models:** sampled input, calibration, latent state, uncertainty, and substrate-specific realizers.
+7. **Learned world models:** neural or statistical transition proposals with calibrated uncertainty and independent validation.
+
+A model class may provide exact, bounded, heuristic, or unknown results. Those labels must survive composition.
+
+## What "emulate any system" means operationally
+
+It means the framework can attempt to construct and compare models across different target classes and abstraction levels. It does not mean every system is inferable from finite observations, every future state is predictable, or every computation has a faster closed form.
+
+The practical target is an extensible model/observer/realizer protocol. New system families should enter through adapters and model classes, not through one universal algorithm that pretends every problem has the same structure.
+
+## Promotion criteria
+
+A legacy experiment or new subsystem is promoted into the supported core only when it has:
+
+1. a precise input and output contract;
+2. explicit domain, scope, and resource limits;
+3. an independent reference or formal witness;
+4. held-out or adversarial tests;
+5. reproducible results and provenance;
+6. a clear failure and uncertainty representation;
+7. no hidden side effects or unbounded execution.
+
+A useful conceptual result can remain in research status without being promoted.
+
+## Immediate implementation sequence
+
+1. Establish the Ground/evidence/observer quotient foundation (finite reference model now added).
+2. Add a general observer and transition contract that can represent partial, nondeterministic, and contextual dynamics.
+3. Adapt the existing microVM and 6502 experiments to produce Ground and observation receipts.
+4. Add model correspondence with commuting witnesses and counterexample output.
+5. Promote exact algebraic navigation classes from General Bit Predict and Math Exploration behind model-class interfaces.
+6. Add E-CPU-style execution DAG and recovery adapters.
+7. Introduce learned and multimodal candidate models only after acquisition and evaluation contracts are stable.
+
+## Explicit non-goals
+
+- No claim of universal prediction or universal speedup.
+- No assumption that a digest authenticates its producer.
+- No treating observer similarity as semantic equivalence.
+- No treating missing evidence as negative evidence.
+- No executing arbitrary untrusted source through the trusted kernel.
+- No making the Virtual Layer itself synonymous with one emulator, byte model, CPU, or neural architecture.
