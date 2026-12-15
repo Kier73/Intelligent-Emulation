@@ -57,7 +57,7 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 
 ## Repository map
 
-- `intelligent_emulation/` — bounded execution kernel, byte-trace model, observer-relative finite Grounds, deterministic and relational runtimes, finite cross-abstraction correspondence proofs, and verified trace-to-Ground conversion.
+- `intelligent_emulation/` — bounded execution kernel, byte-trace model, observer-relative finite Grounds with row-scoped completeness, deterministic and relational runtimes, finite cross-abstraction correspondence proofs, and verified trace-to-Ground conversion.
 - `intelligent_emulation/microvm.py` — bytecode and structured-instruction VM with an independent reference interpreter.
 - `intelligent_emulation/cpu6502_adapter.py` — adapter for the repository's existing 6502 emulator, with full 64 KiB state receipts.
 - `intelligent_emulation/genome.py` and `examples/microvm8_genome.json` — portable data-only system description and allow-listed primitive compiler.
