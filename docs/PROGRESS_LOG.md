@@ -337,3 +337,28 @@ The v2 callable kernel remains a bounded execution substrate, not the definition
 ### Relational runtime validation
 
 - Latest workflow run `49603579044` passed: 60 core/adapter/model tests, 16 legacy scanner/organism tests, 84 runtime capabilities, zero Python parse errors, 12/12 JSON files valid, and leak scan clean.
+
+
+## 2026-12-15 — Stage 13: cross-abstraction Ground correspondence
+
+### Implemented
+
+- Added `intelligent_emulation.correspondence` with explicit state relations and source-to-target action maps between two finite Ground revisions.
+- The verifier checks successor matching in both directions, allowing relational and one-to-many state correspondence rather than assuming a state renaming function.
+- Optional observer projections add exact observation-preservation obligations.
+- Incomplete transition rows remain indeterminate; conflicts remain conflicted; only complete mismatches produce counterexample witnesses.
+- Added explicit optional total-state coverage. By default, equivalence is scoped to the declared relation and mapped actions.
+- Reports bind both Ground digests and the correspondence digest; a report digest supports integrity checking without claiming producer authentication.
+- Exported the API and added the new test module to Cell-0 Pulse CI.
+
+### Validation cases
+
+- Two differently named toggle machines correspond under an explicit action map.
+- A complete transition mismatch produces a witness.
+- Nondeterministic branching is preserved through relational successor matching.
+- Incomplete evidence remains indeterminate and conflicting evidence is not flattened.
+- Total coverage is an explicit, checked option.
+
+### Research boundary
+
+This is the first executable cross-abstraction proof contract. It does not discover mappings automatically and does not yet cover approximate correspondence, temporal stuttering, probabilistic coupling, or symbolic/infinite Grounds. Those require distinct semantics and must not be smuggled into exact finite equivalence.
