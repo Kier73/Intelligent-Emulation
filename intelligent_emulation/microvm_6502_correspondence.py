@@ -203,6 +203,7 @@ class MicroVM6502Comparison:
     cpu6502_trace_digest: str
     microvm_steps: int
     cpu6502_instructions: int
+    microvm_reference_checks: int
     macro_reference_checks: int
     shared_states: int
     microvm_only_states: tuple[str, ...]
@@ -223,6 +224,7 @@ class MicroVM6502Comparison:
             "cpu6502_trace_digest": self.cpu6502_trace_digest,
             "microvm_steps": self.microvm_steps,
             "cpu6502_instructions": self.cpu6502_instructions,
+            "microvm_reference_checks": self.microvm_reference_checks,
             "macro_reference_checks": self.macro_reference_checks,
             "shared_states": self.shared_states,
             "microvm_only_states": list(self.microvm_only_states),
@@ -296,10 +298,12 @@ def compare_microvm_to_6502(
             projected = _project_6502_snapshot(observation, pc_to_micro_pc)
             cpu_snapshots.append(_pack_microvm_observation(projected))
 
+    expected_reference_snapshots = (
+        _pack_microvm_observation(micro_initial), *reference_snapshots,
+    )
     macro_reference_ok = (
-        len(cpu_snapshots) == len(micro_snapshots)
-        and tuple(cpu_snapshots) == tuple(micro_snapshots)
-        and len(reference_snapshots) == len(micro_run.observations)
+        len(cpu_snapshots) == len(expected_reference_snapshots)
+        and tuple(cpu_snapshots) == tuple(expected_reference_snapshots)
     )
     micro_ground = _ground_from_macro_snapshots(
         "reference-microvm", micro_snapshots, program,
@@ -331,12 +335,12 @@ def compare_microvm_to_6502(
     )
     correspondence = verify_correspondence(candidate)
     status = (
-        "equivalent"
-        if micro_reference_ok and macro_reference_ok
-        and micro_states == cpu_states and correspondence.status == "equivalent"
+        "reference_mismatch"
+        if not micro_reference_ok
         else "not_equivalent"
-        if correspondence.status == "not_equivalent" or micro_states != cpu_states
-        else "indeterminate"
+        if not macro_reference_ok or micro_states != cpu_states
+        or correspondence.status == "not_equivalent"
+        else correspondence.status
     )
     return MicroVM6502Comparison(
         status=status,
@@ -347,6 +351,7 @@ def compare_microvm_to_6502(
         cpu6502_trace_digest=cpu_bundle.header["trace_digest"],
         microvm_steps=len(micro_run.receipts),
         cpu6502_instructions=len(cpu_run.receipts),
+        microvm_reference_checks=len(reference_snapshots),
         macro_reference_checks=len(cpu_snapshots),
         shared_states=len(shared),
         microvm_only_states=tuple(sorted(micro_states - cpu_states)),
