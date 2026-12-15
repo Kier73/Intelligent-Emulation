@@ -1,0 +1,110 @@
+# Intelligent Emulation v2 — architecture
+
+## Purpose
+
+Intelligent Emulation is the operational modelling and execution driver within the wider Virtual Layer ecosystem.
+
+The Virtual Layer supplies the space of representations, relations, observations and invariants. Intelligent Emulation supplies a disciplined way to turn a target system into an executable model, run it, and determine exactly where the model agrees with or diverges from the target.
+
+The intended progression is:
+
+```text
+observe -> structure -> contract -> execute -> compare -> refine
+                 ^                         |
+                 |_________________________|
+```
+
+## 1. The system contract
+
+An emulation contract names the system and version and declares:
+
+- **State:** the finite data carried between transitions.
+- **Operations:** named transformations from prior state and explicit inputs to candidate next state.
+- **Invariants:** predicates that must hold before a candidate state can be committed.
+- **Observation boundary:** what can be measured, and what remains hidden.
+- **Resource boundary:** maximum steps, memory, input size and execution time.
+- **Reference boundary:** an independent implementation, captured trace, or declared oracle against which behaviour can be compared.
+- **Evidence policy:** which observations are exact, approximate, heuristic, contradictory, or absent.
+
+The first implementation provides the state, operation, invariant and step-budget portions. Observation and resource contracts will be added as explicit types rather than implicit conventions.
+
+## 2. Execution kernel
+
+`intelligent_emulation/kernel.py` provides:
+
+- `SystemDefinition`: versioned system contract.
+- `EmulatedState`: revisioned state with a canonical digest.
+- `Operation`: a named local transition handler.
+- `Invariant`: a named predicate over candidate state.
+- `execute_step`: one atomic transition.
+- `ExecutionReceipt`: before/candidate/after digests, invariant outcomes, revision numbers and predecessor receipt digest.
+- `run_program`: bounded sequence execution.
+
+A candidate state is committed only when every declared invariant passes. A rejected candidate remains visible through its digest and invariant results, but does not advance the state revision. Receipts form a digest chain so a later process can verify the recorded sequence without rerunning the operation.
+
+The operation handler is ordinary trusted Python code. This kernel is **not** a sandbox. Untrusted programs require a separate isolated interpreter, WASM runtime, VM, or constrained instruction language.
+
+## 3. Emulation Genome — next schema
+
+The next portable system description should be a declarative Emulation Genome:
+
+```text
+Genome = (
+  identity, state_schema, operations, relations,
+  invariants, observers, boundaries, evidence_policy
+)
+```
+
+A Genome should be data, not a Python module. A runtime adapter interprets its operations. This allows one execution kernel to host different target systems without coupling the kernel to a particular CPU, byte model, geometric representation or agent framework.
+
+The first v2 kernel is deliberately a stepping stone: it uses Python callables as trusted operation adapters while the declarative operation language is designed.
+
+## 4. Verification and evidence
+
+The system must distinguish:
+
+1. **Representable:** the input can be encoded in the model's carrier.
+2. **Modeled:** a candidate rule explains the observations used to construct it.
+3. **Held-out verified:** the candidate predicts observations that were not used for fitting.
+4. **Reference equivalent:** the emulator and independent reference agree over a stated test domain.
+5. **Invariant preserving:** every accepted transition satisfies the contract's invariants.
+6. **Complete within scope:** the declared operation and state space has been covered under the stated assumptions.
+
+These statuses must not be collapsed into one generic `proven` boolean. A byte digest proves identity of a byte string, not correctness of the model that produced it.
+
+The existing VL Math four-valued evidence idea is a good future fit: retain support, refutation, neither, and conflict rather than overwriting disagreement with a single confidence score.
+
+## 5. Adapter strategy
+
+Do not merge all historical modules into the kernel. Add thin adapters around proven, bounded components:
+
+- `VL_Continuity/BLM_D.py`: exact modular recurrence and byte-law primitives.
+- `8bit Predict/emu6502.py`: concrete CPU reference target.
+- `General Bit Predict/isa_adapters.py`: instruction-set and state-layout bridges.
+- `A_Infra/vl_OS Full/`: process, syscall, VM and hypervisor target systems.
+- `RAI/rai/checkpoints.py` and continuity modules: recovery and resumable execution.
+- `Virtual Layer / VL-Math` evidence contracts: typed support/refutation and proof receipts.
+- `Structural Vision`: observation adapters for image/video-like state.
+- `FileVisor`: external resource and streaming observation adapters.
+
+Each adapter must declare the target version, state encoding, transition semantics, reference implementation, resource limits and proof policy. A sibling repository is a source of an adapter, not an implicit runtime dependency.
+
+## 6. First demonstration targets
+
+### A. Tiny virtual machine
+
+Define registers, memory, program counter, a small instruction set, and invariants. Execute a finite program and compare every transition against a deliberately simple independent reference interpreter.
+
+### B. Byte trace law discovery
+
+Observe fixed-width state snapshots. Infer candidate per-lane laws, validate on held-out snapshots, and report coverage. Unknown lanes remain unknown rather than being silently filled and scored as predictions.
+
+### C. Cross-representation equivalence
+
+Represent one finite system in two different state encodings. Define an explicit correspondence relation and test whether both representations preserve the same observable transitions and invariants.
+
+## 7. Scope and limits
+
+No finite architecture can emulate every arbitrary system in the strong universal sense without qualifications. Some systems are undecidable, partially observable, nondeterministic, resource-unbounded, or dependent on external state. Intelligent Emulation must make the scope of each claim explicit.
+
+The objective is not to declare universal emulation achieved. It is to build a reusable method for discovering which parts of a target can be represented, executed, predicted, or proven equivalent — and to preserve the unresolved remainder as structured frontier information.
