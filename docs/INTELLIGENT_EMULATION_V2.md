@@ -37,7 +37,7 @@ The first implementation provides the state, operation, invariant and step-budge
 - `Operation`: a named local transition handler.
 - `Invariant`: a named predicate over candidate state.
 - `execute_step`: one atomic transition.
-- `ExecutionReceipt`: before/candidate/after digests, invariant outcomes, revision numbers and predecessor receipt digest.
+- `ExecutionReceipt`: before/candidate/after digests, explicit input digest, invariant outcomes, revision numbers and predecessor receipt digest.
 - `run_program`: bounded sequence execution.
 
 A candidate state is committed only when every declared invariant passes. A rejected candidate remains visible through its digest and invariant results, but does not advance the state revision. Receipts form a digest chain so a later process can verify the recorded sequence without rerunning the operation.
@@ -97,7 +97,9 @@ Each adapter must declare the target version, state encoding, transition semanti
 
 `intelligent_emulation/microvm.py` now provides a bounded 8-bit machine with four registers, 16 bytes of memory, a program counter, a halt state, immediate loads, modular addition, XOR, memory load/store, conditional branch and halt. Every instruction executes through the v2 kernel and the machine-state invariant.
 
-A separate reference interpreter implements the ISA directly. Tests compare the final state and every intermediate post-instruction state digest, not just the final output. Additional tests verify invariant rejection for a negative branch target and enforcement of the step budget.
+A separate reference interpreter implements the ISA directly. Tests compare the final state and every intermediate post-instruction state digest, not just the final output. Additional tests verify invariant rejection for a negative branch target, enforcement of the step budget and input-bound receipts.
+
+The machine now also has a replayable memory-mapped I/O boundary. Addresses 0–11 are RAM; port 12 consumes the next observed input byte; port 13 appends an output byte; port 14 reports whether input remains; and port 15 reports the output count. Input observations, the read cursor and output events are part of machine state and therefore part of each receipt. An exhausted input queue is an explicit fault, never an invented zero byte. The declarative Genome uses matching `read_memory_mapped` and `write_memory_mapped` primitives plus a cursor-within-input invariant.
 
 The same ISA now has a byte-addressed encoding with explicit fetch/decode, variable instruction widths and 16-bit byte-addressed branch targets. A second reference interpreter independently fetches and decodes the byte stream. The test suite compares every post-instruction state digest across both implementations, including control-flow changes.
 
