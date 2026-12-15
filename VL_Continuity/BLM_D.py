@@ -57,7 +57,9 @@ class GF256:
 
     @staticmethod
     def pow(a: int, n: int) -> int:
-        """Fast exponentiation O(log n)."""
+        """Fast exponentiation O(log n) for non-negative exponents."""
+        if n < 0:
+            raise ValueError("exponent must be non-negative")
         result = 1
         base = a & 0xFF
         while n > 0:
@@ -165,6 +167,8 @@ class ByteOrbitEstimator:
         Apply the estimator to every consecutive 4-byte window.
         Returns a list of (c1, c2) or None per window.
         """
+        if step <= 0:
+            raise ValueError("step must be positive")
         out = []
         for i in range(0, len(data) - 3, step):
             out.append(self.estimate(data[i], data[i+1], data[i+2], data[i+3]))
@@ -213,6 +217,8 @@ class ByteDaemon:
 
     def eval(self, n: int) -> int:
         """Evaluate a(n) mod 256 in O(log n). Exact."""
+        if n < 0:
+            raise ValueError("index must be non-negative")
         if n == 0: return self.a0 % 256
         if n == 1: return self.a1 % 256
         m = self._mat_pow_mod(n - 1)
@@ -223,6 +229,10 @@ class ByteDaemon:
         Generate `length` bytes of the daemon's sequence starting at a(start_n).
         O(length · log(start_n)) worst case; O(length) if start_n is small.
         """
+        if length < 0 or start_n < 0:
+            raise ValueError("length and start_n must be non-negative")
+        if length == 0:
+            return b""
         out = bytearray()
         a, b = self.eval(start_n), self.eval(start_n + 1)
         out.append(a); out.append(b)
