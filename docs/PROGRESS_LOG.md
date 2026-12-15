@@ -395,3 +395,22 @@ This adapter promotes verified trace artifacts into evidence-bearing model input
 ### Research boundary
 
 Completeness is a claim about the successor universe of a particular state/action pair. A verified observation does not establish that claim. The source of each completeness declaration remains an external contract or exhaustive enumerator and should be carried as provenance in a later evidence-catalogue layer.
+
+
+## 2026-12-15 — Stage 16: state-scoped correspondence and cross-realizer experiment
+
+### Implemented
+
+- Extended `GroundCorrespondence` with a state-scoped action map. Each related state pair can now have its own action mapping, avoiding an invalid global Cartesian product of every opcode against every program state.
+- Added report scope labelling and tests for contextual action obligations and invalid mixed declarations.
+- Added `compare_microvm_realizers`, an executable experiment relating structured-instruction and byte-addressed bytecode execution.
+- Added branch-target relocation from instruction indices to byte offsets.
+- Verifies both serialized receipt traces, then checks every kernel observation against its representation-specific reference interpreter.
+- Normalizes byte-addressed PCs to instruction ordinals and derives full-state identities from normalized observations.
+- Builds evidence-bearing Grounds and runs the correspondence verifier, with concrete divergence detection for altered bytecode.
+- Covers arithmetic, memory, conditional branching, and memory-mapped I/O.
+- Exports the experiment API and includes its tests in Cell-0 Pulse.
+
+### Research boundary
+
+The first experiment is a bounded, halted-program comparison. Its row-completeness attestations apply only to observed state/opcode rows under this fixed program and reference-check procedure. Both kernel paths still use the same transition kernel; the reference interpreters are separate implementations but not formal proof objects. The next research target is to relate the 6502 adapter to a higher-level program model through an explicit instruction/state observer rather than assuming the two machines share a state layout.

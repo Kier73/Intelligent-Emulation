@@ -266,3 +266,26 @@ For a complete row, an absent edge is refuted. For an incomplete row, an absent 
 The deterministic kernel adapter may compile a Ground whose every row is complete, even if completeness was declared row-by-row rather than globally. It still refuses any nondeterministic or conflicting row.
 
 Trace-derived Grounds accept an optional list of explicitly declared complete rows. This declaration must come from an independent finite contract or exhaustive enumeration—not from the mere fact that a trace was verified. This allows a corpus to combine observed traces with a selectively complete specification without converting all unobserved behaviour into false edges.
+
+
+## 12. State-scoped action correspondence and realizer experiments
+
+A global action map applies every mapped action to every related state pair. This is appropriate for conventional labelled transition systems with a uniform action alphabet, but it is too coarse for instruction streams, protocol phases, and state-dependent interfaces where only a subset of actions is relevant at a particular state.
+
+`GroundCorrespondence` therefore also accepts `scoped_action_map`, whose entries bind a source state, target state, source action and target action. A correspondence must declare either a global action map or a state-scoped map, never both. The verifier checks only the explicitly scoped obligations and reports that scope in its result. This supports program-counter-relative instruction correspondence without pretending every opcode is enabled at every machine state.
+
+### First cross-realizer experiment
+
+`compare_microvm_realizers` compares the structured-instruction microVM with its byte-addressed bytecode realizer. It:
+
+1. Encodes instruction-index branch targets as byte offsets for the bytecode image.
+2. Executes both realizers under the same finite system contract.
+3. Verifies each receipt/observation trace through the trace loader.
+4. Checks each kernel observation against the separately written reference interpreter for that representation.
+5. Normalizes byte PCs into instruction ordinals and derives shared state identities from the complete normalized machine observation.
+6. Constructs two finite Grounds with explicit state-scoped opcode obligations and checks their correspondence.
+7. Returns both trace roots, Ground digests, reference-check counts, state coverage and any mismatch witnesses.
+
+The experiment currently requires both runs to halt within the supplied step bound. It supports the present microVM instruction set, including relocated conditional branches and memory-mapped I/O. A supplied alternate bytecode image can be used to test whether the verifier finds a semantic divergence.
+
+Completeness is deliberately narrow: only concrete observed state/opcode rows in this fixed-program experiment are marked complete, after the respective kernel run has been checked against its reference interpreter. This is not a proof of global ISA completeness, and the two kernel realizer paths still share the execution kernel. The independent reference interpreters reduce shared implementation risk but do not constitute a formal proof of correctness.

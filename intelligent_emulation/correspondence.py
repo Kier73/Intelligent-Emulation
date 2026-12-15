@@ -58,10 +58,11 @@ class GroundCorrespondence:
     source: FiniteSystemGround
     target: FiniteSystemGround
     state_pairs: tuple[tuple[str, str], ...]
-    action_map: tuple[tuple[str, str], ...]
+    action_map: tuple[tuple[str, str], ...] = ()
     source_observer: str | None = None
     target_observer: str | None = None
     require_total_coverage: bool = False
+    scoped_action_map: tuple[tuple[str, str, str, str], ...] = ()
 
     def __post_init__(self) -> None:
         if not isinstance(self.source, FiniteSystemGround):
@@ -80,7 +81,12 @@ class GroundCorrespondence:
         if any(left not in self.source.states or right not in self.target.states
                for left, right in pairs):
             raise ModelError("state correspondence references a state outside its Ground")
-        if not actions or any(
+        scoped = tuple(tuple(item) for item in self.scoped_action_map)
+        if bool(actions) == bool(scoped):
+            raise ModelError(
+                "provide either a global action_map or a scoped_action_map, but not both"
+            )
+        if any(
             len(pair) != 2 or any(type(x) is not str or not x for x in pair)
             for pair in actions
         ):
@@ -90,6 +96,28 @@ class GroundCorrespondence:
         if any(left not in self.source.actions or right not in self.target.actions
                for left, right in actions):
             raise ModelError("action map references an action outside its Ground")
+        if any(
+            len(item) != 4 or any(type(x) is not str or not x for x in item)
+            for item in scoped
+        ):
+            raise ModelError(
+                "scoped_action_map entries must contain state/state/action/action identifiers"
+            )
+        if len(scoped) != len(set(scoped)):
+            raise ModelError("scoped action obligations must be unique")
+        relation = set(pairs)
+        if any((left_state, right_state) not in relation
+               for left_state, right_state, _, _ in scoped):
+            raise ModelError("scoped action map references an unrelated state pair")
+        scoped_source_keys = [
+            (left_state, right_state, left_action)
+            for left_state, right_state, left_action, _ in scoped
+        ]
+        if len(scoped_source_keys) != len(set(scoped_source_keys)):
+            raise ModelError("each source action may map only once per related state pair")
+        if any(left not in self.source.actions or right not in self.target.actions
+               for _, _, left, right in scoped):
+            raise ModelError("scoped action map references an action outside its Ground")
         if type(self.require_total_coverage) is not bool:
             raise ModelError("require_total_coverage must be boolean")
         if (self.source_observer is None) != (self.target_observer is None):
@@ -106,10 +134,21 @@ class GroundCorrespondence:
                 raise ModelError("total coverage requires every state in both Grounds")
         object.__setattr__(self, "state_pairs", pairs)
         object.__setattr__(self, "action_map", actions)
+        object.__setattr__(self, "scoped_action_map", scoped)
 
     @property
     def relation(self) -> frozenset[tuple[str, str]]:
         return frozenset(self.state_pairs)
+
+    def actions_for_pair(self, source_state: str, target_state: str) -> tuple[tuple[str, str], ...]:
+        """Return the declared action obligations for one related state pair."""
+        if self.scoped_action_map:
+            return tuple(
+                (source_action, target_action)
+                for left, right, source_action, target_action in self.scoped_action_map
+                if (left, right) == (source_state, target_state)
+            )
+        return self.action_map
 
     @property
     def correspondence_digest(self) -> str:
@@ -119,6 +158,7 @@ class GroundCorrespondence:
             "target_ground_digest": self.target.ground_digest,
             "state_pairs": [list(pair) for pair in self.state_pairs],
             "action_map": [list(pair) for pair in self.action_map],
+            "scoped_action_map": [list(item) for item in self.scoped_action_map],
             "source_observer": self.source_observer,
             "target_observer": self.target_observer,
             "require_total_coverage": self.require_total_coverage,
@@ -247,7 +287,7 @@ def verify_correspondence(candidate: GroundCorrespondence) -> CorrespondenceRepo
 
     checked_actions = 0
     for left, right in candidate.state_pairs:
-        for source_action, target_action in candidate.action_map:
+        for source_action, target_action in candidate.actions_for_pair(left, right):
             checked_actions += 1
             obligation = f"{left}~{right} under {source_action}->{target_action}"
             left_supported, left_unknown, left_conflicts = _row(
@@ -302,4 +342,9 @@ def verify_correspondence(candidate: GroundCorrespondence) -> CorrespondenceRepo
         unknown_obligations=tuple(unknown),
         conflicts=tuple(conflicts),
         witnesses=tuple(witnesses),
+        scope=(
+            "finite-declared-ground-pairs-and-state-scoped-actions"
+            if candidate.scoped_action_map
+            else "finite-declared-ground-pairs-and-mapped-actions"
+        ),
     )
