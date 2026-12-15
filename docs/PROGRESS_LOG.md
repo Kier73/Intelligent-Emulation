@@ -379,3 +379,19 @@ This is the first executable cross-abstraction proof contract. It does not disco
 ### Research boundary
 
 This adapter promotes verified trace artifacts into evidence-bearing model inputs. It does not infer unobserved transitions, treat a trace as a complete specification, or authenticate the trace producer. The next useful experiment is to construct paired traces from different realizers and see which state/action relations can be established from their overlapping evidence.
+
+
+## 2026-12-15 — Stage 15: row-scoped completeness
+
+### Implemented
+
+- Extended finite Grounds with explicit `complete_rows` declarations, separate from the global `closed_world` shorthand.
+- Missing edges are refuted only in globally closed-world Grounds or in explicitly complete state/action rows; all other missing edges remain unknown.
+- Updated observer-congruence checking and the relational runtime through the shared `edge_evidence` contract.
+- Added `fully_specified` detection and allowed deterministic compilation when every row is complete, regardless of whether completeness was declared globally or row-by-row.
+- Extended trace-corpus conversion to accept explicit complete-row attestations supplied by an independent finite contract.
+- Added tests for mixed complete/incomplete rows, local quotient certification, relational execution, serialization, compiler admission, and explicit trace-row declarations.
+
+### Research boundary
+
+Completeness is a claim about the successor universe of a particular state/action pair. A verified observation does not establish that claim. The source of each completeness declaration remains an external contract or exhaustive enumerator and should be carried as provenance in a later evidence-catalogue layer.
