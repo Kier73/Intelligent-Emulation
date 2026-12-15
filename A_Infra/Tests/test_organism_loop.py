@@ -280,6 +280,6 @@ class TestPaymentEvidenceBoundary:
 
     def test_corrupt_ledger_fails_closed_instead_of_silently_resetting(self, tmp_path: Path):
         ledger_file = tmp_path / "ledger.jsonl"
-        ledger_file.write_text('{"timestamp":"ok","event_type":"scan_completed"}\\n{broken\\n', encoding="utf-8")
+        ledger_file.write_text('{"timestamp":"ok","event_type":"scan_completed"}\n{broken\n', encoding="utf-8")
         with pytest.raises(RuntimeError, match="corrupt at line 2"):
             Ledger(ledger_file)
