@@ -19,10 +19,18 @@ from .model import EvidenceStatus, FiniteSystemGround, ModelError
 SCHEMA = "intelligent_emulation.ground-correspondence.v1"
 
 
+def _plain(value: Any) -> Any:
+    if hasattr(value, "items"):
+        return {key: _plain(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_plain(item) for item in value]
+    return value
+
+
 def _canonical(value: Any) -> bytes:
     try:
         return json.dumps(
-            value, sort_keys=True, separators=(",", ":"),
+            _plain(value), sort_keys=True, separators=(",", ":"),
             ensure_ascii=False, allow_nan=False,
         ).encode("utf-8")
     except (TypeError, ValueError) as exc:
