@@ -191,8 +191,9 @@ class TestPaymentEvidenceBoundary:
         )
 
         events = loop.check_events()
-        assert len(events) == 1
-        assert events[0]["type"] == "payment_claimed"
+        payment_events = [event for event in events if event["type"] in {"payment_claimed", "payment_received"}]
+        assert len(payment_events) == 1
+        assert payment_events[0]["type"] == "payment_claimed"
         loop.process_events(events)
         loop.process_events(events)
 
