@@ -32,7 +32,7 @@ Candidate families, in order of simplicity:
 
 The observed sequence is split into a training prefix and a held-out suffix. A model is promoted only if it fits the training prefix and predicts every held-out byte exactly. The second-order path searches the finite coefficient space and rejects ambiguous coefficient pairs.
 
-The recurrence evaluator uses exponentiation by squaring over the byte ring, so large target indices do not require sequential iteration.
+The recurrence evaluator uses exponentiation by squaring over the byte ring, so large target indices do not require sequential iteration. Exhaustive second-order coefficient search is capped at 128 lanes per call by default; callers can lower or raise that explicit budget. Lanes beyond the budget may still receive constant, affine or periodic models, but are not subjected to the exhaustive recurrence search.
 
 ## What the model does not yet capture
 
