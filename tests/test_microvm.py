@@ -103,7 +103,7 @@ def test_bytecode_decoder_uses_byte_offsets() -> None:
 
 
 def test_bytecode_decoder_rejects_truncated_and_unknown_instructions() -> None:
-    for bytecode in (b"\\x01\\x00", b"\\x7f"):
+    for bytecode in (b"\x01\x00", b"\x7f"):
         try:
             run_bytecode_microvm(bytecode)
         except EmulationFault:
