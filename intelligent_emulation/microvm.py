@@ -50,6 +50,10 @@ class VMRun:
     state: EmulatedState
     receipts: tuple[ExecutionReceipt, ...]
     stop_reason: str
+    observations: tuple[bytes, ...] = ()
+    system_id: str = ""
+    system_version: str = ""
+    contract_digest: str = ""
 
 
 def _reg(arguments: Mapping[str, Any], key: str) -> str:
