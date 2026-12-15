@@ -25,6 +25,7 @@ from .model import (
     FiniteSystemGround, ModelError, TransitionEvidence,
 )
 from .genome import EmulationGenome, compile_genome
+from .trace_ground import ground_from_traces
 from .trace import TraceBundle, TraceComparison, compare_trace_bundles, load_trace_jsonl, trace_to_jsonl
 from .cpu6502_adapter import build_cpu6502_system, run_cpu6502_program
 from .microvm import (
@@ -46,5 +47,5 @@ __all__ = [
     "encode_instruction", "encode_program", "decode_instruction",
     "run_bytecode_microvm", "reference_run_bytecode_microvm", "run_genome_microvm",
     "EmulationGenome", "compile_genome", "TraceBundle", "TraceComparison", "compare_trace_bundles", "load_trace_jsonl", "trace_to_jsonl",
-    "build_cpu6502_system", "run_cpu6502_program",
+    "build_cpu6502_system", "run_cpu6502_program", "ground_from_traces",
 ]
