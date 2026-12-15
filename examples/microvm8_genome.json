@@ -1,0 +1,275 @@
+{
+  "schema": "intelligent_emulation.genome.v1",
+  "system_id": "intelligent_emulation.microvm8",
+  "version": "1.0.0",
+  "initial_state": {
+    "registers": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "memory": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pc": 0,
+    "halted": false
+  },
+  "operations": [
+    {
+      "id": "load_imm",
+      "description": "Load an 8-bit immediate into a register.",
+      "steps": [
+        {
+          "op": "set_input",
+          "target": [
+            "registers",
+            {
+              "input": "dst"
+            }
+          ],
+          "input": "value"
+        },
+        {
+          "op": "increment",
+          "target": [
+            "pc"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "description": "Add two registers modulo 256.",
+      "steps": [
+        {
+          "op": "add",
+          "target": [
+            "registers",
+            {
+              "input": "dst"
+            }
+          ],
+          "left": [
+            "registers",
+            {
+              "input": "left"
+            }
+          ],
+          "right": [
+            "registers",
+            {
+              "input": "right"
+            }
+          ],
+          "modulus": 256
+        },
+        {
+          "op": "increment",
+          "target": [
+            "pc"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "xor",
+      "description": "XOR two registers.",
+      "steps": [
+        {
+          "op": "xor",
+          "target": [
+            "registers",
+            {
+              "input": "dst"
+            }
+          ],
+          "left": [
+            "registers",
+            {
+              "input": "left"
+            }
+          ],
+          "right": [
+            "registers",
+            {
+              "input": "right"
+            }
+          ]
+        },
+        {
+          "op": "increment",
+          "target": [
+            "pc"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "description": "Store a register in 16-byte memory.",
+      "steps": [
+        {
+          "op": "write_indexed",
+          "collection": [
+            "memory"
+          ],
+          "index_input": "address",
+          "value": [
+            "registers",
+            {
+              "input": "src"
+            }
+          ]
+        },
+        {
+          "op": "increment",
+          "target": [
+            "pc"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "description": "Load a memory byte into a register.",
+      "steps": [
+        {
+          "op": "read_indexed",
+          "target": [
+            "registers",
+            {
+              "input": "dst"
+            }
+          ],
+          "collection": [
+            "memory"
+          ],
+          "index_input": "address"
+        },
+        {
+          "op": "increment",
+          "target": [
+            "pc"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "jump_if_zero",
+      "description": "Branch when a register is zero.",
+      "steps": [
+        {
+          "op": "branch_if_zero",
+          "target": [
+            "pc"
+          ],
+          "condition": [
+            "registers",
+            {
+              "input": "reg"
+            }
+          ],
+          "target_input": "target",
+          "else_increment": 1
+        }
+      ]
+    },
+    {
+      "id": "halt",
+      "description": "Stop execution.",
+      "steps": [
+        {
+          "op": "set_true",
+          "target": [
+            "halted"
+          ]
+        },
+        {
+          "op": "increment",
+          "target": [
+            "pc"
+          ],
+          "amount": 1
+        }
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "register_keys",
+      "kind": "mapping_keys_exact",
+      "path": [
+        "registers"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "register_bytes",
+      "kind": "all_int_range",
+      "path": [
+        "registers"
+      ],
+      "minimum": 0,
+      "maximum": 255
+    },
+    {
+      "id": "memory_size",
+      "kind": "list_length",
+      "path": [
+        "memory"
+      ],
+      "length": 16
+    },
+    {
+      "id": "memory_bytes",
+      "kind": "all_int_range",
+      "path": [
+        "memory"
+      ],
+      "minimum": 0,
+      "maximum": 255
+    },
+    {
+      "id": "program_counter",
+      "kind": "int_range",
+      "path": [
+        "pc"
+      ],
+      "minimum": 0,
+      "maximum": 65535
+    },
+    {
+      "id": "halted_flag",
+      "kind": "bool",
+      "path": [
+        "halted"
+      ]
+    }
+  ]
+}
