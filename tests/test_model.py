@@ -222,3 +222,94 @@ def test_finite_ground_compiler_refuses_incomplete_or_nondeterministic_models() 
     )
     with pytest.raises(EmulationFault, match="exactly one successor"):
         compile_finite_ground(nondeterministic)
+
+
+def test_relational_runtime_preserves_nondeterministic_branches() -> None:
+    from intelligent_emulation.relational import FiniteGroundRuntime
+
+    ground = FiniteSystemGround(
+        ground_id="branching-machine",
+        revision="1",
+        states=("start", "left", "right"),
+        actions=("choose",),
+        transitions=(
+            _edge("start", "choose", "left"),
+            _edge("start", "choose", "right"),
+            _edge("left", "choose", "left"),
+            _edge("right", "choose", "right"),
+        ),
+        observations={"o": {"start": "start", "left": "done", "right": "done"}},
+        closed_world=True,
+    )
+    runtime = FiniteGroundRuntime(ground)
+    result = runtime.step(runtime.initial("start"), "choose")
+    assert result.status == "nondeterministic"
+    assert {branch.state_id for branch in result.branches} == {"left", "right"}
+    assert result.receipt.verify()
+    assert all(branch.previous_receipt_digest == result.receipt.receipt_digest
+               for branch in result.branches)
+
+
+def test_relational_runtime_does_not_commit_partial_or_conflicted_edges() -> None:
+    from intelligent_emulation.relational import FiniteGroundRuntime
+
+    partial = FiniteSystemGround(
+        ground_id="partial-runtime",
+        revision="1",
+        states=("start", "known", "unknown"),
+        actions=("go",),
+        transitions=(_edge("start", "go", "known"),),
+        observations={"o": {"start": 0, "known": 1, "unknown": 2}},
+        closed_world=False,
+    )
+    result = FiniteGroundRuntime(partial).step(
+        FiniteGroundRuntime(partial).initial("start"), "go"
+    )
+    assert result.status == "indeterminate"
+    assert result.receipt.supported_successors == ("known",)
+    assert result.branches == ()
+
+    conflicted = FiniteSystemGround(
+        ground_id="conflicted-runtime",
+        revision="1",
+        states=("start", "next"),
+        actions=("go",),
+        transitions=(_edge("start", "go", "next", supports=True, refutes=True),),
+        observations={"o": {"start": 0, "next": 1}},
+        closed_world=True,
+    )
+    runtime = FiniteGroundRuntime(conflicted)
+    result = runtime.step(runtime.initial("start"), "go")
+    assert result.status == "conflicted"
+    assert result.receipt.conflict_targets == ("next",)
+    assert result.branches == ()
+
+
+def test_relational_runtime_distinguishes_disabled_actions_and_ground_identity() -> None:
+    from intelligent_emulation.relational import FiniteGroundRuntime, GroundRuntimeState
+
+    ground = FiniteSystemGround(
+        ground_id="disabled-action",
+        revision="1",
+        states=("a", "b"),
+        actions=("go",),
+        transitions=(_edge("a", "go", "b"),),
+        observations={"o": {"a": 0, "b": 1}},
+        closed_world=True,
+    )
+    runtime = FiniteGroundRuntime(ground)
+    disabled = runtime.step(runtime.initial("b"), "go")
+    assert disabled.status == "disabled"
+    assert disabled.branches == ()
+
+    foreign = FiniteGroundRuntime(FiniteSystemGround(
+        ground_id="other-ground",
+        revision="1",
+        states=("a", "b"),
+        actions=("go",),
+        transitions=(_edge("a", "go", "b"),),
+        observations={"o": {"a": 0, "b": 1}},
+        closed_world=True,
+    ))
+    with pytest.raises(ModelError, match="different Ground"):
+        foreign.step(runtime.initial("a"), "go")
