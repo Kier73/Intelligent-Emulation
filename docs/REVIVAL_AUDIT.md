@@ -100,7 +100,7 @@ The initial workflow did not enforce these boundaries: it could treat any paymen
 
 ## Validation achieved on this branch
 
-The latest trace-page-delta branch Cell-0 Pulse run (`49596690664`) reports:
+The post-merge main-branch Cell-0 Pulse run (`49597038446`) reports:
 
 - **46 v2, byte-law, microVM, 6502, Genome and trace tests passed.**
 - **16 legacy scanner/organism tests passed**, including payment-claim idempotency, proof-linked verification, claim upgrades and corrupt-ledger fail-closed behavior.
@@ -110,7 +110,7 @@ The latest trace-page-delta branch Cell-0 Pulse run (`49596690664`) reports:
 - 12/12 checked documentation JSON files valid.
 - Public documentation leak scan clean.
 
-The latest trace run also confirms page-delta storage: the first frame is full, later frames store changed 256-byte pages, and reconstruction reproduces the exact 65,560-byte 6502 observations. Tampered page deltas and malformed receipt field types are rejected. Full and page-delta representations compare as semantically equivalent when their reconstructed traces match. The v2 kernel is still a bounded execution framework, not a sandbox or a universal emulator.
+The merged trace implementation confirms page-delta storage: the first frame is full, later frames store changed 256-byte pages, and reconstruction reproduces the exact 65,560-byte 6502 observations. Tampered page deltas and malformed receipt field types are rejected. Full and page-delta representations compare as semantically equivalent when their reconstructed traces match. The v2 kernel is still a bounded execution framework, not a sandbox or a universal emulator.
 
 ## Not yet established
 
