@@ -4,7 +4,7 @@
 
 Its central task is to construct operational models of systems at their natural abstraction level, execute those models, compare behaviour with observations or independent references, and refine the model while preserving evidence.
 
-The project contains several generations of experiments. The new execution core lives in `intelligent_emulation/`; the older CPU, byte-daemon, geometric, BLT, RAI, and Cell-0 work remains available as research material and adapter candidates.
+The project contains several generations of experiments. The supported execution core lives in `intelligent_emulation/`; the older CPU, byte-daemon, geometric, BLT, RAI, and Cell-0 work remains available as research material and adapter candidates. The original research ambition takes precedence over preserving historical implementation choices.
 
 ## Current direction
 
@@ -57,7 +57,7 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 
 ## Repository map
 
-- `intelligent_emulation/` — new bounded execution kernel and byte-trace model.
+- `intelligent_emulation/` — bounded execution kernel, byte-trace model, and observer-relative finite Ground model.
 - `intelligent_emulation/microvm.py` — bytecode and structured-instruction VM with an independent reference interpreter.
 - `intelligent_emulation/cpu6502_adapter.py` — adapter for the repository's existing 6502 emulator, with full 64 KiB state receipts.
 - `intelligent_emulation/genome.py` and `examples/microvm8_genome.json` — portable data-only system description and allow-listed primitive compiler.
@@ -72,7 +72,7 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 - `Procedural Architecture Generation/` — codonic I/O and byte-latent model scaffolding.
 - `RAI/` — recursive continuity, byte substrate and verification experiments.
 
-See [the revival audit](docs/REVIVAL_AUDIT.md), [v2 architecture](docs/INTELLIGENT_EMULATION_V2.md), and [byte-language research plan](docs/BYTE_LANGUAGE_RESEARCH.md).
+See [the revival audit](docs/REVIVAL_AUDIT.md), [research architecture](docs/RESEARCH_ARCHITECTURE.md), [legacy research map](docs/LEGACY_RESEARCH_MAP.md), [v2 architecture](docs/INTELLIGENT_EMULATION_V2.md), and [byte-language research plan](docs/BYTE_LANGUAGE_RESEARCH.md).
 
 ## Development
 
