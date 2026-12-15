@@ -134,3 +134,12 @@ Represent one finite system in two different state encodings. Define an explicit
 No finite architecture can emulate every arbitrary system in the strong universal sense without qualifications. Some systems are undecidable, partially observable, nondeterministic, resource-unbounded, or dependent on external state. Intelligent Emulation must make the scope of each claim explicit.
 
 The objective is not to declare universal emulation achieved. It is to build a reusable method for discovering which parts of a target can be represented, executed, predicted, or proven equivalent — and to preserve the unresolved remainder as structured frontier information.
+
+
+## 10. Beyond the v2 implementation
+
+The v2 kernel is a useful bounded execution substrate, not the final definition of Intelligent Emulation. The wider target architecture separates target, Ground, candidate model, observer family, realizer, and evidence. It also admits nondeterministic, partial, contextual, symbolic, algebraic, program, byte-language, and learned model classes.
+
+The first observer-relative finite Ground implementation now lives in `intelligent_emulation/model.py`. It represents positive, negative, unknown, and conflicting transition evidence; explicit open- versus closed-world assumptions; multiple observer projections; and finite transition-congruence checks. It is intentionally independent of the callable execution kernel.
+
+See [RESEARCH_ARCHITECTURE.md](RESEARCH_ARCHITECTURE.md) for the target architecture and [LEGACY_RESEARCH_MAP.md](LEGACY_RESEARCH_MAP.md) for the disposition of historical subsystems.
