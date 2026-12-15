@@ -255,3 +255,14 @@ The converter identifies states by the execution receipts' before/after state di
 Most importantly, the resulting Ground is always open-world. Recorded transitions are supported; absent transitions remain unknown. A finite trace is evidence of what happened, not proof that nothing else could happen. Therefore, running the exact correspondence checker against a single trace-derived Ground may correctly return indeterminate even when comparing the Ground with itself. To obtain an equivalence result, the evidence domain must be completed by an explicit source contract or other independent evidence.
 
 This creates a practical bridge from microVM/6502 trace artifacts into observer-relative Grounds and then into cross-abstraction correspondence. It does not infer hidden transitions or authenticate trace producers.
+
+
+## 11. Row-scoped completeness
+
+Finite Grounds now support both global and row-scoped completeness. The existing `closed_world=True` remains a concise declaration that every state/action row is complete within the finite universe. Alternatively, `complete_rows` lists selected `(state, action)` pairs whose successor sets are complete while all other rows remain open-world.
+
+For a complete row, an absent edge is refuted. For an incomplete row, an absent edge remains unknown. Explicit positive, negative, and conflicting edge evidence always takes precedence over absence defaults. Observer-congruence checking and relational execution consume this same row-level rule, so a partially complete Ground can certify some obligations while leaving others indeterminate.
+
+The deterministic kernel adapter may compile a Ground whose every row is complete, even if completeness was declared row-by-row rather than globally. It still refuses any nondeterministic or conflicting row.
+
+Trace-derived Grounds accept an optional list of explicitly declared complete rows. This declaration must come from an independent finite contract or exhaustive enumeration—not from the mere fact that a trace was verified. This allows a corpus to combine observed traces with a selectively complete specification without converting all unobserved behaviour into false edges.

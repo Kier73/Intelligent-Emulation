@@ -191,8 +191,9 @@ class FiniteSystemGround:
     Missing observations remain state-distinct, preventing accidental
     quotienting from absent data.
 
-    If closed_world is false, absent transition edges remain unknown. If true,
-    absent edges are refuted, but only inside this declared finite universe.
+    If closed_world is false, absent transition edges remain unknown except
+    for explicitly complete (state, action) rows. If true, all rows are
+    complete and absent edges are refuted inside this finite universe.
     """
 
     ground_id: str
@@ -203,6 +204,7 @@ class FiniteSystemGround:
     observations: Mapping[str, Mapping[str, Any]]
     closed_world: bool = False
     schema: str = SCHEMA
+    complete_rows: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
         if self.schema != SCHEMA:
@@ -236,6 +238,17 @@ class FiniteSystemGround:
                 raise ModelError(f"observer {observer_id!r} references unknown states")
             frozen_observations[observer_id] = _freeze(projection)
 
+        complete_rows = tuple(tuple(row) for row in self.complete_rows)
+        if any(
+            len(row) != 2 or any(type(value) is not str or not value.strip() for value in row)
+            for row in complete_rows
+        ):
+            raise ModelError("complete_rows must contain non-empty (state, action) pairs")
+        if len(complete_rows) != len(set(complete_rows)):
+            raise ModelError("complete_rows must be unique")
+        if any(state not in states or action not in actions for state, action in complete_rows):
+            raise ModelError("complete_rows references a state or action outside the Ground")
+
         transitions = tuple(self.transitions)
         seen: set[tuple[str, str, str]] = set()
         for edge in transitions:
@@ -253,6 +266,7 @@ class FiniteSystemGround:
         object.__setattr__(self, "states", states)
         object.__setattr__(self, "actions", actions)
         object.__setattr__(self, "transitions", transitions)
+        object.__setattr__(self, "complete_rows", complete_rows)
         object.__setattr__(self, "observations", MappingProxyType(frozen_observations))
         _canonical(self.to_dict())
 
@@ -263,13 +277,25 @@ class FiniteSystemGround:
             for edge in self.transitions
         })
 
+    def row_is_complete(self, source: str, action: str) -> bool:
+        """Whether every possible target in this declared row has been decided."""
+        if source not in self.states or action not in self.actions:
+            raise ModelError("row query is outside the declared ground")
+        return self.closed_world or (source, action) in self.complete_rows
+
+    @property
+    def fully_specified(self) -> bool:
+        """Whether every declared state/action row is complete."""
+        return all(self.row_is_complete(state, action)
+                   for state in self.states for action in self.actions)
+
     def edge_evidence(self, source: str, action: str, target: str) -> Evidence:
         if source not in self.states or target not in self.states or action not in self.actions:
             raise ModelError("edge query is outside the declared ground")
         found = self.transition_index.get((source, action, target))
         if found is not None:
             return found
-        return Evidence(refutes=True) if self.closed_world else Evidence.unknown()
+        return Evidence(refutes=True) if self.row_is_complete(source, action) else Evidence.unknown()
 
     def observation_key(self, observer_id: str, state: str) -> str:
         if observer_id not in self.observations:
@@ -299,7 +325,6 @@ class FiniteSystemGround:
         """
         partition = self.observer_partition(observer_id)
         class_of = {state: self.observation_key(observer_id, state) for state in self.states}
-        edge_index = self.transition_index
         witnesses: list[CongruenceWitness] = []
         unknown: list[str] = []
         conflicts: list[str] = []
@@ -320,9 +345,7 @@ class FiniteSystemGround:
                     for source in (representative, other):
                         successor_classes: set[str] = set()
                         for target in self.states:
-                            evidence = edge_index.get((source, action, target))
-                            if evidence is None:
-                                evidence = Evidence(refutes=True) if self.closed_world else Evidence.unknown()
+                            evidence = self.edge_evidence(source, action, target)
                             if evidence.status == EvidenceStatus.CONFLICT:
                                 row_conflict = True
                             elif evidence.status == EvidenceStatus.NEITHER:
@@ -374,6 +397,7 @@ class FiniteSystemGround:
                 for observer, projection in self.observations.items()
             },
             "closed_world": self.closed_world,
+            "complete_rows": [list(row) for row in self.complete_rows],
         }
 
     @property
@@ -403,4 +427,5 @@ class FiniteSystemGround:
             transitions=tuple(edges),
             observations=document.get("observations", {}),
             closed_world=document.get("closed_world", False),
+            complete_rows=tuple(tuple(row) for row in document.get("complete_rows", ())),
         )

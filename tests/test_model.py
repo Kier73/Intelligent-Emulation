@@ -207,7 +207,7 @@ def test_finite_ground_compiler_refuses_incomplete_or_nondeterministic_models() 
         observations={"o": {"a": 0, "b": 1}},
         closed_world=False,
     )
-    with pytest.raises(EmulationFault, match="closed-world"):
+    with pytest.raises(EmulationFault, match="every state/action row"):
         compile_finite_ground(partial)
 
     nondeterministic = FiniteSystemGround(
