@@ -79,7 +79,7 @@ def test_microvm_enforces_step_budget() -> None:
 def test_microvm_contract_is_versioned_and_stable() -> None:
     system = build_microvm_system()
     assert system.system_id == "intelligent_emulation.microvm8"
-    assert system.version == "1.0.0"
+    assert system.version == "1.1.0"
     assert len(system.contract_digest) == 64
 
 
@@ -178,3 +178,19 @@ def test_memory_mapped_input_exhaustion_is_explicit() -> None:
         assert "input queue is exhausted" in str(exc)
     else:
         raise AssertionError("empty external input must not silently become zero")
+
+def test_receipts_bind_the_explicit_operation_inputs() -> None:
+    from intelligent_emulation import EmulatedState, Operation, SystemDefinition, execute_step
+
+    system = SystemDefinition(
+        system_id="input-binding",
+        version="1",
+        initial_state={"value": 0},
+        operations={"set": Operation("set", lambda state, args: {"value": args["value"]})},
+    )
+    state = EmulatedState.initial(system)
+    first = execute_step(system, state, "set", {"value": 7}).receipt
+    second = execute_step(system, state, "set", {"value": 8}).receipt
+    assert first.inputs_digest != second.inputs_digest
+    assert first.before_digest == second.before_digest
+    assert first.receipt_digest != second.receipt_digest
