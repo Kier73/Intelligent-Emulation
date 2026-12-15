@@ -182,13 +182,12 @@ def execute_step(
         before_digest=state.state_digest,
         candidate_digest=candidate_digest,
         after_digest=next_state.state_digest,
-        invariant_results=checks,
+        invariant_results=tuple(checks),
         committed=committed,
         previous_receipt_digest=previous_receipt_digest,
     )
     receipt = ExecutionReceipt(
         **payload,
-        invariant_results=tuple(checks),
         receipt_digest=digest(payload),
     )
     return StepResult(state=next_state, receipt=receipt)
