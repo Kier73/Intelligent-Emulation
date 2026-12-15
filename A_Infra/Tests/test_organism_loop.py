@@ -283,3 +283,45 @@ class TestPaymentEvidenceBoundary:
         ledger_file.write_text('{"timestamp":"ok","event_type":"scan_completed"}\n{broken\n', encoding="utf-8")
         with pytest.raises(RuntimeError, match="corrupt at line 2"):
             Ledger(ledger_file)
+
+    def test_claim_can_be_upgraded_after_independent_verification(self, tmp_path: Path):
+        project_root = tmp_path / "project"
+        payment_dir = project_root / "A_Infra" / "distribution" / "cell_surface" / "public" / "payments"
+        payment_dir.mkdir(parents=True)
+        (payment_dir / "claim.json").write_text(
+            json.dumps({"artifact_id": "artifact-1", "amount": "2.50"}),
+            encoding="utf-8",
+        )
+        proof_digest = "a" * 64
+        loop = OrganismLoop(
+            project_root=project_root,
+            ledger_path=project_root / "ledger.jsonl",
+            artifacts_dir=project_root / "artifacts",
+        )
+        loop.ledger.append(LedgerEntry(
+            timestamp="2026-05-22T23:00:00Z",
+            event_type="artifact_generated",
+            artifact_id="artifact-1",
+            details={"proof_digest": proof_digest},
+        ))
+        loop.ledger.append(LedgerEntry(
+            timestamp="2026-05-22T23:01:00Z",
+            event_type="proof_published",
+            artifact_id="artifact-1",
+            details={"proof_digest": proof_digest},
+        ))
+
+        loop.process_events(loop.check_events())
+        assert loop.state.payment_claims == 1
+        assert loop.state.metabolic_closure is False
+
+        loop.payment_verifier = lambda data: {
+            "verified": True,
+            "payment_id": "payment-1",
+            "proof_digest": proof_digest,
+            "receipt_digest": "b" * 64,
+        }
+        loop.process_events(loop.check_events())
+        assert loop.state.payment_claims == 1
+        assert loop.state.payments_received == 1
+        assert loop.state.metabolic_closure is True
