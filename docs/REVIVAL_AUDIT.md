@@ -133,13 +133,14 @@ Added:
 - `docs/RESEARCH_ARCHITECTURE.md`: separates target, Ground, candidate model, observer family, realizer, evidence, correspondence, execution and recovery. Defines a family of model classes rather than a universal CPU/byte algorithm.
 - `docs/LEGACY_RESEARCH_MAP.md`: maps historical subsystems to their original ambitions, limitations, and retain/adapt/rebuild/quarantine dispositions. Maps newer Structural Vision, VL-Math, VLD, In-Formation-Space, E-CPU, Navigable-Compute, FileVisor, V.I.P and R-CPU resources to the intended architecture.
 - `intelligent_emulation/model.py`: first dependency-light finite Ground implementation with four-valued transition evidence, open-/closed-world semantics, multiple observers, observer partitions and finite transition-congruence checks.
+- `intelligent_emulation/adapters.py`: a strict bridge that compiles only complete deterministic closed-world Grounds into the v2 kernel and refuses incomplete, nondeterministic or conflicting models.
 - `tests/test_model.py` and `examples/finite_ground_observer.json`.
 - The v2 architecture document and README now explicitly identify v2 as a bounded implementation inside the wider programme.
 
 The transition-congruence checker is deliberately conservative: it does not turn missing edges into false edges, and it only emits a mismatch witness when both compared transition rows are complete and conflict-free.
 
-CI run `49602564002` passed:
-- 55 core, adapter, Genome, trace and Ground tests.
+CI run `49602949399` passed after adding the Ground-to-realizer adapter:
+- 57 core, adapter, Genome, trace and Ground tests.
 - 16 legacy scanner/organism tests.
 - 84 runtime capabilities.
 - Zero Python parse errors.
