@@ -43,7 +43,7 @@ This creates a useful separation for the research:
 - **Known language:** an explicit ISA with specified opcodes, operands, widths and state transitions. It can be emulated and compared instruction-by-instruction.
 - **Unknown language:** an observed byte stream whose boundaries, grammar and transition laws must be inferred. It remains a hypothesis until controlled observations and held-out tests support it.
 
-The known microVM is a controlled ground target for testing byte segmentation, decoder correctness, program-counter semantics, state receipts and later grammar induction. Its memory-mapped I/O boundary supplies deterministic external observations and records emitted outputs, making it possible to test whether a learned byte law depends on the environment or only on internal state. It is not evidence that arbitrary binary files have been decoded.
+The known microVM is a controlled ground target for testing byte segmentation, decoder correctness, program-counter semantics, state receipts and later grammar induction. The existing 6502 emulator now exports full-memory, fixed-width per-instruction trace frames. Those snapshots are verified against receipt chains and can be fed directly into `infer_byte_trace`; the first integration test models more than 65,000 of the 65,560 byte lanes in a short execution trace. Its memory-mapped I/O boundary supplies deterministic external observations and records emitted outputs, making it possible to test whether a learned byte law depends on the environment or only on internal state. It is not evidence that arbitrary binary files have been decoded.
 
 ## What the model does not yet capture
 
