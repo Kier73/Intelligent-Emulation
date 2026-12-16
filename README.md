@@ -72,7 +72,7 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 - `Procedural Architecture Generation/` — codonic I/O and byte-latent model scaffolding.
 - `RAI/` — recursive continuity, byte substrate and verification experiments.
 
-See [the revival audit](docs/REVIVAL_AUDIT.md), [research architecture](docs/RESEARCH_ARCHITECTURE.md), [legacy research map](docs/LEGACY_RESEARCH_MAP.md), [v2 architecture](docs/INTELLIGENT_EMULATION_V2.md), and [byte-language research plan](docs/BYTE_LANGUAGE_RESEARCH.md).
+See [the revival audit](docs/REVIVAL_AUDIT.md), [research architecture](docs/RESEARCH_ARCHITECTURE.md), [ecosystem integration map](docs/ECOSYSTEM_INTEGRATION_MAP.md), [legacy research map](docs/LEGACY_RESEARCH_MAP.md), [v2 architecture](docs/INTELLIGENT_EMULATION_V2.md), and [byte-language research plan](docs/BYTE_LANGUAGE_RESEARCH.md).
 
 ## Development
 
