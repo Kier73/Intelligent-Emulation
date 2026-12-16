@@ -89,7 +89,9 @@ def test_vdna_import_creates_hypothesis_and_source_linked_observation() -> None:
     )
     assert result.model.status == "hypothesis"
     assert result.model.model_class == "vdna-codon-strand"
-    assert result.model.ground_digest == result.header.payload_digest
+    assert result.model.ground_digest == ""
+    assert result.model.semantics["payload_digest"] == result.header.payload_digest
+    assert result.model.origin["payload_digest"] == result.header.payload_digest
     assert result.observation.source_digest == hashlib.sha256(raw).hexdigest()
     assert result.observation.source_revision == "strand-revision-7"
     assert result.trailer == b"\x01\x00\x02\x00\x00"
