@@ -7,6 +7,7 @@ receiver authorization, live route resolution, and transport rebinding.
 from __future__ import annotations
 
 import hashlib
+import hmac
 import re
 from dataclasses import dataclass
 from types import MappingProxyType
@@ -36,6 +37,42 @@ def _text(value: Any, label: str) -> str:
     if type(value) is not str or not value.strip():
         raise ECPUCheckpointAdapterError(f"{label} must be non-empty text")
     return value
+
+
+def _validate_state(state: Mapping[str, Any], version: int) -> str:
+    if version == 1:
+        valid = set(state) == _STATE_FIELDS_V1
+        capture_mode = "legacy-quiescent"
+    elif version == 2:
+        valid = set(state) == _STATE_FIELDS_V2 and state.get("capture_mode") == "inflight"
+        capture_mode = "inflight"
+    elif version == 3:
+        valid = (
+            set(state) == _STATE_FIELDS_V3
+            and state.get("capture_mode") in {"inflight", "quiescent"}
+        )
+        capture_mode = state.get("capture_mode", "")
+    else:
+        valid = False
+        capture_mode = ""
+    if not valid:
+        raise ECPUCheckpointAdapterError("E-CPU checkpoint state version or fields are invalid")
+    for field_name in (
+        "session", "client_request_channel", "client_response_channel",
+        "catalogue", "route_request", "route_result", "retry_event",
+    ):
+        if not isinstance(state.get(field_name), Mapping):
+            raise ECPUCheckpointAdapterError(f"E-CPU checkpoint {field_name} must be an object")
+    route = state["route_result"]
+    if route.get("status") != "found" or route.get("authoritative") is not False:
+        raise ECPUCheckpointAdapterError("checkpoint route must be FOUND and explicitly non-authoritative")
+    retry = state["retry_event"]
+    if not isinstance(retry.get("request"), Mapping):
+        raise ECPUCheckpointAdapterError("checkpoint retry event is missing its request")
+    _text(retry["request"].get("operation"), "retry_event.request.operation")
+    if version == 3 and not isinstance(state.get("computation_dag"), Mapping):
+        raise ECPUCheckpointAdapterError("version 3 checkpoint requires a computation DAG object")
+    return capture_mode
 
 
 def _freeze(value: Any, label: str) -> Any:
@@ -86,6 +123,13 @@ class ECPUNavigableCheckpointEnvelope:
             raise ECPUCheckpointAdapterError("invalid E-CPU capture mode")
         if not isinstance(self.state, Mapping) or not isinstance(self.origin, Mapping):
             raise ECPUCheckpointAdapterError("state and origin must be mappings")
+        normalized_state = _thaw(self.state)
+        expected_mode = _validate_state(normalized_state, self.state_version)
+        if expected_mode != self.capture_mode:
+            raise ECPUCheckpointAdapterError("capture mode does not match checkpoint state")
+        expected_source_digest = hashlib.sha256(canonical_bytes(normalized_state)).hexdigest()
+        if not hmac.compare_digest(expected_source_digest, self.source_digest):
+            raise ECPUCheckpointAdapterError("source digest does not match E-CPU checkpoint state")
         for field_name in ("repository", "path", "revision"):
             _text(self.origin.get(field_name), f"origin.{field_name}")
         object.__setattr__(self, "state", _freeze(self.state, "state"))
@@ -186,45 +230,13 @@ def import_ecpu_navigable_checkpoint(
     if not isinstance(state, Mapping) or type(state.get("version")) is not int:
         raise ECPUCheckpointAdapterError("E-CPU checkpoint state schema is invalid")
     version = state["version"]
-    if version == 1:
-        valid = set(state) == _STATE_FIELDS_V1
-        capture_mode = "legacy-quiescent"
-    elif version == 2:
-        valid = set(state) == _STATE_FIELDS_V2 and state.get("capture_mode") == "inflight"
-        capture_mode = "inflight"
-    elif version == 3:
-        valid = (
-            set(state) == _STATE_FIELDS_V3
-            and state.get("capture_mode") in {"inflight", "quiescent"}
-        )
-        capture_mode = state.get("capture_mode", "")
-    else:
-        valid = False
-        capture_mode = ""
-    if not valid:
-        raise ECPUCheckpointAdapterError("E-CPU checkpoint state version or fields are invalid")
-
-    for field_name in (
-        "session", "client_request_channel", "client_response_channel",
-        "catalogue", "route_request", "route_result", "retry_event",
-    ):
-        if not isinstance(state.get(field_name), Mapping):
-            raise ECPUCheckpointAdapterError(f"E-CPU checkpoint {field_name} must be an object")
-    route = state["route_result"]
-    if route.get("status") != "found" or route.get("authoritative") is not False:
-        raise ECPUCheckpointAdapterError("checkpoint route must be FOUND and explicitly non-authoritative")
-    retry = state["retry_event"]
-    if not isinstance(retry.get("request"), Mapping):
-        raise ECPUCheckpointAdapterError("checkpoint retry event is missing its request")
-    _text(retry["request"].get("operation"), "retry_event.request.operation")
-    if version == 3 and not isinstance(state.get("computation_dag"), Mapping):
-        raise ECPUCheckpointAdapterError("version 3 checkpoint requires a computation DAG object")
+    capture_mode = _validate_state(state, version)
 
     source_digest = hashlib.sha256(canonical_bytes(dict(state))).hexdigest()
     supplied_digest = document.get("digest")
     if type(supplied_digest) is not str or not _HEX.fullmatch(supplied_digest):
         raise ECPUCheckpointAdapterError("E-CPU checkpoint digest is invalid")
-    if not hashlib.compare_digest(source_digest, supplied_digest) if hasattr(hashlib, "compare_digest") else source_digest != supplied_digest:
+    if not hmac.compare_digest(source_digest, supplied_digest):
         raise ECPUCheckpointAdapterError("E-CPU checkpoint state digest mismatch")
 
     _text(source_revision, "source_revision")
