@@ -201,3 +201,18 @@ def test_capsule_validates_external_anchor_schema() -> None:
     document = seal_capsule({k: v for k, v in document.items() if k != "capsule_digest"})
     result = import_vl_key_state_capsule(document, source_revision="virtual-layer-main-commit")
     assert result.observation.value["external_anchors"][0]["space_id"] == "remote:weights"
+
+
+def test_capsule_rejects_wrong_types_for_enum_fields_without_type_errors() -> None:
+    document = vdnat_capsule(b"raw")
+    document["state"]["k3_status"] = []
+    with pytest.raises(VLCapsuleAdapterError, match="canonical K3"):
+        import_vl_key_state_capsule(document, source_revision="virtual-layer-main-commit")
+    document = vdnat_capsule(b"raw")
+    document["law"]["profile"] = []
+    with pytest.raises(VLCapsuleAdapterError, match="profile must be"):
+        import_vl_key_state_capsule(document, source_revision="virtual-layer-main-commit")
+    document = vdnat_capsule(b"raw")
+    document["epistemic_status"] = []
+    with pytest.raises(VLCapsuleAdapterError, match="epistemic_status"):
+        import_vl_key_state_capsule(document, source_revision="virtual-layer-main-commit")
