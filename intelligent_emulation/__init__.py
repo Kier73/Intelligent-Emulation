@@ -68,6 +68,11 @@ from .ecpu_checkpoint_adapter import (
     ECPUCheckpointAdapterError, ECPUNavigableCheckpointEnvelope,
     import_ecpu_navigable_checkpoint,
 )
+from .vlk_k1_adapter import (
+    VLKK1AdapterError, VLKK1Import, VLKK1Request, VLKK1Result,
+    VLKK1ResourceLimit, affine_ground_cost, evaluate_vlk_k1_reference,
+    import_vlk_k1_request, verify_vlk_k1_result,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -103,4 +108,8 @@ __all__ = [
     "import_filevisor_recovery_envelope",
     "ECPUCheckpointAdapterError", "ECPUNavigableCheckpointEnvelope",
     "import_ecpu_navigable_checkpoint",
+    "VLKK1AdapterError", "VLKK1ResourceLimit", "VLKK1Request",
+    "VLKK1Result", "VLKK1Import", "import_vlk_k1_request",
+    "affine_ground_cost", "evaluate_vlk_k1_reference",
+    "verify_vlk_k1_result",
 ]
