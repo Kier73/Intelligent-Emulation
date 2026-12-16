@@ -64,6 +64,10 @@ from .recovery_adapter import (
     RecoveryAdapterError, RecoveryCheckpointEnvelope,
     import_filevisor_recovery_envelope,
 )
+from .ecpu_checkpoint_adapter import (
+    ECPUCheckpointAdapterError, ECPUNavigableCheckpointEnvelope,
+    import_ecpu_navigable_checkpoint,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -97,4 +101,6 @@ __all__ = [
     "StructuralVisionAdapterError", "import_structural_vision_report",
     "RecoveryAdapterError", "RecoveryCheckpointEnvelope",
     "import_filevisor_recovery_envelope",
+    "ECPUCheckpointAdapterError", "ECPUNavigableCheckpointEnvelope",
+    "import_ecpu_navigable_checkpoint",
 ]
