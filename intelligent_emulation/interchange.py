@@ -190,7 +190,7 @@ class ModelEnvelope:
             (self.target_id, "target_id"), (self.model_class, "model_class"),
         ):
             _text(value, label)
-        if self.status not in {"hypothesis", "fitted", "contradicted", "superseded"}:
+        if type(self.status) is not str or self.status not in {"hypothesis", "fitted", "contradicted", "superseded"}:
             raise InterchangeError("model status must be hypothesis, fitted, contradicted, or superseded")
         if not isinstance(self.domain, Mapping) or not isinstance(self.semantics, Mapping):
             raise InterchangeError("model domain and semantics must be mappings")
@@ -278,8 +278,11 @@ class VerificationRecord:
         assumptions = tuple(self.assumptions)
         if any(type(item) is not str or not item.strip() for item in assumptions):
             raise InterchangeError("verification assumptions must be non-empty text entries")
+        evidence_digests = _digest_list(self.evidence_digests, "evidence_digests")
+        if not evidence_digests:
+            raise InterchangeError("verification requires at least one evidence digest")
         object.__setattr__(self, "scope", _freeze(self.scope, "scope"))
-        object.__setattr__(self, "evidence_digests", _digest_list(self.evidence_digests, "evidence_digests"))
+        object.__setattr__(self, "evidence_digests", evidence_digests)
         object.__setattr__(self, "assumptions", assumptions)
         canonical_bytes(self.to_dict())
 
