@@ -103,6 +103,11 @@ from .istar8_adapter import (
     IStar8AdapterError, IStar8Import, import_istar8_descriptor,
     bind_istar8_descriptor_to_capsule,
 )
+from .structural_memory import (
+    WAL256_RECORD_BYTES, StructuralMemoryError, MemoryStatus, MemoryFact,
+    StructuralMemoryRevision, StructuralMemoryDecision, WAL256Entry,
+    encode_wal256_record, verify_wal256_bytes, StructuralMemoryStore,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -157,4 +162,8 @@ __all__ = [
     "VLCapsuleAdapterError", "VLCapsuleImport", "import_vl_key_state_capsule",
     "IStar8AdapterError", "IStar8Import", "import_istar8_descriptor",
     "bind_istar8_descriptor_to_capsule",
+    "WAL256_RECORD_BYTES", "StructuralMemoryError", "MemoryStatus",
+    "MemoryFact", "StructuralMemoryRevision", "StructuralMemoryDecision",
+    "WAL256Entry", "encode_wal256_record", "verify_wal256_bytes",
+    "StructuralMemoryStore",
 ]
