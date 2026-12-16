@@ -189,3 +189,11 @@ def test_gtn_accepts_empty_container() -> None:
     assert header.locus_count == 0
     assert loci == ()
     assert len(raw) == 128
+
+
+def test_gtn1_parser_explicitly_rejects_gtn2vld_variant() -> None:
+    raw = build_gtn([])
+    body = bytearray(raw[:-GTN_FOOTER_SIZE])
+    body[:8] = b"GTN2VLD\\x00"
+    with pytest.raises(GTNAdapterError, match="magic mismatch"):
+        parse_gtn_container(reseal(bytes(body)))
