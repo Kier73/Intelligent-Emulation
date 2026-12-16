@@ -206,13 +206,33 @@ class RecoveryCheckpointEnvelope:
         _require_digest(self.backend_fingerprint, "backend_fingerprint")
         if type(self.logical_time) is not int or self.logical_time < 0:
             raise RecoveryAdapterError("logical_time must be a non-negative integer")
-        object.__setattr__(self, "journal_checkpoint", _freeze(self.journal_checkpoint, "journal_checkpoint"))
-        object.__setattr__(self, "snapshot_ref", _freeze(self.snapshot_ref, "snapshot_ref"))
-        object.__setattr__(self, "source_pins", tuple(_freeze(item, "source_pin") for item in self.source_pins))
+        journal = _verify_journal_checkpoint(_thaw(self.journal_checkpoint))
+        snapshot = _verify_artifact_ref(_thaw(self.snapshot_ref), "snapshot")
+        pins = _verify_source_pins([_thaw(item) for item in self.source_pins])
+        operations = _verify_operations([_thaw(item) for item in self.operations])
+        observations = _verify_event_projection(
+            [_thaw(item) for item in self.observations],
+            kind="observation.recorded", label="observations",
+        )
+        observation_uses = _verify_event_projection(
+            [_thaw(item) for item in self.observation_uses],
+            kind="duckdb.observation.reused", label="observation_uses",
+        )
+        if not isinstance(self.cursors, Mapping):
+            raise RecoveryAdapterError("cursors must be a mapping")
+        if not isinstance(self.origin, Mapping):
+            raise RecoveryAdapterError("origin must be a mapping")
+        for field_name in ("repository", "path", "revision"):
+            _require_text(self.origin.get(field_name), f"origin.{field_name}")
+        if self.origin.get("source_schema") != FILEVISOR_RECOVERY_SCHEMA:
+            raise RecoveryAdapterError("origin source schema mismatch")
+        object.__setattr__(self, "journal_checkpoint", _freeze(journal, "journal_checkpoint"))
+        object.__setattr__(self, "snapshot_ref", _freeze(snapshot, "snapshot_ref"))
+        object.__setattr__(self, "source_pins", tuple(_freeze(item, "source_pin") for item in pins))
         object.__setattr__(self, "cursors", _freeze(self.cursors, "cursors"))
-        object.__setattr__(self, "operations", tuple(_freeze(item, "operation") for item in self.operations))
-        object.__setattr__(self, "observations", tuple(_freeze(item, "observation") for item in self.observations))
-        object.__setattr__(self, "observation_uses", tuple(_freeze(item, "observation_use") for item in self.observation_uses))
+        object.__setattr__(self, "operations", tuple(_freeze(item, "operation") for item in operations))
+        object.__setattr__(self, "observations", tuple(_freeze(item, "observation") for item in observations))
+        object.__setattr__(self, "observation_uses", tuple(_freeze(item, "observation_use") for item in observation_uses))
         object.__setattr__(self, "origin", _freeze(self.origin, "origin"))
         expected = digest(RECOVERY_CHECKPOINT_SCHEMA, self._body())
         if self.checkpoint_digest == "":
