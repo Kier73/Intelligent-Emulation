@@ -78,11 +78,16 @@ def import_structural_vision_report(
     if not isinstance(source_metadata, Mapping):
         raise StructuralVisionAdapterError("report is missing source metadata")
     source_label = _text(source_metadata.get("source"), "source_metadata.source")
-    expected_source_id = _source_id(source_label, source_bytes)
+    modality = _text(report.get("modality"), "modality")
+    if modality in {"text", "html", "table", "json"}:
+        identity_bytes = source_bytes.decode("utf-8-sig", errors="replace").encode("utf-8")
+    elif modality in {"bytes", "image"}:
+        identity_bytes = source_bytes
+    else:
+        raise StructuralVisionAdapterError("unsupported resolved Structural Vision modality")
+    expected_source_id = _source_id(source_label, identity_bytes)
     if report.get("source_id") != expected_source_id:
         raise StructuralVisionAdapterError("source_id does not match the supplied source bytes and label")
-
-    modality = _text(report.get("modality"), "modality")
     graph = report.get("structural_graph")
     if not isinstance(graph, Mapping) or graph.get("schema") != STRUCTURAL_VISION_GRAPH_SCHEMA:
         raise StructuralVisionAdapterError("unsupported Structural Vision graph schema")
