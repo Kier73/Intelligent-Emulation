@@ -170,12 +170,12 @@ def _validate_substrate(substrate: str, state: Any, law: Any) -> tuple[dict[str,
             raise VLCapsuleAdapterError("vDNA lineage coordinates must be u32")
         if type(state["conflict_h1"]) is not bool:
             raise VLCapsuleAdapterError("state.conflict_h1 must be a strict boolean")
-        if state["k3_status"] not in {"false", "unknown", "true"}:
+        if type(state["k3_status"]) is not str or state["k3_status"] not in {"false", "unknown", "true"}:
             raise VLCapsuleAdapterError("state.k3_status is not canonical K3")
         _hex64(state["state_digest"], "state.state_digest")
-        if law["profile"] not in {"A", "B", "C"}:
+        if type(law["profile"]) is not str or law["profile"] not in {"A", "B", "C"}:
             raise VLCapsuleAdapterError("law.profile must be A, B, or C")
-        if law["seal_tag"] not in CAPSULE_SEAL_TAGS:
+        if type(law["seal_tag"]) is not str or law["seal_tag"] not in CAPSULE_SEAL_TAGS:
             raise VLCapsuleAdapterError("law.seal_tag is not registered")
         if _safe_int(law["strand_length"], "law.strand_length") <= 0:
             raise VLCapsuleAdapterError("law.strand_length must be positive")
@@ -192,7 +192,7 @@ def _validate_substrate(substrate: str, state: Any, law: Any) -> tuple[dict[str,
         _safe_int(state["rho_ppm"], "state.rho_ppm")
         if type(state["conflict_h1"]) is not bool:
             raise VLCapsuleAdapterError("state.conflict_h1 must be a strict boolean")
-        if state["k3_status"] not in {"false", "unknown", "true"}:
+        if type(state["k3_status"]) is not str or state["k3_status"] not in {"false", "unknown", "true"}:
             raise VLCapsuleAdapterError("state.k3_status is not canonical K3")
         _hex64(state["state_digest"], "state.state_digest")
         _nonempty_text(law["codec_profile"], "law.codec_profile")
@@ -200,7 +200,7 @@ def _validate_substrate(substrate: str, state: Any, law: Any) -> tuple[dict[str,
         bucket = _safe_int(law["five_adic_bucket"], "law.five_adic_bucket")
         if not 0 <= bucket < 25:
             raise VLCapsuleAdapterError("law.five_adic_bucket must be in [0, 24]")
-        if law["seal_tag"] not in CAPSULE_SEAL_TAGS:
+        if type(law["seal_tag"]) is not str or law["seal_tag"] not in CAPSULE_SEAL_TAGS:
             raise VLCapsuleAdapterError("law.seal_tag is not registered")
         _hex64(law["triple_seal_digest"], "law.triple_seal_digest")
     else:
@@ -238,7 +238,7 @@ def import_vl_key_state_capsule(
     capsule_id = _nonempty_text(document["capsule_id"], "capsule_id")
     substrate = _nonempty_text(document["substrate"], "substrate")
     epistemic_status = document["epistemic_status"]
-    if epistemic_status not in {"certified_ground", "observed"}:
+    if type(epistemic_status) is not str or epistemic_status not in {"certified_ground", "observed"}:
         raise VLCapsuleAdapterError("epistemic_status must be certified_ground or observed")
     intention_scope = _nonempty_text(document["intention_scope"], "intention_scope")
     observable_time = _validate_observable_time(document["observable_time"])
