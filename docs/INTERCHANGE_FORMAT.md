@@ -28,6 +28,8 @@ A ModelEnvelope describes a candidate operational model:
 - domain and transition semantics;
 - explicit assumptions;
 - observation digests used to fit it;
+- separate held-out observation digests, disjoint from fitting data;
+- source/origin repository, path and revision where available;
 - lifecycle status.
 
 The permitted statuses are `hypothesis`, `fitted`, `contradicted`, and `superseded`. There is deliberately no `verified` status. Verification is a separate record with its own verifier, method, evidence, assumptions, and scope.
@@ -60,3 +62,13 @@ The envelope layer does not globally require zero floating-point values. A model
 - no universal model or realizer plugin loader.
 
 These remain adapter-specific obligations rather than hidden assumptions in the interchange core.
+
+
+## First external Ground adapters
+
+`intelligent_emulation.external_ground_adapters` currently includes two intentionally narrow importers:
+
+- `import_vgi_signal8_ground` verifies the VGI Signal8 Ground fingerprint and imports its declared Z/8Z domain, observer profiles, instruction set, ambiguity policy, assumptions and evidence claims as a **hypothesis**. The declaration alone does not create observations or a verification record.
+- `import_vl64_affine_ground` verifies the VL-64 compressive-orbit descriptor, reconstructs the fixed byte template from caller-supplied training and held-out snapshots, checks the interpreted span and affine transitions independently, and verifies the source-specific evidence digests. It creates source-linked ObservationEnvelopes, a fitted ModelEnvelope with disjoint fit/validation lineages, and a scope-limited VerificationRecord.
+
+The VL-64 verification supports only the supplied snapshots and transitions. It explicitly does not prove future states. Both adapters are dependency-free: they consume data contracts and do not import sibling runtimes.

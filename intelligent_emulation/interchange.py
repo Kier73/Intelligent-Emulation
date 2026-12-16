@@ -178,7 +178,9 @@ class ModelEnvelope:
     semantics: Mapping[str, Any]
     assumptions: tuple[str, ...] = ()
     fit_observation_digests: tuple[str, ...] = ()
+    validation_observation_digests: tuple[str, ...] = ()
     ground_digest: str = ""
+    origin: Mapping[str, Any] = field(default_factory=dict)
     status: str = "hypothesis"
     schema: str = MODEL_SCHEMA
 
@@ -202,11 +204,18 @@ class ModelEnvelope:
             raise InterchangeError("assumptions must be unique")
         object.__setattr__(self, "domain", _freeze(self.domain, "domain"))
         object.__setattr__(self, "semantics", _freeze(self.semantics, "semantics"))
-        object.__setattr__(self, "assumptions", assumptions)
-        object.__setattr__(
-            self, "fit_observation_digests",
-            _digest_list(self.fit_observation_digests, "fit_observation_digests"),
+        fit_digests = _digest_list(self.fit_observation_digests, "fit_observation_digests")
+        validation_digests = _digest_list(
+            self.validation_observation_digests, "validation_observation_digests"
         )
+        if set(fit_digests) & set(validation_digests):
+            raise InterchangeError("fit and validation observations must be disjoint")
+        if not isinstance(self.origin, Mapping):
+            raise InterchangeError("origin must be a mapping")
+        object.__setattr__(self, "assumptions", assumptions)
+        object.__setattr__(self, "fit_observation_digests", fit_digests)
+        object.__setattr__(self, "validation_observation_digests", validation_digests)
+        object.__setattr__(self, "origin", _freeze(self.origin, "origin"))
         canonical_bytes(self.to_dict())
 
     def to_dict(self) -> dict[str, Any]:
@@ -220,7 +229,9 @@ class ModelEnvelope:
             "semantics": _thaw(self.semantics),
             "assumptions": list(self.assumptions),
             "fit_observation_digests": list(self.fit_observation_digests),
+            "validation_observation_digests": list(self.validation_observation_digests),
             "ground_digest": self.ground_digest,
+            "origin": _thaw(self.origin),
             "status": self.status,
         }
 
@@ -238,7 +249,9 @@ class ModelEnvelope:
             semantics=document.get("semantics", {}),
             assumptions=tuple(document.get("assumptions", ())),
             fit_observation_digests=tuple(document.get("fit_observation_digests", ())),
+            validation_observation_digests=tuple(document.get("validation_observation_digests", ())),
             ground_digest=document.get("ground_digest", ""),
+            origin=document.get("origin", {}),
             status=document.get("status", "hypothesis"),
         )
 

@@ -63,6 +63,7 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 - `intelligent_emulation/genome.py` and `examples/microvm8_genome.json` — portable data-only system description and allow-listed primitive compiler.
 - `intelligent_emulation/trace.py` — receipt- and observation-digest-verified JSONL traces, page-delta compression and deterministic replay comparison. `trace_ground.py` converts compatible verified trace corpora into open-world finite Grounds.
 - `intelligent_emulation/interchange.py` — immutable, provenance-bound observation, candidate-model and scope-limited verification envelopes; predictions cannot be represented as acquired observations.
+- `intelligent_emulation/external_ground_adapters.py` — dependency-free import of VGI Signal8 Ground declarations and independently replayed VL-64 affine byte Grounds.
 - `docs/TRACE_FORMAT.md` — trace encoding, reconstruction and integrity contract.
 - `tests/` — tests for the v2 kernel, byte-law discovery, microVM equivalence, observer quotients, Ground compilation, and cross-abstraction correspondence.
 - `VL_Continuity/` — byte daemon, recurrence and geometric continuity research.

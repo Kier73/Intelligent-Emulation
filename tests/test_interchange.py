@@ -165,3 +165,10 @@ def test_verification_rejects_empty_evidence_catalogue() -> None:
             scope={"steps": 1},
             evidence_digests=(),
         )
+
+
+def test_model_keeps_fit_and_validation_observations_disjoint() -> None:
+    raw = model().to_dict()
+    raw["validation_observation_digests"] = [FIT]
+    with pytest.raises(InterchangeError, match="must be disjoint"):
+        ModelEnvelope.from_dict(raw)

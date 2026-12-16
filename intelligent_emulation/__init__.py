@@ -53,6 +53,10 @@ from .interchange import (
     InterchangeError, ModelEnvelope, ObservationEnvelope,
     VerificationOutcome, VerificationRecord,
 )
+from .external_ground_adapters import (
+    ExternalGroundAdapterError, GroundImportResult,
+    import_vgi_signal8_ground, import_vl64_affine_ground,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -81,4 +85,6 @@ __all__ = [
     "plan_distinguishing_probe",
     "ObservationEnvelope", "ModelEnvelope", "VerificationRecord",
     "VerificationOutcome", "InterchangeError",
+    "GroundImportResult", "ExternalGroundAdapterError",
+    "import_vgi_signal8_ground", "import_vl64_affine_ground",
 ]
