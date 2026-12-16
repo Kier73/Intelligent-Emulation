@@ -5,7 +5,7 @@ import hashlib
 
 import pytest
 
-from intelligent_emulation.kernel import canonical_bytes, digest
+from intelligent_emulation.kernel import canonical_bytes
 from intelligent_emulation.recovery_adapter import (
     FILEVISOR_ARTIFACT_SCHEMA,
     FILEVISOR_JOURNAL_SCHEMA,
@@ -15,6 +15,10 @@ from intelligent_emulation.recovery_adapter import (
     RecoveryCheckpointEnvelope,
     import_filevisor_recovery_envelope,
 )
+
+
+def filevisor_digest(domain: str, value) -> str:
+    return hashlib.sha256(domain.encode("ascii") + b"\\x00" + canonical_bytes(value)).hexdigest()
 
 
 def artifact(value: str, byte_count: int) -> dict:
@@ -56,7 +60,7 @@ def make_envelope(*, operation_status="committed"):
     }
     session = {
         **session_body,
-        "checkpoint_digest": digest(FILEVISOR_SESSION_SCHEMA, session_body),
+        "checkpoint_digest": filevisor_filevisor_digest(FILEVISOR_SESSION_SCHEMA, session_body),
     }
     descriptor = {
         "operation": "transform-window",
@@ -65,7 +69,7 @@ def make_envelope(*, operation_status="committed"):
     }
     operation = {
         "operation_id": "5" * 64,
-        "descriptor_digest": digest("filevisor.operation-descriptor.v1", descriptor),
+        "descriptor_digest": filevisor_digest("filevisor.operation-descriptor.v1", descriptor),
         "descriptor": descriptor,
         "status": operation_status,
         "result": artifact("b", 12) if operation_status in {"committed", "published"} else None,
@@ -78,7 +82,7 @@ def make_envelope(*, operation_status="committed"):
         "observations": [],
         "observation_uses": [],
     }
-    return {**body, "envelope_digest": digest(FILEVISOR_RECOVERY_SCHEMA, body)}
+    return {**body, "envelope_digest": filevisor_digest(FILEVISOR_RECOVERY_SCHEMA, body)}
 
 
 def test_filevisor_recovery_import_verifies_and_normalizes_nested_checkpoints() -> None:
