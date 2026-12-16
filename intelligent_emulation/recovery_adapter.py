@@ -29,7 +29,7 @@ class RecoveryAdapterError(InterchangeError):
 
 
 def _filevisor_digest(domain: str, value: Any) -> str:
-    return hashlib.sha256(domain.encode("ascii") + b"\\x00" + canonical_bytes(value)).hexdigest()
+    return hashlib.sha256(domain.encode("ascii") + b"\x00" + canonical_bytes(value)).hexdigest()
 
 
 def _require_text(value: Any, label: str) -> str:
