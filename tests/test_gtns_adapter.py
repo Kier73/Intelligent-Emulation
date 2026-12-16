@@ -127,7 +127,17 @@ def test_gtns_rejects_wrong_magic_version_and_declared_length() -> None:
 
 def test_gtns_rejects_noncanonical_and_duplicate_manifest_keys() -> None:
     text = encode_vdnat(canonical_orf())
-    noncanonical = b'{"schema":"gtn.seed-container.v2.2", "container_version":"2.2"}'
+    vdnat_bytes = text.encode("utf-8")
+    manifest_document = {
+        "schema": "gtn.seed-container.v2.2",
+        "container_version": "2.2",
+        "codec_profile": "vdnat_embedded_v22",
+        "embedded_vdnat_profile": "A",
+        "embedded_vdnat_atp_budget": 10000,
+        "embedded_vdnat_bytes": len(vdnat_bytes),
+        "embedded_vdnat_sha256": hashlib.sha256(vdnat_bytes).hexdigest(),
+    }
+    noncanonical = json.dumps(manifest_document, separators=(", ", ": ")).encode()
     with pytest.raises(GTNSAdapterError, match="canonical sorted compact JSON"):
         parse_gtns_container(pack_gtns(text, manifest_override=noncanonical))
     duplicate = (
