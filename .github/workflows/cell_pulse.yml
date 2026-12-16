@@ -93,7 +93,7 @@ jobs:
 
       - name: Test operation graph and legacy scanner boundaries
         run: |
-          python -m pytest A_Infra/Tests/test_operation_graph.py A_Infra/Tests/test_autonomous_scanner.py A_Infra/Tests/test_organism_loop.py -q --tb=short
+          python -m pytest A_Infra/Tests/test_operation_graph.py A_Infra/Tests/test_task_translation_layer.py A_Infra/Tests/test_autonomous_scanner.py A_Infra/Tests/test_organism_loop.py -q --tb=short
 
       - name: Validate docs JSON
         run: |

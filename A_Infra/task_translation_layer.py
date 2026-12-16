@@ -179,7 +179,12 @@ def translate_task_envelope(payload: Mapping[str, Any]) -> dict[str, Any]:
         "route_payload": route_payload,
         "constraints": dict(constraints),
     }
-    plan["plan_digest"] = digest_payload(plan, size=24)
+    # The translation plan is an intention identity, not an execution event.
+    # Keep wall-clock creation time as provenance, but exclude it from the
+    # deterministic identity so identical intentions can be deduplicated,
+    # compared, and resumed across workers.
+    identity_basis = {key: value for key, value in plan.items() if key != "created_at"}
+    plan["plan_digest"] = digest_payload(identity_basis, size=24)
     return plan
 
 
