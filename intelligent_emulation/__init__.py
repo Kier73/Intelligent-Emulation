@@ -88,6 +88,14 @@ from .vdna2_adapter import (
     decode_vdna2_acgt, encode_vdna2_acgt, parse_vdna2_bytecode,
     import_vdna2_acgt, verify_vdna2_native_result,
 )
+from .vdna_orf_adapter import (
+    VDNAORFAdapterError, VDNAORFResult, execute_vdna_orf,
+)
+from .gtns_adapter import (
+    GTNSAdapterError, GTNSManifest, GTNSImport,
+    parse_gtns_container, import_gtns_container,
+    verify_gtns_native_result,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -136,4 +144,7 @@ __all__ = [
     "VDNA2KoopmanSkip", "VDNA2PipelineOp", "VDNA2Import",
     "decode_vdna2_acgt", "encode_vdna2_acgt", "parse_vdna2_bytecode",
     "import_vdna2_acgt", "verify_vdna2_native_result",
+    "VDNAORFAdapterError", "VDNAORFResult", "execute_vdna_orf",
+    "GTNSAdapterError", "GTNSManifest", "GTNSImport",
+    "parse_gtns_container", "import_gtns_container", "verify_gtns_native_result",
 ]
