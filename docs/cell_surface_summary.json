@@ -1,15 +1,15 @@
 {
-  "agent_continuity_architecture_digest": "d944fc9eca97207f88d05d35768bec4d9a4020f00abc3dfd3acd8449cea06606",
-  "agent_descriptor_digest": "cd847fe42992e69710744b15d85581d0c55a716215b39e6e626c6ab29301e5d7",
+  "agent_continuity_architecture_digest": "7dbdc8c1ea60aa565a0d4e285176ea859b34b10934d08bf05969e92aafd729cb",
+  "agent_descriptor_digest": "669beff70c337aab1835e03b5ebe8dc0b1af38c465493d5a79f95411ac9de19c",
   "artifact_count": 5,
-  "artifact_index_digest": "9a7e5f4c85a0f2560935c40d2cedfb670298a7175139eaa9eab1ea0db29cec6f",
-  "capability_atlas_digest": "dc8b23fbc217d0e9cb2227c989580b41969f1f1d3d901ca141307c2955c614c3",
-  "cells_graph_digest": "2482b47168b5efc052ebe93ca0ed2ab65a97497855c254c9aa365ce6690d26d6",
-  "feed_digest": "744760322fa1fb5855ec24593725bd227b5b6132dbbdb83c2474c9bd76ec03aa",
-  "generated_at": "2026-12-15T09:53:01+00:00",
-  "mcp_descriptor_digest": "45e97f6087e32f861cdb6840a4ff6eb7f9f46f610c1c37921c5782c7e6f584e2",
+  "artifact_index_digest": "710217fe06272c6aa42efc3a5acee59dd0897899dc5fa066ec48e0caa87b23c5",
+  "capability_atlas_digest": "f901ff0774040e79ab820da4e936ab235a27f1591c81428f37f091762cbcefcd",
+  "cells_graph_digest": "8c4a9af409883887492e38120db99266b29c8c4424fb992997bfd7bf0f10e37f",
+  "feed_digest": "736f10eee44ccf5b9b05860f6091091765690b3afed186eff57421e0c5db4c09",
+  "generated_at": "2026-12-16T05:46:37+00:00",
+  "mcp_descriptor_digest": "3134cca9f150a219f650090f82f9dff915b5911ce2fe9a42fa9b4bfc79112519",
   "proof_count": 2,
-  "proof_index_digest": "7d8a08af095fca10f421a683c432ec57c554bd739c0de4fca32c5e5bc29639fc",
+  "proof_index_digest": "dcccbf590e834962b50fbf78a7ae4f13e760f51567af6aa95cdf6c3c5f9abb04",
   "public_refs": {
     "agent_card": "/.well-known/agent.json",
     "agent_continuity_architecture": "/system/agent_continuity_architecture.json",
@@ -20,8 +20,8 @@
     "mcp_card": "/.well-known/mcp.json",
     "proof_index": "/proofs/index.json"
   },
-  "runtime_capability_count": 0,
+  "runtime_capability_count": 84,
   "schema": "intelligent_emulation.cell_surface.v1",
-  "source_surface_count": 609,
-  "surface_digest": "e1f38759d669c5227a2932de66e963fd533298f9268a28f3ad1aca3682a93ead"
+  "source_surface_count": 696,
+  "surface_digest": "b2be2b40f5808f8bf2764590be3d8d7967a20405edd666beeafcc1fc8de110dc"
 }

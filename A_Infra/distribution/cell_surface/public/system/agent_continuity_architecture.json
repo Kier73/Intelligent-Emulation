@@ -1,5 +1,5 @@
 {
-  "architecture_digest": "d944fc9eca97207f88d05d35768bec4d9a4020f00abc3dfd3acd8449cea06606",
+  "architecture_digest": "7dbdc8c1ea60aa565a0d4e285176ea859b34b10934d08bf05969e92aafd729cb",
   "architecture_kind": "continuous_agent_and_agent_production_graph",
   "edge_count": 8,
   "edges": [
@@ -76,7 +76,7 @@
       "to": "economics.stigmergic_selection"
     }
   ],
-  "generated_at": "2026-12-15T09:53:02+00:00",
+  "generated_at": "2026-12-16T05:46:39+00:00",
   "limitations": [
     "This descriptor is an architecture bridge, not proof that external economic closure has occurred.",
     "Procedural blueprints are receipt-first architecture coordinates, not trained dense checkpoints.",
@@ -219,7 +219,7 @@
       "claim_class": "architecture_coordinate",
       "governing_math": "G(objective,constraints,corpus)->architecture vector; blueprint_digest=H(G)",
       "layer": "agent_production",
-      "node_digest": "9adb81dd780608e385865e70a6c8bede",
+      "node_digest": "f09e1250a69390ea7d9fc52dcca17971",
       "node_id": "procedural.agent_model_factory",
       "proof_gate": "blueprint references are content-addressed; no trained-weight claim is made by a receipt-only blueprint",
       "role": "Generate procedural ByteModel/agent architecture blueprints from MathByte and local source references.",
@@ -232,22 +232,22 @@
           "source_ref": "A_Infra/procedural_blueprint.py"
         },
         {
-          "byte_length": 7583,
-          "file_digest": "174b2244d930c1eac2421337eed87ab8",
+          "byte_length": 7580,
+          "file_digest": "72f3384f37399995c2adf7f51f796708",
           "present": true,
           "role": "byte latent transformer scaffold",
           "source_ref": "Procedural Architecture Generation/models/procedural_blt.py"
         },
         {
-          "byte_length": 3085,
-          "file_digest": "4dad1aa359243312584df6a2d99a841f",
+          "byte_length": 3082,
+          "file_digest": "d4f378aac1e9b8b9030db1eff44085e2",
           "present": true,
           "role": "codonic byte IO scaffold",
           "source_ref": "Procedural Architecture Generation/models/codon_io.py"
         },
         {
-          "byte_length": 2268,
-          "file_digest": "b56b5400226addb86f26e71eab0f22de",
+          "byte_length": 2265,
+          "file_digest": "7133cdd9bae462455b0016f7fbf85ff2",
           "present": true,
           "role": "systolic, bit-serial, and Chern proxies",
           "source_ref": "Procedural Architecture Generation/utils/hardware_math.py"
@@ -290,7 +290,7 @@
       "claim_class": "not_yet_economic_closure",
       "governing_math": "a*=argmax_a E(value|a)+proof_gain+reuse_gain-risk-compute_cost-proof_debt",
       "layer": "funding",
-      "node_digest": "c1ee686ade748455a18163c422f6064b",
+      "node_digest": "4cad1be7a5eb8d9c34ede6e06cf65fa8",
       "node_id": "economics.stigmergic_selection",
       "proof_gate": "Level 5 metabolism only after external value receipt changes future policy",
       "role": "Select blocked intents, publish proof-bearing artifacts, and mutate future target choice from external signals.",
@@ -303,8 +303,8 @@
           "source_ref": "Autonomous Agent Economics and Stigmergy.md"
         },
         {
-          "byte_length": 17211,
-          "file_digest": "3533591566de203d289ea4661bf267c4",
+          "byte_length": 24087,
+          "file_digest": "94986491421d056b3823bf6200696f1c",
           "present": true,
           "role": "dry autonomous organism cycle",
           "source_ref": "A_Infra/organism_loop.py"

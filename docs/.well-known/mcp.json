@@ -1,7 +1,7 @@
 {
   "cell_id": "cell0_939cc5b670fcbb432541",
-  "descriptor_digest": "bd6fcdde75b2880402d1c7ea6eae40d09a11b52c6f5932c18ffeb4f8c89e51f6",
-  "generated_at": "2026-05-22T21:38:50+00:00",
+  "descriptor_digest": "3134cca9f150a219f650090f82f9dff915b5911ce2fe9a42fa9b4bfc79112519",
+  "generated_at": "2026-12-16T05:46:37+00:00",
   "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
   "tools": [
     {
@@ -39,9 +39,18 @@
       },
       "name": "cell0__read_system_capability_atlas",
       "output_ref": "/system/capability_atlas.json"
+    },
+    {
+      "description": "Return the public-safe RAI/Living Atlas/ByteModel/procedural/x402 continuity graph.",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "cell0__read_agent_continuity_architecture",
+      "output_ref": "/system/agent_continuity_architecture.json"
     }
   ],
   "transport": "static_json_descriptors",
-  "upstream_mcp_server": "MCP/vl_mcp_server.py",
-  "upstream_x402_manifest_tool": "vl__x402_manifest"
+  "upstream_mcp_server": "",
+  "upstream_x402_manifest_tool": ""
 }
