@@ -2,10 +2,9 @@ from __future__ import annotations
 
 """Operation graph execution for Virtual Layer agents.
 
-Agents can submit a small directed acyclic graph of capability calls. Each node
-receives a JSON payload, optionally with references to prior node outputs. The
-executor resolves references, invokes AgentMachineAPI, and folds receipt digests
-into one aggregate proof coordinate.
+The graph is an explicit dependency contract: data references must be declared
+as edges. This keeps scheduling, provenance, and future checkpoint recovery in
+agreement instead of allowing payload references to create hidden dependencies.
 """
 
 from dataclasses import dataclass, field
@@ -42,15 +41,38 @@ def _value_at_path(value: Any, path: str) -> Any:
     return current
 
 
+def _reference_sources(value: Any) -> set[str]:
+    """Collect every explicit output reference in a finite payload tree."""
+    sources: set[str] = set()
+    if isinstance(value, Mapping):
+        if "$from" in value:
+            source = value["$from"]
+            if not isinstance(source, str) or not source:
+                raise ValueError("$from references must be non-empty node-id strings")
+            path = value.get("path", "")
+            if not isinstance(path, str):
+                raise ValueError("reference path must be a string")
+            sources.add(source)
+        else:
+            for item in value.values():
+                sources.update(_reference_sources(item))
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            sources.update(_reference_sources(item))
+    return sources
+
+
 def resolve_references(value: Any, node_outputs: Mapping[str, Any]) -> Any:
     # Math: reference resolution is a recursive substitution over finite JSON
     # carriers. {"$from": n, "path": p} maps to output[n][p].
     if isinstance(value, Mapping):
         if "$from" in value:
-            source = str(value["$from"])
-            path = str(value.get("path", ""))
-            if source not in node_outputs:
-                raise KeyError(f"unknown graph reference: {source}")
+            source = value["$from"]
+            if not isinstance(source, str) or source not in node_outputs:
+                raise KeyError(f"unknown graph reference: {source!r}")
+            path = value.get("path", "")
+            if not isinstance(path, str):
+                raise ValueError("reference path must be a string")
             return resolve_references(_value_at_path(node_outputs[source], path), node_outputs)
         return {str(key): resolve_references(item, node_outputs) for key, item in value.items()}
     if isinstance(value, list):
@@ -63,6 +85,31 @@ def resolve_references(value: Any, node_outputs: Mapping[str, Any]) -> Any:
 def topological_nodes(nodes: Sequence[GraphNode]) -> tuple[GraphNode, ...]:
     # Math: topological scheduling repeatedly selects zero-residual nodes from
     # the dependency graph. If none exist, a cycle or missing edge is present.
+    if not isinstance(nodes, Sequence) or isinstance(nodes, (str, bytes, bytearray)):
+        raise ValueError("nodes must be a sequence")
+    identifiers = [node.node_id for node in nodes]
+    if any(not isinstance(node_id, str) or not node_id for node_id in identifiers):
+        raise ValueError("node ids must be non-empty strings")
+    if len(set(identifiers)) != len(identifiers):
+        raise ValueError("operation graph node ids must be unique")
+    known = set(identifiers)
+    for node in nodes:
+        if not isinstance(node, GraphNode):
+            raise ValueError("nodes must contain GraphNode values")
+        if not isinstance(node.capability_id, str) or not node.capability_id:
+            raise ValueError(f"node {node.node_id} requires a capability id")
+        if not isinstance(node.depends_on, (tuple, list)):
+            raise ValueError(f"node {node.node_id} dependencies must be a tuple or list")
+        if any(not isinstance(dep, str) or not dep for dep in node.depends_on):
+            raise ValueError(f"node {node.node_id} has an invalid dependency id")
+        if len(set(node.depends_on)) != len(node.depends_on):
+            raise ValueError(f"node {node.node_id} has duplicate dependencies")
+        unknown = set(node.depends_on) - known
+        if unknown:
+            raise ValueError(f"node {node.node_id} has unknown dependencies: {sorted(unknown)}")
+        if node.node_id in node.depends_on:
+            raise ValueError(f"node {node.node_id} cannot depend on itself")
+
     remaining = {node.node_id: node for node in nodes}
     emitted: list[GraphNode] = []
     resolved: set[str] = set()
@@ -73,7 +120,7 @@ def topological_nodes(nodes: Sequence[GraphNode]) -> tuple[GraphNode, ...]:
         )
         if not ready:
             unresolved = {node_id: list(node.depends_on) for node_id, node in remaining.items()}
-            raise ValueError(f"operation graph has unresolved dependencies or a cycle: {unresolved}")
+            raise ValueError(f"operation graph contains a dependency cycle: {unresolved}")
         for node in ready:
             emitted.append(node)
             resolved.add(node.node_id)
@@ -86,9 +133,17 @@ def execute_operation_graph(api: AgentMachineAPI, nodes: Sequence[GraphNode], *,
     # results R_i, then folds receipt digests into graph_digest.
     if not nodes:
         raise ValueError("operation graph must contain at least one node")
-    if len({node.node_id for node in nodes}) != len(nodes):
-        raise ValueError("operation graph node ids must be unique")
     ordered = topological_nodes(nodes)
+
+    # Validate the complete declared graph before the first capability call.
+    # A payload reference is an edge in the computation, not an implicit edge.
+    for node in ordered:
+        undeclared = _reference_sources(node.payload) - set(node.depends_on)
+        if undeclared:
+            raise ValueError(
+                f"node {node.node_id} references undeclared dependencies: {sorted(undeclared)}"
+            )
+
     outputs: dict[str, Any] = {}
     step_results: list[dict[str, Any]] = []
     halted = False
@@ -126,7 +181,11 @@ def execute_operation_graph(api: AgentMachineAPI, nodes: Sequence[GraphNode], *,
         "all_executed": len(step_results) == len(nodes),
         "all_proven": bool(step_results) and len(step_results) == len(nodes) and proven_count == len(step_results),
         "receipt_digests": receipt_digests,
-        "graph_digest": digest_payload({"nodes": [node.__dict__ for node in ordered], "receipt_digests": receipt_digests}),
+        "graph_digest": digest_payload({"nodes": [
+            {"node_id": n.node_id, "capability_id": n.capability_id,
+             "payload": jsonable(n.payload), "depends_on": list(n.depends_on)}
+            for n in ordered
+        ], "receipt_digests": receipt_digests}),
     }
     return {
         "schema": SCHEMA,
