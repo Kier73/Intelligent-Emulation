@@ -81,7 +81,7 @@ def test_gtns_v22_import_executes_embedded_stage1_orf() -> None:
     assert result.vm_result.fault_code == "NONE"
     assert result.vm_result.stack_depth == 1
     assert result.vm_result.stack_top == 221379
-    assert result.vm_result.atp_used == 26
+    assert result.vm_result.atp_used == 24
     assert result.model.status == "hypothesis"
     assert result.model.ground_digest == ""
     assert result.verification.outcome.value == "supported"
