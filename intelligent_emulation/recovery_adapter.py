@@ -28,6 +28,10 @@ class RecoveryAdapterError(InterchangeError):
     """A FileVisor recovery envelope is malformed or fails integrity checks."""
 
 
+def _filevisor_digest(domain: str, value: Any) -> str:
+    return hashlib.sha256(domain.encode("ascii") + b"\\x00" + canonical_bytes(value)).hexdigest()
+
+
 def _require_text(value: Any, label: str) -> str:
     if type(value) is not str or not value.strip():
         raise RecoveryAdapterError(f"{label} must be non-empty text")
@@ -138,7 +142,7 @@ def _verify_operations(value: Any) -> tuple[dict[str, Any], ...]:
         descriptor = raw["descriptor"]
         if not isinstance(descriptor, Mapping):
             raise RecoveryAdapterError(f"operation {index} descriptor must be an object")
-        if digest("filevisor.operation-descriptor.v1", dict(descriptor)) != descriptor_digest:
+        if _filevisor_digest("filevisor.operation-descriptor.v1", dict(descriptor)) != descriptor_digest:
             raise RecoveryAdapterError(f"operation {index} descriptor digest mismatch")
         if operation_id in seen:
             raise RecoveryAdapterError("duplicate operation identity")
@@ -235,7 +239,7 @@ class RecoveryCheckpointEnvelope:
         object.__setattr__(self, "observations", tuple(_freeze(item, "observation") for item in observations))
         object.__setattr__(self, "observation_uses", tuple(_freeze(item, "observation_use") for item in observation_uses))
         object.__setattr__(self, "origin", _freeze(self.origin, "origin"))
-        expected = digest(RECOVERY_CHECKPOINT_SCHEMA, self._body())
+        expected = digest(self._body())
         if self.checkpoint_digest == "":
             object.__setattr__(self, "checkpoint_digest", expected)
         elif self.checkpoint_digest != expected:
@@ -382,7 +386,7 @@ def import_filevisor_recovery_envelope(
         "cursors": dict(session["cursors"]),
         "logical_time": session["logical_time"],
     }
-    if digest(FILEVISOR_SESSION_SCHEMA, session_body) != session["checkpoint_digest"]:
+    if _filevisor_digest(FILEVISOR_SESSION_SCHEMA, session_body) != session["checkpoint_digest"]:
         raise RecoveryAdapterError("FileVisor session checkpoint digest mismatch")
 
     operations = _verify_operations(document["operations"])
@@ -400,7 +404,7 @@ def import_filevisor_recovery_envelope(
         "observation_uses": [_thaw(_freeze(item, "observation_use")) for item in observation_uses],
     }
     envelope_digest = _require_digest(document["envelope_digest"], "envelope_digest")
-    if digest(FILEVISOR_RECOVERY_SCHEMA, outer_body) != envelope_digest:
+    if _filevisor_digest(FILEVISOR_RECOVERY_SCHEMA, outer_body) != envelope_digest:
         raise RecoveryAdapterError("FileVisor recovery envelope digest mismatch")
 
     _require_text(source_revision, "source_revision")
