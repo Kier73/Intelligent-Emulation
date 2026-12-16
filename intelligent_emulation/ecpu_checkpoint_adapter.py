@@ -47,11 +47,13 @@ def _validate_state(state: Mapping[str, Any], version: int) -> str:
         valid = set(state) == _STATE_FIELDS_V2 and state.get("capture_mode") == "inflight"
         capture_mode = "inflight"
     elif version == 3:
+        raw_mode = state.get("capture_mode")
         valid = (
             set(state) == _STATE_FIELDS_V3
-            and state.get("capture_mode") in {"inflight", "quiescent"}
+            and type(raw_mode) is str
+            and raw_mode in {"inflight", "quiescent"}
         )
-        capture_mode = state.get("capture_mode", "")
+        capture_mode = raw_mode if type(raw_mode) is str else ""
     else:
         valid = False
         capture_mode = ""
@@ -119,7 +121,7 @@ class ECPUNavigableCheckpointEnvelope:
             raise ECPUCheckpointAdapterError("source_digest must be a lowercase SHA-256 digest")
         if type(self.state_version) is not int or self.state_version not in {1, 2, 3}:
             raise ECPUCheckpointAdapterError("unsupported E-CPU checkpoint state version")
-        if self.capture_mode not in {"quiescent", "inflight", "legacy-quiescent"}:
+        if type(self.capture_mode) is not str or self.capture_mode not in {"quiescent", "inflight", "legacy-quiescent"}:
             raise ECPUCheckpointAdapterError("invalid E-CPU capture mode")
         if not isinstance(self.state, Mapping) or not isinstance(self.origin, Mapping):
             raise ECPUCheckpointAdapterError("state and origin must be mappings")
