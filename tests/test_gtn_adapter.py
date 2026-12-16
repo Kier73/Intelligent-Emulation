@@ -171,7 +171,6 @@ def test_gtn_rejects_nonzero_payload_padding_even_with_valid_seals() -> None:
     body = bytearray(raw[:-GTN_FOOTER_SIZE])
     payload_offset = struct.unpack_from("<Q", body, 64 + 44)[0]
     body[payload_offset + 3] = 0x7F
-    struct.pack_into("<I", body, 64 + 56, val5(b"abc") & MASK32)
     with pytest.raises(GTNAdapterError, match="padding"):
         parse_gtn_container(reseal(bytes(body)))
 
