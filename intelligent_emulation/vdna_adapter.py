@@ -9,10 +9,9 @@ from __future__ import annotations
 import hashlib
 import struct
 from dataclasses import dataclass
-from typing import Any, Mapping, Sequence
+from typing import Any, Mapping
 
 from .interchange import InterchangeError, ModelEnvelope, ObservationEnvelope
-from .kernel import digest
 
 
 VDNA_MAGIC = b"vDNA"
@@ -20,6 +19,7 @@ VDNA_SPEC_VERSION = 1
 VDNA_HEADER_SIZE = 64
 VDNA_HEADER = struct.Struct("<4sHBBII32sQQ")
 VDNA_MAX_PAYLOAD = 16 * 1024 * 1024
+VDNA_MAX_TRAILER = 1024 * 1024
 VDNA_BASE_TO_BITS = {"A": 0, "C": 1, "G": 2, "T": 3}
 VDNA_BITS_TO_BASE = "ACGT"
 
@@ -65,7 +65,7 @@ class VDNAStrandImport:
     observation: ObservationEnvelope
 
 
-def decode_vdnat(text: str, *, max_bytes: int = VDNA_MAX_PAYLOAD + VDNA_HEADER_SIZE) -> bytes:
+def decode_vdnat(text: str, *, max_bytes: int = VDNA_MAX_PAYLOAD + VDNA_HEADER_SIZE + VDNA_MAX_TRAILER) -> bytes:
     """Decode A/C/G/T quad-codons and explicit hexadecimal operand tokens."""
     if type(text) is not str:
         raise VDNAStrandAdapterError(".vdnat input must be text")
@@ -120,6 +120,8 @@ def parse_vdna_strand(raw: bytes) -> tuple[VDNAStrandHeader, bytes, bytes]:
         raise VDNAStrandAdapterError(".vdna strand must be immutable bytes")
     if len(raw) < VDNA_HEADER_SIZE:
         raise VDNAStrandAdapterError("vDNA strand is shorter than its 64-byte header")
+    if len(raw) > VDNA_HEADER_SIZE + VDNA_MAX_PAYLOAD + VDNA_MAX_TRAILER:
+        raise VDNAStrandAdapterError("vDNA strand exceeds the configured payload and trailer limits")
     (
         magic, spec_version, exec_profile, ecc_mode, codon_count,
         directory_offset, payload_digest_bytes, affine_syndrome, wal64_lineage,
