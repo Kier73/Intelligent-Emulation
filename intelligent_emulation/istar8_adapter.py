@@ -13,6 +13,7 @@ import re
 from dataclasses import dataclass
 from typing import Any, Mapping
 
+from .vl_capsule_adapter import VLCapsuleImport
 from .interchange import (
     InterchangeError,
     ModelEnvelope,
@@ -245,10 +246,10 @@ def bind_istar8_descriptor_to_capsule(
     """Bind the descriptor's schema tag to a VL Key State Capsule's declared seal tag."""
     if not isinstance(descriptor, IStar8Import):
         raise IStar8AdapterError("descriptor must be an IStar8Import")
-    document = getattr(capsule, "document", None)
-    capsule_digest = getattr(capsule, "capsule_digest", None)
-    if not isinstance(document, Mapping) or type(capsule_digest) is not str:
+    if not isinstance(capsule, VLCapsuleImport):
         raise IStar8AdapterError("capsule must be a validated VL Key State Capsule import")
+    document = capsule.document
+    capsule_digest = capsule.capsule_digest
     law = document.get("law")
     if not isinstance(law, Mapping) or law.get("seal_tag") != ISTAR8_SEAL_TAG:
         raise IStar8AdapterError("capsule does not declare the IStar8 seal schema")
