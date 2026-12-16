@@ -338,3 +338,10 @@ def test_quorum_rejects_verifier_being_counted_as_observer() -> None:
         verifier_id=observers[0].observer_id,
     )
     assert result.status == "REJECTED_CORRELATED_OBSERVERS"
+
+
+def test_stage39_malformed_morphism_fields_fail_closed_without_type_errors() -> None:
+    subject, observers, morphisms = clean_fleet()
+    malformed = replace(morphisms[0], source_observer_id=[])
+    decision = evaluate(observers, (malformed, morphisms[1]))
+    assert decision.status == "REJECTED_UNWITNESSED_MORPHISM"
