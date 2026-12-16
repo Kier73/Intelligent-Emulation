@@ -65,7 +65,12 @@ class VDNAStrandImport:
     observation: ObservationEnvelope
 
 
-def decode_vdnat(text: str, *, max_bytes: int = VDNA_MAX_PAYLOAD + VDNA_HEADER_SIZE + VDNA_MAX_TRAILER) -> bytes:
+def decode_vdnat(
+    text: str,
+    *,
+    allow_hex_operands: bool = False,
+    max_bytes: int = VDNA_MAX_PAYLOAD + VDNA_HEADER_SIZE + VDNA_MAX_TRAILER,
+) -> bytes:
     """Decode A/C/G/T quad-codons and explicit hexadecimal operand tokens."""
     if type(text) is not str:
         raise VDNAStrandAdapterError(".vdnat input must be text")
@@ -81,7 +86,7 @@ def decode_vdnat(text: str, *, max_bytes: int = VDNA_MAX_PAYLOAD + VDNA_HEADER_S
                     for base in token[offset:offset + 4]:
                         value = (value << 2) | VDNA_BASE_TO_BITS[base]
                     output.append(value)
-            else:
+            elif allow_hex_operands:
                 try:
                     if len(token) % 2 != 0:
                         raise ValueError("odd hexadecimal token")
@@ -91,6 +96,10 @@ def decode_vdnat(text: str, *, max_bytes: int = VDNA_MAX_PAYLOAD + VDNA_HEADER_S
                         f"invalid .vdnat token on line {line_number}: {token!r}"
                     ) from exc
                 output.extend(decoded)
+            else:
+                raise VDNAStrandAdapterError(
+                    f"invalid .vdnat token on line {line_number}: {token!r}"
+                )
             if len(output) > max_bytes:
                 raise VDNAStrandAdapterError(".vdnat input exceeds the configured byte limit")
     return bytes(output)
@@ -271,10 +280,14 @@ def import_vdna_strand(
 
 def import_vdna_text(
     text: str,
+    *,
+    allow_hex_operands: bool = False,
     **kwargs: Any,
 ) -> VDNAStrandImport:
-    """Decode a .vdnat representation and import the resulting .vdna bytes."""
-    return import_vdna_strand(decode_vdnat(text), **kwargs)
+    """Decode canonical .vdnat text (or explicit hex-operand form) and import it."""
+    return import_vdna_strand(
+        decode_vdnat(text, allow_hex_operands=allow_hex_operands), **kwargs
+    )
 
 
 __all__ = [
