@@ -73,6 +73,11 @@ from .vlk_k1_adapter import (
     VLKK1ResourceLimit, affine_ground_cost, evaluate_vlk_k1_reference,
     import_vlk_k1_request, verify_vlk_k1_result,
 )
+from .vdna_adapter import (
+    VDNAStrandAdapterError, VDNAStrandHeader, VDNAStrandImport,
+    decode_vdnat, encode_vdnat, import_vdna_strand, import_vdna_text,
+    parse_vdna_strand,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -112,4 +117,7 @@ __all__ = [
     "VLKK1Result", "VLKK1Import", "import_vlk_k1_request",
     "affine_ground_cost", "evaluate_vlk_k1_reference",
     "verify_vlk_k1_result",
+    "VDNAStrandAdapterError", "VDNAStrandHeader", "VDNAStrandImport",
+    "decode_vdnat", "encode_vdnat", "parse_vdna_strand",
+    "import_vdna_strand", "import_vdna_text",
 ]

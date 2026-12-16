@@ -68,6 +68,7 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 - `intelligent_emulation/recovery_adapter.py` — verifies and normalizes FileVisor v2 recovery envelopes, preserving operation commit/publication separation and explicit restore prerequisites.
 - `intelligent_emulation/ecpu_checkpoint_adapter.py` — imports E-CPU's route-aware navigable computation checkpoints while preserving non-authoritative route results, retry identity and DAG restore prerequisites.
 - `intelligent_emulation/vlk_k1_adapter.py` — imports the VL-K K1 four-register u32 model, evaluates affine blocks independently, and verifies externally supplied native results.
+- `intelligent_emulation/vdna_adapter.py` — decodes the vDNA-Lang `.vdnat` representation and validates the v0.1 binary strand envelope without overstating ECC, syndrome or execution verification.
 - `docs/TRACE_FORMAT.md` — trace encoding, reconstruction and integrity contract.
 - `tests/` — tests for the v2 kernel, byte-law discovery, microVM equivalence, observer quotients, Ground compilation, and cross-abstraction correspondence.
 - `VL_Continuity/` — byte daemon, recurrence and geometric continuity research.
@@ -78,7 +79,7 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 - `Procedural Architecture Generation/` — codonic I/O and byte-latent model scaffolding.
 - `RAI/` — recursive continuity, byte substrate and verification experiments.
 
-See [the revival audit](docs/REVIVAL_AUDIT.md), [research architecture](docs/RESEARCH_ARCHITECTURE.md), [ecosystem integration map](docs/ECOSYSTEM_INTEGRATION_MAP.md), [interchange envelope format](docs/INTERCHANGE_FORMAT.md), [Structural Vision adapter contract](docs/STRUCTURAL_VISION_ADAPTER.md), [FileVisor recovery adapter](docs/FILEVISOR_RECOVERY_ADAPTER.md), [E-CPU navigable checkpoint adapter](docs/ECPU_NAVIGABLE_CHECKPOINT_ADAPTER.md), [VL-K K1 adapter](docs/VLK_K1_ADAPTER.md), [legacy research map](docs/LEGACY_RESEARCH_MAP.md), [v2 architecture](docs/INTELLIGENT_EMULATION_V2.md), and [byte-language research plan](docs/BYTE_LANGUAGE_RESEARCH.md).
+See [the revival audit](docs/REVIVAL_AUDIT.md), [research architecture](docs/RESEARCH_ARCHITECTURE.md), [ecosystem integration map](docs/ECOSYSTEM_INTEGRATION_MAP.md), [interchange envelope format](docs/INTERCHANGE_FORMAT.md), [Structural Vision adapter contract](docs/STRUCTURAL_VISION_ADAPTER.md), [FileVisor recovery adapter](docs/FILEVISOR_RECOVERY_ADAPTER.md), [E-CPU navigable checkpoint adapter](docs/ECPU_NAVIGABLE_CHECKPOINT_ADAPTER.md), [VL-K K1 adapter](docs/VLK_K1_ADAPTER.md), [vDNA strand adapter](docs/VDNA_STRAND_ADAPTER.md), [legacy research map](docs/LEGACY_RESEARCH_MAP.md), [v2 architecture](docs/INTELLIGENT_EMULATION_V2.md), and [byte-language research plan](docs/BYTE_LANGUAGE_RESEARCH.md).
 
 ## Development
 
