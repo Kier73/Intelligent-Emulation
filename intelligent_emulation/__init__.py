@@ -78,6 +78,10 @@ from .vdna_adapter import (
     decode_vdnat, encode_vdnat, import_vdna_strand, import_vdna_text,
     parse_vdna_strand,
 )
+from .gtn_adapter import (
+    GTNAdapterError, GTNHeader, GTNLocus, GTNImport,
+    import_gtn_container, parse_gtn_container,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -120,4 +124,6 @@ __all__ = [
     "VDNAStrandAdapterError", "VDNAStrandHeader", "VDNAStrandImport",
     "decode_vdnat", "encode_vdnat", "parse_vdna_strand",
     "import_vdna_strand", "import_vdna_text",
+    "GTNAdapterError", "GTNHeader", "GTNLocus", "GTNImport",
+    "parse_gtn_container", "import_gtn_container",
 ]
