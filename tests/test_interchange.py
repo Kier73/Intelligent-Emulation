@@ -152,3 +152,16 @@ def test_verification_requires_evidence_and_explicit_scope() -> None:
             scope={"steps": 1},
             evidence_digests=(EVIDENCE, EVIDENCE),
         )
+
+
+def test_verification_rejects_empty_evidence_catalogue() -> None:
+    with pytest.raises(InterchangeError, match="at least one evidence"):
+        VerificationRecord(
+            subject_digest=FIT,
+            verifier_id="checker",
+            verifier_version="1",
+            method="bounded-check",
+            outcome=VerificationOutcome.INDETERMINATE,
+            scope={"steps": 1},
+            evidence_digests=(),
+        )
