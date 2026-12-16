@@ -182,7 +182,7 @@ def test_structural_vision_import_rejects_nonfinite_features() -> None:
 
 def test_text_source_identity_matches_structural_visions_utf8_bom_normalization() -> None:
     report, payload = report_fixture()
-    with_bom = b"\\xef\\xbb\\xbf" + payload
+    with_bom = b"\xef\xbb\xbf" + payload
     report["source_metadata"]["original_byte_count"] = len(with_bom)
     envelope = import_structural_vision_report(
         report, source_bytes=with_bom, source_revision="source-rev-2"
