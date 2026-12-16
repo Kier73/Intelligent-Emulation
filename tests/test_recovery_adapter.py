@@ -60,7 +60,7 @@ def make_envelope(*, operation_status="committed"):
     }
     session = {
         **session_body,
-        "checkpoint_digest": filevisor_filevisor_digest(FILEVISOR_SESSION_SCHEMA, session_body),
+        "checkpoint_digest": filevisor_digest(FILEVISOR_SESSION_SCHEMA, session_body),
     }
     descriptor = {
         "operation": "transform-window",
@@ -82,7 +82,7 @@ def make_envelope(*, operation_status="committed"):
         "observations": [],
         "observation_uses": [],
     }
-    return {**body, "envelope_digest": filevisor_filevisor_digest(FILEVISOR_RECOVERY_SCHEMA, body)}
+    return {**body, "envelope_digest": filevisor_digest(FILEVISOR_RECOVERY_SCHEMA, body)}
 
 
 def test_filevisor_recovery_import_verifies_and_normalizes_nested_checkpoints() -> None:
