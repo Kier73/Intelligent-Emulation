@@ -10,6 +10,7 @@ import struct
 from dataclasses import dataclass
 from typing import Any, Mapping
 
+from .kernel import canonical_bytes
 from .interchange import (
     InterchangeError,
     ModelEnvelope,
@@ -566,18 +567,31 @@ def verify_vdna2_native_result(
         }
     except (TypeError, ValueError) as exc:
         raise VDNA2AdapterError("native result fields have invalid types") from exc
+    for field in ("status", "strand_name", "acc_hex", "execution_sha256", "canonical_line"):
+        if type(candidate[field]) is not str:
+            raise VDNA2AdapterError(f"native result {field} must be text")
     for field in ("acc_u32", "h0", "rho", "atp_consumed"):
         if type(candidate[field]) is not int:
             raise VDNA2AdapterError(f"native result {field} must be an integer")
-    if type(candidate["final_state_q16"]) is not list or any(type(x) is not int for x in candidate["final_state_q16"]):
-        raise VDNA2AdapterError("native final_state_q16 must be a list of integers")
-    if type(candidate["execution_sha256"]) is not str or len(candidate["execution_sha256"]) != 64:
-        raise VDNA2AdapterError("native execution_sha256 must be a SHA-256 hex digest")
+    if not 0 <= candidate["acc_u32"] <= VDNA2_MASK32:
+        raise VDNA2AdapterError("native acc_u32 is outside u32")
+    if not -0x80000000 <= candidate["h0"] <= 0x7FFFFFFF:
+        raise VDNA2AdapterError("native h0 is outside i32")
+    if not 0 <= candidate["rho"] <= VDNA2_MASK32 or not 0 <= candidate["atp_consumed"] <= VDNA2_MASK32:
+        raise VDNA2AdapterError("native rho or ATP total is outside u32")
+    if (
+        type(candidate["final_state_q16"]) is not list
+        or len(candidate["final_state_q16"]) != 8
+        or any(type(x) is not int or x < -0x80000000 or x > 0x7FFFFFFF for x in candidate["final_state_q16"])
+    ):
+        raise VDNA2AdapterError("native final_state_q16 must contain eight signed 32-bit integers")
+    if len(candidate["execution_sha256"]) != 64 or any(
+        char not in "0123456789abcdef" for char in candidate["execution_sha256"]
+    ):
+        raise VDNA2AdapterError("native execution_sha256 must be a lowercase SHA-256 hex digest")
     reference = dict(imported.vm_result)
     matches = candidate == reference
-    evidence_digest = hashlib.sha256(
-        repr(sorted((key, repr(value)) for key, value in candidate.items())).encode("utf-8")
-    ).hexdigest()
+    evidence_digest = hashlib.sha256(canonical_bytes(candidate)).hexdigest()
     return VerificationRecord(
         subject_digest=imported.source_digest,
         verifier_id="intelligent-emulation.vdna2-native-parity-verifier",
