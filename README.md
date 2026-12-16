@@ -64,6 +64,7 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 - `intelligent_emulation/trace.py` — receipt- and observation-digest-verified JSONL traces, page-delta compression and deterministic replay comparison. `trace_ground.py` converts compatible verified trace corpora into open-world finite Grounds.
 - `intelligent_emulation/interchange.py` — immutable, provenance-bound observation, candidate-model and scope-limited verification envelopes; predictions cannot be represented as acquired observations.
 - `intelligent_emulation/external_ground_adapters.py` — dependency-free import of VGI Signal8 Ground declarations and independently replayed VL-64 affine byte Grounds.
+- `intelligent_emulation/structural_vision_adapter.py` — source-byte-bound import of Structural Vision's read-only observation graph, retaining feature/latent provenance and heuristic boundaries.
 - `docs/TRACE_FORMAT.md` — trace encoding, reconstruction and integrity contract.
 - `tests/` — tests for the v2 kernel, byte-law discovery, microVM equivalence, observer quotients, Ground compilation, and cross-abstraction correspondence.
 - `VL_Continuity/` — byte daemon, recurrence and geometric continuity research.
@@ -74,7 +75,7 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 - `Procedural Architecture Generation/` — codonic I/O and byte-latent model scaffolding.
 - `RAI/` — recursive continuity, byte substrate and verification experiments.
 
-See [the revival audit](docs/REVIVAL_AUDIT.md), [research architecture](docs/RESEARCH_ARCHITECTURE.md), [ecosystem integration map](docs/ECOSYSTEM_INTEGRATION_MAP.md), [interchange envelope format](docs/INTERCHANGE_FORMAT.md), [legacy research map](docs/LEGACY_RESEARCH_MAP.md), [v2 architecture](docs/INTELLIGENT_EMULATION_V2.md), and [byte-language research plan](docs/BYTE_LANGUAGE_RESEARCH.md).
+See [the revival audit](docs/REVIVAL_AUDIT.md), [research architecture](docs/RESEARCH_ARCHITECTURE.md), [ecosystem integration map](docs/ECOSYSTEM_INTEGRATION_MAP.md), [interchange envelope format](docs/INTERCHANGE_FORMAT.md), [Structural Vision adapter contract](docs/STRUCTURAL_VISION_ADAPTER.md), [legacy research map](docs/LEGACY_RESEARCH_MAP.md), [v2 architecture](docs/INTELLIGENT_EMULATION_V2.md), and [byte-language research plan](docs/BYTE_LANGUAGE_RESEARCH.md).
 
 ## Development
 
