@@ -265,7 +265,7 @@ def test_stage39_conflict_without_opposing_witnesses_is_not_promoted_to_conflict
         verifier_version="1",
         method="local-section-support",
         outcome=VerificationOutcome.SUPPORTED,
-        scope={},
+        scope={"claim": "sheaf-obstruction"},
         evidence_digests=(subject,),
         assumptions=(),
     )
@@ -288,7 +288,7 @@ def test_stage39_no_complete_inquiry_policy_preserves_conflict_without_selecting
     refute = VerificationRecord(
         subject_digest=subject, verifier_id="refute", verifier_version="1",
         method="refute", outcome=VerificationOutcome.REFUTED,
-        scope={}, evidence_digests=(subject,), assumptions=(),
+        scope={"claim": "sheaf-obstruction"}, evidence_digests=(subject,), assumptions=(),
     )
     policies = (
         InquiryPolicy("reveal", 100, 10, 1, False),
