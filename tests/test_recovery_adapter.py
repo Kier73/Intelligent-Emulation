@@ -18,7 +18,7 @@ from intelligent_emulation.recovery_adapter import (
 
 
 def filevisor_digest(domain: str, value) -> str:
-    return hashlib.sha256(domain.encode("ascii") + b"\\x00" + canonical_bytes(value)).hexdigest()
+    return hashlib.sha256(domain.encode("ascii") + b"\x00" + canonical_bytes(value)).hexdigest()
 
 
 def artifact(value: str, byte_count: int) -> dict:
@@ -82,7 +82,7 @@ def make_envelope(*, operation_status="committed"):
         "observations": [],
         "observation_uses": [],
     }
-    return {**body, "envelope_digest": filevisor_digest(FILEVISOR_RECOVERY_SCHEMA, body)}
+    return {**body, "envelope_digest": filevisor_filevisor_digest(FILEVISOR_RECOVERY_SCHEMA, body)}
 
 
 def test_filevisor_recovery_import_verifies_and_normalizes_nested_checkpoints() -> None:
@@ -176,8 +176,8 @@ def test_filevisor_import_rejects_unordered_source_pins() -> None:
     document["session"]["source_pins"].append(pin)
     document["session"]["source_pins"].sort(key=lambda item: item["source_id"], reverse=True)
     session_body = {key: value for key, value in document["session"].items() if key != "checkpoint_digest"}
-    document["session"]["checkpoint_digest"] = digest(FILEVISOR_SESSION_SCHEMA, session_body)
+    document["session"]["checkpoint_digest"] = filevisor_digest(FILEVISOR_SESSION_SCHEMA, session_body)
     body = {key: value for key, value in document.items() if key != "envelope_digest"}
-    document["envelope_digest"] = digest(FILEVISOR_RECOVERY_SCHEMA, body)
+    document["envelope_digest"] = filevisor_digest(FILEVISOR_RECOVERY_SCHEMA, body)
     with pytest.raises(RecoveryAdapterError, match="canonical source-id order"):
         import_filevisor_recovery_envelope(document, source_revision="filevisor-commit-abc")
