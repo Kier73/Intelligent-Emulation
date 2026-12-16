@@ -50,3 +50,10 @@ These checks prevent a validly re-sealed but malformed container from using over
 ## License and provenance
 
 The upstream VLD-Genomic-Algebra repository declares the MIT License. This is an independent implementation of its documented wire contract, with source attribution retained here. No upstream runtime code is copied into this adapter.
+
+
+## Separate GTN2VLD artifact family
+
+The public sample `samples/eg2_translated.gtn` in VLD-Genomic-Algebra begins with the distinct magic `GTN2VLD\x00` and version 2. A JSON manifest follows its header. It is not a GTN1 v1.0 container and is deliberately rejected by this adapter.
+
+The current source module `src/vld_genomic_algebra/gtn_container.py` documents and implements GTN1. The GTN2VLD sample's complete authoritative header/manifest specification and matching parser were not established from the inspected source files. The adapter therefore does not infer a v2 layout from one binary example. A separate GTN2VLD adapter should be added only after its full format contract and integrity rules are located and cross-checked.
