@@ -101,18 +101,17 @@ def test_range_coalescing_is_optional_and_never_crosses_frame_boundaries() -> No
     )
     assert coalesced.request_count == 8
     assert uncoalesced.request_count == 32
-    assert all(item.frame == frame for frame in range(4) for item in coalesced.ranges if item.frame == frame)
-    assert all(
-        left.frame == right.frame
-        for left, right in zip(coalesced.ranges, coalesced.ranges[1:])
-        if left.end_exclusive == right.start
-    )
+    layout = stage38_layout()
+    for item in coalesced.ranges:
+        frame_start = layout.base_offset + item.frame * int(layout.frame_stride)
+        assert item.start >= frame_start
+        assert item.end_exclusive <= frame_start + layout.frame_bytes
 
 
 def test_region_union_and_halo_are_exact() -> None:
     planner = RangeFirstSensingPlanner(stage38_layout())
     plan = planner.plan_regions(
-        {0: (TileRect(2, 3, 2, 3), TileRect(4, 5, 4, 5))},
+        {0: (TileRect(1, 2, 1, 2), TileRect(5, 6, 5, 6))},
         intention_id="PRESENCE_REVEAL",
         halo_tiles=1,
     )
