@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 
 import pytest
 
@@ -59,7 +60,7 @@ def capsule_with_istar_seal(raw: bytes):
         "parent_capsule_digest": None,
         "schema": "vl.key-state-capsule.v1",
     }
-    encoded = __import__("json").dumps(
+    encoded = json.dumps(
         body, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
     ).encode()
     body["capsule_digest"] = hashlib.sha256(
