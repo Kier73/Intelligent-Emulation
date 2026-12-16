@@ -283,7 +283,7 @@ def test_stage39_no_complete_inquiry_policy_preserves_conflict_without_selecting
     support = VerificationRecord(
         subject_digest=subject, verifier_id="support", verifier_version="1",
         method="support", outcome=VerificationOutcome.SUPPORTED,
-        scope={}, evidence_digests=(subject,), assumptions=(),
+        scope={"claim": "sheaf-obstruction"}, evidence_digests=(subject,), assumptions=(),
     )
     refute = VerificationRecord(
         subject_digest=subject, verifier_id="refute", verifier_version="1",
