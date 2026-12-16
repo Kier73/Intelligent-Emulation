@@ -255,10 +255,20 @@ def verify_wal256_bytes(data: bytes) -> tuple[WAL256Entry, ...]:
             raise StructuralMemoryError("WAL record hash mismatch")
         event = _EVENT_NAMES[event_code]
         status = _STATUS_NAMES[status_code]
+        expected_status = {
+            "OBSERVE": "HYPOTHESIS",
+            "PROMOTE": "AUTHORITATIVE",
+            "CONFLICT": "CONFLICT",
+            "REFUTE": "REFUTED",
+            "REJECT_RAW": "REJECTED",
+            "HYPOTHESIS": "HYPOTHESIS",
+        }[event]
+        if status != expected_status:
+            raise StructuralMemoryError("WAL event/status combination is inconsistent")
         if raw_pixel_bytes and event != "REJECT_RAW":
             raise StructuralMemoryError("raw pixel byte count appears outside a rejection record")
-        if event == "REJECT_RAW" and status != "REJECTED":
-            raise StructuralMemoryError("raw pixel rejection event has a non-rejected status")
+        if event == "REJECT_RAW" and (status != "REJECTED" or raw_pixel_bytes == 0):
+            raise StructuralMemoryError("raw pixel rejection event has invalid status or byte count")
         entries.append(WAL256Entry(
             sequence=sequence,
             event=event,
@@ -362,7 +372,10 @@ class StructuralMemoryStore:
         if self._wal_path is not None:
             self._wal_path.parent.mkdir(parents=True, exist_ok=True)
             if self._wal_path.exists():
-                verify_wal256_bytes(self._wal_path.read_bytes())
+                persisted = self._wal_path.read_bytes()
+                verify_wal256_bytes(persisted)
+                if persisted != bytes(self._wal):
+                    raise StructuralMemoryError("persisted WAL differs from the active in-memory WAL")
             with self._wal_path.open("ab") as stream:
                 stream.write(record)
                 stream.flush()
@@ -437,8 +450,6 @@ class StructuralMemoryStore:
             status = MemoryStatus.REJECTED
             reason = "RAW_PIXEL_BYTES_REJECTED"
             event = "REJECT_RAW"
-            self._raw_pixel_rejections += 1
-            self._blocked_promotions += 1
             fact = None
             revision = self._current
             authoritative_mutation = False
@@ -498,14 +509,6 @@ class StructuralMemoryStore:
                 status is MemoryStatus.AUTHORITATIVE
                 and (previous is None or previous.status is not MemoryStatus.AUTHORITATIVE)
             )
-            if authoritative_mutation:
-                self._authoritative_mutations += 1
-            if status in {MemoryStatus.HYPOTHESIS, MemoryStatus.REFUTED}:
-                self._blocked_promotions += 1
-            if status is MemoryStatus.CONFLICT:
-                self._conflicts_preserved += 1
-            self._current = revision
-
         metadata = {
             "reason": reason,
             "status": status.value,
@@ -526,6 +529,17 @@ class StructuralMemoryStore:
             refute_digests=refute_tuple,
             metadata=metadata,
         )
+        if raw_pixel_bytes:
+            self._raw_pixel_rejections += 1
+            self._blocked_promotions += 1
+        else:
+            self._current = revision
+            if authoritative_mutation:
+                self._authoritative_mutations += 1
+            if status in {MemoryStatus.HYPOTHESIS, MemoryStatus.REFUTED}:
+                self._blocked_promotions += 1
+            if status is MemoryStatus.CONFLICT:
+                self._conflicts_preserved += 1
         return StructuralMemoryDecision(
             status=status,
             reason=reason,
