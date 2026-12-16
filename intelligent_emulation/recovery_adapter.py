@@ -6,6 +6,7 @@ remote sources, backend, or current authority have been revalidated.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass
 from types import MappingProxyType
@@ -88,7 +89,7 @@ def _verify_journal_checkpoint(value: Any) -> dict[str, Any]:
     _require_digest(value["previous_receipt"], "journal.previous_receipt")
     _require_digest(value["digest"], "journal.digest")
     body = {key: item for key, item in value.items() if key != "digest"}
-    if digest(FILEVISOR_JOURNAL_SCHEMA, body) != value["digest"]:
+    if hashlib.sha256(canonical_bytes(body)).hexdigest() != value["digest"]:
         raise RecoveryAdapterError("FileVisor journal checkpoint digest mismatch")
     return dict(value)
 
