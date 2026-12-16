@@ -415,6 +415,8 @@ def parse_vdna2_bytecode(
             "val5_guard": stored_val5,
             "vm_result": vm_result,
             "static_checks_passed": True,
+            "source_atp_budget_available_in_bytecode": False,
+            "atp_budget_compliance_reverified": False,
             "native_c11_execution_performed": False,
             "physical_execution_performed": False,
         },
