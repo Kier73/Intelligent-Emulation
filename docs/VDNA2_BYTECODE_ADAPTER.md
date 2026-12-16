@@ -44,7 +44,7 @@ The compact VDNA2 payload stores ATP costs for pipeline operations, but it does 
 The adapter's regression suite includes the real `vdna/eg2_v11_unified.vdnat` artifact from VLD-Genomic-Algebra revision `c76e9bbd90ed0f434d2a0d73357c53bda374ad0b`. The 472-byte artifact passes the header, 5-adic and stored ARX-prefix checks and parses as 13 loci, one adapter, one Koopman skip, and seven pipeline operations.
 
 The independent reference VM produces:
-- accumulator: `477260911` (`0x1C70E8EF`);
+- accumulator: `477260911` (`0x1C726C6F`);
 - `h0 = -15842`;
 - accumulated `rho = 48776`;
 - ATP consumed: `12`;
