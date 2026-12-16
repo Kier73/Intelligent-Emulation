@@ -308,8 +308,15 @@ def evaluate_multi_observer_quorum(
     previous_high_water_epoch = _u64(previous_high_water_epoch, "previous_high_water_epoch")
     current_high_water_epoch = _u64(current_high_water_epoch, "current_high_water_epoch")
     verifier_id = _text(verifier_id, "verifier_id")
-    if not isinstance(policy, QuorumPolicy) or policy.minimum_observers < 3:
-        raise ObserverQuorumError("quorum policy must require at least three observers")
+    if (
+        not isinstance(policy, QuorumPolicy)
+        or type(policy.minimum_observers) is not int
+        or policy.minimum_observers < 3
+        or type(policy.require_tls13) is not bool
+        or type(policy.require_distinct_fault_domains) is not bool
+        or type(policy.require_distinct_modalities) is not bool
+    ):
+        raise ObserverQuorumError("quorum policy fields are invalid")
     if policy.majority_vote_forbidden is not True:
         raise ObserverQuorumError("majority voting cannot be enabled for this quorum")
 
@@ -385,6 +392,12 @@ def evaluate_multi_observer_quorum(
         precondition = observer.precondition
         if (
             not isinstance(precondition, PreconditionWitness)
+            or type(precondition.owner_observer_id) is not str
+            or type(precondition.subject_digest) is not str
+            or type(precondition.source_revision) is not str
+            or type(precondition.epoch) is not int
+            or type(precondition.status) is not str
+            or type(precondition.witness_digest) is not str
             or precondition.owner_observer_id != observer.observer_id
             or precondition.subject_digest != subject_digest
             or precondition.source_revision != expected_source_revision
@@ -405,6 +418,7 @@ def evaluate_multi_observer_quorum(
             or witness.scope.get("observer_id") != observer.observer_id
             or witness.scope.get("source_subject_digest") != subject_digest
             or witness.scope.get("source_revision") != expected_source_revision
+            or type(witness.scope.get("epoch")) is not int
             or witness.scope.get("epoch") != epoch
             or witness.scope.get("modality") != observer.modality
         ):
@@ -431,6 +445,12 @@ def evaluate_multi_observer_quorum(
         target = observer_map.get(morphism.target_observer_id)
         if (
             source is None or target is None or source is target
+            or type(morphism.subject_digest) is not str
+            or type(morphism.source_revision) is not str
+            or type(morphism.epoch) is not int
+            or type(morphism.source_observation_digest) is not str
+            or type(morphism.target_observation_digest) is not str
+            or type(morphism.witness_digest) is not str
             or morphism.subject_digest != subject_digest
             or morphism.source_revision != expected_source_revision
             or morphism.epoch != epoch
@@ -452,7 +472,6 @@ def evaluate_multi_observer_quorum(
             )
         edge_keys.add(edge)
         adjacency[edge[0]].add(edge[1])
-        adjacency[edge[1]].add(edge[0])
         morphism_digests.append(morphism.witness_digest)
     reached = set()
     pending = [observer_ids[0]]
@@ -485,7 +504,21 @@ def evaluate_multi_observer_quorum(
         + [item.record_digest for item in obstruction_witnesses]
     ))
 
+    witness_evidence = Evidence.unknown()
+    for item in obstruction_witnesses:
+        if item.outcome is VerificationOutcome.SUPPORTED:
+            witness_evidence = witness_evidence.join(Evidence(supports=True))
+        elif item.outcome is VerificationOutcome.REFUTED:
+            witness_evidence = witness_evidence.join(Evidence(refutes=True))
+        elif item.outcome is VerificationOutcome.CONFLICTED:
+            witness_evidence = witness_evidence.join(Evidence.conflict())
     if obstruction.supports and obstruction.refutes:
+        if not witness_evidence.supports or not witness_evidence.refutes or len({item.record_digest for item in obstruction_witnesses}) < 2:
+            return _decision(
+                "REFUSED_INSUFFICIENT", "sheaf conflict lacks distinct supporting and refuting witnesses",
+                subject_digest, expected_source_revision, epoch, distinct_observers, 0,
+                InquirySelection("NOT_INVOKED", "none", 0, 0, 0, 0), evidence_digests,
+            )
         inquiry = _select_inquiry(inquiry_policies)
         return _decision(
             "CONFLICT_PRESERVED", "sheaf H1 obstruction preserved; conflict-driven inquiry selected or blocked",
@@ -493,6 +526,12 @@ def evaluate_multi_observer_quorum(
             inquiry, evidence_digests,
         )
     if obstruction.refutes:
+        if not witness_evidence.refutes:
+            return _decision(
+                "REFUSED_INSUFFICIENT", "refuting obstruction has no subject-bound refutation witness",
+                subject_digest, expected_source_revision, epoch, distinct_observers, 0,
+                InquirySelection("NOT_INVOKED", "none", 0, 0, 0, 0), evidence_digests,
+            )
         return _decision(
             "REFUSED_INSUFFICIENT", "obstruction evidence refutes the proposed join",
             subject_digest, expected_source_revision, epoch, distinct_observers, 1,
@@ -591,6 +630,8 @@ def verify_cross_isa_quorum(
     """Verify that supplied native ISA builds emit the same decision witness digest."""
     if not isinstance(decision, QuorumDecision):
         raise ObserverQuorumError("decision must be a QuorumDecision")
+    if type(require_portable) is not bool:
+        raise ObserverQuorumError("require_portable must be a strict boolean")
     if not isinstance(isa_digests, Mapping):
         raise ObserverQuorumError("isa_digests must be a mapping")
     required = list(_REQUIRED_ISAS)
