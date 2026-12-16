@@ -8,7 +8,6 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
-import math
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
@@ -53,6 +52,18 @@ def _required_int(value: Any, label: str, minimum: int = 0) -> int:
     return value
 
 
+def _required_digest(value: Any, label: str) -> str:
+    if type(value) is not str or len(value) != 64:
+        raise ExternalGroundAdapterError(f"{label} must be a SHA-256 hex digest")
+    try:
+        int(value, 16)
+    except ValueError as exc:
+        raise ExternalGroundAdapterError(f"{label} must be a SHA-256 hex digest") from exc
+    if value.lower() != value:
+        raise ExternalGroundAdapterError(f"{label} must use lowercase hexadecimal")
+    return value
+
+
 @dataclass(frozen=True, slots=True)
 class GroundImportResult:
     source_schema: str
@@ -72,17 +83,27 @@ def import_vgi_signal8_ground(
     """Import VGI's declarative Signal8 Ground as a hypothesis, not execution proof."""
     if not isinstance(document, Mapping):
         raise ExternalGroundAdapterError("VGI Ground document must be a mapping")
+    if set(document) != {"fingerprint", "ground"}:
+        raise ExternalGroundAdapterError("VGI document contains unsupported top-level fields")
     ground = document.get("ground")
     if not isinstance(ground, Mapping):
         raise ExternalGroundAdapterError("VGI document is missing its Ground object")
+    expected_ground_fields = {
+        "ground_id", "version", "domain_id", "observer_profiles", "instruction_set",
+        "branch_ambiguity_policy", "assumptions", "evidence",
+    }
+    if set(ground) != expected_ground_fields:
+        raise ExternalGroundAdapterError("VGI Ground contains unsupported or missing fields")
     fingerprint = document.get("fingerprint")
     if type(fingerprint) is not str or len(fingerprint) != 64:
         raise ExternalGroundAdapterError("VGI fingerprint must be a SHA-256 digest")
     computed = _sha256(_canonical_ascii(dict(ground)))
     if computed != fingerprint:
         raise ExternalGroundAdapterError("VGI Ground fingerprint does not match its canonical declaration")
-    if type(source_digest) is not str or len(source_digest) != 64:
-        raise ExternalGroundAdapterError("source_digest must be a SHA-256 digest")
+    _required_digest(source_digest, "source_digest")
+    _required_text(source_repository, "source_repository")
+    _required_text(source_path, "source_path")
+    _required_text(source_revision, "source_revision")
 
     ground_id = _required_text(ground.get("ground_id"), "ground_id")
     version = _required_text(ground.get("version"), "version")
@@ -95,6 +116,8 @@ def import_vgi_signal8_ground(
         raise ExternalGroundAdapterError("VGI observer_profiles must be a non-empty array")
     if any(type(item) is not int for item in observers) or len(observers) != len(set(observers)):
         raise ExternalGroundAdapterError("VGI observer_profiles must be unique exact integers")
+    if domain_id == "signal.phase.cyclic.z8.v1" and tuple(observers) != (1, 3, 5, 7):
+        raise ExternalGroundAdapterError("Signal8 observer profiles must be the four odd units modulo eight")
     if not isinstance(instructions, list) or not instructions or any(
         type(item) is not str or not item for item in instructions
     ):
@@ -183,6 +206,10 @@ def import_vl64_affine_ground(
     """Independently replay a VL-64 fixed-template affine Ground over supplied frames."""
     if not isinstance(document, Mapping):
         raise ExternalGroundAdapterError("VL-64 Ground document must be a mapping")
+    _required_text(target_id, "target_id")
+    _required_text(source_revision, "source_revision")
+    _required_text(source_repository, "source_repository")
+    _required_text(source_path, "source_path")
     descriptor = document.get("ground", document)
     if not isinstance(descriptor, Mapping):
         raise ExternalGroundAdapterError("VL-64 Ground descriptor must be a mapping")
@@ -191,6 +218,13 @@ def import_vl64_affine_ground(
         raise ExternalGroundAdapterError("unsupported VL-64 Ground schema")
     if ground.get("scope") != "single-fixed-template-affine-observed-hypothesis":
         raise ExternalGroundAdapterError("unsupported VL-64 Ground scope")
+    expected_fields = {
+        "schema", "scope", "interpreter", "template_b64", "template_length",
+        "initial_state", "modulus", "a", "b", "training_frames", "heldout_frames",
+        "training_evidence_digest", "heldout_evidence_digest", "ground_digest",
+    }
+    if set(ground) != expected_fields:
+        raise ExternalGroundAdapterError("VL-64 Ground contains unsupported or missing fields")
     supplied_digest = ground.get("ground_digest")
     unsigned = {key: value for key, value in ground.items() if key != "ground_digest"}
     if supplied_digest != _domain_digest("vl64.compressive-orbit-ground.v1", unsigned):
@@ -207,6 +241,10 @@ def import_vl64_affine_ground(
     if not isinstance(interpreter, Mapping):
         raise ExternalGroundAdapterError("VL-64 Ground is missing its span interpreter")
     template_length = _required_int(ground.get("template_length"), "template_length", 1)
+    if template_length > 65536:
+        raise ExternalGroundAdapterError("VL-64 snapshot exceeds the 64 KiB adapter limit")
+    if set(interpreter) != {"offset", "width", "encoding"}:
+        raise ExternalGroundAdapterError("VL-64 span interpreter contains unsupported or missing fields")
     try:
         template = base64.b64decode(ground.get("template_b64", ""), validate=True)
     except (ValueError, TypeError) as exc:
@@ -224,7 +262,8 @@ def import_vl64_affine_ground(
     values = tuple(_decode_span(frame, interpreter) for frame in frames)
     if any(value >= modulus for value in values):
         raise ExternalGroundAdapterError("observed state exceeds the declared modulus")
-    if ground.get("initial_state") != values[0]:
+    initial_state = _required_int(ground.get("initial_state"), "initial_state")
+    if initial_state != values[0]:
         raise ExternalGroundAdapterError("initial state does not match the first supplied snapshot")
     if ground.get("training_frames") != len(training) or ground.get("heldout_frames") != len(heldout):
         raise ExternalGroundAdapterError("training/held-out frame counts do not match the descriptor")
