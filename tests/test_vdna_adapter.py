@@ -156,3 +156,22 @@ def test_vdna_import_preserves_known_ecc_mode_without_claiming_correction() -> N
 def test_vdnat_canonical_mode_rejects_hex_operand_tokens() -> None:
     with pytest.raises(VDNAStrandAdapterError, match="invalid .vdnat token"):
         decode_vdnat("AAAT 04000000 AATA")
+
+
+def test_upstream_g01_text_fixture_is_rejected_when_payload_digest_drifts() -> None:
+    # Public G01 text fixture currently contains one extra zero-valued codon
+    # relative to its paired binary strand's 29-byte payload declaration.
+    g01_text = """
+    CTCG CACA CATG CAAC AAAC AAAA AAAC AAAA ACTC AAAA AAAA AAAA AAAA AAAA AAAA AAAA
+    TTGG GTTT CCAT CCTA AGAA AGAG GTCA GGGT CCTC AGAA AAAA GGTT TTTC GTAT ATAT AGTG
+    ACGA CTCT GCGG CAAT ATAA CGAA GCAC GCAT CATC ATGT ATTA TCAC ACGA TCAT AACA TGCG
+    AGCA CTCC CTGA ACAG ACAT GACG AGGG TGGC AAAA AAAA AAAA AAAA AAAA AAAA AAAA AAAA
+    AAAT AAAC ACAA AAAA AAAA AAAC AAAA AAAC AAAA TGGA AAAT AAAA AAAA ACGA AGGG AAAA
+    AAAA AAAA AGCC AAAT ACGA CGCA AAAA AAAA AAAA AAAA AGCA AAAT CAAA AATA
+    """
+    with pytest.raises(VDNAStrandAdapterError, match="payload SHA-256"):
+        import_vdna_text(
+            g01_text,
+            source_revision="golden-fixture-rev",
+            spec_revision="vdna-spec-commit",
+        )
