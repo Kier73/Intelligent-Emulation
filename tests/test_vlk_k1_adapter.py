@@ -176,3 +176,21 @@ def test_request_validation_rejects_unknown_fields_and_invalid_mode() -> None:
         import_vlk_k1_request(bad, source_revision="vlk-commit-abc")
     with pytest.raises(VLKK1AdapterError, match="mode"):
         imported([("add", 0, 1)], mode="automatic")
+
+
+def test_affine_ground_cost_matches_documented_popcount_schedule() -> None:
+    assert affine_ground_cost(2, 1) == 35
+    assert affine_ground_cost(2, 2) == 160
+    assert affine_ground_cost(2, 3) == 185
+
+
+def test_u32_immediate_operations_wrap_exactly() -> None:
+    result = evaluate_vlk_k1_reference(
+        imported(
+            [("set", 0, 0xFFFFFFFF), ("add", 0, 2)],
+            seed=(0, 0, 0, 0),
+            steps=1,
+            mode="ground",
+        ).request
+    )
+    assert result.registers == (1, 0, 0, 0)
