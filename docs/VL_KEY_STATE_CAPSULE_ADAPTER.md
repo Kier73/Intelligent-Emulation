@@ -33,3 +33,8 @@ The upstream capsule may claim `certified_ground`. The importer preserves that c
 A valid capsule digest establishes internal consistency, not the truth of the state, the correctness of the underlying model, or the authenticity of its publisher. The `VerificationRecord` is deliberately scoped to the capsule structure and digest, plus raw vDNA byte binding when provided.
 
 The K3/conflict pairing is also checked: `conflict_h1=true` requires `k3_status="unknown"`, preserving the four-valued evidence distinction rather than collapsing conflict into an ordinary true/false result.
+
+
+## Formal evidence connection
+
+The K3/conflict boundary follows the lossless pairing formalized in `Kier73/VL-MATH/VLMath/Core/OperationalLTS.lean`: a three-valued Kleene projection plus an explicit conflict bit preserves the underlying four-valued evidence state. The Virtual Layer's `vl.triad.normalize_k3_and_conflict` applies the same normalization operationally. This adapter rejects a capsule that claims a conflict while retaining a decisive `true` or `false` K3 projection.
