@@ -32,3 +32,8 @@ A parsed bytecode stream becomes a hypothesis `ModelEnvelope`, a source-linked `
 A supported record establishes that this bytecode passed the enumerated framing, static checks, and independent reference execution. It does **not** establish native C11 parity unless a native result is separately supplied and checked. It does not authenticate the publisher, certify the compiler, establish physical execution, or prove the represented model's mathematical correctness.
 
 The source's stored ARX seal is only a four-word prefix of its eight-word internal seal. The adapter reproduces and checks exactly the four words written to the VDNA2 header; it does not claim to verify omitted words that are not present in the format.
+
+
+## Information not retained in the compiled bytecode
+
+The compact VDNA2 payload stores ATP costs for pipeline operations, but it does not retain the source-level `max_atp` budget or the source-level tower declarations and locus names. The adapter can calculate and report total ATP consumption, but cannot independently re-check the original source ATP ceiling after compilation. It also assigns stable numeric locus indices rather than inventing names that are absent from the binary.
