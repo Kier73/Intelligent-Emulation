@@ -121,6 +121,7 @@ def test_vdna2_acgt_import_preserves_bytecode_and_source_provenance() -> None:
     assert result.observation.source_digest == result.source_digest
     assert result.model.status == "hypothesis"
     assert result.model.semantics["native_c11_execution_performed"] is False
+    assert result.model.semantics["atp_budget_compliance_reverified"] is False
 
 
 def test_vdna2_native_result_verifier_supports_exact_and_refutes_changed_output() -> None:
