@@ -37,3 +37,17 @@ The source's stored ARX seal is only a four-word prefix of its eight-word intern
 ## Information not retained in the compiled bytecode
 
 The compact VDNA2 payload stores ATP costs for pipeline operations, but it does not retain the source-level `max_atp` budget or the source-level tower declarations and locus names. The adapter can calculate and report total ATP consumption, but cannot independently re-check the original source ATP ceiling after compilation. It also assigns stable numeric locus indices rather than inventing names that are absent from the binary.
+
+
+## Upstream golden bytecode result
+
+The adapter's regression suite includes the real `vdna/eg2_v11_unified.vdnat` artifact from VLD-Genomic-Algebra revision `c76e9bbd90ed0f434d2a0d73357c53bda374ad0b`. The 472-byte artifact passes the header, 5-adic and stored ARX-prefix checks and parses as 13 loci, one adapter, one Koopman skip, and seven pipeline operations.
+
+The independent reference VM produces:
+- accumulator: `477260911` (`0x1C70E8EF`);
+- `h0 = -15842`;
+- accumulated `rho = 48776`;
+- ATP consumed: `12`;
+- execution-state SHA-256: `26dac908e4b7e610a3c4be344052e35c25d8a379b390f82244584a3589f0582f`.
+
+This is a reproducible interpretation of the published bytecode fixture, not yet a native C11 parity claim. The test pins the upstream source revision and expected reference result.
