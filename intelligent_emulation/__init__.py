@@ -57,6 +57,9 @@ from .external_ground_adapters import (
     ExternalGroundAdapterError, GroundImportResult,
     import_vgi_signal8_ground, import_vl64_affine_ground,
 )
+from .structural_vision_adapter import (
+    StructuralVisionAdapterError, import_structural_vision_report,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -87,4 +90,5 @@ __all__ = [
     "VerificationOutcome", "InterchangeError",
     "GroundImportResult", "ExternalGroundAdapterError",
     "import_vgi_signal8_ground", "import_vl64_affine_ground",
+    "StructuralVisionAdapterError", "import_structural_vision_report",
 ]
