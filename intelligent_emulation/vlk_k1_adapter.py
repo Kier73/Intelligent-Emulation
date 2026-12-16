@@ -67,7 +67,7 @@ class VLKK1Request:
             raise VLKK1AdapterError("K1 steps must be a u64")
         if type(self.budget) is not int or not 0 <= self.budget <= U32_MAX:
             raise VLKK1AdapterError("K1 budget must be a u32")
-        if self.mode not in K1_MODES:
+        if type(self.mode) is not str or self.mode not in K1_MODES:
             raise VLKK1AdapterError("K1 mode must be auto, reference, or ground")
         object.__setattr__(self, "program", tuple(normalized))
 
@@ -128,6 +128,12 @@ def import_vlk_k1_request(
     source_repository: str = "Kier73/VL-K",
     source_path: str = "docs/ABI.md",
 ) -> VLKK1Import:
+    if type(source_revision) is not str or not source_revision.strip():
+        raise VLKK1AdapterError("source_revision must be non-empty text")
+    if type(source_repository) is not str or not source_repository.strip():
+        raise VLKK1AdapterError("source_repository must be non-empty text")
+    if type(source_path) is not str or not source_path.strip():
+        raise VLKK1AdapterError("source_path must be non-empty text")
     request = VLKK1Request.from_dict(document)
     model_class = "vlk-k1-u32-register-block"
     domain = {
