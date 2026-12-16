@@ -227,3 +227,40 @@ def test_vdna2_rejects_c11_signed_state_overflow() -> None:
             bytecode_fixture(payload=bytes(payload), rho=0),
             source_revision="vld-v1.1-commit",
         )
+
+
+def test_upstream_vld_eg2_v11_unified_golden_bytecode() -> None:
+    import base64
+
+    # Exact public fixture: VLD-Genomic-Algebra/vdna/eg2_v11_unified.vdnat
+    encoded = (
+        "VkROQTIAAAACAAAAiL4AAACAAQCYAQAAO9XhAgAAAADmysz9zTmCswQGvMwe"
+        "MWXFZWcyX3YxMV91bmlmaWVkAA0AAAABAAAAAQAAAAcAAAACAAAAAAAEAAAC"
+        "AAABAAAACAIAAAAAAAgBAAAAAQAAAAACAAABAAAAAAAAAAACAAAGAAAAAAMA"
+        "AAACAAABAAAAMAAAAAAABgAGAAAAABgAAAAEAAABAAAAMAAAAAAAYAAGAAAA"
+        "AAQAAAADAAAQAAAAAAMAAAAAwAAGAAAAAAIAAAADAABQAAAAAA8AAAAA4AEG"
+        "AAAAAAQAAAADAAAYAAAAgAQAAAAAIAECAAAAAAQAAAADAAAwAAAAgGEAAAAA"
+        "QAIFAAAAAQAAAAADAABAAAAAAAYAAADAAAAGAAAAAAMAAAADAAAQAAAAAAMA"
+        "AAAAkAACAAAAAAYAAAADAAAQAAAAgCAAAAAAIAEGAAAAAAMAAAADAAAMAAAA"
+        "QAIAAAAAbAACAAAAAAYAAAADAAAMAAAAYBgAAAAA2AAIAAAAEAAAAAAAAAAF"
+        "AAAABAAAAADAAAABAAAAAQAAAAIAAAADAAAAAwAAAAIAAAAEAAAAAQAAAAUA"
+        "AAACAAAABgAAAAIAAAAHAAAAAQAAAA=="
+    )
+    raw = base64.b64decode(encoded)
+    result = parse_vdna2_bytecode(
+        raw,
+        source_revision="c76e9bbd90ed0f434d2a0d73357c53bda374ad0b",
+        source_locator="vdna/eg2_v11_unified.vdnat",
+    )
+    assert result.header.strand_name == "eg2_v11_unified"
+    assert len(result.loci) == 13
+    assert len(result.adapters) == 1
+    assert len(result.koopman_skips) == 1
+    assert len(result.pipeline_ops) == 7
+    assert result.vm_result["acc_u32"] == 477260911
+    assert result.vm_result["h0"] == -15842
+    assert result.vm_result["rho"] == 48776
+    assert result.vm_result["atp_consumed"] == 12
+    assert result.vm_result["execution_sha256"] == (
+        "26dac908e4b7e610a3c4be344052e35c25d8a379b390f82244584a3589f0582f"
+    )
