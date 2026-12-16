@@ -99,6 +99,10 @@ from .gtns_adapter import (
 from .vl_capsule_adapter import (
     VLCapsuleAdapterError, VLCapsuleImport, import_vl_key_state_capsule,
 )
+from .istar8_adapter import (
+    IStar8AdapterError, IStar8Import, import_istar8_descriptor,
+    bind_istar8_descriptor_to_capsule,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -151,4 +155,6 @@ __all__ = [
     "GTNSAdapterError", "GTNSManifest", "GTNSImport",
     "parse_gtns_container", "import_gtns_container", "verify_gtns_native_result",
     "VLCapsuleAdapterError", "VLCapsuleImport", "import_vl_key_state_capsule",
+    "IStar8AdapterError", "IStar8Import", "import_istar8_descriptor",
+    "bind_istar8_descriptor_to_capsule",
 ]
