@@ -6,6 +6,7 @@ are refused rather than approximated or silently treated as NOPs.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import struct
 from typing import Any
 
 from .interchange import InterchangeError
@@ -152,7 +153,7 @@ def execute_vdna_orf(
             return result("APOPTOSIS", "GENE_LIMIT_EXCEEDED")
         if pc + 12 > length:
             return result("REFUSED", "FATAL_TRUNCATION_FAULT")
-        motif_id, input_type, output_type, gene_cap = __import__("struct").unpack_from("<IHHI", raw_orf, pc)
+        motif_id, input_type, output_type, gene_cap = struct.unpack_from("<IHHI", raw_orf, pc)
         pc += 12
         # The Stage-1 execution contract currently treats these as descriptive gene metadata.
         _ = motif_id, input_type, output_type
