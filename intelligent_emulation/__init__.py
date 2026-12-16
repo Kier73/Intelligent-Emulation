@@ -33,26 +33,25 @@ from .microvm import (
     encode_instruction, encode_program, decode_instruction,
     run_bytecode_microvm, reference_run_bytecode_microvm, run_genome_microvm,
 )
-
 from .microvm_correspondence import MicroVMRealizerComparison, compare_microvm_realizers
-
 from .microvm_6502_correspondence import (
     MicroVM6502Comparison, compare_microvm_to_6502,
     compile_microvm_subset_to_6502,
 )
-
 from .observer_quotient import (
     ObserverGroundQuotient, ObserverGroundQuotientRefused,
     minimize_observer_ground,
 )
-
 from .active_ground import ActiveGroundSession, GroundHypothesis, HypothesisError, plan_distinguishing_probe
-
 from .measurement import (
     ObserverComposition, TaskSufficiencyWitness, TaskSufficiencyReport,
     MeasurementCandidate, ObserverMeasurementPlan, TaskObserverAssessment,
     compose_observer, check_task_sufficiency, plan_observer_acquisition,
     assess_composed_observer,
+)
+from .interchange import (
+    InterchangeError, ModelEnvelope, ObservationEnvelope,
+    VerificationOutcome, VerificationRecord,
 )
 
 __all__ = [
@@ -80,5 +79,6 @@ __all__ = [
     "assess_composed_observer",
     "GroundHypothesis", "HypothesisError", "ActiveGroundSession",
     "plan_distinguishing_probe",
+    "ObservationEnvelope", "ModelEnvelope", "VerificationRecord",
+    "VerificationOutcome", "InterchangeError",
 ]
-
