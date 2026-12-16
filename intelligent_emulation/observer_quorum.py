@@ -441,16 +441,25 @@ def evaluate_multi_observer_quorum(
     for morphism in morphisms:
         if not isinstance(morphism, VGIMorphismWitness):
             raise ObserverQuorumError("morphisms must contain VGIMorphismWitness values")
-        source = observer_map.get(morphism.source_observer_id)
-        target = observer_map.get(morphism.target_observer_id)
         if (
-            source is None or target is None or source is target
+            type(morphism.source_observer_id) is not str
+            or type(morphism.target_observer_id) is not str
             or type(morphism.subject_digest) is not str
             or type(morphism.source_revision) is not str
             or type(morphism.epoch) is not int
             or type(morphism.source_observation_digest) is not str
             or type(morphism.target_observation_digest) is not str
             or type(morphism.witness_digest) is not str
+        ):
+            return _decision(
+                "REJECTED_UNWITNESSED_MORPHISM", "VGI morphism fields have invalid types",
+                subject_digest, expected_source_revision, epoch, distinct_observers, 0,
+                InquirySelection("NOT_INVOKED", "none", 0, 0, 0, 0), (),
+            )
+        source = observer_map.get(morphism.source_observer_id)
+        target = observer_map.get(morphism.target_observer_id)
+        if (
+            source is None or target is None or source is target
             or morphism.subject_digest != subject_digest
             or morphism.source_revision != expected_source_revision
             or morphism.epoch != epoch
@@ -491,6 +500,8 @@ def evaluate_multi_observer_quorum(
     obstruction = obstruction_evidence if obstruction_evidence is not None else Evidence.unknown()
     if not isinstance(obstruction, Evidence):
         raise ObserverQuorumError("obstruction_evidence must be an Evidence value")
+    if not isinstance(obstruction_witnesses, Sequence) or isinstance(obstruction_witnesses, (str, bytes)):
+        raise ObserverQuorumError("obstruction_witnesses must be a sequence")
     obstruction_witnesses = tuple(obstruction_witnesses)
     if any(
         not isinstance(item, VerificationRecord) or item.subject_digest != subject_digest
