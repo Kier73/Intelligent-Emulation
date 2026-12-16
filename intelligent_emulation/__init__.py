@@ -96,6 +96,9 @@ from .gtns_adapter import (
     parse_gtns_container, import_gtns_container,
     verify_gtns_native_result,
 )
+from .vl_capsule_adapter import (
+    VLCapsuleAdapterError, VLCapsuleImport, import_vl_key_state_capsule,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -147,4 +150,5 @@ __all__ = [
     "VDNAORFAdapterError", "VDNAORFResult", "execute_vdna_orf",
     "GTNSAdapterError", "GTNSManifest", "GTNSImport",
     "parse_gtns_container", "import_gtns_container", "verify_gtns_native_result",
+    "VLCapsuleAdapterError", "VLCapsuleImport", "import_vl_key_state_capsule",
 ]
