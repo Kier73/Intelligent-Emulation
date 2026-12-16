@@ -108,6 +108,10 @@ from .structural_memory import (
     StructuralMemoryRevision, StructuralMemoryDecision, WAL256Entry,
     encode_wal256_record, verify_wal256_bytes, StructuralMemoryStore,
 )
+from .range_first_sensing import (
+    RangePlanningError, RangeStreamLayout, TileRect, TilePoint,
+    RangeRequest, RangeFirstPlan, RangeFirstSensingPlanner,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -166,4 +170,6 @@ __all__ = [
     "MemoryFact", "StructuralMemoryRevision", "StructuralMemoryDecision",
     "WAL256Entry", "encode_wal256_record", "verify_wal256_bytes",
     "StructuralMemoryStore",
+    "RangePlanningError", "RangeStreamLayout", "TileRect", "TilePoint",
+    "RangeRequest", "RangeFirstPlan", "RangeFirstSensingPlanner",
 ]
