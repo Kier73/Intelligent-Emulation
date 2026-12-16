@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "5c285d5388c82b3899ce4b512f90c0bf0d4caa71e8605d63d1dcb89243c8456f",
-  "generated_at": "2026-12-16T16:56:08+00:00",
+  "atlas_digest": "dd8b09d94a1d12c3fa323c56051eb17f4b4fa7717c1d1138ceb5851116470642",
+  "generated_at": "2026-12-16T23:53:48+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1502,25 +1502,25 @@
       ".html": 1,
       ".json": 39,
       ".jsonl": 6,
-      ".md": 248,
-      ".py": 414,
+      ".md": 250,
+      ".py": 418,
       ".pyc": 2,
       ".toml": 5,
       ".txt": 1,
       ".yml": 2,
       "<none>": 3
     },
-    "byte_count": 14818542,
-    "file_count": 721,
+    "byte_count": 14889325,
+    "file_count": 727,
     "indexed_by_suffix": {
       ".json": 24,
       ".jsonl": 5,
-      ".md": 248,
-      ".py": 413,
+      ".md": 250,
+      ".py": 417,
       ".toml": 5,
       ".txt": 1
     },
-    "indexed_file_count": 696,
+    "indexed_file_count": 702,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
@@ -1529,7 +1529,7 @@
     "top_level_count": 29
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 696,
+  "source_surface_count": 702,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -13465,6 +13465,131 @@
       "top_level": "A_Infra"
     },
     {
+      "bytes": 3422,
+      "file_digest": "f84c8af5ed22b778cf89ca089b3a58a3",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 7,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 15,
+            "method_count": 2,
+            "name": "FakeAgentAPI"
+          },
+          {
+            "kind": "method",
+            "line": 16,
+            "name": "__init__",
+            "owner": "FakeAgentAPI",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 19,
+            "name": "call",
+            "owner": "FakeAgentAPI",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 31,
+            "name": "test_topological_order_is_deterministic_and_checks_declared_edges",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 40,
+            "name": "test_payload_references_must_be_declared_dependencies_before_any_call",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 53,
+            "name": "test_declared_dependency_reference_executes_and_is_bound_into_graph",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 83,
+            "name": "test_invalid_graphs_are_rejected_before_execution",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 90,
+            "name": "test_graph_payload_parser_retains_explicit_dependencies",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
+      "source_ref": "A_Infra/Tests/test_operation_graph.py",
+      "suffix": ".py",
+      "tags": [
+        "agent",
+        "proof",
+        "funding",
+        "reference"
+      ],
+      "top_level": "A_Infra"
+    },
+    {
       "bytes": 12385,
       "file_digest": "8ae4fc320a4b67b6d7a85e928f79e761",
       "python_surface": {
@@ -13904,6 +14029,68 @@
       },
       "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
       "source_ref": "A_Infra/Tests/test_system_capability_atlas.py",
+      "suffix": ".py",
+      "tags": [
+        "agent",
+        "proof",
+        "funding"
+      ],
+      "top_level": "A_Infra"
+    },
+    {
+      "bytes": 2372,
+      "file_digest": "c2f7d4cf77ded9e22ae48c5b56c76410",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 3,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 13,
+            "name": "test_plan_digest_is_stable_across_distinct_creation_times",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 30,
+            "name": "test_plan_digest_changes_when_intention_or_constraints_change",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 51,
+            "name": "test_plan_digest_is_the_digest_of_the_plan_without_wall_time",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
+      "source_ref": "A_Infra/Tests/test_task_translation_layer.py",
       "suffix": ".py",
       "tags": [
         "agent",
@@ -26871,22 +27058,22 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 6998,
-      "file_digest": "bfbb0b859c5bf1030169f6d5ab50a64e",
+      "bytes": 9880,
+      "file_digest": "a2e38d33b1b267849d6894de4f44d8d7",
       "python_surface": {
         "class_count": 1,
-        "function_count": 5,
+        "function_count": 6,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "class",
-            "line": 21,
+            "line": 20,
             "method_count": 0,
             "name": "GraphNode"
           },
           {
             "kind": "function",
-            "line": 30,
+            "line": 29,
             "name": "_value_at_path",
             "owner": "",
             "signature_shape": {
@@ -26900,7 +27087,21 @@
           },
           {
             "kind": "function",
-            "line": 45,
+            "line": 44,
+            "name": "_reference_sources",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 65,
             "name": "resolve_references",
             "owner": "",
             "signature_shape": {
@@ -26914,7 +27115,7 @@
           },
           {
             "kind": "function",
-            "line": 63,
+            "line": 85,
             "name": "topological_nodes",
             "owner": "",
             "signature_shape": {
@@ -26928,7 +27129,7 @@
           },
           {
             "kind": "function",
-            "line": 84,
+            "line": 131,
             "name": "execute_operation_graph",
             "owner": "",
             "signature_shape": {
@@ -26942,7 +27143,7 @@
           },
           {
             "kind": "function",
-            "line": 140,
+            "line": 199,
             "name": "graph_nodes_from_payload",
             "owner": "",
             "signature_shape": {
@@ -29267,8 +29468,8 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 9175,
-      "file_digest": "6d134781631fa04d4cb362f118468e9d",
+      "bytes": 9543,
+      "file_digest": "e52e0488dfcac4ccb57e49d624e0a9f1",
       "python_surface": {
         "class_count": 0,
         "function_count": 11,
@@ -29416,7 +29617,7 @@
           },
           {
             "kind": "function",
-            "line": 186,
+            "line": 191,
             "name": "execute_translated_task",
             "owner": "",
             "signature_shape": {
@@ -58568,8 +58769,8 @@
       "top_level": "RAI"
     },
     {
-      "bytes": 9295,
-      "file_digest": "0d5881f08baec2efbd07a941cf8b5090",
+      "bytes": 9561,
+      "file_digest": "618aa5278aa0b89cb4d83645e6e84274",
       "markdown_surface": {
         "heading_count": 6,
         "headings": [
@@ -79834,7 +80035,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "a33375455c79e792889099935a6b9ee1",
+      "file_digest": "17f7b54c4963ca52e6d10bccce95caa5",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -79865,7 +80066,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "c5e11b4e313e471f0ca098eb2656cac1",
+      "file_digest": "4141888bb9542739d10dec189f9aa395",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -80176,6 +80377,30 @@
       "top_level": "docs"
     },
     {
+      "bytes": 3570,
+      "file_digest": "4ff015d8aaacd925e36902749d1df165",
+      "markdown_surface": {
+        "heading_count": 8,
+        "headings": [
+          "Stage-39 multi-observer quorum and VGI witness engine",
+          "Admission conditions",
+          "VGI morphism graph",
+          "E-CPU high-water and precondition ownership",
+          "Sheaf conflict and inquiry",
+          "Cross-ISA result parity",
+          "Stage-39 falsification coverage",
+          "Trust boundary"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/OBSERVER_QUORUM.md",
+      "suffix": ".md",
+      "tags": [
+        "emulation"
+      ],
+      "top_level": "docs"
+    },
+    {
       "bytes": 36918,
       "file_digest": "e68380c65544ac31f9e098f1e2a12fe4",
       "markdown_surface": {
@@ -80285,6 +80510,41 @@
       "suffix": ".md",
       "tags": [
         "emulation"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 15056,
+      "file_digest": "2bfa6afce9525c5fcd0548ab9e4d5f4f",
+      "markdown_surface": {
+        "heading_count": 16,
+        "headings": [
+          "Intelligent Emulation Revival \u2014 VL-era intention audit",
+          "Governing rule",
+          "Baseline inventory",
+          "Newer research with immediate leverage",
+          "E-CPU: internet as a native computational environment",
+          "Structural Vision: active observation, not passive feature extraction",
+          "VL-64: universal byte grounds and intention-driven execution",
+          "VL-I and In-Formation-Space: adaptive observer and relational cognition",
+          "VL-K and Virtual Ground Interpreter",
+          "Current kernel: existing foundations to preserve and deepen",
+          "Cross-repository composition hypotheses",
+          "Audit protocol: every script gets an intention record",
+          "Execution sequence",
+          "Stage 1 \u2014 exhaustive intention inventory",
+          "Stage 2 \u2014 contract and invariant convergence",
+          "Stage 3 \u2014 vertical slices"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/REVIVAL_VL_ERA_INTENTION_AUDIT.md",
+      "suffix": ".md",
+      "tags": [
+        "emulation",
+        "virtual_layer",
+        "compression",
+        "reference"
       ],
       "top_level": "docs"
     },
@@ -80487,7 +80747,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "f5f6826bbc8a61c2005e4e1fd6d8e7c9",
+      "file_digest": "c143bd867d9c978978f9ed936c3cb5ec",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -80510,7 +80770,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "1c8a8fc9368032d3deb32170ad5f23a4",
+      "file_digest": "0d71aca4762e45f144e1e31ce16916fa",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -80542,7 +80802,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "27689bb7fce1201266b7af36d370a350",
+      "file_digest": "5a895621c0a4921f04fa9a1ddaac1907",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -80563,7 +80823,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "fcce355cc4c90dd51f7d806ac6ef3555",
+      "file_digest": "e0005eb97c0d81d8d22eb5e9ac806ff0",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -80596,7 +80856,7 @@
     },
     {
       "bytes": 1389,
-      "file_digest": "7e77ee30413ea5163f53918486014e65",
+      "file_digest": "8b0f096317f35f2e7d1367c735e28f7e",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -80621,7 +80881,7 @@
     },
     {
       "bytes": 14945,
-      "file_digest": "fd4ba22feb3141c2a4169d7b6bef6a60",
+      "file_digest": "03674404ee2c1ca7e76c5d92f078657f",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -80688,8 +80948,8 @@
       "top_level": "examples"
     },
     {
-      "bytes": 8028,
-      "file_digest": "4d6e02923c79916b492fa4227c0f4f6c",
+      "bytes": 8503,
+      "file_digest": "6cf01b1b28c21e52e5c62eb499bdba7e",
       "python_surface": {
         "class_count": 0,
         "function_count": 0,
@@ -84447,6 +84707,284 @@
       },
       "role_hint": "",
       "source_ref": "intelligent_emulation/model.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "proof",
+        "reference"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 28654,
+      "file_digest": "04d218af28b65c24f4ec6775f5e69aeb",
+      "python_surface": {
+        "class_count": 8,
+        "function_count": 15,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 33,
+            "method_count": 0,
+            "name": "ObserverQuorumError"
+          },
+          {
+            "kind": "function",
+            "line": 37,
+            "name": "_sha256",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 43,
+            "name": "_text",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 49,
+            "name": "_u64",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 55,
+            "name": "_digest",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 60,
+            "method_count": 2,
+            "name": "PreconditionWitness"
+          },
+          {
+            "kind": "method",
+            "line": 69,
+            "name": "create",
+            "owner": "PreconditionWitness",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 5,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 95,
+            "name": "payload",
+            "owner": "PreconditionWitness",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 107,
+            "method_count": 0,
+            "name": "ObserverReceipt"
+          },
+          {
+            "kind": "class",
+            "line": 123,
+            "method_count": 2,
+            "name": "VGIMorphismWitness"
+          },
+          {
+            "kind": "method",
+            "line": 134,
+            "name": "create",
+            "owner": "VGIMorphismWitness",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 7,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 166,
+            "name": "payload",
+            "owner": "VGIMorphismWitness",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 180,
+            "method_count": 0,
+            "name": "InquiryPolicy"
+          },
+          {
+            "kind": "class",
+            "line": 189,
+            "method_count": 1,
+            "name": "InquirySelection"
+          },
+          {
+            "kind": "method",
+            "line": 197,
+            "name": "to_dict",
+            "owner": "InquirySelection",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 209,
+            "method_count": 0,
+            "name": "QuorumPolicy"
+          },
+          {
+            "kind": "class",
+            "line": 218,
+            "method_count": 2,
+            "name": "QuorumDecision"
+          },
+          {
+            "kind": "method",
+            "line": 231,
+            "name": "admitted",
+            "owner": "QuorumDecision",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 234,
+            "name": "to_dict",
+            "owner": "QuorumDecision",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 250,
+            "name": "_select_inquiry",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 289,
+            "name": "evaluate_multi_observer_quorum",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 5,
+              "keyword_only_count": 12,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 558,
+            "name": "_decision",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 9,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 635,
+            "name": "verify_cross_isa_quorum",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/observer_quorum.py",
       "suffix": ".py",
       "tags": [
         "emulation",
@@ -89625,6 +90163,264 @@
       "top_level": "tests"
     },
     {
+      "bytes": 13597,
+      "file_digest": "c16d4b619d32dad86be71a94d708b1f9",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 17,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 24,
+            "name": "digest",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 28,
+            "name": "observer",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 9,
+              "keyword_only_count": 9,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 83,
+            "name": "clean_fleet",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 113,
+            "name": "evaluate",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": true,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 127,
+            "name": "test_stage39_clean_three_observer_join_is_admitted_without_majority_vote",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 138,
+            "name": "test_stage39_correlated_certificates_public_keys_or_fault_domains_are_rejected",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 148,
+            "name": "test_stage39_tampered_or_omitted_vgi_morphism_is_rejected",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 155,
+            "name": "test_stage39_vgi_morphisms_must_form_a_directed_connected_path",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 172,
+            "name": "test_stage39_ecpu_high_water_regression_is_rejected",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 186,
+            "name": "test_stage39_precondition_borrowing_unknown_and_false_are_rejected",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 202,
+            "name": "test_stage39_stale_source_revision_and_insufficient_observation_are_rejected",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 216,
+            "name": "test_stage39_h1_conflict_is_preserved_and_inquiry_uses_lowest_admissible_cost",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 260,
+            "name": "test_stage39_conflict_without_opposing_witnesses_is_not_promoted_to_conflict",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 281,
+            "name": "test_stage39_no_complete_inquiry_policy_preserves_conflict_without_selecting_probe",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 309,
+            "name": "test_stage39_cross_isa_decision_digest_is_bit_exact",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 328,
+            "name": "test_quorum_rejects_verifier_being_counted_as_observer",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 343,
+            "name": "test_stage39_malformed_morphism_fields_fail_closed_without_type_errors",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_observer_quorum.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "proof",
+        "reference"
+      ],
+      "top_level": "tests"
+    },
+    {
       "bytes": 5299,
       "file_digest": "c26f0985d18c855ac7c9e5204d58c0ab",
       "python_surface": {
@@ -92770,13 +93566,13 @@
         "compression",
         "reference"
       ],
-      "file_count": 189,
-      "indexed_file_count": 174,
-      "python_class_count": 90,
-      "python_function_count": 1642,
+      "file_count": 191,
+      "indexed_file_count": 176,
+      "python_class_count": 91,
+      "python_function_count": 1653,
       "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
       "subsystem": "A_Infra",
-      "subsystem_digest": "40200f959ae2aa1450b0923b",
+      "subsystem_digest": "9e975a605bb7cf0e9193d98e",
       "visibility": "public_safe"
     },
     {
@@ -93018,13 +93814,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 39,
-      "indexed_file_count": 34,
+      "file_count": 41,
+      "indexed_file_count": 36,
       "python_class_count": 0,
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": "docs",
-      "subsystem_digest": "d85b9a7beffb3b6ff769cb34",
+      "subsystem_digest": "52502f86339e4b2e1b346026",
       "visibility": "public_safe"
     },
     {
@@ -93048,13 +93844,13 @@
         "compression",
         "virtual_layer"
       ],
-      "file_count": 32,
-      "indexed_file_count": 32,
-      "python_class_count": 95,
-      "python_function_count": 368,
+      "file_count": 33,
+      "indexed_file_count": 33,
+      "python_class_count": 103,
+      "python_function_count": 383,
       "role_hint": "",
       "subsystem": "intelligent_emulation",
-      "subsystem_digest": "ee09776ad992cfe254f69d12",
+      "subsystem_digest": "295a5ff72988d9ce72eec6ea",
       "visibility": "public_safe"
     },
     {
@@ -93066,13 +93862,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 29,
-      "indexed_file_count": 29,
+      "file_count": 30,
+      "indexed_file_count": 30,
       "python_class_count": 1,
-      "python_function_count": 307,
+      "python_function_count": 324,
       "role_hint": "",
       "subsystem": "tests",
-      "subsystem_digest": "2201b60cf30730b9f81f87ad",
+      "subsystem_digest": "2072e5996ad9f43be0a5bc1c",
       "visibility": "public_safe"
     },
     {
