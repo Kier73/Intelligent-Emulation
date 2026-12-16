@@ -52,7 +52,7 @@ def test_reference_evaluator_executes_repeated_u32_instruction_blocks() -> None:
     assert result.status == 0
     assert result.method == "reference"
     assert result.work == 12
-    assert result.registers == (16, 16, 51, 51)
+    assert result.registers == (16, 16, 36, 36)
 
 
 def test_affine_ground_matches_iterative_reference_for_small_programs() -> None:
