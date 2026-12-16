@@ -112,6 +112,11 @@ from .range_first_sensing import (
     RangePlanningError, RangeStreamLayout, TileRect, TilePoint,
     RangeRequest, RangeFirstPlan, RangeFirstSensingPlanner,
 )
+from .observer_quorum import (
+    ObserverQuorumError, PreconditionWitness, ObserverReceipt,
+    VGIMorphismWitness, InquiryPolicy, InquirySelection, QuorumPolicy,
+    QuorumDecision, evaluate_multi_observer_quorum, verify_cross_isa_quorum,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -172,4 +177,7 @@ __all__ = [
     "StructuralMemoryStore",
     "RangePlanningError", "RangeStreamLayout", "TileRect", "TilePoint",
     "RangeRequest", "RangeFirstPlan", "RangeFirstSensingPlanner",
+    "ObserverQuorumError", "PreconditionWitness", "ObserverReceipt",
+    "VGIMorphismWitness", "InquiryPolicy", "InquirySelection", "QuorumPolicy",
+    "QuorumDecision", "evaluate_multi_observer_quorum", "verify_cross_isa_quorum",
 ]
