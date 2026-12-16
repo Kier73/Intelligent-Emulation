@@ -48,7 +48,7 @@ def test_vdnat_example_decodes_base_codons_and_hex_operands() -> None:
     CAAA            ; 0x40: I32_ADD
     AATA            ; 0x0C: ORF_STOP
     """
-    assert decode_vdnat(text) == bytes([0x03, 0x18, 0x04, 0, 0, 0, 0x40, 0x0C])
+    assert decode_vdnat(text, allow_hex_operands=True) == bytes([0x03, 0x18, 0x04, 0, 0, 0, 0x40, 0x0C])
 
 
 def test_vdnat_codec_round_trips_all_byte_values() -> None:
@@ -151,3 +151,8 @@ def test_vdna_import_preserves_known_ecc_mode_without_claiming_correction() -> N
     )
     assert result.header.ecc_mode == 1
     assert result.observation.uncertainty["ecc_corrected"] is False
+
+
+def test_vdnat_canonical_mode_rejects_hex_operand_tokens() -> None:
+    with pytest.raises(VDNAStrandAdapterError, match="invalid .vdnat token"):
+        decode_vdnat("AAAT 04000000 AATA")
