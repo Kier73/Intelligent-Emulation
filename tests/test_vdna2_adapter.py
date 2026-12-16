@@ -265,3 +265,18 @@ def test_upstream_vld_eg2_v11_unified_golden_bytecode() -> None:
     assert result.vm_result["execution_sha256"] == (
         "26dac908e4b7e610a3c4be344052e35c25d8a379b390f82244584a3589f0582f"
     )
+
+
+def test_vdna2_native_result_verifier_rejects_malformed_result_records() -> None:
+    imported = parse_vdna2_bytecode(
+        bytecode_fixture(),
+        source_revision="vld-v1.1-commit",
+    )
+    malformed = dict(imported.vm_result)
+    malformed["final_state_q16"] = [0, 1]
+    with pytest.raises(VDNA2AdapterError, match="eight signed 32-bit"):
+        verify_vdna2_native_result(imported, malformed)
+    malformed = dict(imported.vm_result)
+    malformed["execution_sha256"] = "z" * 64
+    with pytest.raises(VDNA2AdapterError, match="lowercase SHA-256"):
+        verify_vdna2_native_result(imported, malformed)
