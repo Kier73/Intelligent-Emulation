@@ -88,7 +88,7 @@ def test_auto_mode_selects_ground_only_past_cost_threshold() -> None:
     for steps in (1, 10, 1000):
         cost = affine_ground_cost(length, steps)
         result = evaluate_vlk_k1_reference(
-            imported(program, steps=steps, mode="auto").request
+            imported(program, steps=steps, budget=10000, mode="auto").request
         )
         expected = "ground" if steps > cost // length else "reference"
         assert result.method == expected
