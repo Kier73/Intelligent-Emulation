@@ -1,11 +1,9 @@
 from __future__ import annotations
 
 import hashlib
-import struct
 
 import pytest
 
-from intelligent_emulation.interchange import ObservationEnvelope
 from intelligent_emulation.vdna_adapter import (
     VDNA_HEADER,
     VDNA_HEADER_SIZE,
