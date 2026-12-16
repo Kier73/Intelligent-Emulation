@@ -216,12 +216,12 @@ def import_vdna_strand(
             "the affine observer syndrome is preserved but not independently verified",
             "ECC correction, ORF translation, and epigenetic overlay interpretation are outside this adapter",
         ),
-        ground_digest=header.payload_digest,
         origin={
             "repository": source_repository,
             "path": spec_path,
             "revision": spec_revision,
             "source_digest": source_digest,
+            "payload_digest": header.payload_digest,
         },
         status="hypothesis",
     )
