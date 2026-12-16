@@ -171,9 +171,9 @@ class RangeFirstPlan:
 def _validate_frames(layout: RangeStreamLayout, frames: Sequence[int]) -> tuple[int, ...]:
     if not isinstance(frames, Sequence) or isinstance(frames, (str, bytes)) or not frames:
         raise RangePlanningError("frame_indices must be a non-empty sequence")
-    result = tuple(sorted(frames))
-    if any(type(frame) is not int or not 0 <= frame < layout.frame_count for frame in result):
+    if any(type(frame) is not int or not 0 <= frame < layout.frame_count for frame in frames):
         raise RangePlanningError("frame index is outside the declared stream")
+    result = tuple(sorted(frames))
     if len(set(result)) != len(result):
         raise RangePlanningError("frame_indices must be unique")
     return result
