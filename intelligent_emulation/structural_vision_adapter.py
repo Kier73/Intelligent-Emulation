@@ -86,12 +86,16 @@ def import_structural_vision_report(
     graph = report.get("structural_graph")
     if not isinstance(graph, Mapping) or graph.get("schema") != STRUCTURAL_VISION_GRAPH_SCHEMA:
         raise StructuralVisionAdapterError("unsupported Structural Vision graph schema")
-    if graph.get("unit_count") != len(graph.get("units", ())):
-        raise StructuralVisionAdapterError("structural graph unit count mismatch")
-    if graph.get("relationship_count") != len(graph.get("relationships", ())):
-        raise StructuralVisionAdapterError("structural graph relationship count mismatch")
+    units = graph.get("units")
+    relationships = graph.get("relationships")
+    if not isinstance(units, list) or not isinstance(relationships, list):
+        raise StructuralVisionAdapterError("graph units and relationships must be arrays")
     if type(graph.get("unit_count")) is not int or type(graph.get("relationship_count")) is not int:
         raise StructuralVisionAdapterError("structural graph counts must be exact integers")
+    if graph["unit_count"] != len(units):
+        raise StructuralVisionAdapterError("structural graph unit count mismatch")
+    if graph["relationship_count"] != len(relationships):
+        raise StructuralVisionAdapterError("structural graph relationship count mismatch")
     if graph["unit_count"] <= 0:
         raise StructuralVisionAdapterError("structural graph must contain at least one observation unit")
 
@@ -113,10 +117,6 @@ def import_structural_vision_report(
     for index, value in enumerate(global_vector):
         _finite_number(value, f"global_latent_vector[{index}]")
 
-    units = graph.get("units")
-    relationships = graph.get("relationships")
-    if not isinstance(units, list) or not isinstance(relationships, list):
-        raise StructuralVisionAdapterError("graph units and relationships must be arrays")
     unit_ids: set[str] = set()
     for index, unit in enumerate(units):
         if not isinstance(unit, Mapping):
@@ -141,6 +141,12 @@ def import_structural_vision_report(
         if provenance.get("byte_end") is not None:
             if type(provenance["byte_end"]) is not int or provenance["byte_end"] < 0:
                 raise StructuralVisionAdapterError("unit byte_end is invalid")
+        if (
+            provenance.get("byte_start") is not None
+            and provenance.get("byte_end") is not None
+            and provenance["byte_end"] < provenance["byte_start"]
+        ):
+            raise StructuralVisionAdapterError("unit byte range is reversed")
         vector = unit.get("latent_vector")
         if not isinstance(vector, list) or len(vector) != dimension:
             raise StructuralVisionAdapterError(f"unit {unit_id!r} latent vector has the wrong dimension")
@@ -152,6 +158,25 @@ def import_structural_vision_report(
         ):
             raise StructuralVisionAdapterError(f"unit {unit_id!r} neighbor_ids must be text identifiers")
 
+    if any(neighbor not in unit_ids for unit in units for neighbor in unit["neighbor_ids"]):
+        raise StructuralVisionAdapterError("latent neighbor index references an unknown unit")
+
+    top_units = report.get("observation_units")
+    if not isinstance(top_units, list) or len(top_units) != len(units):
+        raise StructuralVisionAdapterError("top-level observation unit catalogue does not match graph")
+    graph_by_id = {unit["id"]: unit for unit in units}
+    for index, top in enumerate(top_units):
+        if not isinstance(top, Mapping) or top.get("id") not in graph_by_id:
+            raise StructuralVisionAdapterError(f"top-level observation unit {index} is invalid")
+        unit = graph_by_id[top["id"]]
+        if (
+            top.get("kind") != unit["kind"]
+            or top.get("modality") != unit["modality"]
+            or top.get("position") != unit["position"]
+            or top.get("provenance") != unit["provenance"]
+        ):
+            raise StructuralVisionAdapterError("top-level observation unit disagrees with structural graph")
+
     for index, edge in enumerate(relationships):
         if not isinstance(edge, Mapping):
             raise StructuralVisionAdapterError(f"relationship {index} must be an object")
@@ -162,6 +187,7 @@ def import_structural_vision_report(
         if weight <= 0:
             raise StructuralVisionAdapterError("relationship weights must be positive")
 
+    truncation_reported = "truncated" in source_metadata
     truncated = source_metadata.get("truncated", False)
     if type(truncated) is not bool:
         raise StructuralVisionAdapterError("source_metadata.truncated must be boolean")
@@ -191,6 +217,7 @@ def import_structural_vision_report(
         units="structural-observation-units",
         uncertainty={
             "source_truncated": truncated,
+            "truncation_reported_by_adapter": truncation_reported,
             "latent_encoder": latent_field["encoder_id"],
             "latent_vectors_are_semantic_embeddings": False,
             "predictions_imported_as_observations": False,
