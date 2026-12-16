@@ -113,10 +113,10 @@ def _parse_manifest(raw: bytes) -> dict[str, Any]:
         raise GTNSAdapterError(f"manifest is not valid UTF-8 JSON: {exc}") from exc
     if type(document) is not dict:
         raise GTNSAdapterError("manifest must be a JSON object")
-    if set(document) != _MANIFEST_KEYS:
-        raise GTNSAdapterError("manifest has missing or unexpected fields")
     if _canonical_manifest_bytes(document) != raw:
         raise GTNSAdapterError("manifest bytes are not canonical sorted compact JSON")
+    if set(document) != _MANIFEST_KEYS:
+        raise GTNSAdapterError("manifest has missing or unexpected fields")
     return document
 
 
