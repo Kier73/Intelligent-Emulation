@@ -82,6 +82,12 @@ from .gtn_adapter import (
     GTNAdapterError, GTNHeader, GTNLocus, GTNImport,
     import_gtn_container, parse_gtn_container,
 )
+from .vdna2_adapter import (
+    VDNA2AdapterError, VDNA2Header, VDNA2Locus, VDNA2Adapter,
+    VDNA2KoopmanSkip, VDNA2PipelineOp, VDNA2Import,
+    decode_vdna2_acgt, encode_vdna2_acgt, parse_vdna2_bytecode,
+    import_vdna2_acgt, verify_vdna2_native_result,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -126,4 +132,8 @@ __all__ = [
     "import_vdna_strand", "import_vdna_text",
     "GTNAdapterError", "GTNHeader", "GTNLocus", "GTNImport",
     "parse_gtn_container", "import_gtn_container",
+    "VDNA2AdapterError", "VDNA2Header", "VDNA2Locus", "VDNA2Adapter",
+    "VDNA2KoopmanSkip", "VDNA2PipelineOp", "VDNA2Import",
+    "decode_vdna2_acgt", "encode_vdna2_acgt", "parse_vdna2_bytecode",
+    "import_vdna2_acgt", "verify_vdna2_native_result",
 ]
