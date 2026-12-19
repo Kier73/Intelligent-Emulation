@@ -92,3 +92,37 @@ def test_zero_observer_and_width_budget_refuse() -> None:
             tuple((1 << ((i + 1) % 11),) for i in range(11)),
             (1,), max_width=10,
         )
+
+
+
+def test_observer_bundle_reconstructs_coupled_machine_state() -> None:
+    from intelligent_emulation.boolean_flow import infer_boolean_state_flow
+
+    transition = ((2,), (4,), (1, 3))
+    observers = ((1,), (2,), (4,))
+    model = infer_boolean_state_flow(transition, observers)
+    assert all(lane is not None for lane in model.models)
+    for initial in range(8):
+        state = initial
+        for coordinate in range(100):
+            prediction = model.predict(initial, coordinate)
+            assert prediction.complete
+            assert prediction.value == state
+            state = _step(transition, state)
+
+
+def test_state_flow_preserves_unknown_lanes_instead_of_guessing() -> None:
+    from intelligent_emulation.boolean_flow import infer_boolean_state_flow
+
+    transition = tuple(
+        (1 << i, (1 << i) - 1) for i in range(8)
+    )
+    observers = ((1,), (1 << 7,))
+    model = infer_boolean_state_flow(
+        transition, observers, max_width=8, max_rank=32
+    )
+    prediction = model.predict(0, 100)
+    assert prediction.known_mask & 1
+    assert not (prediction.known_mask & 2)
+    assert not prediction.complete
+    assert model.lane_refusals[1] is not None
