@@ -90,6 +90,18 @@ source transition digest, observer/intention identity, recurrence polynomial,
 retained ANF basis, proof method and budgets. A receiver should independently
 reconstruct and verify the certificate before importing it as a Ground.
 
+
+
+### Observer-specific state reconstruction
+
+`infer_boolean_state_flow` composes multiple scalar observable laws into a
+packed state predictor. Each output lane receives its own observer-specific
+minimal recurrence; the lanes do not have to share one recurrence polynomial
+or rank. If a lane exceeds its proof budget, the state prediction carries an
+explicit unknown bit in `known_mask`. It never substitutes a held-last value.
+This makes whole-state completeness measurable and prevents strong per-bit
+scores from concealing missing state.
+
 ## Required next composition
 
 The next meaningful extension is a coupled bit-block predictor:
