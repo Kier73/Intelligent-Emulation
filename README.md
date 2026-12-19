@@ -57,7 +57,7 @@ assert all(receipt.committed for receipt in receipts)
 
 `intelligent_emulation.byte_language` currently discovers constant, affine, periodic, and second-order recurrence laws independently for each byte lane. A candidate must fit a training prefix and predict a held-out suffix exactly before it is exposed as a model.
 
-A held-out match is evidence about the observed trace. It is not a proof of indefinite future behaviour, and independent byte lanes do not yet capture cross-byte carry, shared control state, or variable-width transitions.
+The legacy `8bit Predict/byte_daemon_predict.py` now reserves a disjoint suffix for its confidence score; the regression tests guard against in-sample confidence inflation. A held-out match is evidence about the observed trace. It is not a proof of indefinite future behaviour, and independent byte lanes do not yet capture cross-byte carry, shared control state, or variable-width transitions.
 
 ## Repository map
 
