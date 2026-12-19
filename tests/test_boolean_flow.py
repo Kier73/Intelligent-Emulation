@@ -58,11 +58,28 @@ def test_carry_coupled_bit_machine_is_a_boolean_flow() -> None:
             state = _step(transition, state)
 
 
+def _state_at(transition: tuple[tuple[int, ...], ...], initial: int, coordinate: int) -> int:
+    seen: dict[int, int] = {}
+    states: list[int] = []
+    state = initial
+    while state not in seen:
+        seen[state] = len(states)
+        states.append(state)
+        state = _step(transition, state)
+    cycle_start = seen[state]
+    cycle_length = len(states) - cycle_start
+    if coordinate < len(states):
+        return states[coordinate]
+    return states[cycle_start + (coordinate - cycle_start) % cycle_length]
+
+
 def test_random_access_is_consistent_at_huge_coordinates() -> None:
     transition = ((2,), (4,), (1, 3))
-    model = infer_boolean_observable_flow(transition, (4,))
-    for state in range(8):
-        assert model.observe(state, 10**9) in (0, 1)
+    observer = (4,)
+    model = infer_boolean_observable_flow(transition, observer)
+    for initial in range(8):
+        expected_state = _state_at(transition, initial, 10**9)
+        assert model.observe(initial, 10**9) == _observe(observer, expected_state)
 
 
 def test_rank_budget_refuses_exponential_increment_closure() -> None:
