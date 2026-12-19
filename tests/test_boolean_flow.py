@@ -41,13 +41,13 @@ def test_nonlinear_coupled_boolean_flow_matches_direct_execution() -> None:
             state = _step(transition, state)
 
 
-def test_affine_coupled_bit_machine_is_a_boolean_flow() -> None:
+def test_carry_coupled_bit_machine_is_a_boolean_flow() -> None:
     # A 4-bit incrementer: x0 toggles, higher bits toggle on carry.
     transition = (
         (0, 1),
         (1, 2),
-        (2, 3),
-        (3, 7),
+        (4, 3),
+        (8, 7),
     )
     observer = (8,)
     model = infer_boolean_observable_flow(transition, observer)
