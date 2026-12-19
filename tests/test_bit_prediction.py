@@ -17,7 +17,7 @@ def _sequence(seed: list[int], coefficients: tuple[int, ...], count: int) -> lis
 
 def test_gf2_recurrence_is_identified_and_predicts_heldout() -> None:
     values = _sequence([1, 0, 1], (1, 0, 1), 40)
-    model = infer_bit_trace(values, holdout=8, max_order=6)
+    model = infer_bit_trace(values, holdout=8, max_order=6, max_period=2)
     assert model is not None
     assert model.kind == "gf2_recurrence"
     assert model.coefficients == (1, 0, 1)
@@ -27,10 +27,12 @@ def test_gf2_recurrence_is_identified_and_predicts_heldout() -> None:
 
 def test_gf2_recurrence_supports_random_access() -> None:
     values = _sequence([1, 1, 0, 1], (1, 0, 0, 1), 80)
-    model = infer_bit_trace(values, holdout=10, max_order=8)
+    model = infer_bit_trace(values, holdout=10, max_order=8, max_period=4)
     assert model is not None
     assert model.kind == "gf2_recurrence"
     assert model.evaluate(79) == values[79]
+    extended = _sequence([1, 1, 0, 1], (1, 0, 0, 1), 1001)
+    assert model.evaluate(1000) == extended[1000]
     assert model.evaluate(10**9) in (0, 1)
 
 
