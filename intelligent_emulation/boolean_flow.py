@@ -1,0 +1,244 @@
+"""Exact bounded observable-flow prediction for finite Boolean machines.
+
+Transitions and observers are Boolean algebraic normal forms (ANFs). Discovery
+uses exact coefficient algebra over GF(2); admission then checks the resulting
+observable identities over every source state in the declared finite domain.
+This is not trajectory fitting: the source transition must be fully declared.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Iterable
+
+
+class BooleanFlowRefused(ValueError):
+    """The requested Boolean observable law exceeds its declared proof budget."""
+
+
+ANF = frozenset[int]
+
+
+def _anf(values: Iterable[int], width: int) -> ANF:
+    result: set[int] = set()
+    mask = (1 << width) - 1
+    for monomial in values:
+        if type(monomial) is not int or monomial < 0 or monomial & ~mask:
+            raise ValueError("ANF monomials must be non-negative in-width integer masks")
+        if monomial in result:
+            result.remove(monomial)
+        else:
+            result.add(monomial)
+    return frozenset(result)
+
+
+def _anf_add(left: ANF, right: ANF) -> ANF:
+    return left.symmetric_difference(right)
+
+
+def _anf_multiply(left: ANF, right: ANF, budget: list[int], limit: int) -> ANF:
+    result: set[int] = set()
+    for a in left:
+        for b in right:
+            budget[0] += 1
+            if budget[0] > limit:
+                raise BooleanFlowRefused("ANF multiplication work budget exceeded")
+            term = a | b  # x_i^2 = x_i in the Boolean quotient ring.
+            if term in result:
+                result.remove(term)
+            else:
+                result.add(term)
+    return frozenset(result)
+
+
+def _pullback(polynomial: ANF, transition: tuple[ANF, ...],
+              budget: list[int], work_limit: int,
+              term_limit: int) -> ANF:
+    output: ANF = frozenset()
+    for monomial in polynomial:
+        product: ANF = frozenset((0,))
+        for variable, replacement in enumerate(transition):
+            if (monomial >> variable) & 1:
+                product = _anf_multiply(product, replacement, budget, work_limit)
+                if len(product) > term_limit:
+                    raise BooleanFlowRefused("ANF intermediate term budget exceeded")
+        output = _anf_add(output, product)
+        if len(output) > term_limit:
+            raise BooleanFlowRefused("ANF output term budget exceeded")
+    return output
+
+
+def _eval_anf(polynomial: ANF, state: int) -> int:
+    value = 0
+    for monomial in polynomial:
+        if monomial & state == monomial:
+            value ^= 1
+    return value
+
+
+def _apply_transition(transition: tuple[ANF, ...], state: int) -> int:
+    result = 0
+    for index, polynomial in enumerate(transition):
+        result |= _eval_anf(polynomial, state) << index
+    return result
+
+
+def _poly_remainder(value: int, modulus: int, degree: int) -> int:
+    for bit in range(value.bit_length() - 1, degree - 1, -1):
+        if (value >> bit) & 1:
+            value ^= modulus << (bit - degree)
+    return value
+
+
+def _poly_multiply_mod(left: int, right: int,
+                       modulus: int, degree: int) -> int:
+    result = 0
+    while right:
+        if right & 1:
+            result ^= left
+        right >>= 1
+        left <<= 1
+        if left & (1 << degree):
+            left ^= modulus
+    return _poly_remainder(result, modulus, degree)
+
+
+def _poly_power_mod(exponent: int, modulus: int, degree: int) -> int:
+    result = 1
+    base = _poly_remainder(2, modulus, degree)
+    while exponent:
+        if exponent & 1:
+            result = _poly_multiply_mod(result, base, modulus, degree)
+        exponent >>= 1
+        if exponent:
+            base = _poly_multiply_mod(base, base, modulus, degree)
+    return result
+
+
+@dataclass(frozen=True)
+class BooleanObservableFlow:
+    """All-state-verified scalar observation law for a declared Boolean map."""
+
+    width: int
+    transition: tuple[ANF, ...]
+    observer: ANF
+    basis: tuple[ANF, ...]
+    relation: int
+    verified_source_states: int
+    discovery_work: int
+    max_basis_terms: int
+
+    @property
+    def rank(self) -> int:
+        return len(self.basis)
+
+    def observe(self, state: int, coordinate: int) -> int:
+        if type(state) is not int or not 0 <= state < (1 << self.width):
+            raise ValueError("state must be an in-range packed Boolean state")
+        if type(coordinate) is not int or coordinate < 0:
+            raise ValueError("coordinate must be a non-negative integer")
+        remainder = _poly_power_mod(coordinate, self.relation, self.rank)
+        result = 0
+        for index, polynomial in enumerate(self.basis):
+            if (remainder >> index) & 1:
+                result ^= _eval_anf(polynomial, state)
+        return result
+
+
+def infer_boolean_observable_flow(
+    transition: Iterable[Iterable[int]],
+    observer: Iterable[int],
+    *,
+    max_width: int = 10,
+    max_rank: int = 128,
+    max_terms: int = 20_000,
+    max_work: int = 2_000_000,
+) -> BooleanObservableFlow:
+    """Discover and exhaustively verify an observable recurrence over GF(2).
+
+    Each transition coordinate and the scalar observer are ANFs encoded as
+    monomial masks. Monomial 0 denotes the constant 1; bit i in a monomial
+    denotes variable x_i. The first exact coefficient dependency among
+    h, U(h), U^2(h), ... gives the observable recurrence.
+
+    Admission enumerates every state in the declared source domain and checks
+    each basis transition identity and the final recurrence. The source is
+    therefore exact for all 2**width states, not merely a sampled trajectory.
+    """
+    raw_transition = tuple(tuple(poly) for poly in transition)
+    width = len(raw_transition)
+    if type(max_width) is not int or max_width < 1:
+        raise ValueError("max_width must be positive")
+    if width < 1 or width > max_width:
+        raise BooleanFlowRefused("source width exceeds exhaustive verification bound")
+    if type(max_rank) is not int or max_rank < 1:
+        raise ValueError("max_rank must be positive")
+    if type(max_terms) is not int or max_terms < 1:
+        raise ValueError("max_terms must be positive")
+    if type(max_work) is not int or max_work < 1:
+        raise ValueError("max_work must be positive")
+
+    normalized_transition = tuple(_anf(poly, width) for poly in raw_transition)
+    normalized_observer = _anf(observer, width)
+    if not normalized_observer:
+        raise BooleanFlowRefused("zero observer has no non-trivial observable flow")
+
+    budget = [0]
+    basis: list[ANF] = []
+    pivots: dict[int, tuple[ANF, int]] = {}
+    current = normalized_observer
+    relation: int | None = None
+
+    for coordinate in range(max_rank + 1):
+        reduced = current
+        coefficient = 1 << coordinate
+        while reduced:
+            pivot = max(reduced)
+            row = pivots.get(pivot)
+            if row is None:
+                break
+            reduced = _anf_add(reduced, row[0])
+            coefficient ^= row[1]
+        if not reduced:
+            relation = coefficient
+            break
+        if coordinate == max_rank:
+            raise BooleanFlowRefused("observable recurrence rank budget exceeded")
+        if len(reduced) > max_terms:
+            raise BooleanFlowRefused("observable basis term budget exceeded")
+        pivots[max(reduced)] = (reduced, coefficient)
+        basis.append(current)
+        current = _pullback(current, normalized_transition, budget,
+                            max_work, max_terms)
+
+    if relation is None or not basis:
+        raise BooleanFlowRefused("no admissible observable recurrence discovered")
+    if relation.bit_length() != len(basis) + 1:
+        raise BooleanFlowRefused("discovered recurrence has invalid degree")
+
+    model = BooleanObservableFlow(
+        width=width,
+        transition=normalized_transition,
+        observer=normalized_observer,
+        basis=tuple(basis),
+        relation=relation,
+        verified_source_states=1 << width,
+        discovery_work=budget[0],
+        max_basis_terms=max(map(len, basis), default=0),
+    )
+
+    # Independent finite-domain admission: compare actual source transitions
+    # with the candidate observable identities for every declared state.
+    for state in range(1 << width):
+        successor = _apply_transition(normalized_transition, state)
+        for index in range(model.rank - 1):
+            if (_eval_anf(model.basis[index], successor)
+                    != _eval_anf(model.basis[index + 1], state)):
+                raise BooleanFlowRefused("basis transition failed exhaustive verification")
+        rhs = 0
+        for index in range(model.rank):
+            if (model.relation >> index) & 1:
+                rhs ^= _eval_anf(model.basis[index], state)
+        if _eval_anf(model.basis[-1], successor) != rhs:
+            raise BooleanFlowRefused("observable recurrence failed exhaustive verification")
+
+    return model
