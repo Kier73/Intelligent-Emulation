@@ -166,12 +166,12 @@ def infer_boolean_observable_flow(
     """
     raw_transition = tuple(tuple(poly) for poly in transition)
     width = len(raw_transition)
-    if type(max_width) is not int or max_width < 1:
-        raise ValueError("max_width must be positive")
+    if type(max_width) is not int or not 1 <= max_width <= 16:
+        raise ValueError("max_width must be between 1 and the absolute 16-bit verification cap")
     if width < 1 or width > max_width:
         raise BooleanFlowRefused("source width exceeds exhaustive verification bound")
-    if type(max_rank) is not int or max_rank < 1:
-        raise ValueError("max_rank must be positive")
+    if type(max_rank) is not int or not 1 <= max_rank <= 4096:
+        raise ValueError("max_rank must be between 1 and 4096")
     if type(max_terms) is not int or max_terms < 1:
         raise ValueError("max_terms must be positive")
     if type(max_work) is not int or max_work < 1:
