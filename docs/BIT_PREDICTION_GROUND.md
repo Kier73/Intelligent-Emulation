@@ -102,6 +102,19 @@ explicit unknown bit in `known_mask`. It never substitutes a held-last value.
 This makes whole-state completeness measurable and prevents strong per-bit
 scores from concealing missing state.
 
+
+
+## Legacy byte-daemon correction
+
+The historical `8bit Predict/byte_daemon_predict.py` inferred a recurrence from
+the first four samples, then used the same full snapshot series to calculate
+its match rate. That was retrospective fit, not independent predictive
+evidence. The revived branch now reserves a disjoint suffix during ingestion:
+the first four samples identify the candidate, the remaining prefix supplies
+training diagnostics, and only the untouched suffix supplies the admission
+match rate. Traces too short to contain both a four-sample fit and a holdout
+are left unmodeled. Fallback bytes remain excluded from modeled accuracy.
+
 ## Required next composition
 
 The next meaningful extension is a coupled bit-block predictor:
