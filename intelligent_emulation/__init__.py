@@ -13,6 +13,9 @@ from .kernel import (
 )
 from .byte_language import ByteTraceModel, infer_byte_trace
 from .bit_prediction import BitTraceModel, infer_bit_trace
+from .boolean_flow import (
+    BooleanFlowRefused, BooleanObservableFlow, infer_boolean_observable_flow,
+)
 from .adapters import compile_finite_ground
 from .correspondence import (
     CorrespondenceReport, CorrespondenceWitness, GroundCorrespondence,
@@ -123,6 +126,7 @@ __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
     "Operation", "StepResult", "SystemDefinition", "execute_step",
     "run_program", "ByteTraceModel", "infer_byte_trace", "BitTraceModel", "infer_bit_trace",
+    "BooleanFlowRefused", "BooleanObservableFlow", "infer_boolean_observable_flow",
     "Evidence", "EvidenceStatus", "TransitionEvidence", "FiniteSystemGround",
     "CongruenceWitness", "CongruenceReport", "ModelError", "compile_finite_ground",
     "FiniteGroundRuntime", "GroundRuntimeState", "GroundStepReceipt", "GroundStepResult",
