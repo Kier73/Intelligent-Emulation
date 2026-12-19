@@ -60,8 +60,11 @@ class BytePositionDaemon:
     position: int
     daemon: Optional[ByteDaemon]
     signature: Optional[Tuple[int, int]]
-    match_rate: float
+    match_rate: float  # Reserved holdout accuracy; never in-sample fit.
     values: List[int]
+    training_match_rate: float = 0.0
+    training_count: int = 0
+    holdout_count: int = 0
 
 
 @dataclass
@@ -82,6 +85,10 @@ class BytePrediction:
 class ByteDaemonPredictor:
     """
     Predict CPU states by fitting a ByteDaemon to each byte position.
+
+    Confidence is measured on a disjoint held-out suffix, not on the same
+    snapshots used to infer the recurrence coefficients. Unmodeled fallback
+    bytes remain placeholders and are excluded from modeled accuracy.
 
     Math: Each byte position i in the snapshot vector follows the sequence
         b_i(0), b_i(1), b_i(2), ...
@@ -106,18 +113,27 @@ class ByteDaemonPredictor:
             self._daemon = TemporalDaemon.from_seed(seed, chirality=CHIRAL_LEFT)
         return self._daemon
 
-    def ingest(self, snapshots: List[bytes]) -> None:
-        """Store equal-width snapshots and fit a daemon to each byte position."""
+    def ingest(self, snapshots: List[bytes], holdout_fraction: float = 0.2) -> None:
+        """Fit on a prefix and score a disjoint suffix; never score in-sample fit.
+
+        The legacy orbit estimator identifies coefficients from the first four
+        values. Those values and the remaining training prefix are used only
+        for fitting diagnostics. Admission confidence is the exact match rate
+        on the reserved suffix, which is not used to choose coefficients.
+        """
         if not snapshots:
             raise ValueError("at least one snapshot is required")
         width = len(snapshots[0])
         if width == 0 or any(len(snapshot) != width for snapshot in snapshots):
             raise ValueError("snapshots must have one shared, non-zero width")
+        if not 0.0 < holdout_fraction < 1.0:
+            raise ValueError("holdout_fraction must be strictly between zero and one")
         self.snapshots = snapshots
         self._ensure_daemon(snapshots[0])
 
         n_bytes = len(snapshots[0])
         n_snaps = len(snapshots)
+        split = max(4, min(n_snaps - 1, int(n_snaps * (1.0 - holdout_fraction)))) if n_snaps >= 5 else n_snaps
 
         self.position_daemons = []
 
@@ -129,8 +145,9 @@ class ByteDaemonPredictor:
             daemon = None
             sig = None
             match_rate = 0.0
+            training_match_rate = 0.0
 
-            if n_snaps >= 4:
+            if n_snaps >= 5 and split >= 4 and split < n_snaps:
                 # Use first 4 values to estimate orbit key
                 key = self.estimator.estimate(values[0], values[1], values[2], values[3])
                 if key is not None:
@@ -138,9 +155,12 @@ class ByteDaemonPredictor:
                     daemon = ByteDaemon(c1=c1, c2=c2, a0=values[0], a1=values[1])
                     sig = (c1, c2)
 
-                    # Verify against all known values
-                    correct = sum(1 for i in range(n_snaps) if daemon.eval(i) == values[i])
-                    match_rate = correct / n_snaps
+                    # Training fit is diagnostic only; admission uses the
+                    # disjoint suffix that did not participate in fitting.
+                    train_correct = sum(1 for i in range(split) if daemon.eval(i) == values[i])
+                    holdout_correct = sum(1 for i in range(split, n_snaps) if daemon.eval(i) == values[i])
+                    training_match_rate = train_correct / split
+                    match_rate = holdout_correct / (n_snaps - split)
 
             self.position_daemons.append(BytePositionDaemon(
                 position=pos,
@@ -148,6 +168,9 @@ class ByteDaemonPredictor:
                 signature=sig,
                 match_rate=match_rate,
                 values=values,
+                training_match_rate=training_match_rate,
+                training_count=split,
+                holdout_count=max(0, n_snaps - split),
             ))
 
     def predict_bytes(self, target_index: int) -> bytes:
@@ -246,6 +269,9 @@ class ByteDaemonPredictor:
             "daemon_fitted": fitted,
             "high_match_count": high_match,
             "perfect_match_count": perfect,
+            "mean_training_match_rate": (sum(pd.training_match_rate for pd in self.position_daemons) / total) if total else 0.0,
+            "mean_holdout_match_rate": (sum(pd.match_rate for pd in self.position_daemons) / total) if total else 0.0,
+            "holdout_snapshots": max((pd.holdout_count for pd in self.position_daemons), default=0),
             "high_match_pct": 100 * high_match / total if total > 0 else 0,
             "distinct_signatures": len(sig_freq),
             "top_signatures": sorted(sig_freq.items(), key=lambda x: -x[1])[:5],
