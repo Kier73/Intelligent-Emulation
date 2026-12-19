@@ -242,3 +242,85 @@ def infer_boolean_observable_flow(
             raise BooleanFlowRefused("observable recurrence failed exhaustive verification")
 
     return model
+
+
+@dataclass(frozen=True)
+class BooleanStatePrediction:
+    """A packed prediction with explicit known/unknown output lanes."""
+
+    value: int
+    known_mask: int
+    width: int
+
+    @property
+    def complete(self) -> bool:
+        return self.known_mask == (1 << self.width) - 1
+
+
+@dataclass(frozen=True)
+class BooleanStateFlow:
+    """A composition of observer-specific laws for a packed machine state."""
+
+    source_width: int
+    models: tuple[BooleanObservableFlow | None, ...]
+    lane_refusals: tuple[str | None, ...]
+
+    @property
+    def output_width(self) -> int:
+        return len(self.models)
+
+    def predict(self, state: int, coordinate: int) -> BooleanStatePrediction:
+        if type(state) is not int or not 0 <= state < (1 << self.source_width):
+            raise ValueError("state must be an in-range packed Boolean state")
+        if type(coordinate) is not int or coordinate < 0:
+            raise ValueError("coordinate must be a non-negative integer")
+        value = 0
+        known = 0
+        for lane, model in enumerate(self.models):
+            if model is None:
+                continue
+            value |= model.observe(state, coordinate) << lane
+            known |= 1 << lane
+        return BooleanStatePrediction(value, known, self.output_width)
+
+
+def infer_boolean_state_flow(
+    transition: Iterable[Iterable[int]],
+    observers: Iterable[Iterable[int]],
+    *,
+    max_width: int = 10,
+    max_rank: int = 128,
+    max_terms: int = 20_000,
+    max_work: int = 2_000_000,
+) -> BooleanStateFlow:
+    """Build per-output-bit observable laws while preserving unknown lanes.
+
+    Each output lane has its own observer and may have a different scalar
+    recurrence rank. A lane that exceeds its proof budget remains explicitly
+    unknown; it is never filled with a held-last or guessed value.
+    """
+    raw_transition = tuple(tuple(poly) for poly in transition)
+    raw_observers = tuple(tuple(poly) for poly in observers)
+    if not raw_observers:
+        raise ValueError("at least one output observer is required")
+    models: list[BooleanObservableFlow | None] = []
+    refusals: list[str | None] = []
+    for observer in raw_observers:
+        try:
+            model = infer_boolean_observable_flow(
+                raw_transition, observer, max_width=max_width,
+                max_rank=max_rank, max_terms=max_terms, max_work=max_work,
+            )
+        except BooleanFlowRefused as exc:
+            models.append(None)
+            refusals.append(str(exc))
+        else:
+            models.append(model)
+            refusals.append(None)
+    if all(model is None for model in models):
+        raise BooleanFlowRefused("all output observers refused their proof budgets")
+    return BooleanStateFlow(
+        source_width=len(raw_transition),
+        models=tuple(models),
+        lane_refusals=tuple(refusals),
+    )
