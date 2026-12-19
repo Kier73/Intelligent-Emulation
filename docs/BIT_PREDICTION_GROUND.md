@@ -42,6 +42,54 @@ The coefficient system is solved with exact Gaussian elimination over GF(2). A r
 
 This is intentionally a narrow first layer. It does not yet infer cross-lane coupling, nonlinear recurrences, variable bit boundaries, conditional control flow or a complete ISA state.
 
+
+
+## Second layer: coupled nonlinear Boolean observable flow
+
+The new `intelligent_emulation.boolean_flow` module accepts a fully declared
+finite Boolean transition map and a scalar Boolean observer, both encoded as
+algebraic normal forms (ANFs). Monomial masks use bit i for variable x_i and
+mask zero for the constant one. Products use the Boolean quotient identity
+x_i^2 = x_i; polynomial addition is symmetric difference over GF(2).
+
+For transition F and observer h, define pullback U(p) = p composed with F.
+Although F may be nonlinear, U is linear over GF(2). The implementation
+generates h, U(h), U²(h), ... and finds the first exact coefficient dependency
+
+`U^r(h) = c_0 h + c_1 U(h) + ... + c_(r-1) U^(r-1)(h)`.
+
+It then evaluates z^t modulo the resulting scalar recurrence polynomial and
+combines the retained basis observations. This predicts the selected observer
+at an arbitrary logical coordinate without stepping the source machine.
+
+Unlike a trajectory-fitted recurrence, this layer starts from a declared
+transition law. It exhaustively verifies every basis transition identity and
+the final recurrence over all 2^width source states before returning a model.
+The current admission profile deliberately caps width (default 10), rank,
+ANF terms and discovery work. It is an exact small-Ground tool, not yet a
+large-state symbolic proof-certificate importer.
+
+The first nonlinear fixture includes a product term in a coupled 3-bit
+transition. The carry fixture expresses a 4-bit incrementer as Boolean
+polynomials. A deliberately difficult increment closure tests honest rank
+refusal: the implementation must not claim compactness when observable
+closure grows exponentially.
+
+### Important boundary from E-CPU PFG-001
+
+E-CPU's PFG-001 demonstrates a stronger symbolic route: exact ANF pullback
+closure with independent coefficient expansion, capable of handling a
+25-bit nonlinear source without enumerating its joint state space. It also
+documents a counterexample where scalar closure rank grows exponentially.
+This implementation ports the core observable-flow idea into Python, but
+uses exhaustive all-state admission only for small widths. It does not claim
+PFG-001's larger symbolic proof envelope or its execution evidence.
+
+The next extension should be a versioned portable certificate containing the
+source transition digest, observer/intention identity, recurrence polynomial,
+retained ANF basis, proof method and budgets. A receiver should independently
+reconstruct and verify the certificate before importing it as a Ground.
+
 ## Required next composition
 
 The next meaningful extension is a coupled bit-block predictor:
