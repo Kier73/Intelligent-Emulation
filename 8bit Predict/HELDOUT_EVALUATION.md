@@ -284,3 +284,36 @@ plus internal validation window, call `predict_next` with source-side context,
 and call `observe_transition` only after the actual target is available. The
 existing `ByteDaemonPredictor` exposes wrapper methods for this path while
 retaining its original global lane predictor.
+
+
+## Open-loop rollout evaluation
+
+The benchmark now includes a recursive rollout from the final training
+snapshot. After each predicted state, the next PC/opcode/flags/register context
+is reconstructed from that predicted state and a static program image. No
+future emulator context is supplied to the predictor. The report measures
+changed-lane accuracy by horizon and tracks source-context drift. This is
+distinct from the teacher-forced one-step metrics above.
+
+
+The initial 32-step open-loop run kept PC, opcode, and operation-family
+contexts aligned with the emulator for all nine variants. Aggregate
+changed-lane accuracy matched the teacher-forced lane-adaptive evaluation.
+The CI benchmark now uses a 128-step suffix to test longer-horizon stability.
+
+
+## 128-step open-loop result
+
+Across all nine variants, the predictor maintained exact source PC, opcode,
+and operation-family alignment for 128 recursive steps. Open-loop
+changed-lane accuracy equaled the teacher-forced lane-adaptive result:
+100.0% for linear, 82.9–87.9% for Fibonacci-style, and 68.7–83.8% for
+scatter. These remain sparse predictions (roughly 20–39% changed-lane model
+coverage); the result is limited to the current static-code, zero-page
+snapshot workloads.
+
+
+The compact 128-step benchmark artifact (run 50665231299) reports per-variant
+changed-lane gains of +20.0 pp for linear, +36.69 to +38.06 pp for
+Fibonacci-style, and +18.55 to +33.33 pp for scatter. Source PC, opcode, and
+operation-family match rates remained 100% across all 128 recursive steps.

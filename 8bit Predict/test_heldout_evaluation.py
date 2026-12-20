@@ -1,9 +1,11 @@
 import unittest
 
+from emu6502 import CPU6502
 from run_heldout_evaluation import (
     capture_execution_contexts,
     discover_context_features,
     evaluate_lane_adaptive_holdout,
+    evaluate_open_loop_rollout,
     evaluate_phase_conditioned,
     evaluate_snapshots,
     select_context_feature,
@@ -21,6 +23,21 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         self.assertEqual(contexts[1]["addressing_mode"], "imm")
         self.assertEqual(contexts[3]["operation_family"], "arithmetic")
         self.assertEqual(contexts[3]["operation_mode"], "ADC:imm")
+
+    def test_open_loop_rollout_derives_context_from_predicted_state(self):
+        program, _ = _program("linear", iterations=180, variant=0)
+        cpu = CPU6502()
+        cpu.load_program(program)
+        snapshots = [cpu.snapshot()] + cpu.run_instructions(107)
+        contexts = capture_execution_contexts(program, len(snapshots))
+        report = evaluate_open_loop_rollout(
+            program, snapshots, contexts, train_count=76, steps=32,
+        )
+        self.assertEqual(len(report["rollout"]), 32)
+        self.assertTrue(report["rollout"][0]["source_pc_match"])
+        self.assertGreaterEqual(report["source_pc_match_rate"], 0.0)
+        self.assertLessEqual(report["source_pc_match_rate"], 1.0)
+        self.assertEqual(report["scope"], "recursive prediction; next context is decoded from the prior predicted snapshot")
 
     def test_program_variants_change_the_underlying_transition_system(self):
         for name in ("linear", "fibonacci", "scatter"):
