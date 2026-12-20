@@ -317,3 +317,10 @@ The compact 128-step benchmark artifact (run 50665231299) reports per-variant
 changed-lane gains of +20.0 pp for linear, +36.69 to +38.06 pp for
 Fibonacci-style, and +18.55 to +33.33 pp for scatter. Source PC, opcode, and
 operation-family match rates remained 100% across all 128 recursive steps.
+
+
+The emulator now optionally records ordered per-instruction reads and writes.
+The open-loop report uses these traces only for post-transition evaluation:
+it scores predictions on zero-page locations actually written by the
+instruction and counts writes outside the represented snapshot separately.
+No future memory-access trace is supplied as predictor context.
