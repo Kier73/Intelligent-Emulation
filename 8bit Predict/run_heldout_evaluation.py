@@ -377,6 +377,18 @@ def summarize_context_candidate(report: dict) -> dict:
     }
 
 
+_CONTEXT_FEATURE_BITS = {
+    "pc": 16,
+    "opcode": 8,
+    "opcode_group": 3,
+    "flags": 4,
+    "opcode_flags": 12,
+    "pc_opcode": 24,
+    "pc_opcode_flags": 28,
+    "register_bucket": 6,
+}
+
+
 def select_context_feature(
     snapshots: list[bytes],
     contexts: list[dict[str, str]],
@@ -415,6 +427,7 @@ def select_context_feature(
             "fit_supported_transition_coverage": support["supported_transition_coverage"],
             "fit_singleton_contexts": support["singleton_contexts"],
             "fit_context_entropy_bits": support["context_entropy_bits"],
+            "feature_complexity_bits": _CONTEXT_FEATURE_BITS[feature],
         })
         comparisons[feature] = summary
 
@@ -427,6 +440,7 @@ def select_context_feature(
             summary["admitted_model_changed_lane_coverage"],
             -summary["fit_distinct_contexts"],
             -summary["fit_context_entropy_bits"],
+            -summary["feature_complexity_bits"],
         )
 
     selected = max(comparisons.items(), key=score)[0]
