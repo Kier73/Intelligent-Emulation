@@ -81,3 +81,39 @@ prediction with source PC available, not open-loop rollout.
 
 The benchmark artifact is attached to
 [GitHub Actions run 50650528757](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50650528757).
+
+
+## Adaptive source-context discovery
+
+The evaluator now captures execution context from the emulator *before* each
+instruction executes. Candidate keys are evaluated independently:
+
+- program counter (PC);
+- opcode;
+- coarse opcode group (the upper three opcode bits, used only as a candidate
+  bucket rather than a semantic ISA taxonomy);
+- status flags N, V, Z and C;
+- opcode plus flags;
+- PC plus opcode;
+- PC plus opcode plus flags;
+- coarse A/X/Y register buckets (top two bits per register).
+
+The context discovery report measures distinct-key count, minimum-support
+coverage, singleton fragmentation, and key entropy using the training
+transition prefix only. Each candidate key then receives its own recurrence
+fit and held-out one-step evaluation. The target snapshot is never used to
+select the source context.
+
+These are competing context hypotheses, not a claim that any one feature is
+the correct semantic representation. Exact PC may over-fragment; opcode-group
+or flag-only keys may merge unrelated behaviour. The useful context is the
+one that improves changed-lane prediction while retaining meaningful support.
+
+The benchmark also reports accuracy only over lanes that actually changed
+between the source and target snapshots. When no lane changes, that metric is
+null rather than an artificial perfect score. Static-byte aggregate accuracy
+must not substitute for transition prediction quality.
+
+The experiment remains teacher-forced one-step evaluation: source-side
+registers, flags, opcode and PC are available at prediction time. It is not
+open-loop rollout and is limited to the deterministic 6502 emulator programs.
