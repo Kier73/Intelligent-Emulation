@@ -392,8 +392,40 @@ def summarize_context_candidate(report: dict) -> dict:
     )
     baseline = baseline_correct / changed if changed else None
     hybrid = hybrid_correct / changed if changed else None
+    lane_totals: dict[int, dict[str, int]] = {}
+    for row in rows:
+        for detail in row.get("lane_details", []):
+            if not detail["changed"]:
+                continue
+            lane = detail["lane_position"]
+            total = lane_totals.setdefault(lane, {
+                "changed": 0, "baseline_correct": 0, "hybrid_correct": 0,
+                "model_changed": 0, "model_correct": 0,
+            })
+            total["changed"] += 1
+            total["baseline_correct"] += int(detail["baseline_match"])
+            total["hybrid_correct"] += int(detail["hybrid_match"])
+            if detail["active_model"]:
+                total["model_changed"] += 1
+                total["model_correct"] += int(bool(detail["model_match"]))
+    per_lane = {}
+    for lane, total in lane_totals.items():
+        count = total["changed"]
+        baseline_lane = total["baseline_correct"] / count
+        hybrid_lane = total["hybrid_correct"] / count
+        modeled = total["model_changed"]
+        per_lane[str(lane)] = {
+            "changed_lane_observations": count,
+            "phase_persistence_accuracy": baseline_lane,
+            "hybrid_accuracy": hybrid_lane,
+            "hybrid_delta_vs_persistence": hybrid_lane - baseline_lane,
+            "active_model_changed_lane_observations": modeled,
+            "active_model_changed_lane_coverage": modeled / count,
+            "active_model_changed_lane_accuracy": total["model_correct"] / modeled if modeled else None,
+        }
     return {
         "context_feature": report["conditioning"],
+        "per_lane": per_lane,
         "training_context_count": report["training_phase_count"],
         "admitted_context_lane_models": report["admitted_phase_lane_models"],
         "context_lane_model_coverage": report["phase_lane_model_coverage"],
