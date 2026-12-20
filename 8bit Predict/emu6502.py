@@ -69,7 +69,7 @@ class CPU6502:
         value = val & 0xFF
         self.memory[address] = value
         if self.trace_memory_accesses:
-            self.last_memory_accesses.append(("write", address, value)
+            self.last_memory_accesses.append(("write", address, value))
 
     def read16(self, addr: int) -> int:
         lo = self.read(addr)
