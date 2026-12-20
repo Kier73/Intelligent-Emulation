@@ -117,3 +117,13 @@ must not substitute for transition prediction quality.
 The experiment remains teacher-forced one-step evaluation: source-side
 registers, flags, opcode and PC are available at prediction time. It is not
 open-loop rollout and is limited to the deterministic 6502 emulator programs.
+
+
+## Full-suffix evaluation refinement
+
+The first context comparison used five fixed offsets (1, 4, 8, 16, 32).
+Although it surfaced candidate differences, five observations are too few to
+support a stable ranking. The benchmark now scores every one-step transition
+in the held-out suffix and aggregates changed-lane accuracy weighted by the
+number of changed lanes. The five-offset figures should be treated as
+exploratory only; use the full-suffix artifact for any comparative conclusion.
