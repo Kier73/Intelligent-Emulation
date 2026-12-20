@@ -40,3 +40,25 @@ family stayed aligned for 32 predicted transitions. The CI benchmark is now
 extended to 128 transitions per variant to locate the onset of context drift
 and compare longer-horizon changed-lane accuracy against the teacher-forced
 baseline.
+
+
+## 128-step benchmark outcome
+
+The nine-variant 128-step run completed without source-context drift:
+predicted source PC, opcode, and operation-family match rates were 100% for
+all nine variants across the entire rollout. Open-loop changed-lane accuracy
+matched the teacher-forced lane-adaptive aggregate in every case:
+
+- Linear: 100.0% changed-lane accuracy, versus 80.0% persistence.
+- Fibonacci-style: 82.9–87.9%, versus 45.7–48.5% persistence.
+- Scatter: 68.7–83.8%, versus 50.7–55.9% persistence.
+
+Admitted models remained 100% accurate on the changed-lane observations they
+covered; overall model coverage remained sparse (about 20–39%). This means
+the unmodeled lanes still rely on persistence, but their errors did not alter
+the tested PC/opcode/operation-family context over 128 transitions.
+
+This result is bounded by the snapshot schema and toy workloads: static code,
+zero-page memory, no stack-page state, no arbitrary writable RAM, and no
+memory-mapped devices. It does not establish open-loop stability for general
+6502 programs.
