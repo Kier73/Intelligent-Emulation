@@ -45,7 +45,7 @@ jobs:
         run: python -m unittest -v test_heldout_evaluation.py
       - name: Run deterministic 6502 held-out benchmark
         working-directory: 8bit Predict
-        run: python run_heldout_evaluation.py --program all --variants 3 --train 100 --max-offset 32 --output heldout_report.json
+        run: python run_heldout_evaluation.py --program all --variants 3 --train 100 --max-offset 128 --output heldout_report.json
       - name: Upload held-out benchmark report
         uses: actions/upload-artifact@v4
         with:
