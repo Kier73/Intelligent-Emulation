@@ -336,3 +336,13 @@ recurrence-model coverage. Fibonacci's 38 writes were 100% accurate with
 with no recurrence-model coverage. This motivates deterministic
 instruction-semantic store prediction rather than relying only on byte
 recurrences.
+
+
+## Semantic store prediction
+
+The context extractor now computes source-side effective addresses and
+deterministic write values for STA/STX/STY and supported read-modify-write
+operations. The runtime predictor applies this rule to the matching zero-page
+snapshot lane, separately from recurrence models and persistence. Write
+accuracy is reported for the combined prediction, semantic-rule coverage,
+and recurrence-only coverage.
