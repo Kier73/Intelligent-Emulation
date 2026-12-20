@@ -1,0 +1,23 @@
+name: Intelligent Emulation 8-bit tests
+
+on:
+  push:
+    paths:
+      - "8bit Predict/**"
+      - ".github/workflows/intelligent-emulation-tests.yml"
+  pull_request:
+    paths:
+      - "8bit Predict/**"
+      - ".github/workflows/intelligent-emulation-tests.yml"
+
+jobs:
+  eight-bit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run 8-bit prediction and emulator tests
+        working-directory: 8bit Predict
+        run: python -m unittest discover -v
