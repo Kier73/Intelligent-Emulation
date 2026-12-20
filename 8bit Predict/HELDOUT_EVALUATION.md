@@ -27,3 +27,14 @@ generalization to arbitrary programs or hardware.
 
 The older S³/rotor reports are retained as historical experiments, but their
 geometric error and byte-level prediction metrics are not interchangeable.
+
+## Historical result reconciliation
+
+The repository's narrative `experiment_results.md` and the committed
+`data/*/experiment_report.json` files describe different prediction paths and
+metrics. For example, the checked-in linear report records failed geometric
+prediction checks and nonzero byte differences; those values must not be
+silently combined with the narrative's byte-daemon accuracy claims. The older
+narrative does not currently provide a directly reproducible, machine-readable
+holdout report for the byte-daemon figures. This evaluator establishes a
+separate, reproducible baseline for that question.
