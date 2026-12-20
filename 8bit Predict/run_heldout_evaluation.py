@@ -242,6 +242,14 @@ def evaluate_phase_conditioned(
             baseline_matches = sum(fallback[lane] == actual[lane] for lane in range(width))
             hybrid_matches = sum(predicted[lane] == actual[lane] for lane in range(width))
             model_matches = sum(models[lane].eval(phase_index) == actual[lane] for lane in active) if models else 0
+            changed_lanes = [
+                lane for lane in range(width)
+                if snapshots[source_index][lane] != actual[lane]
+            ]
+            active_changed = [lane for lane in active if lane in changed_lanes]
+            baseline_changed = sum(fallback[lane] == actual[lane] for lane in changed_lanes)
+            hybrid_changed = sum(predicted[lane] == actual[lane] for lane in changed_lanes)
+            model_changed = sum(models[lane].eval(phase_index) == actual[lane] for lane in active_changed) if models else 0
             scores.append({
                 "offset_from_last_training_state": offset,
                 "target_snapshot_index": source_index + 1,
@@ -253,6 +261,11 @@ def evaluate_phase_conditioned(
                 "active_phase_model_accuracy": model_matches / len(active) if active else None,
                 "active_phase_model_lane_count": len(active),
                 "phase_model_coverage": len(active) / width,
+                "changed_lane_count": len(changed_lanes),
+                "phase_local_persistence_changed_lane_accuracy": baseline_changed / len(changed_lanes) if changed_lanes else None,
+                "phase_conditioned_changed_lane_accuracy": hybrid_changed / len(changed_lanes) if changed_lanes else None,
+                "active_changed_model_lane_count": len(active_changed),
+                "active_changed_model_accuracy": model_changed / len(active_changed) if active_changed else None,
             })
         phase_counts[phase] = phase_index + 1
 
