@@ -324,3 +324,15 @@ The open-loop report uses these traces only for post-transition evaluation:
 it scores predictions on zero-page locations actually written by the
 instruction and counts writes outside the represented snapshot separately.
 No future memory-access trace is supplied as predictor context.
+
+
+### Write-specific benchmark finding
+
+The memory footprint report found that aggregate changed-lane accuracy hides
+a serious gap: memory scatter's aggregate score was 70.9–85.6%, but its 26
+actual zero-page write observations were predicted with 0% accuracy and 0%
+recurrence-model coverage. Fibonacci's 38 writes were 100% accurate with
+100% model coverage; linear's 32 writes were 100% accurate through persistence
+with no recurrence-model coverage. This motivates deterministic
+instruction-semantic store prediction rather than relying only on byte
+recurrences.
