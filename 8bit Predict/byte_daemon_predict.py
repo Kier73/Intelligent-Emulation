@@ -251,6 +251,18 @@ class ByteDaemonPredictor:
             "top_signatures": sorted(sig_freq.items(), key=lambda x: -x[1])[:5],
         }
 
+    def structural_lane_evidence(self) -> Dict:
+        """Return exact finite-window lane rank and a descriptive redundancy diagnostic.
+
+        This does not certify recurrence beyond the ingested snapshots. The
+        daemon's in-sample match rates and held-out prediction scores remain
+        separate evidence.
+        """
+        if not self.snapshots:
+            raise ValueError("ingest snapshots before structural analysis")
+        from structural_lane_evidence import analyze_snapshot_lanes
+        return analyze_snapshot_lanes(self.snapshots)
+
 
 def run_byte_daemon_experiment(
     program_name: str = "linear",
