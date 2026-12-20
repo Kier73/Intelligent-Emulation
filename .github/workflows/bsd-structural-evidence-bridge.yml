@@ -23,8 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install pinned shared structural algebra
-        run: python -m pip install -r requirements-structural-evidence.txt
+      - name: Install pinned shared structural algebra and byte-model runtime
+        run: python -m pip install -r requirements-structural-evidence.txt numpy
       - name: Test general bit-prediction structural bridge
         working-directory: General Bit Predict
         run: python -m unittest -v test_structural_evidence_bridge.py
