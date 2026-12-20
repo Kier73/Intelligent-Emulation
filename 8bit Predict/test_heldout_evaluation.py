@@ -132,6 +132,12 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
             frames.append(bytes(frame))
             opcode = "A" if pc == 0x0600 else "B"
             contexts.append({
+                "operation": opcode,
+                "addressing_mode": "imm",
+                "operation_family": "data-move",
+                "memory_effect": "read",
+                "destination": "A",
+                "operation_mode": opcode + ":imm",
                 "pc": f"{index:04X}",
                 "opcode": opcode,
                 "opcode_group": "all",
@@ -140,6 +146,11 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
                 "pc_opcode": f"{index:04X}:{opcode}",
                 "pc_opcode_flags": f"{index:04X}:{opcode}:00",
                 "register_bucket": "000",
+                "operation_flags": opcode + ":00",
+                "family_flags": "data-move:00",
+                "pc_operation": f"{index:04X}:{opcode}",
+                "pc_operation_mode": f"{index:04X}:{opcode}:imm",
+                "family_destination": "data-move:A",
             })
         first = select_context_feature(frames, contexts, fit_count=14, validation_count=6)
         changed_test = list(frames)
