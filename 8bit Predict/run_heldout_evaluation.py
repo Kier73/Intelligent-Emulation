@@ -25,6 +25,7 @@ from emu6502 import CPU6502
 from programs_6502 import fibonacci, linear_counter, memory_scatter
 from execution_context import capture_execution_contexts, capture_memory_access_traces, context_from_snapshot
 from contextual_byte_predictor import ContextualByteDaemonPredictor
+from semantic_store_predictor import predict_zero_page_store
 from structural_evidence import exact_rank, second_moment_report
 
 
@@ -672,6 +673,10 @@ def evaluate_open_loop_rollout(
     zero_page_write_modeled = 0
     zero_page_write_model_correct = 0
     untracked_write_events = 0
+    semantic_actual_writes = 0
+    semantic_predicted_writes = 0
+    semantic_matched_writes = 0
+    semantic_value_correct = 0
     for step in range(steps):
         predicted_source_context = context_from_snapshot(current, program)
         actual_source_context = contexts[train_count + step - 1]
@@ -697,6 +702,23 @@ def evaluate_open_loop_rollout(
         }
         read_addresses = trace["read_addresses"]
         write_addresses = trace["write_addresses"]
+        semantic_predictions = predict_zero_page_store(current, program)
+        actual_zero_page_writes = {
+            item["address"]: item["value"]
+            for item in trace.get("accesses", [])
+            if item.get("kind") == "write" and 0 <= item.get("address", -1) < 256
+        }
+        semantic_actual_writes += len(actual_zero_page_writes)
+        semantic_predicted_writes += len(semantic_predictions)
+        semantic_matched_writes += sum(
+            address in actual_zero_page_writes and actual_zero_page_writes[address] == value
+            for address, value in semantic_predictions.items()
+        )
+        semantic_value_correct += sum(
+            semantic_predictions.get(address) == value
+            for address, value in actual_zero_page_writes.items()
+            if address in semantic_predictions
+        )
         all_read_addresses.update(read_addresses)
         all_write_addresses.update(write_addresses)
         zero_page_writes = sorted({address for address in write_addresses if 0 <= address < 256})
@@ -766,6 +788,22 @@ def evaluate_open_loop_rollout(
                 / len(active_zero_page_writes) if active_zero_page_writes else None
             ),
             "untracked_write_events": sum(address >= 256 for address in write_addresses),
+            "semantic_store_predicted_count": len(semantic_predictions),
+            "semantic_store_actual_count": len(actual_zero_page_writes),
+            "semantic_store_matched_count": sum(
+                address in actual_zero_page_writes and actual_zero_page_writes[address] == value
+                for address, value in semantic_predictions.items()
+            ),
+            "semantic_store_precision": (
+                sum(address in actual_zero_page_writes and actual_zero_page_writes[address] == value
+                    for address, value in semantic_predictions.items()) / len(semantic_predictions)
+                if semantic_predictions else None
+            ),
+            "semantic_store_recall": (
+                sum(address in semantic_predictions and semantic_predictions[address] == value
+                    for address, value in actual_zero_page_writes.items()) / len(actual_zero_page_writes)
+                if actual_zero_page_writes else None
+            ),
         })
         predictor.advance_predicted_transition(
             predicted_source_context, prediction.predicted_bytes
@@ -822,6 +860,12 @@ def evaluate_open_loop_rollout(
             if zero_page_write_modeled else None
         ),
         "untracked_write_events_outside_zero_page": untracked_write_events,
+        "semantic_store_actual_writes": semantic_actual_writes,
+        "semantic_store_predicted_writes": semantic_predicted_writes,
+        "semantic_store_matched_writes": semantic_matched_writes,
+        "semantic_store_precision": semantic_matched_writes / semantic_predicted_writes if semantic_predicted_writes else None,
+        "semantic_store_recall": semantic_matched_writes / semantic_actual_writes if semantic_actual_writes else None,
+        "semantic_store_value_accuracy_on_covered_writes": semantic_value_correct / semantic_matched_writes if semantic_matched_writes else None,
         "rollout": rows,
     }
 
