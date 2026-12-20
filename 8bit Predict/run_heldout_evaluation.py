@@ -343,6 +343,40 @@ def evaluate_phase_conditioned(
     }
 
 
+def summarize_context_candidate(report: dict) -> dict:
+    """Aggregate transition-sensitive holdout metrics without static-byte bias."""
+    rows = report["holdout"]
+    changed = sum(row["changed_lane_count"] for row in rows)
+    baseline_correct = sum(
+        (row["phase_local_persistence_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
+        for row in rows
+    )
+    hybrid_correct = sum(
+        (row["phase_conditioned_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
+        for row in rows
+    )
+    modeled_changed = sum(row["active_changed_model_lane_count"] for row in rows)
+    modeled_correct = sum(
+        (row["active_changed_model_accuracy"] or 0.0) * row["active_changed_model_lane_count"]
+        for row in rows
+    )
+    baseline = baseline_correct / changed if changed else None
+    hybrid = hybrid_correct / changed if changed else None
+    return {
+        "context_feature": report["conditioning"],
+        "training_context_count": report["training_phase_count"],
+        "admitted_context_lane_models": report["admitted_phase_lane_models"],
+        "context_lane_model_coverage": report["phase_lane_model_coverage"],
+        "changed_lane_observations": changed,
+        "phase_persistence_changed_lane_accuracy": baseline,
+        "hybrid_changed_lane_accuracy": hybrid,
+        "hybrid_delta_vs_phase_persistence": hybrid - baseline if baseline is not None and hybrid is not None else None,
+        "admitted_model_changed_lane_observations": modeled_changed,
+        "admitted_model_changed_lane_accuracy": modeled_correct / modeled_changed if modeled_changed else None,
+        "admitted_model_changed_lane_coverage": modeled_changed / changed if changed else 0.0,
+    }
+
+
 def run_program(name: str, *, train_count: int = 100, max_offset: int = 32) -> dict:
     total = train_count + max_offset
     program = _program(name, iterations=min(200, total + 5))
@@ -365,6 +399,10 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32) -> d
             contexts=contexts, context_name=feature,
         )
         for feature in ("opcode", "opcode_group", "flags", "opcode_flags", "pc_opcode", "pc_opcode_flags", "register_bucket")
+    }
+    report["context_candidate_comparison"] = {
+        feature: summarize_context_candidate(candidate)
+        for feature, candidate in report["context_conditioned_candidates"].items()
     }
     report["program"] = name
     return report
