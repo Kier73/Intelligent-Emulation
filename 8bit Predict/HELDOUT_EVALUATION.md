@@ -168,7 +168,7 @@ untouched test suffix.
 
 Selection maximizes changed-lane hybrid accuracy improvement over
 context-local persistence. Ties are broken by changed-lane model coverage,
-then fewer distinct contexts, then lower context entropy. This explicitly
+then fewer distinct contexts, lower context entropy, and fewer source-context bits. This explicitly
 penalizes context fragmentation when predictive improvement is otherwise
 equal.
 
