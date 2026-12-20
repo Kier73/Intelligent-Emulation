@@ -35,3 +35,17 @@ python -m unittest -v test_structural_lane_evidence.py
 
 The broader general-bit adapter is in `General Bit Predict` and is tested by
 the same workflow.
+
+
+## Held-out prediction follow-through
+
+The 8-bit adapter now has a separate prefix-only evaluator in
+`8bit Predict/run_heldout_evaluation.py`. It fits recurrence candidates and
+selects admitted lanes using training snapshots only, then scores future
+snapshots against a last-value baseline. Structural lane innovation labels are
+computed by an incremental exact rational basis and cross-checked against the
+shared exact-rank implementation. The benchmark reports innovation and
+redundancy strata separately; neither is promoted to a confidence score.
+
+See `8bit Predict/HELDOUT_EVALUATION.md` for the run command, metric boundaries,
+and reconciliation with historical S³/rotor reports.
