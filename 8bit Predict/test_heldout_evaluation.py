@@ -1,6 +1,6 @@
 import unittest
 
-from run_heldout_evaluation import evaluate_snapshots
+from run_heldout_evaluation import evaluate_phase_conditioned, evaluate_snapshots
 
 
 class HeldoutByteLaneEvaluationTests(unittest.TestCase):
@@ -21,6 +21,28 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         self.assertEqual(report["admitted_lane_count"], 1)
         self.assertAlmostEqual(report["admitted_lane_coverage"], 0.5)
         self.assertEqual(report["holdout"][0]["admitted_lane_count"], 1)
+
+    def test_source_pc_conditioned_recurrence_predicts_phase_local_sequence(self):
+        # Each source PC has its own arithmetic output sequence. Global
+        # instruction order interleaves the two laws; PC is known pre-step.
+        frames = []
+        pcs = [0x0600 if i % 2 == 0 else 0x0610 for i in range(24)]
+        phase_counts = {0x0600: 0, 0x0610: 0}
+        for index, pc in enumerate(pcs):
+            frame = bytearray(7)
+            frame[4] = pc & 0xFF
+            frame[5] = (pc >> 8) & 0xFF
+            if index:
+                source_pc = pcs[index - 1]
+                phase_counts[source_pc] += 1
+                frame[0] = (3 * phase_counts[source_pc] + 7) & 0xFF
+            frames.append(bytes(frame))
+        report = evaluate_phase_conditioned(frames, train_count=14, offsets=(1, 2, 3, 4))
+        self.assertGreater(report["admitted_phase_lane_models"], 0)
+        self.assertEqual(
+            [row["active_phase_model_accuracy"] for row in report["holdout"]],
+            [1.0, 1.0, 1.0, 1.0],
+        )
 
     def test_training_prefix_cannot_include_holdout_rows(self):
         snapshots = [bytes([(n * 7) & 0xFF]) for n in range(16)]
