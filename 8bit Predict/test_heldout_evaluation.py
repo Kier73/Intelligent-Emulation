@@ -55,7 +55,10 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         for row in report["holdout"]:
             if row["changed_lane_count"]:
                 self.assertEqual(row["phase_conditioned_changed_lane_accuracy"], 1.0)
-                self.assertEqual(row["active_changed_model_accuracy"], 1.0)
+                if row["active_changed_model_lane_count"]:
+                    self.assertEqual(row["active_changed_model_accuracy"], 1.0)
+                else:
+                    self.assertIsNone(row["active_changed_model_accuracy"])
             else:
                 self.assertIsNone(row["phase_conditioned_changed_lane_accuracy"])
                 self.assertIsNone(row["active_changed_model_accuracy"])
