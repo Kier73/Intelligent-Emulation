@@ -193,3 +193,13 @@ The selection stage never reads the test suffix. It selects from chronological
 validation metrics, refits on all 100 training snapshots, and then scores the
 32-transition test suffix. This remains a narrow deterministic benchmark.
 Artifact: [train-only selection run](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50662613342).
+
+
+## Parameter-variant generalization
+
+The benchmark suite can now run three parameter variants per workload family:
+linear step sizes 1/3/7, Fibonacci-style initial pairs (1,1)/(2,3)/(7,11),
+and memory-scatter zero-page bases / initial values. Each variant is evaluated
+independently with fit, validation, and untouched test windows. The CI command
+uses `--variants 3`; this tests within-family transfer under controlled
+parameter changes, not arbitrary instruction streams.
