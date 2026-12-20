@@ -51,10 +51,10 @@ def linear_counter(step_val: int = 3, iterations: int = 20) -> Tuple[bytes, str]
 
 def fibonacci(iterations: int = 20, seed_a: int = 1, seed_b: int = 1) -> Tuple[bytes, str]:
     """
-    Fibonacci mod 256 in zero-page memory.
+    Seeded Fibonacci-style recurrence mod 256 in zero-page memory.
 
-    Math: fib(n) = fib(n-1) + fib(n-2) mod 256.
-    Stores results at ZP $20 and $21 (alternating pair).
+    Math: fib(n) = fib(n-1) + fib(n-2) mod 256, initialized from
+    (seed_a, seed_b). Stores results at ZP $20 and $21.
 
     Assembly:
         LDA #$01        ; $A9 $01   ; fib(1) = 1
@@ -106,7 +106,7 @@ def memory_scatter(count: int = 16, start_value: int = 0x41, base_address: int =
     """
     Write computed values to scattered zero-page addresses.
 
-    Math: ZP[0x30 + i] = (i * 7 + 3) mod 256 for i in [0, count).
+    Math: ZP[base_address + i] = (i + start_value) mod 256 for i in [0, count).
     Tests indexed addressing and memory-dependent state.
 
     Assembly:
