@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "0c02ae88b11bac6f17593bc004acfd0b03f2d91fe093fd4fc69d1e54d246e4ce",
-  "generated_at": "2026-12-20T17:04:40+00:00",
+  "atlas_digest": "f073ce786cdf678d1f0e60b0a8487bc9c5234d9070d90fce77a389fc893fb048",
+  "generated_at": "2026-12-20T21:20:35+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1502,25 +1502,25 @@
       ".html": 1,
       ".json": 39,
       ".jsonl": 6,
-      ".md": 253,
-      ".py": 424,
+      ".md": 265,
+      ".py": 430,
       ".pyc": 2,
       ".toml": 5,
       ".txt": 2,
       ".yml": 3,
       "<none>": 3
     },
-    "byte_count": 14974789,
-    "file_count": 738,
+    "byte_count": 15125900,
+    "file_count": 756,
     "indexed_by_suffix": {
       ".json": 24,
       ".jsonl": 5,
-      ".md": 253,
-      ".py": 423,
+      ".md": 265,
+      ".py": 429,
       ".toml": 5,
       ".txt": 2
     },
-    "indexed_file_count": 712,
+    "indexed_file_count": 730,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
@@ -1529,7 +1529,7 @@
     "top_level_count": 30
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 712,
+  "source_surface_count": 730,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -6908,21 +6908,34 @@
       "top_level": "64bit Predict"
     },
     {
-      "bytes": 4104,
-      "file_digest": "a22075dfa4117629e92482aaf71408bf",
+      "bytes": 16660,
+      "file_digest": "acfed2aa920e121b4c3493b53c3a8cef",
       "markdown_surface": {
-        "heading_count": 4,
+        "heading_count": 16,
         "headings": [
           "Held-out byte-lane prediction evaluation",
           "Historical result reconciliation",
           "Phase-conditioned extension",
-          "First benchmark result (2026-12-20)"
+          "First benchmark result (2026-12-20)",
+          "Adaptive source-context discovery",
+          "Full-suffix evaluation refinement",
+          "Full-suffix adaptive-context results (2026-12-20)",
+          "Training-only context selection",
+          "Train-only context selection result",
+          "Parameter-variant generalization",
+          "Nine-variant benchmark results",
+          "Semantic opcode contexts",
+          "Semantic context selection outcome",
+          "Lane-specific context composition",
+          "Lane-adaptive composition result",
+          "Runtime API"
         ]
       },
       "role_hint": "6502 byte prediction and structural recurrence experiments",
       "source_ref": "8bit Predict/HELDOUT_EVALUATION.md",
       "suffix": ".md",
       "tags": [
+        "agent",
         "proof",
         "compression",
         "reference"
@@ -6948,11 +6961,11 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 13894,
-      "file_digest": "17798e9ee1564497c828ec3533319441",
+      "bytes": 15377,
+      "file_digest": "db99a84fdf64fcdfdf99e4b903d61d3a",
       "python_surface": {
         "class_count": 3,
-        "function_count": 8,
+        "function_count": 11,
         "parse_status": "ok",
         "symbols": [
           {
@@ -6970,7 +6983,7 @@
           {
             "kind": "class",
             "line": 82,
-            "method_count": 7,
+            "method_count": 10,
             "name": "ByteDaemonPredictor"
           },
           {
@@ -6989,7 +7002,49 @@
           },
           {
             "kind": "method",
-            "line": 103,
+            "line": 104,
+            "name": "fit_contextual",
+            "owner": "ByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 3,
+              "keyword_only_count": 3,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 123,
+            "name": "predict_contextual_next",
+            "owner": "ByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 129,
+            "name": "observe_contextual_transition",
+            "owner": "ByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 137,
             "name": "_ensure_daemon",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7003,7 +7058,7 @@
           },
           {
             "kind": "method",
-            "line": 109,
+            "line": 143,
             "name": "ingest",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7017,7 +7072,7 @@
           },
           {
             "kind": "method",
-            "line": 153,
+            "line": 187,
             "name": "predict_bytes",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7031,7 +7086,7 @@
           },
           {
             "kind": "method",
-            "line": 177,
+            "line": 211,
             "name": "predict_and_compare",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7045,7 +7100,7 @@
           },
           {
             "kind": "method",
-            "line": 226,
+            "line": 260,
             "name": "signature_profile",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7059,7 +7114,7 @@
           },
           {
             "kind": "method",
-            "line": 254,
+            "line": 288,
             "name": "structural_lane_evidence",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7073,7 +7128,7 @@
           },
           {
             "kind": "function",
-            "line": 267,
+            "line": 301,
             "name": "run_byte_daemon_experiment",
             "owner": "",
             "signature_shape": {
@@ -7241,6 +7296,149 @@
       "suffix": ".py",
       "tags": [
         "virtual_layer",
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 10601,
+      "file_digest": "cd0a93dc6b26d8651ff10b9c5c3097f4",
+      "python_surface": {
+        "class_count": 2,
+        "function_count": 8,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 24,
+            "method_count": 0,
+            "name": "ContextualBytePrediction"
+          },
+          {
+            "kind": "class",
+            "line": 33,
+            "method_count": 8,
+            "name": "ContextualByteDaemonPredictor"
+          },
+          {
+            "kind": "method",
+            "line": 42,
+            "name": "__init__",
+            "owner": "ContextualByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 57,
+            "name": "fit",
+            "owner": "ContextualByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 4,
+              "keyword_only_count": 4,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 130,
+            "name": "predict_next",
+            "owner": "ContextualByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 160,
+            "name": "_advance_transition",
+            "owner": "ContextualByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 183,
+            "name": "observe_transition",
+            "owner": "ContextualByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 191,
+            "name": "advance_predicted_transition",
+            "owner": "ContextualByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 203,
+            "name": "rollout",
+            "owner": "ContextualByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 234,
+            "name": "diagnostics",
+            "owner": "ContextualByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/contextual_byte_predictor.py",
+      "suffix": ".py",
+      "tags": [
         "compression",
         "reference"
       ],
@@ -7489,8 +7687,8 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 20741,
-      "file_digest": "9344923a297b35f28147c91082556bbf",
+      "bytes": 21266,
+      "file_digest": "3e5800702a84dedac4bb126180efd6c0",
       "python_surface": {
         "class_count": 1,
         "function_count": 30,
@@ -7504,7 +7702,7 @@
           },
           {
             "kind": "method",
-            "line": 43,
+            "line": 45,
             "name": "_flag",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7518,7 +7716,7 @@
           },
           {
             "kind": "method",
-            "line": 46,
+            "line": 48,
             "name": "_set_flag",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7532,7 +7730,7 @@
           },
           {
             "kind": "method",
-            "line": 52,
+            "line": 54,
             "name": "_update_nz",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7546,7 +7744,7 @@
           },
           {
             "kind": "method",
-            "line": 58,
+            "line": 60,
             "name": "read",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7560,7 +7758,7 @@
           },
           {
             "kind": "method",
-            "line": 61,
+            "line": 67,
             "name": "write",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7574,7 +7772,7 @@
           },
           {
             "kind": "method",
-            "line": 64,
+            "line": 74,
             "name": "read16",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7588,7 +7786,7 @@
           },
           {
             "kind": "method",
-            "line": 69,
+            "line": 79,
             "name": "read16_bug",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7602,7 +7800,7 @@
           },
           {
             "kind": "method",
-            "line": 77,
+            "line": 87,
             "name": "push",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7616,7 +7814,7 @@
           },
           {
             "kind": "method",
-            "line": 81,
+            "line": 91,
             "name": "pull",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7630,7 +7828,7 @@
           },
           {
             "kind": "method",
-            "line": 85,
+            "line": 95,
             "name": "push16",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7644,7 +7842,7 @@
           },
           {
             "kind": "method",
-            "line": 89,
+            "line": 99,
             "name": "pull16",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7658,7 +7856,7 @@
           },
           {
             "kind": "method",
-            "line": 95,
+            "line": 105,
             "name": "_imm",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7672,7 +7870,7 @@
           },
           {
             "kind": "method",
-            "line": 98,
+            "line": 108,
             "name": "_zp",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7686,7 +7884,7 @@
           },
           {
             "kind": "method",
-            "line": 101,
+            "line": 111,
             "name": "_zpx",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7700,7 +7898,7 @@
           },
           {
             "kind": "method",
-            "line": 104,
+            "line": 114,
             "name": "_zpy",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7714,7 +7912,7 @@
           },
           {
             "kind": "method",
-            "line": 107,
+            "line": 117,
             "name": "_abs",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7728,7 +7926,7 @@
           },
           {
             "kind": "method",
-            "line": 110,
+            "line": 120,
             "name": "_abx",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7742,7 +7940,7 @@
           },
           {
             "kind": "method",
-            "line": 116,
+            "line": 126,
             "name": "_aby",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7756,7 +7954,7 @@
           },
           {
             "kind": "method",
-            "line": 122,
+            "line": 132,
             "name": "_izx",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7770,7 +7968,7 @@
           },
           {
             "kind": "method",
-            "line": 127,
+            "line": 137,
             "name": "_izy",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7784,7 +7982,7 @@
           },
           {
             "kind": "method",
-            "line": 134,
+            "line": 144,
             "name": "_rel",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7798,7 +7996,7 @@
           },
           {
             "kind": "method",
-            "line": 141,
+            "line": 151,
             "name": "_adc",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7812,7 +8010,7 @@
           },
           {
             "kind": "method",
-            "line": 151,
+            "line": 161,
             "name": "_sbc",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7826,7 +8024,7 @@
           },
           {
             "kind": "method",
-            "line": 155,
+            "line": 165,
             "name": "_cmp",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7840,7 +8038,7 @@
           },
           {
             "kind": "method",
-            "line": 161,
+            "line": 171,
             "name": "_branch",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7854,7 +8052,7 @@
           },
           {
             "kind": "method",
-            "line": 172,
+            "line": 182,
             "name": "snapshot",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7868,7 +8066,7 @@
           },
           {
             "kind": "method",
-            "line": 191,
+            "line": 201,
             "name": "load_program",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7882,7 +8080,7 @@
           },
           {
             "kind": "method",
-            "line": 197,
+            "line": 207,
             "name": "step",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7896,7 +8094,7 @@
           },
           {
             "kind": "method",
-            "line": 450,
+            "line": 462,
             "name": "run_instructions",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7910,7 +8108,7 @@
           },
           {
             "kind": "method",
-            "line": 460,
+            "line": 472,
             "name": "state_summary",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7926,6 +8124,82 @@
       },
       "role_hint": "6502 byte prediction and structural recurrence experiments",
       "source_ref": "8bit Predict/emu6502.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 4272,
+      "file_digest": "c6dbd2c5046ee8e76263ebb6abc7c141",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 4,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 8,
+            "name": "context_from_cpu",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 32,
+            "name": "context_from_snapshot",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 56,
+            "name": "capture_execution_contexts",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 76,
+            "name": "capture_memory_access_traces",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/execution_context.py",
       "suffix": ".py",
       "tags": [
         "emulation",
@@ -8058,8 +8332,75 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 5635,
-      "file_digest": "8f147f752edfd2f1fb5f687daec88fd5",
+      "bytes": 6629,
+      "file_digest": "6f1f02d0aae2e0538f11abf82f2e287f",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 3,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 11,
+            "method_count": 0,
+            "name": "OpcodeContext"
+          },
+          {
+            "kind": "function",
+            "line": 23,
+            "name": "_add",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 6,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 133,
+            "name": "describe_opcode",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 154,
+            "name": "implemented_opcodes",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/opcode_semantics.py",
+      "suffix": ".py",
+      "tags": [
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 6081,
+      "file_digest": "9ac684a92d2b845ca7b9762156708fec",
       "python_surface": {
         "class_count": 0,
         "function_count": 4,
@@ -8100,10 +8441,10 @@
             "owner": "",
             "signature_shape": {
               "async": false,
-              "default_count": 1,
+              "default_count": 3,
               "keyword_only_count": 0,
               "kwarg": false,
-              "positional_count": 1,
+              "positional_count": 3,
               "vararg": false
             }
           },
@@ -8114,10 +8455,10 @@
             "owner": "",
             "signature_shape": {
               "async": false,
-              "default_count": 1,
+              "default_count": 3,
               "keyword_only_count": 0,
               "kwarg": false,
-              "positional_count": 1,
+              "positional_count": 3,
               "vararg": false
             }
           }
@@ -8166,16 +8507,16 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 13932,
-      "file_digest": "ffaea3cec709697114e0ecb586112d16",
+      "bytes": 42088,
+      "file_digest": "a2004fb62d3045e8dc016abb5a5d4f98",
       "python_surface": {
         "class_count": 0,
-        "function_count": 8,
+        "function_count": 14,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "function",
-            "line": 28,
+            "line": 31,
             "name": "capture_snapshots",
             "owner": "",
             "signature_shape": {
@@ -8189,21 +8530,21 @@
           },
           {
             "kind": "function",
-            "line": 43,
+            "line": 46,
             "name": "_program",
             "owner": "",
             "signature_shape": {
               "async": false,
-              "default_count": 0,
+              "default_count": 1,
               "keyword_only_count": 0,
               "kwarg": false,
-              "positional_count": 2,
+              "positional_count": 3,
               "vararg": false
             }
           },
           {
             "kind": "function",
-            "line": 53,
+            "line": 63,
             "name": "_innovative_lane_indices",
             "owner": "",
             "signature_shape": {
@@ -8217,7 +8558,7 @@
           },
           {
             "kind": "function",
-            "line": 71,
+            "line": 81,
             "name": "evaluate_snapshots",
             "owner": "",
             "signature_shape": {
@@ -8231,7 +8572,7 @@
           },
           {
             "kind": "function",
-            "line": 165,
+            "line": 175,
             "name": "_program_counter",
             "owner": "",
             "signature_shape": {
@@ -8245,8 +8586,106 @@
           },
           {
             "kind": "function",
-            "line": 171,
+            "line": 181,
+            "name": "discover_context_features",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 210,
             "name": "evaluate_phase_conditioned",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 5,
+              "keyword_only_count": 5,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 345,
+            "name": "summarize_context_candidate",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 434,
+            "name": "select_context_feature",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 3,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 479,
+            "name": "score",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 546,
+            "name": "evaluate_lane_adaptive_holdout",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 4,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 650,
+            "name": "evaluate_open_loop_rollout",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 3,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 829,
+            "name": "run_program",
             "owner": "",
             "signature_shape": {
               "async": false,
@@ -8259,21 +8698,7 @@
           },
           {
             "kind": "function",
-            "line": 278,
-            "name": "run_program",
-            "owner": "",
-            "signature_shape": {
-              "async": false,
-              "default_count": 2,
-              "keyword_only_count": 2,
-              "kwarg": false,
-              "positional_count": 1,
-              "vararg": false
-            }
-          },
-          {
-            "kind": "function",
-            "line": 294,
+            "line": 878,
             "name": "main",
             "owner": "",
             "signature_shape": {
@@ -8483,22 +8908,241 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 2967,
-      "file_digest": "fa2f9bc3f5baf48373084dfa1c867e10",
+      "bytes": 5295,
+      "file_digest": "8138ffb7b79adc6aefe91eedd42e6849",
       "python_surface": {
         "class_count": 1,
-        "function_count": 4,
+        "function_count": 6,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "class",
-            "line": 6,
-            "method_count": 4,
+            "line": 10,
+            "method_count": 6,
+            "name": "ContextualBytePredictorTests"
+          },
+          {
+            "kind": "method",
+            "line": 11,
+            "name": "_crossed_trace",
+            "owner": "ContextualBytePredictorTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 47,
+            "name": "test_runtime_predictor_uses_distinct_lane_contexts",
+            "owner": "ContextualBytePredictorTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 68,
+            "name": "test_existing_predictor_exposes_contextual_runtime",
+            "owner": "ContextualBytePredictorTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 80,
+            "name": "test_prediction_does_not_advance_without_observation",
+            "owner": "ContextualBytePredictorTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 94,
+            "name": "test_open_loop_rollout_advances_predicted_state_separately",
+            "owner": "ContextualBytePredictorTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 110,
+            "name": "test_requires_source_features_and_matching_target_width",
+            "owner": "ContextualBytePredictorTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/test_contextual_byte_predictor.py",
+      "suffix": ".py",
+      "tags": [
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 1730,
+      "file_digest": "a7d16758bdc62ee1c57cc2e86ae6c51c",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 3,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 13,
+            "method_count": 3,
+            "name": "ExecutionContextTests"
+          },
+          {
+            "kind": "method",
+            "line": 14,
+            "name": "test_snapshot_context_matches_live_cpu_context",
+            "owner": "ExecutionContextTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 24,
+            "name": "test_memory_access_trace_captures_opcode_fetch_and_scatter_writes",
+            "owner": "ExecutionContextTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 36,
+            "name": "test_capture_contexts_are_pre_instruction",
+            "owner": "ExecutionContextTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/test_execution_context.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 12385,
+      "file_digest": "0999619f3184f0212745009b4588d101",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 11,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 17,
+            "method_count": 11,
             "name": "HeldoutByteLaneEvaluationTests"
           },
           {
             "kind": "method",
-            "line": 7,
+            "line": 18,
+            "name": "test_preinstruction_context_decodes_semantic_operation",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 27,
+            "name": "test_open_loop_rollout_derives_context_from_predicted_state",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 42,
+            "name": "test_program_variants_change_the_underlying_transition_system",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 49,
             "name": "test_recurrence_is_fitted_on_prefix_and_scores_future",
             "owner": "HeldoutByteLaneEvaluationTests",
             "signature_shape": {
@@ -8512,7 +9156,7 @@
           },
           {
             "kind": "method",
-            "line": 18,
+            "line": 60,
             "name": "test_constant_fallback_is_not_counted_as_model_coverage",
             "owner": "HeldoutByteLaneEvaluationTests",
             "signature_shape": {
@@ -8526,7 +9170,7 @@
           },
           {
             "kind": "method",
-            "line": 25,
+            "line": 67,
             "name": "test_source_pc_conditioned_recurrence_predicts_phase_local_sequence",
             "owner": "HeldoutByteLaneEvaluationTests",
             "signature_shape": {
@@ -8540,7 +9184,63 @@
           },
           {
             "kind": "method",
-            "line": 47,
+            "line": 103,
+            "name": "test_context_discovery_reports_support_and_fragmentation",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 118,
+            "name": "test_context_summary_weights_changed_transitions_not_static_bytes",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 147,
+            "name": "test_context_selection_uses_validation_and_not_test_suffix",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 192,
+            "name": "test_different_byte_lanes_can_select_different_contexts",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 244,
             "name": "test_training_prefix_cannot_include_holdout_rows",
             "owner": "HeldoutByteLaneEvaluationTests",
             "signature_shape": {
@@ -8559,6 +9259,88 @@
       "suffix": ".py",
       "tags": [
         "agent",
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 1652,
+      "file_digest": "4b7e4c8493f1455aaf9e1327f550ede3",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 4,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 8,
+            "method_count": 4,
+            "name": "OpcodeSemanticContextTests"
+          },
+          {
+            "kind": "method",
+            "line": 9,
+            "name": "test_metadata_matches_known_instruction_semantics",
+            "owner": "OpcodeSemanticContextTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 25,
+            "name": "test_semantic_table_covers_every_emulator_dispatch_opcode",
+            "owner": "OpcodeSemanticContextTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 33,
+            "name": "test_unknown_opcode_is_explicitly_unknown",
+            "owner": "OpcodeSemanticContextTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 38,
+            "name": "test_invalid_opcode_values_rejected",
+            "owner": "OpcodeSemanticContextTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/test_opcode_semantics.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
         "compression",
         "reference"
       ],
@@ -80555,7 +81337,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "28fc9f35f5f1e9d9c763e5b11dbe89aa",
+      "file_digest": "01998fa27e3caa1c2be105e76cd15142",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -80586,7 +81368,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "63e24c86b91606213e8cd6019c64177a",
+      "file_digest": "68b45ca33e2ac75ec1d4648605a23d36",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -80628,6 +81410,29 @@
       "source_ref": "docs/ACTIVE_GROUND_DISCRIMINATION.md",
       "suffix": ".md",
       "tags": [],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 5473,
+      "file_digest": "44dc8aeff8fde968a68288efa143dc6e",
+      "markdown_surface": {
+        "heading_count": 6,
+        "headings": [
+          "Adaptive phase-context discovery process log",
+          "2026-12-20 \u2014 from PC conditioning to context discovery",
+          "Interpretation target",
+          "Full-suffix benchmark outcome",
+          "Next-stage selection architecture",
+          "Train-only selection benchmark outcome (2026-12-20)"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/ADAPTIVE_PHASE_CONTEXT_DISCOVERY.md",
+      "suffix": ".md",
+      "tags": [
+        "agent",
+        "proof"
+      ],
       "top_level": "docs"
     },
     {
@@ -80693,6 +81498,25 @@
       },
       "role_hint": "",
       "source_ref": "docs/BYTE_LANGUAGE_RESEARCH.md",
+      "suffix": ".md",
+      "tags": [
+        "compression"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 1639,
+      "file_digest": "38b7a2b3d6f2870669fc60221e32b4ab",
+      "markdown_surface": {
+        "heading_count": 3,
+        "headings": [
+          "Runtime contextual byte predictor",
+          "Integration",
+          "Scope"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/CONTEXTUAL_BYTE_PREDICTOR_RUNTIME.md",
       "suffix": ".md",
       "tags": [
         "compression"
@@ -80883,6 +81707,24 @@
       "top_level": "docs"
     },
     {
+      "bytes": 2797,
+      "file_digest": "49d61149b5c6b2a0ea1dc0795d32cfae",
+      "markdown_surface": {
+        "heading_count": 4,
+        "headings": [
+          "Lane-specific context composition",
+          "Motivation",
+          "Mechanism",
+          "Nine-variant result and gate refinement"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/LANE_SPECIFIC_CONTEXT_COMPOSITION.md",
+      "suffix": ".md",
+      "tags": [],
+      "top_level": "docs"
+    },
+    {
       "bytes": 13277,
       "file_digest": "79fd92323038d1b86b25fdae9dd5da70",
       "markdown_surface": {
@@ -80917,6 +81759,46 @@
       "top_level": "docs"
     },
     {
+      "bytes": 2535,
+      "file_digest": "2fe99e79c91e06efa3018016112963b3",
+      "markdown_surface": {
+        "heading_count": 5,
+        "headings": [
+          "Memory footprint prediction evidence",
+          "Instrumentation",
+          "Evaluation",
+          "Scope",
+          "Nine-variant result"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/MEMORY_FOOTPRINT_PREDICTION_EVIDENCE.md",
+      "suffix": ".md",
+      "tags": [
+        "compression"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 2953,
+      "file_digest": "44f20e617b69ee75263636558549cca1",
+      "markdown_surface": {
+        "heading_count": 5,
+        "headings": [
+          "Multi-variant context generalization",
+          "Objective",
+          "Variants",
+          "Evaluation questions",
+          "Results (2026-12-20)"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/MULTI_VARIANT_CONTEXT_GENERALIZATION.md",
+      "suffix": ".md",
+      "tags": [],
+      "top_level": "docs"
+    },
+    {
       "bytes": 3570,
       "file_digest": "4ff015d8aaacd925e36902749d1df165",
       "markdown_surface": {
@@ -80941,6 +81823,30 @@
       "top_level": "docs"
     },
     {
+      "bytes": 4607,
+      "file_digest": "653efe847e55c780cf0e55457f29eb9b",
+      "markdown_surface": {
+        "heading_count": 8,
+        "headings": [
+          "Open-loop contextual rollout",
+          "Why this stage exists",
+          "Mechanism",
+          "Limits",
+          "Horizon expansion",
+          "128-step benchmark outcome",
+          "Per-variant 128-step metrics",
+          "Memory footprint evidence"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/OPEN_LOOP_CONTEXTUAL_ROLLOUT.md",
+      "suffix": ".md",
+      "tags": [
+        "proof"
+      ],
+      "top_level": "docs"
+    },
+    {
       "bytes": 3859,
       "file_digest": "61f88ec7b8d8dfaf33a3a68cb7ea74c2",
       "markdown_surface": {
@@ -80959,6 +81865,98 @@
         "emulation",
         "compression"
       ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 2053,
+      "file_digest": "703128c44f7aa29adbb7d3aa0f3cb851",
+      "markdown_surface": {
+        "heading_count": 3,
+        "headings": [
+          "Lane-specific context composition process log",
+          "2026-12-20",
+          "Benchmark outcome and correction"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/PROCESS_LOG_LANE_CONTEXT_COMPOSITION.md",
+      "suffix": ".md",
+      "tags": [
+        "proof",
+        "reference"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 1958,
+      "file_digest": "396ba70401c81e1d6ae213b1f985c6e5",
+      "markdown_surface": {
+        "heading_count": 3,
+        "headings": [
+          "Memory footprint prediction evidence process log",
+          "2026-12-20",
+          "Benchmark outcome"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/PROCESS_LOG_MEMORY_FOOTPRINT.md",
+      "suffix": ".md",
+      "tags": [
+        "proof",
+        "compression"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 1775,
+      "file_digest": "146fda9476134941729b17dbe5fcb80f",
+      "markdown_surface": {
+        "heading_count": 3,
+        "headings": [
+          "Multi-variant context generalization process log",
+          "2026-12-20",
+          "Results"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/PROCESS_LOG_MULTI_VARIANT_CONTEXT.md",
+      "suffix": ".md",
+      "tags": [],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 3705,
+      "file_digest": "acdbbb4697c74319b28fc8aecf5fceb3",
+      "markdown_surface": {
+        "heading_count": 5,
+        "headings": [
+          "Open-loop contextual rollout process log",
+          "2026-12-20",
+          "Initial 32-step result and next horizon",
+          "128-step result",
+          "Compact 128-step CI artifact"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/PROCESS_LOG_OPEN_LOOP_CONTEXTUAL_ROLLOUT.md",
+      "suffix": ".md",
+      "tags": [],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 1686,
+      "file_digest": "2a510688fae8f9c8de59daae68743a41",
+      "markdown_surface": {
+        "heading_count": 2,
+        "headings": [
+          "Semantic opcode context process log",
+          "2026-12-20"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/PROCESS_LOG_SEMANTIC_OPCODE_CONTEXT.md",
+      "suffix": ".md",
+      "tags": [],
       "top_level": "docs"
     },
     {
@@ -81107,6 +82105,25 @@
         "compression",
         "reference"
       ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 2780,
+      "file_digest": "aaa34258d5e8f638a0e203ebacb57709",
+      "markdown_surface": {
+        "heading_count": 5,
+        "headings": [
+          "Semantic opcode context discovery",
+          "Motivation",
+          "Context fields",
+          "Hypotheses",
+          "Nine-variant result"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/SEMANTIC_OPCODE_CONTEXT.md",
+      "suffix": ".md",
+      "tags": [],
       "top_level": "docs"
     },
     {
@@ -81308,7 +82325,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "04002a2f305c0f20a99e8d7d6e8a9603",
+      "file_digest": "7a5b38f852e5a516071643d38e1a0c7b",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -81331,7 +82348,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "35a226d30922d4947e695eee2d272999",
+      "file_digest": "7829894c1a97ed8820fd95fbee6a1e6b",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -81363,7 +82380,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "98e8700740c5df872cea912cea478457",
+      "file_digest": "a9537d56e775986b7736199714f837f7",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -81384,7 +82401,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "6a1764bf58383023321cf53a7d7f113f",
+      "file_digest": "1a04a96be4bd8ece8cfe7b9091e78d3b",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -81417,7 +82434,7 @@
     },
     {
       "bytes": 1391,
-      "file_digest": "7db1a6d5022b3e3ec707cab5d0ecfdb1",
+      "file_digest": "f28eab311a9c6eb8ed6012f187cf5693",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -81442,7 +82459,7 @@
     },
     {
       "bytes": 14945,
-      "file_digest": "f63840c926a8c794500c9554c4affd0c",
+      "file_digest": "c9fe027c25b0234d864cd3c0b0525696",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -94097,18 +95114,18 @@
       "dominant_tags": [
         "compression",
         "reference",
-        "virtual_layer",
         "agent",
         "emulation",
+        "virtual_layer",
         "proof"
       ],
-      "file_count": 24,
-      "indexed_file_count": 24,
-      "python_class_count": 17,
-      "python_function_count": 103,
+      "file_count": 30,
+      "indexed_file_count": 30,
+      "python_class_count": 23,
+      "python_function_count": 147,
       "role_hint": "6502 byte prediction and structural recurrence experiments",
       "subsystem": "8bit Predict",
-      "subsystem_digest": "604362e771cbbe027fe623e2",
+      "subsystem_digest": "1af70b08cb0d88f12850b786",
       "visibility": "public_safe"
     },
     {
@@ -94380,18 +95397,18 @@
       "dominant_tags": [
         "emulation",
         "compression",
-        "reference",
         "proof",
+        "reference",
         "agent",
         "virtual_layer"
       ],
-      "file_count": 43,
-      "indexed_file_count": 38,
+      "file_count": 55,
+      "indexed_file_count": 50,
       "python_class_count": 0,
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": "docs",
-      "subsystem_digest": "06eb272beacdd68dc42b1ac6",
+      "subsystem_digest": "2ac8a85754dfbdf05e1b7d8d",
       "visibility": "public_safe"
     },
     {
