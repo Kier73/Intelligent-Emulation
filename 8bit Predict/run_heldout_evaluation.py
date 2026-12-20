@@ -428,6 +428,11 @@ _CONTEXT_FEATURE_BITS = {
     "pc_operation": 24,
     "pc_operation_mode": 28,
     "family_destination": 6,
+    "effective_address": 16,
+    "effective_address_bucket": 12,
+    "memory_region": 2,
+    "memory_write_role": 2,
+    "memory_write_source": 2,
 }
 
 
@@ -443,6 +448,8 @@ def select_context_feature(
         "operation", "operation_family", "addressing_mode", "memory_effect",
         "destination", "operation_mode", "operation_flags", "family_flags",
         "pc_operation", "pc_operation_mode", "family_destination",
+        "effective_address", "effective_address_bucket", "memory_region",
+        "memory_write_role", "memory_write_source",
     ),
 ) -> dict:
     """Select context complexity on a chronological validation window only."""
