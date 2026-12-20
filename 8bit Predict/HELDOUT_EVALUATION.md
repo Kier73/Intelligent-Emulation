@@ -156,3 +156,40 @@ using a training-only validation window, freeze that choice, and evaluate on a
 separate untouched suffix and additional program seeds.
 
 Artifact: [full-suffix benchmark run](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50662280265).
+
+
+## Training-only context selection
+
+The adaptive evaluator now reserves a chronological validation window inside
+the original training prefix. Candidate context features are fitted on the
+earlier prefix and compared on this validation window. The selected feature is
+then refitted using the complete training prefix and evaluated on the separate,
+untouched test suffix.
+
+Selection maximizes changed-lane hybrid accuracy improvement over
+context-local persistence. Ties are broken by changed-lane model coverage,
+then fewer distinct contexts, lower context entropy, and fewer source-context bits. This explicitly
+penalizes context fragmentation when predictive improvement is otherwise
+equal.
+
+The test suffix is not inspected during feature selection. The report stores
+validation candidate summaries, the selected feature, and only that selected
+feature's final test-suffix evaluation. This is the first stage toward
+automatically discovering a useful context representation rather than
+choosing one after seeing test results.
+
+
+## Train-only context selection result
+
+With 75 fit transitions, 24 validation transitions, and 32 untouched test
+transitions, the selector chose opcode for linear, PC for Fibonacci, and
+opcode for scatter. On the untouched test suffix, changed-lane accuracy
+improved from 80.0% to 100.0% (linear), 45.7% to 82.9% (Fibonacci), and
+50.7% to 68.7% (scatter). Admitted context models covered 20.0%, 37.1%, and
+17.9% of changed-lane observations, respectively, and were 100% accurate on
+those covered observations.
+
+The selection stage never reads the test suffix. It selects from chronological
+validation metrics, refits on all 100 training snapshots, and then scores the
+32-transition test suffix. This remains a narrow deterministic benchmark.
+Artifact: [train-only selection run](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50662613342).

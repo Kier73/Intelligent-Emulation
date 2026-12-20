@@ -60,3 +60,46 @@ additional program seeds.
 
 Benchmark artifact:
 https://github.com/Kier73/Intelligent-Emulation/actions/runs/50662280265
+
+
+## Next-stage selection architecture
+
+The follow-on evaluator avoids selecting a context feature by looking at the
+final test suffix:
+
+1. The first chronological portion of the training prefix fits candidate
+   context-specific recurrence models.
+2. A later validation window compares candidates using changed-lane accuracy
+   against context-local persistence.
+3. Ties prefer more changed-lane model coverage, fewer distinct contexts,
+   and lower context entropy.
+4. The chosen context feature is refitted on the complete training prefix.
+5. Only that frozen feature is evaluated on the untouched test suffix.
+
+A regression test changes every snapshot in the test suffix and verifies that
+the selected feature remains unchanged. This checks the selection boundary,
+not the predictive quality of any real-world model.
+
+
+## Train-only selection benchmark outcome (2026-12-20)
+
+Using 75 fit transitions, 24 chronological validation transitions, and 32
+untouched test transitions, the selector chose different context features:
+
+| Program | Selected context | Changed-lane persistence | Selected hybrid | Delta | Model-covered changed lanes | Accuracy on covered lanes |
+|---|---|---:|---:|---:|---:|---:|
+| Linear | opcode | 80.0% | 100.0% | +20.0 pp | 20.0% | 100.0% |
+| Fibonacci | PC | 45.7% | 82.9% | +37.1 pp | 37.1% | 100.0% |
+| Scatter | opcode | 50.7% | 68.7% | +17.9 pp | 17.9% | 100.0% |
+
+This result is stronger than selecting the best context after inspecting the
+test suffix: the feature was chosen from the internal validation window, then
+refitted on the complete 100-snapshot training prefix. The untouched test
+suffix was used only for the selected feature. The selector's tie-break now
+prefers lower encoded feature cost, so it chooses opcode rather than PC when
+their validation performance and support are otherwise equal.
+
+The benchmark still covers only three deterministic programs and one seed
+each. It is not evidence of generalization across arbitrary 6502 workloads.
+Next: vary program parameters / memory layouts, repeat chronological
+validation, and test whether the same context-selection rule transfers.

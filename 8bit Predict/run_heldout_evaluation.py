@@ -377,6 +377,88 @@ def summarize_context_candidate(report: dict) -> dict:
     }
 
 
+_CONTEXT_FEATURE_BITS = {
+    "pc": 16,
+    "opcode": 8,
+    "opcode_group": 3,
+    "flags": 4,
+    "opcode_flags": 12,
+    "pc_opcode": 24,
+    "pc_opcode_flags": 28,
+    "register_bucket": 6,
+}
+
+
+def select_context_feature(
+    snapshots: list[bytes],
+    contexts: list[dict[str, str]],
+    *,
+    fit_count: int,
+    validation_count: int,
+    features: Iterable[str] = (
+        "pc", "opcode", "opcode_group", "flags", "opcode_flags",
+        "pc_opcode", "pc_opcode_flags", "register_bucket",
+    ),
+) -> dict:
+    """Select context complexity on a chronological validation window only."""
+    if fit_count < 5 or validation_count < 1:
+        raise ValueError("fit_count must be >= 5 and validation_count must be positive")
+    if fit_count + validation_count >= len(snapshots):
+        raise ValueError("a separate untouched test suffix must remain after validation")
+    if len(contexts) != len(snapshots):
+        raise ValueError("contexts must align one-to-one with snapshots")
+
+    features = tuple(features)
+    fit_contexts = contexts[:fit_count - 1]
+    fit_diagnostics = discover_context_features(fit_contexts, min_support=4)
+    comparisons = {}
+    for feature in features:
+        validation = evaluate_phase_conditioned(
+            snapshots,
+            train_count=fit_count,
+            offsets=range(1, validation_count + 1),
+            contexts=contexts,
+            context_name=feature,
+        )
+        summary = summarize_context_candidate(validation)
+        support = fit_diagnostics[feature]
+        summary.update({
+            "fit_distinct_contexts": support["distinct_contexts"],
+            "fit_supported_transition_coverage": support["supported_transition_coverage"],
+            "fit_singleton_contexts": support["singleton_contexts"],
+            "fit_context_entropy_bits": support["context_entropy_bits"],
+            "feature_complexity_bits": _CONTEXT_FEATURE_BITS[feature],
+        })
+        comparisons[feature] = summary
+
+    def score(item):
+        feature, summary = item
+        delta = summary["hybrid_delta_vs_phase_persistence"]
+        delta = delta if delta is not None else -1.0
+        return (
+            delta,
+            summary["admitted_model_changed_lane_coverage"],
+            -summary["fit_distinct_contexts"],
+            -summary["fit_context_entropy_bits"],
+            -summary["feature_complexity_bits"],
+        )
+
+    selected = max(comparisons.items(), key=score)[0]
+    return {
+        "schema": "intelligent_emulation.training_only_context_selection.v1",
+        "fit_transition_count": fit_count - 1,
+        "validation_transition_count": validation_count,
+        "untouched_test_transition_count": len(snapshots) - fit_count - validation_count,
+        "selected_feature": selected,
+        "selection_rule": (
+            "maximize changed-lane hybrid accuracy delta over context-local persistence; "
+            "tie-break by changed-lane model coverage, then fewer fit contexts, then lower entropy"
+        ),
+        "selection_source": "chronological validation window only; test suffix is not inspected",
+        "validation_candidate_comparison": comparisons,
+    }
+
+
 def run_program(name: str, *, train_count: int = 100, max_offset: int = 32) -> dict:
     total = train_count + max_offset
     program = _program(name, iterations=min(200, total + 5))
@@ -392,18 +474,22 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32) -> d
         snapshots, train_count=train_count, offsets=holdout_offsets,
         contexts=contexts, context_name="pc",
     )
+    validation_count = min(24, max(8, train_count // 4))
+    fit_count = train_count - validation_count
+    selection = select_context_feature(
+        snapshots, contexts, fit_count=fit_count, validation_count=validation_count
+    )
     report["context_feature_discovery"] = discover_context_features(contexts[:train_count - 1])
-    report["context_conditioned_candidates"] = {
-        feature: evaluate_phase_conditioned(
-            snapshots, train_count=train_count,
-            offsets=holdout_offsets,
-            contexts=contexts, context_name=feature,
-        )
-        for feature in ("opcode", "opcode_group", "flags", "opcode_flags", "pc_opcode", "pc_opcode_flags", "register_bucket")
-    }
-    report["context_candidate_comparison"] = {
-        feature: summarize_context_candidate(candidate)
-        for feature, candidate in report["context_conditioned_candidates"].items()
+    report["context_selection"] = selection
+    selected_feature = selection["selected_feature"]
+    selected_holdout = evaluate_phase_conditioned(
+        snapshots, train_count=train_count, offsets=holdout_offsets,
+        contexts=contexts, context_name=selected_feature,
+    )
+    report["selected_context_holdout"] = {
+        "feature": selected_feature,
+        "metrics": summarize_context_candidate(selected_holdout),
+        "evaluation": selected_holdout,
     }
     report["program"] = name
     return report

@@ -4,6 +4,7 @@ from run_heldout_evaluation import (
     discover_context_features,
     evaluate_phase_conditioned,
     evaluate_snapshots,
+    select_context_feature,
     summarize_context_candidate,
 )
 
@@ -106,6 +107,40 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         self.assertAlmostEqual(summary["phase_persistence_changed_lane_accuracy"], 1 / 3)
         self.assertAlmostEqual(summary["hybrid_delta_vs_phase_persistence"], 1 / 3)
         self.assertAlmostEqual(summary["admitted_model_changed_lane_accuracy"], 0.5)
+
+    def test_context_selection_uses_validation_and_not_test_suffix(self):
+        frames = []
+        pcs = [0x0600 if i % 2 == 0 else 0x0610 for i in range(24)]
+        counts = {0x0600: 0, 0x0610: 0}
+        contexts = []
+        for index, pc in enumerate(pcs):
+            frame = bytearray(7)
+            frame[4] = pc & 0xFF
+            frame[5] = pc >> 8
+            if index:
+                source_pc = pcs[index - 1]
+                counts[source_pc] += 1
+                frame[0] = (3 * counts[source_pc] + 7) & 0xFF
+            frames.append(bytes(frame))
+            opcode = "A" if pc == 0x0600 else "B"
+            contexts.append({
+                "pc": f"{index:04X}",
+                "opcode": opcode,
+                "opcode_group": "all",
+                "flags": "00",
+                "opcode_flags": opcode + ":00",
+                "pc_opcode": f"{index:04X}:{opcode}",
+                "pc_opcode_flags": f"{index:04X}:{opcode}:00",
+                "register_bucket": "000",
+            })
+        first = select_context_feature(frames, contexts, fit_count=14, validation_count=6)
+        changed_test = list(frames)
+        for index in range(20, len(changed_test)):
+            changed_test[index] = bytes([changed_test[index][0] ^ 0xFF]) + changed_test[index][1:]
+        second = select_context_feature(changed_test, contexts, fit_count=14, validation_count=6)
+        self.assertEqual(first["selected_feature"], "opcode")
+        self.assertEqual(first["selected_feature"], second["selected_feature"])
+        self.assertEqual(first["selection_source"], "chronological validation window only; test suffix is not inspected")
 
     def test_training_prefix_cannot_include_holdout_rows(self):
         snapshots = [bytes([(n * 7) & 0xFF]) for n in range(16)]
