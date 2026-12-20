@@ -262,3 +262,15 @@ four changed observations for that lane, at least 50% changed-observation
 coverage by an admitted model, and positive accuracy improvement over
 context-local persistence. Lanes failing any gate inherit the global selected
 context. This avoids specializing on a couple of lucky validation events.
+
+
+## Lane-adaptive composition result
+
+The first loose per-lane gate over-specialized from rare validation events and
+degraded some held-out variants. The final gate requires at least four
+changed validation observations and at least 50% active-model coverage of
+those changes. Across the nine variants, lane-adaptive composition matched
+the global model on eight and improved the third scatter layout from 73.5% to
+83.8% changed-lane accuracy. Only 1–3 lanes out of 263 specialized per
+variant; the rest used the global context. The mixed predictor is therefore
+a sparse exception layer, not a wholesale replacement for global context.
