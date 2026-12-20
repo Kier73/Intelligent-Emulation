@@ -29,3 +29,12 @@ support self-modifying code or arbitrary memory-mapped devices. Rollout is
 still a learned state predictor, not a complete substitute for executing the
 instruction semantics. Results must be compared with the teacher-forced
 one-step baseline and interpreted as horizon-dependent error accumulation.
+
+
+## Horizon expansion
+
+The first nine-variant rollout confirmed that source PC, opcode, and operation
+family stayed aligned for 32 predicted transitions. The CI benchmark is now
+extended to 128 transitions per variant to locate the onset of context drift
+and compare longer-horizon changed-lane accuracy against the teacher-forced
+baseline.
