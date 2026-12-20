@@ -1,6 +1,10 @@
 import unittest
 
-from run_heldout_evaluation import evaluate_phase_conditioned, evaluate_snapshots
+from run_heldout_evaluation import (
+    discover_context_features,
+    evaluate_phase_conditioned,
+    evaluate_snapshots,
+)
 
 
 class HeldoutByteLaneEvaluationTests(unittest.TestCase):
@@ -37,12 +41,38 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
                 phase_counts[source_pc] += 1
                 frame[0] = (3 * phase_counts[source_pc] + 7) & 0xFF
             frames.append(bytes(frame))
-        report = evaluate_phase_conditioned(frames, train_count=14, offsets=(1, 2, 3, 4))
+        contexts = [{"opcode": "A" if pc == 0x0600 else "B"} for pc in pcs]
+        report = evaluate_phase_conditioned(
+            frames, train_count=14, offsets=(1, 2, 3, 4),
+            contexts=contexts, context_name="opcode",
+        )
         self.assertGreater(report["admitted_phase_lane_models"], 0)
         self.assertEqual(
             [row["active_phase_model_accuracy"] for row in report["holdout"]],
             [1.0, 1.0, 1.0, 1.0],
         )
+        for row in report["holdout"]:
+            if row["changed_lane_count"]:
+                self.assertEqual(row["phase_conditioned_changed_lane_accuracy"], 1.0)
+                self.assertEqual(row["active_changed_model_accuracy"], 1.0)
+            else:
+                self.assertIsNone(row["phase_conditioned_changed_lane_accuracy"])
+                self.assertIsNone(row["active_changed_model_accuracy"])
+
+    def test_context_discovery_reports_support_and_fragmentation(self):
+        contexts = [
+            {"pc": "0600", "opcode": "A9"},
+            {"pc": "0601", "opcode": "A9"},
+            {"pc": "0602", "opcode": "A9"},
+            {"pc": "0603", "opcode": "A9"},
+            {"pc": "0610", "opcode": "EA"},
+            {"pc": "0611", "opcode": "EA"},
+        ]
+        report = discover_context_features(contexts, min_support=2)
+        self.assertEqual(report["pc"]["distinct_contexts"], 6)
+        self.assertEqual(report["pc"]["supported_transition_coverage"], 0.0)
+        self.assertEqual(report["opcode"]["distinct_contexts"], 2)
+        self.assertEqual(report["opcode"]["supported_transition_coverage"], 1.0)
 
     def test_training_prefix_cannot_include_holdout_rows(self):
         snapshots = [bytes([(n * 7) & 0xFF]) for n in range(16)]
