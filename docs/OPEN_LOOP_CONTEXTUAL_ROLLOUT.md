@@ -62,3 +62,23 @@ This result is bounded by the snapshot schema and toy workloads: static code,
 zero-page memory, no stack-page state, no arbitrary writable RAM, and no
 memory-mapped devices. It does not establish open-loop stability for general
 6502 programs.
+
+
+### Per-variant 128-step metrics
+
+| Workload | Variant | Changed-lane accuracy | Persistence baseline | Gain | Active-model coverage |
+|---|---|---:|---:|---:|---:|
+| Linear | step 1 | 100.0% | 80.0% | +20.0 pp | 20.0% |
+| Linear | step 3 | 100.0% | 80.0% | +20.0 pp | 20.0% |
+| Linear | step 7 | 100.0% | 80.0% | +20.0 pp | 20.0% |
+| Fibonacci | seeds 1,1 | 88.45% | 51.62% | +36.82 pp | 36.82% |
+| Fibonacci | seeds 2,3 | 86.33% | 49.64% | +36.69 pp | 36.69% |
+| Fibonacci | seeds 7,11 | 90.30% | 52.24% | +38.06 pp | 38.06% |
+| Scatter | base 0x30 | 71.00% | 52.04% | +18.96 pp | 28.62% |
+| Scatter | base 0x40 | 70.91% | 52.36% | +18.55 pp | 28.00% |
+| Scatter | base 0x50 | 85.56% | 52.22% | +33.33 pp | 33.33% |
+
+The 128-step aggregate differs from the earlier 32-step figures because it
+includes a longer suffix and more changed-lane observations. Do not combine
+the two horizons into one score. The compact CI artifact is available from
+[run 50665231299](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50665231299).
