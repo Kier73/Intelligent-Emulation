@@ -16,3 +16,22 @@
   as future predictor context.
 - Pending: CI and nine-variant 128-step benchmark. Analyze write-specific
   accuracy and coverage separately from aggregate changed-lane metrics.
+
+
+## Benchmark outcome
+
+- The trace test and full 128-step, nine-variant benchmark passed.
+- Linear: one unique zero-page write address, 32 write observations, 100%
+  predicted write accuracy, but 0% recurrence-model coverage. Persistence
+  was sufficient because the same location/value pattern repeated.
+- Fibonacci-style: three unique zero-page write addresses, 38 observations,
+  100% predicted write accuracy and 100% recurrence-model coverage.
+- Scatter: 26 unique zero-page write addresses, 26 observations, 0% predicted
+  write accuracy and 0% recurrence-model coverage.
+- The scatter result exposes a major weakness hidden by aggregate changed-byte
+  accuracy (70.9–85.6% across variants). The predictor does not understand
+  that STA writes the accumulator to the effective address; unseen memory
+  lanes fall back to their initial value.
+- Next: add source-side effective-address calculation and deterministic
+  STA/STX/STY store-value rules, then measure write accuracy independently
+  from recurrence accuracy.
