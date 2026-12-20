@@ -20,3 +20,17 @@
 - Pending: CI and nine-variant rollout analysis. Compare horizon decay with
   teacher-forced one-step accuracy; do not assume sparse one-step laws remain
   valid after context drift.
+
+
+## Initial 32-step result and next horizon
+
+The first full nine-variant run completed successfully. Source PC, opcode, and
+operation-family match rates were 100% for every variant across the 32-step
+open-loop suffix. Aggregate open-loop changed-lane accuracy matched the
+teacher-forced lane-adaptive result for all nine variants; admitted models
+remained 100% accurate on the changed-lane observations they covered.
+
+This is not dense full-state accuracy: model coverage remains sparse, and
+non-modeled lanes use persistence. The key result is that errors in those lanes
+did not disturb the tested execution context over this short horizon. The CI
+horizon is now expanded to 128 transitions to test whether that remains true.
