@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from fractions import Fraction
 from pathlib import Path
 from typing import Iterable
 
@@ -21,7 +22,7 @@ if str(_VL_ROOT) not in sys.path:
 from BLM_D import ByteDaemon, ByteOrbitEstimator
 from emu6502 import CPU6502
 from programs_6502 import fibonacci, linear_counter, memory_scatter
-from structural_lane_evidence import analyze_snapshot_lanes
+from structural_evidence import exact_rank, second_moment_report
 
 
 def capture_snapshots(program: bytes, count: int) -> list[bytes]:
@@ -49,6 +50,24 @@ def _program(name: str, iterations: int):
     raise ValueError(f"unknown program: {name}")
 
 
+def _innovative_lane_indices(lane_vectors: list[list[int]]) -> set[int]:
+    """Incremental exact row-basis admission; O(lanes × rank × width)."""
+    basis: dict[int, list[Fraction]] = {}
+    innovative: set[int] = set()
+    for index, row in enumerate(lane_vectors):
+        reduced = [Fraction(value) for value in row]
+        for pivot in sorted(basis):
+            factor = reduced[pivot]
+            if factor:
+                reduced = [a - factor * b for a, b in zip(reduced, basis[pivot])]
+        pivot = next((column for column, value in enumerate(reduced) if value), None)
+        if pivot is not None:
+            scale = reduced[pivot]
+            basis[pivot] = [value / scale for value in reduced]
+            innovative.add(index)
+    return innovative
+
+
 def evaluate_snapshots(
     snapshots: list[bytes],
     *,
@@ -66,8 +85,12 @@ def evaluate_snapshots(
         raise ValueError("admission_threshold must be in [0, 1]")
 
     train = snapshots[:train_count]
-    structural = analyze_snapshot_lanes(train)
-    innovative = set(structural["innovative_lane_positions"])
+    lane_vectors = [[frame[position] for frame in train] for position in range(width)]
+    innovative = _innovative_lane_indices(lane_vectors)
+    observed_rank = exact_rank(lane_vectors)
+    if observed_rank != len(innovative):
+        raise AssertionError("incremental innovation count disagrees with exact shared rank")
+    moments = second_moment_report(lane_vectors)
     estimator = ByteOrbitEstimator()
     models: list[ByteDaemon | None] = []
     train_rates: list[float] = []
@@ -128,9 +151,10 @@ def evaluate_snapshots(
         "admitted_lane_coverage": len(admitted) / width,
         "training_fit_rate_mean": sum(train_rates) / len(train_rates),
         "structural_evidence": {
-            "exact_observed_lane_rank": structural["exact_observed_lane_rank"],
+            "exact_observed_lane_rank": observed_rank,
             "innovative_lane_count": len(innovative),
             "redundant_lane_count": width - len(innovative),
+            "participation_ratio": moments.participation_ratio,
             "interpretation": "rank labels describe linear independence in this training window; they are not prediction confidence",
         },
         "holdout": scores,
