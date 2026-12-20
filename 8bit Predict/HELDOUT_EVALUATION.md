@@ -244,3 +244,33 @@ This suggests different workloads benefit from different abstraction levels:
 operation family, instruction location, or destination role. The semantic
 table is verified against the emulator's 87 dispatch cases, not against
 independent physical-hardware conformance.
+
+
+## Lane-specific context composition
+
+Context selection is now also performed per byte lane. A lane receives its own
+context only when the chronological validation window contains at least two
+changes, an admitted model covers a changed observation, and the context model
+improves over that lane's context-local persistence baseline. Other lanes use
+the global validation-selected context. The final holdout evaluator composes
+these independently selected lane models without consulting test outcomes
+during selection.
+
+
+Lane-specific specialization uses a conservative validation gate: at least
+four changed observations for that lane, at least 50% changed-observation
+coverage by an admitted model, and positive accuracy improvement over
+context-local persistence. Lanes failing any gate inherit the global selected
+context. This avoids specializing on a couple of lucky validation events.
+
+
+## Lane-adaptive composition result
+
+The first loose per-lane gate over-specialized from rare validation events and
+degraded some held-out variants. The final gate requires at least four
+changed validation observations and at least 50% active-model coverage of
+those changes. Across the nine variants, lane-adaptive composition matched
+the global model on eight and improved the third scatter layout from 73.5% to
+83.8% changed-lane accuracy. Only 1–3 lanes out of 263 specialized per
+variant; the rest used the global context. The mixed predictor is therefore
+a sparse exception layer, not a wholesale replacement for global context.

@@ -3,6 +3,7 @@ import unittest
 from run_heldout_evaluation import (
     capture_execution_contexts,
     discover_context_features,
+    evaluate_lane_adaptive_holdout,
     evaluate_phase_conditioned,
     evaluate_snapshots,
     select_context_feature,
@@ -170,6 +171,58 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         self.assertEqual(first["selected_feature"], "opcode")
         self.assertEqual(first["selected_feature"], second["selected_feature"])
         self.assertEqual(first["selection_source"], "chronological validation window only; test suffix is not inspected")
+
+    def test_different_byte_lanes_can_select_different_contexts(self):
+        snapshots = [bytes(7)]
+        contexts = []
+        opcode_counts = {"A": 0, "B": 0}
+        family_counts = {"X": 0, "Y": 0}
+        for index in range(26):
+            group = index % 4
+            opcode = "A" if group in (0, 1) else "B"
+            family = "X" if group in (0, 2) else "Y"
+            contexts.append({
+                "pc": f"{0x0600 + index:04X}",
+                "opcode": opcode,
+                "operation_family": family,
+            })
+            frame = bytearray(snapshots[-1])
+            opcode_counts[opcode] += 1
+            family_counts[family] += 1
+            if opcode == "A":
+                frame[0] = (3 * opcode_counts[opcode] + 7) & 0xFF
+            else:
+                frame[0] = (5 * opcode_counts[opcode] + 50) & 0xFF
+            if family == "X":
+                frame[1] = (7 * family_counts[family] + 11) & 0xFF
+            else:
+                frame[1] = (2 * family_counts[family] + 90) & 0xFF
+            snapshots.append(bytes(frame))
+        final_group = 26 % 4
+        final_opcode = "A" if final_group in (0, 1) else "B"
+        final_family = "X" if final_group in (0, 2) else "Y"
+        contexts.append({
+            "pc": f"{0x0600 + 26:04X}",
+            "opcode": final_opcode,
+            "operation_family": final_family,
+        })
+
+        selection = select_context_feature(
+            snapshots, contexts, fit_count=14, validation_count=8,
+            features=("opcode", "operation_family", "pc"),
+        )
+        self.assertEqual(selection["selected_feature_by_lane"]["0"], "opcode")
+        self.assertEqual(selection["selected_feature_by_lane"]["1"], "operation_family")
+        mixed = evaluate_lane_adaptive_holdout(
+            snapshots, contexts, train_count=22, offsets=range(1, 5),
+            selected_feature_by_lane=selection["selected_feature_by_lane"],
+            fallback_feature=selection["selected_feature"],
+        )
+        self.assertGreater(mixed["lane_adaptive_changed_lane_accuracy"], 0.5, mixed)
+        self.assertEqual(mixed["active_model_changed_lane_accuracy"], 1.0)
+        self.assertGreater(mixed["active_model_changed_lane_coverage"], 0.5)
+        self.assertGreater(mixed["feature_usage_by_lane"]["opcode"], 0)
+        self.assertGreater(mixed["feature_usage_by_lane"]["operation_family"], 0)
 
     def test_training_prefix_cannot_include_holdout_rows(self):
         snapshots = [bytes([(n * 7) & 0xFF]) for n in range(16)]
