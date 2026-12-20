@@ -156,3 +156,24 @@ using a training-only validation window, freeze that choice, and evaluate on a
 separate untouched suffix and additional program seeds.
 
 Artifact: [full-suffix benchmark run](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50662280265).
+
+
+## Training-only context selection
+
+The adaptive evaluator now reserves a chronological validation window inside
+the original training prefix. Candidate context features are fitted on the
+earlier prefix and compared on this validation window. The selected feature is
+then refitted using the complete training prefix and evaluated on the separate,
+untouched test suffix.
+
+Selection maximizes changed-lane hybrid accuracy improvement over
+context-local persistence. Ties are broken by changed-lane model coverage,
+then fewer distinct contexts, then lower context entropy. This explicitly
+penalizes context fragmentation when predictive improvement is otherwise
+equal.
+
+The test suffix is not inspected during feature selection. The report stores
+validation candidate summaries, the selected feature, and only that selected
+feature's final test-suffix evaluation. This is the first stage toward
+automatically discovering a useful context representation rather than
+choosing one after seeing test results.
