@@ -193,3 +193,28 @@ The selection stage never reads the test suffix. It selects from chronological
 validation metrics, refits on all 100 training snapshots, and then scores the
 32-transition test suffix. This remains a narrow deterministic benchmark.
 Artifact: [train-only selection run](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50662613342).
+
+
+## Parameter-variant generalization
+
+The benchmark suite can now run three parameter variants per workload family:
+linear step sizes 1/3/7, Fibonacci-style initial pairs (1,1)/(2,3)/(7,11),
+and memory-scatter zero-page bases / initial values. Each variant is evaluated
+independently with fit, validation, and untouched test windows. The CI command
+uses `--variants 3`; this tests within-family transfer under controlled
+parameter changes, not arbitrary instruction streams.
+
+
+## Nine-variant benchmark results
+
+The CI benchmark ran three variants for each workload family. Training-only
+selection consistently chose opcode for linear and scatter, and PC for
+Fibonacci. Across the nine untouched test suffixes, changed-lane accuracy
+improved by 17.4–20.0 percentage points for linear, 37.1–39.4 points for
+Fibonacci, and 17.4–17.9 points for scatter. Selected-model coverage of
+changed-lane observations ranged from 17.4% to 39.4%; accuracy on the covered
+changed-lane observations was 100%.
+
+These are within-family results on a hand-authored deterministic emulator
+suite, not a claim of general 6502 prediction. The model remains sparse and
+one-step, with source context available before each transition.

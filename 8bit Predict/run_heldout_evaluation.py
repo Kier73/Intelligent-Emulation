@@ -41,13 +41,20 @@ def capture_snapshots(program: bytes, count: int) -> list[bytes]:
     return snapshots
 
 
-def _program(name: str, iterations: int):
+def _program(name: str, iterations: int, variant: int = 0) -> tuple[bytes, str]:
+    if variant not in (0, 1, 2):
+        raise ValueError("variant must be 0, 1, or 2")
     if name == "linear":
-        return linear_counter(step_val=3, iterations=iterations)[0]
+        step = (1, 3, 7)[variant]
+        return linear_counter(step_val=step, iterations=iterations)[0], f"step-{step}"
     if name == "fibonacci":
-        return fibonacci(iterations=iterations)[0]
+        seeds = ((1, 1), (2, 3), (7, 11))[variant]
+        return fibonacci(iterations=iterations, seed_a=seeds[0], seed_b=seeds[1])[0], f"seeds-{seeds[0]}-{seeds[1]}"
     if name == "scatter":
-        return memory_scatter(count=iterations)[0]
+        layouts = ((0x41, 0x30), (0x55, 0x40), (0x80, 0x50))
+        start_value, base_address = layouts[variant]
+        count = max(40, iterations // 2)
+        return memory_scatter(count=count, start_value=start_value, base_address=base_address)[0], f"base-{base_address:02x}-value-{start_value:02x}"
     raise ValueError(f"unknown program: {name}")
 
 
@@ -459,9 +466,9 @@ def select_context_feature(
     }
 
 
-def run_program(name: str, *, train_count: int = 100, max_offset: int = 32) -> dict:
+def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, variant: int = 0) -> dict:
     total = train_count + max_offset
-    program = _program(name, iterations=min(200, total + 5))
+    program, variant_label = _program(name, iterations=min(200, total + 5), variant=variant)
     snapshots = capture_snapshots(program, total)
     contexts = capture_execution_contexts(program, total)
     holdout_offsets = range(1, max_offset + 1)
@@ -492,6 +499,8 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32) -> d
         "evaluation": selected_holdout,
     }
     report["program"] = name
+    report["program_variant"] = variant_label
+    report["variant_index"] = variant
     return report
 
 
@@ -499,11 +508,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--program", choices=("linear", "fibonacci", "scatter", "all"), default="all")
     parser.add_argument("--train", type=int, default=100)
+    parser.add_argument("--variants", type=int, choices=(1, 2, 3), default=1)
     parser.add_argument("--max-offset", type=int, default=32)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     names = ("linear", "fibonacci", "scatter") if args.program == "all" else (args.program,)
-    reports = [run_program(name, train_count=args.train, max_offset=args.max_offset) for name in names]
+    reports = [
+        run_program(name, train_count=args.train, max_offset=args.max_offset, variant=variant)
+        for name in names
+        for variant in range(args.variants)
+    ]
     result = {"schema": "intelligent_emulation.byte_lane_holdout_suite.v1", "reports": reports}
     rendered = json.dumps(result, indent=2, sort_keys=True)
     if args.output:
