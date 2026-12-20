@@ -3,10 +3,11 @@ import unittest
 from emu6502 import CPU6502
 from execution_context import (
     capture_execution_contexts,
+    capture_memory_access_traces,
     context_from_cpu,
     context_from_snapshot,
 )
-from programs_6502 import linear_counter
+from programs_6502 import linear_counter, memory_scatter
 
 
 class ExecutionContextTests(unittest.TestCase):
@@ -19,6 +20,18 @@ class ExecutionContextTests(unittest.TestCase):
             restored = context_from_snapshot(cpu.snapshot(), program)
             self.assertEqual(restored, live)
             cpu.step()
+
+    def test_memory_access_trace_captures_opcode_fetch_and_scatter_writes(self):
+        program, _ = memory_scatter(count=4, start_value=0x41, base_address=0x30)
+        traces = capture_memory_access_traces(program, 32)
+        self.assertEqual(traces[0]["accesses"][0]["role"], "opcode_fetch")
+        self.assertEqual(traces[0]["accesses"][0]["address"], 0x0600)
+        written = {
+            address
+            for trace in traces
+            for address in trace["write_addresses"]
+        }
+        self.assertTrue({0x30, 0x31, 0x32, 0x33}.issubset(written))
 
     def test_capture_contexts_are_pre_instruction(self):
         program, _ = linear_counter(step_val=3, iterations=120)
