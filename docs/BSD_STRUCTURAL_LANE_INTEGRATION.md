@@ -49,3 +49,17 @@ redundancy strata separately; neither is promoted to a confidence score.
 
 See `8bit Predict/HELDOUT_EVALUATION.md` for the run command, metric boundaries,
 and reconciliation with historical S³/rotor reports.
+
+
+The first real 6502 held-out run exposed a useful negative result: one global
+recurrence per byte lane admitted no models at the configured 0.8 training-fit
+threshold across linear, Fibonacci, or scatter programs. Aggregate last-value
+accuracy remained high because most bytes in the 263-byte snapshot are
+unchanged. Exact observed lane rank was only 6, 8, and 25 respectively. This
+means whole-stream stationarity is the wrong default assumption, and raw
+aggregate byte accuracy is misleading when unchanged lanes dominate.
+
+A follow-on phase-conditioned evaluator now keys each lane recurrence by the
+source program counter observed before the instruction transition. It reports
+one-step held-out accuracy against a phase-local persistence baseline. This
+uses phase as a known input context; it is not open-loop multi-step prediction.
