@@ -255,3 +255,10 @@ improves over that lane's context-local persistence baseline. Other lanes use
 the global validation-selected context. The final holdout evaluator composes
 these independently selected lane models without consulting test outcomes
 during selection.
+
+
+Lane-specific specialization uses a conservative validation gate: at least
+four changed observations for that lane, at least 50% changed-observation
+coverage by an admitted model, and positive accuracy improvement over
+context-local persistence. Lanes failing any gate inherit the global selected
+context. This avoids specializing on a couple of lucky validation events.
