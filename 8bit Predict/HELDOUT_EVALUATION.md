@@ -38,3 +38,16 @@ silently combined with the narrative's byte-daemon accuracy claims. The older
 narrative does not currently provide a directly reproducible, machine-readable
 holdout report for the byte-daemon figures. This evaluator establishes a
 separate, reproducible baseline for that question.
+
+
+## Phase-conditioned extension
+
+The benchmark now also evaluates a one-step model keyed by the source program
+counter (PC) observed before the instruction executes. For each PC and byte
+lane, recurrence fitting uses only prior transitions from that PC. The target
+snapshot's PC is not used to select the model, and held-out target bytes are
+never fed back into fitting. This tests whether separating instruction phases
+turns a globally nonstationary byte stream into locally more predictable
+sequences. Results are reported against a phase-local last-observed-value
+baseline; this is a conditional one-step task, not open-loop multi-step
+prediction.
