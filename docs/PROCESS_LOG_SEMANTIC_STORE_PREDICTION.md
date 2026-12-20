@@ -13,3 +13,12 @@
 - Integrated independent precision/recall/value-accuracy scoring into the
   open-loop rollout report; recurrence metrics remain separate.
 - Pending: execute focused tests and the nine-variant 128-step benchmark.
+
+- Added an emulator-backed scatter regression that compares each predicted
+  zero-page store with the actual write recorded by CPU6502.
+- Refined evaluation to separate address coverage from value correctness;
+  precision/recall require both the right address and right value, while
+  value accuracy is conditioned on the address being covered.
+- Source review completed after integration. The GitHub connection exposed no
+  runnable workflow for this commit, so these newly added tests and benchmark
+  have not yet been executed in this session; results remain pending.
