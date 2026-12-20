@@ -23,7 +23,7 @@ if str(_VL_ROOT) not in sys.path:
 from BLM_D import ByteDaemon, ByteOrbitEstimator
 from emu6502 import CPU6502
 from programs_6502 import fibonacci, linear_counter, memory_scatter
-from execution_context import capture_execution_contexts, context_from_snapshot
+from execution_context import capture_execution_contexts, capture_memory_access_traces, context_from_snapshot
 from contextual_byte_predictor import ContextualByteDaemonPredictor
 from structural_evidence import exact_rank, second_moment_report
 
@@ -654,6 +654,7 @@ def evaluate_open_loop_rollout(
     *,
     train_count: int,
     steps: int,
+    memory_traces: list[dict] | None = None,
 ) -> dict:
     """Evaluate recursively predicted states without consulting future contexts."""
     predictor = ContextualByteDaemonPredictor.fit(
@@ -664,6 +665,13 @@ def evaluate_open_loop_rollout(
     )
     current = bytes(snapshots[train_count - 1])
     rows = []
+    all_write_addresses = set()
+    all_read_addresses = set()
+    zero_page_write_observations = 0
+    zero_page_write_correct = 0
+    zero_page_write_modeled = 0
+    zero_page_write_model_correct = 0
+    untracked_write_events = 0
     for step in range(steps):
         predicted_source_context = context_from_snapshot(current, program)
         actual_source_context = contexts[train_count + step - 1]
@@ -684,6 +692,27 @@ def evaluate_open_loop_rollout(
             for lane in changed_lanes
         )
         active_changed = [lane for lane in changed_lanes if lane in active_lanes]
+        trace = memory_traces[train_count + step - 1] if memory_traces is not None else {
+            "read_addresses": [], "write_addresses": []
+        }
+        read_addresses = trace["read_addresses"]
+        write_addresses = trace["write_addresses"]
+        all_read_addresses.update(read_addresses)
+        all_write_addresses.update(write_addresses)
+        zero_page_writes = sorted({address for address in write_addresses if 0 <= address < 256})
+        untracked_write_events += sum(address >= 256 for address in write_addresses)
+        zero_page_lanes = [7 + address for address in zero_page_writes]
+        zero_page_write_observations += len(zero_page_lanes)
+        zero_page_write_correct += sum(
+            prediction.predicted_bytes[lane] == actual_target[lane]
+            for lane in zero_page_lanes
+        )
+        active_zero_page_writes = [lane for lane in zero_page_lanes if lane in active_lanes]
+        zero_page_write_modeled += len(active_zero_page_writes)
+        zero_page_write_model_correct += sum(
+            prediction.predicted_bytes[lane] == actual_target[lane]
+            for lane in active_zero_page_writes
+        )
         active_correct = sum(
             prediction.predicted_bytes[lane] == actual_target[lane]
             for lane in active_changed
@@ -722,6 +751,21 @@ def evaluate_open_loop_rollout(
                 predicted_source_context["operation_family"]
                 == actual_source_context["operation_family"]
             ),
+            "unique_memory_read_addresses": len(set(read_addresses)),
+            "unique_memory_write_addresses": len(set(write_addresses)),
+            "zero_page_write_count": len(zero_page_lanes),
+            "predicted_zero_page_write_accuracy": (
+                sum(prediction.predicted_bytes[lane] == actual_target[lane] for lane in zero_page_lanes)
+                / len(zero_page_lanes) if zero_page_lanes else None
+            ),
+            "zero_page_write_model_coverage": (
+                len(active_zero_page_writes) / len(zero_page_lanes) if zero_page_lanes else 0.0
+            ),
+            "active_model_zero_page_write_accuracy": (
+                sum(prediction.predicted_bytes[lane] == actual_target[lane] for lane in active_zero_page_writes)
+                / len(active_zero_page_writes) if active_zero_page_writes else None
+            ),
+            "untracked_write_events": sum(address >= 256 for address in write_addresses),
         })
         predictor.advance_predicted_transition(
             predicted_source_context, prediction.predicted_bytes
@@ -762,6 +806,22 @@ def evaluate_open_loop_rollout(
             sum(row["source_operation_family_match"] for row in rows) / len(rows)
             if rows else 0.0
         ),
+        "unique_memory_read_addresses": len(all_read_addresses),
+        "unique_memory_write_addresses": len(all_write_addresses),
+        "zero_page_write_observations": zero_page_write_observations,
+        "predicted_zero_page_write_accuracy": (
+            zero_page_write_correct / zero_page_write_observations
+            if zero_page_write_observations else None
+        ),
+        "zero_page_write_model_coverage": (
+            zero_page_write_modeled / zero_page_write_observations
+            if zero_page_write_observations else 0.0
+        ),
+        "active_model_zero_page_write_accuracy": (
+            zero_page_write_model_correct / zero_page_write_modeled
+            if zero_page_write_modeled else None
+        ),
+        "untracked_write_events_outside_zero_page": untracked_write_events,
         "rollout": rows,
     }
 
@@ -771,6 +831,7 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, vari
     program, variant_label = _program(name, iterations=min(200, total + 5), variant=variant)
     snapshots = capture_snapshots(program, total)
     contexts = capture_execution_contexts(program, total)
+    memory_traces = capture_memory_access_traces(program, total - 1)
     holdout_offsets = range(1, max_offset + 1)
     report = evaluate_snapshots(
         snapshots,
@@ -805,7 +866,8 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, vari
         fallback_feature=selected_feature,
     )
     report["open_loop_rollout"] = evaluate_open_loop_rollout(
-        program, snapshots, contexts, train_count=train_count, steps=max_offset
+        program, snapshots, contexts, train_count=train_count, steps=max_offset,
+        memory_traces=memory_traces,
     )
     report["program"] = name
     report["program_variant"] = variant_label
