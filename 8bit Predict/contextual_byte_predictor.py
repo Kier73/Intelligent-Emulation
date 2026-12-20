@@ -1,0 +1,189 @@
+"""Runtime one-step byte prediction with validation-selected source contexts.
+
+The selector is trained on a chronological fit/validation split. The chosen
+per-lane context is then refit on the full training prefix and used only with
+source-side context supplied before the next transition.
+"""
+from __future__ import annotations
+
+import sys
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable
+
+_vl_root = Path(__file__).resolve().parent.parent / "VL_Continuity"
+if str(_vl_root) not in sys.path:
+    sys.path.insert(0, str(_vl_root))
+
+from BLM_D import ByteDaemon, ByteOrbitEstimator
+
+
+@dataclass(frozen=True)
+class ContextualBytePrediction:
+    predicted_bytes: bytes
+    modeled_positions: int
+    fallback_positions: int
+    selected_feature_by_lane: dict[str, str]
+
+
+class ContextualByteDaemonPredictor:
+    """Sparse mixture of per-lane ByteDaemons selected by source context.
+
+    This class predicts exactly one transition at a time. Call
+    `observe_transition(source_context, actual_target)` after the real target
+    becomes available to advance context occurrence counters and persistence
+    fallbacks. Observed targets are not silently treated as predicted data.
+    """
+
+    def __init__(self) -> None:
+        self.width = 0
+        self.train_count = 0
+        self.admission_threshold = 0.8
+        self.selection: dict = {}
+        self.selected_feature_by_lane: dict[str, str] = {}
+        self._models: dict[tuple[int, str], ByteDaemon] = {}
+        self._occurrence_counts: dict[tuple[int, str], int] = {}
+        self._last_values: dict[tuple[int, str], int] = {}
+        self._global_fallback = b""
+        self._estimator = ByteOrbitEstimator()
+        self._observed_transitions = 0
+
+    @classmethod
+    def fit(
+        cls,
+        snapshots: list[bytes],
+        contexts: list[dict[str, str]],
+        *,
+        train_count: int = 100,
+        validation_count: int = 24,
+        features: Iterable[str] | None = None,
+        admission_threshold: float = 0.8,
+    ) -> "ContextualByteDaemonPredictor":
+        if not snapshots:
+            raise ValueError("training snapshots are required")
+        width = len(snapshots[0])
+        if width == 0 or any(len(frame) != width for frame in snapshots):
+            raise ValueError("snapshots must have a shared non-zero width")
+        if len(contexts) != len(snapshots):
+            raise ValueError("contexts must align one-to-one with snapshots")
+        if train_count < 6 or train_count >= len(snapshots):
+            raise ValueError("train_count must leave an untouched test suffix")
+        if validation_count < 1 or train_count - validation_count < 5:
+            raise ValueError("validation split must leave at least five fit snapshots")
+        if not 0.0 <= admission_threshold <= 1.0:
+            raise ValueError("admission_threshold must be in [0, 1]")
+
+        # Lazy import avoids coupling the runtime predictor to the benchmark
+        # module until a fit is requested.
+        from run_heldout_evaluation import select_context_feature
+
+        selection_args = {
+            "fit_count": train_count - validation_count,
+            "validation_count": validation_count,
+        }
+        if features is not None:
+            selection_args["features"] = tuple(features)
+        selection = select_context_feature(snapshots, contexts, **selection_args)
+
+        predictor = cls()
+        predictor.width = width
+        predictor.train_count = train_count
+        predictor.admission_threshold = admission_threshold
+        predictor.selection = selection
+        predictor.selected_feature_by_lane = dict(selection["selected_feature_by_lane"])
+        predictor._global_fallback = bytes(snapshots[train_count - 1])
+
+        series: dict[tuple[int, str], list[int]] = defaultdict(list)
+        for source_index in range(train_count - 1):
+            target = snapshots[source_index + 1]
+            for lane in range(width):
+                feature = predictor.selected_feature_by_lane[str(lane)]
+                key = (lane, contexts[source_index][feature])
+                series[key].append(target[lane])
+
+        for key, values in series.items():
+            predictor._occurrence_counts[key] = len(values)
+            predictor._last_values[key] = values[-1]
+            if len(values) < 4:
+                continue
+            signature = predictor._estimator.estimate(*values[:4])
+            if signature is None:
+                continue
+            daemon = ByteDaemon(
+                c1=signature[0], c2=signature[1],
+                a0=values[0], a1=values[1],
+            )
+            fit_rate = sum(
+                daemon.eval(index) == value
+                for index, value in enumerate(values)
+            ) / len(values)
+            if fit_rate >= admission_threshold:
+                predictor._models[key] = daemon
+
+        return predictor
+
+    def predict_next(self, source_context: dict[str, str]) -> ContextualBytePrediction:
+        """Predict the next snapshot from context observed before the transition."""
+        if self.width == 0:
+            raise ValueError("fit the predictor before requesting predictions")
+        predicted = bytearray()
+        modeled = 0
+        for lane in range(self.width):
+            feature = self.selected_feature_by_lane[str(lane)]
+            if feature not in source_context:
+                raise KeyError(f"source context is missing selected feature {feature!r}")
+            key = (lane, source_context[feature])
+            daemon = self._models.get(key)
+            if daemon is not None:
+                occurrence = self._occurrence_counts.get(key, 0)
+                predicted.append(daemon.eval(occurrence) & 0xFF)
+                modeled += 1
+            else:
+                predicted.append(
+                    self._last_values.get(key, self._global_fallback[lane])
+                )
+        return ContextualBytePrediction(
+            predicted_bytes=bytes(predicted),
+            modeled_positions=modeled,
+            fallback_positions=self.width - modeled,
+            selected_feature_by_lane=dict(self.selected_feature_by_lane),
+        )
+
+    def observe_transition(
+        self,
+        source_context: dict[str, str],
+        actual_target: bytes,
+    ) -> None:
+        """Advance context counters only after the actual target is observed."""
+        if self.width == 0:
+            raise ValueError("fit the predictor before observing transitions")
+        if len(actual_target) != self.width:
+            raise ValueError("actual target width must match the training snapshots")
+        for lane in range(self.width):
+            feature = self.selected_feature_by_lane[str(lane)]
+            if feature not in source_context:
+                raise KeyError(f"source context is missing selected feature {feature!r}")
+            key = (lane, source_context[feature])
+            self._occurrence_counts[key] = self._occurrence_counts.get(key, 0) + 1
+            self._last_values[key] = actual_target[lane]
+        self._observed_transitions += 1
+
+    def diagnostics(self) -> dict:
+        """Return model coverage and the selected context distribution."""
+        usage: dict[str, int] = {}
+        for feature in self.selected_feature_by_lane.values():
+            usage[feature] = usage.get(feature, 0) + 1
+        return {
+            "schema": "intelligent_emulation.contextual_byte_predictor.v1",
+            "width": self.width,
+            "training_snapshot_count": self.train_count,
+            "selected_feature": self.selection.get("selected_feature"),
+            "selected_feature_by_lane": dict(self.selected_feature_by_lane),
+            "feature_usage_by_lane": usage,
+            "fitted_context_lane_models": len(self._models),
+            "known_context_lane_series": len(self._occurrence_counts),
+            "model_coverage": len(self._models) / len(self._occurrence_counts) if self._occurrence_counts else 0.0,
+            "observed_post_fit_transitions": self._observed_transitions,
+            "admission_threshold": self.admission_threshold,
+        }
