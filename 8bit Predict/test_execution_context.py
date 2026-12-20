@@ -22,7 +22,7 @@ class ExecutionContextTests(unittest.TestCase):
             cpu.step()
 
     def test_memory_access_trace_captures_opcode_fetch_and_scatter_writes(self):
-        program, _ = memory_scatter(count=4, start_value=0x41, base_address=0x30)
+        program, _ = memory_scatter(count=40, start_value=0x41, base_address=0x30)
         traces = capture_memory_access_traces(program, 32)
         self.assertEqual(traces[0]["accesses"][0]["role"], "opcode_fetch")
         self.assertEqual(traces[0]["accesses"][0]["address"], 0x0600)
