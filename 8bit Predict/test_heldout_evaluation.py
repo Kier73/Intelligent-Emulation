@@ -1,6 +1,11 @@
 import unittest
 
-from run_heldout_evaluation import evaluate_phase_conditioned, evaluate_snapshots
+from run_heldout_evaluation import (
+    discover_context_features,
+    evaluate_phase_conditioned,
+    evaluate_snapshots,
+    summarize_context_candidate,
+)
 
 
 class HeldoutByteLaneEvaluationTests(unittest.TestCase):
@@ -37,12 +42,70 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
                 phase_counts[source_pc] += 1
                 frame[0] = (3 * phase_counts[source_pc] + 7) & 0xFF
             frames.append(bytes(frame))
-        report = evaluate_phase_conditioned(frames, train_count=14, offsets=(1, 2, 3, 4))
+        contexts = [{"opcode": "A" if pc == 0x0600 else "B"} for pc in pcs]
+        report = evaluate_phase_conditioned(
+            frames, train_count=14, offsets=(1, 2, 3, 4),
+            contexts=contexts, context_name="opcode",
+        )
         self.assertGreater(report["admitted_phase_lane_models"], 0)
         self.assertEqual(
             [row["active_phase_model_accuracy"] for row in report["holdout"]],
             [1.0, 1.0, 1.0, 1.0],
         )
+        for row in report["holdout"]:
+            if row["changed_lane_count"]:
+                self.assertEqual(row["phase_conditioned_changed_lane_accuracy"], 1.0)
+                if row["active_changed_model_lane_count"]:
+                    self.assertEqual(row["active_changed_model_accuracy"], 1.0)
+                else:
+                    self.assertIsNone(row["active_changed_model_accuracy"])
+            else:
+                self.assertIsNone(row["phase_conditioned_changed_lane_accuracy"])
+                self.assertIsNone(row["active_changed_model_accuracy"])
+
+    def test_context_discovery_reports_support_and_fragmentation(self):
+        contexts = [
+            {"pc": "0600", "opcode": "A9"},
+            {"pc": "0601", "opcode": "A9"},
+            {"pc": "0602", "opcode": "A9"},
+            {"pc": "0603", "opcode": "A9"},
+            {"pc": "0610", "opcode": "EA"},
+            {"pc": "0611", "opcode": "EA"},
+        ]
+        report = discover_context_features(contexts, min_support=2)
+        self.assertEqual(report["pc"]["distinct_contexts"], 6)
+        self.assertEqual(report["pc"]["supported_transition_coverage"], 0.0)
+        self.assertEqual(report["opcode"]["distinct_contexts"], 2)
+        self.assertEqual(report["opcode"]["supported_transition_coverage"], 1.0)
+
+    def test_context_summary_weights_changed_transitions_not_static_bytes(self):
+        report = {
+            "conditioning": "source-side opcode",
+            "training_phase_count": 2,
+            "admitted_phase_lane_models": 3,
+            "phase_lane_model_coverage": 0.1,
+            "holdout": [
+                {
+                    "changed_lane_count": 2,
+                    "phase_local_persistence_changed_lane_accuracy": 0.0,
+                    "phase_conditioned_changed_lane_accuracy": 1.0,
+                    "active_changed_model_lane_count": 1,
+                    "active_changed_model_accuracy": 1.0,
+                },
+                {
+                    "changed_lane_count": 1,
+                    "phase_local_persistence_changed_lane_accuracy": 1.0,
+                    "phase_conditioned_changed_lane_accuracy": 0.0,
+                    "active_changed_model_lane_count": 1,
+                    "active_changed_model_accuracy": 0.0,
+                },
+            ],
+        }
+        summary = summarize_context_candidate(report)
+        self.assertAlmostEqual(summary["hybrid_changed_lane_accuracy"], 2 / 3)
+        self.assertAlmostEqual(summary["phase_persistence_changed_lane_accuracy"], 1 / 3)
+        self.assertAlmostEqual(summary["hybrid_delta_vs_phase_persistence"], 1 / 3)
+        self.assertAlmostEqual(summary["admitted_model_changed_lane_accuracy"], 0.5)
 
     def test_training_prefix_cannot_include_holdout_rows(self):
         snapshots = [bytes([(n * 7) & 0xFF]) for n in range(16)]
