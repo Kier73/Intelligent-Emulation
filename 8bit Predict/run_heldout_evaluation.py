@@ -573,6 +573,110 @@ def select_context_feature(
     }
 
 
+def evaluate_lane_adaptive_holdout(
+    snapshots: list[bytes],
+    contexts: list[dict[str, str]],
+    *,
+    train_count: int,
+    offsets: Iterable[int],
+    selected_feature_by_lane: dict[str, str],
+    fallback_feature: str,
+) -> dict:
+    """Compose independently selected context models across byte lanes."""
+    features = set(selected_feature_by_lane.values()) | {fallback_feature}
+    evaluations = {
+        feature: {
+            row["target_snapshot_index"]: row
+            for row in evaluate_phase_conditioned(
+                snapshots,
+                train_count=train_count,
+                offsets=offsets,
+                contexts=contexts,
+                context_name=feature,
+            )["holdout"]
+        }
+        for feature in features
+    }
+    width = len(snapshots[0])
+    feature_usage = {}
+    for lane in range(width):
+        feature = selected_feature_by_lane.get(str(lane), fallback_feature)
+        feature_usage[feature] = feature_usage.get(feature, 0) + 1
+
+    rows = []
+    for target_index in sorted(next(iter(evaluations.values()))):
+        source_index = target_index - 1
+        baseline_matches = 0
+        hybrid_matches = 0
+        changed_count = 0
+        baseline_changed_matches = 0
+        hybrid_changed_matches = 0
+        active_changed_count = 0
+        active_changed_matches = 0
+        for lane in range(width):
+            feature = selected_feature_by_lane.get(str(lane), fallback_feature)
+            detail = evaluations[feature][target_index]["lane_details"][lane]
+            baseline_matches += int(detail["baseline_match"])
+            hybrid_matches += int(detail["hybrid_match"])
+            if detail["changed"]:
+                changed_count += 1
+                baseline_changed_matches += int(detail["baseline_match"])
+                hybrid_changed_matches += int(detail["hybrid_match"])
+                if detail["active_model"]:
+                    active_changed_count += 1
+                    active_changed_matches += int(bool(detail["model_match"]))
+        rows.append({
+            "source_snapshot_index": source_index,
+            "target_snapshot_index": target_index,
+            "baseline_accuracy": baseline_matches / width,
+            "lane_adaptive_accuracy": hybrid_matches / width,
+            "accuracy_delta_vs_lane_local_persistence": (hybrid_matches - baseline_matches) / width,
+            "changed_lane_count": changed_count,
+            "baseline_changed_lane_accuracy": baseline_changed_matches / changed_count if changed_count else None,
+            "lane_adaptive_changed_lane_accuracy": hybrid_changed_matches / changed_count if changed_count else None,
+            "changed_lane_accuracy_delta": (
+                (hybrid_changed_matches - baseline_changed_matches) / changed_count
+                if changed_count else None
+            ),
+            "active_model_changed_lane_count": active_changed_count,
+            "active_model_changed_lane_coverage": active_changed_count / changed_count if changed_count else 0.0,
+            "active_model_changed_lane_accuracy": (
+                active_changed_matches / active_changed_count if active_changed_count else None
+            ),
+        })
+
+    changed = sum(row["changed_lane_count"] for row in rows)
+    baseline_correct = sum(
+        (row["baseline_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
+        for row in rows
+    )
+    hybrid_correct = sum(
+        (row["lane_adaptive_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
+        for row in rows
+    )
+    modeled = sum(row["active_model_changed_lane_count"] for row in rows)
+    modeled_correct = sum(
+        (row["active_model_changed_lane_accuracy"] or 0.0) * row["active_model_changed_lane_count"]
+        for row in rows
+    )
+    baseline = baseline_correct / changed if changed else None
+    hybrid = hybrid_correct / changed if changed else None
+    return {
+        "schema": "intelligent_emulation.lane_adaptive_context_holdout.v1",
+        "scope": "one-step held-out prediction; context feature selected independently per lane using validation only",
+        "fallback_feature": fallback_feature,
+        "feature_usage_by_lane": feature_usage,
+        "changed_lane_observations": changed,
+        "baseline_changed_lane_accuracy": baseline,
+        "lane_adaptive_changed_lane_accuracy": hybrid,
+        "changed_lane_accuracy_delta": hybrid - baseline if baseline is not None and hybrid is not None else None,
+        "active_model_changed_lane_observations": modeled,
+        "active_model_changed_lane_coverage": modeled / changed if changed else 0.0,
+        "active_model_changed_lane_accuracy": modeled_correct / modeled if modeled else None,
+        "holdout": rows,
+    }
+
+
 def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, variant: int = 0) -> dict:
     total = train_count + max_offset
     program, variant_label = _program(name, iterations=min(200, total + 5), variant=variant)
@@ -605,6 +709,11 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, vari
         "metrics": summarize_context_candidate(selected_holdout),
         "evaluation": selected_holdout,
     }
+    report["lane_adaptive_holdout"] = evaluate_lane_adaptive_holdout(
+        snapshots, contexts, train_count=train_count, offsets=holdout_offsets,
+        selected_feature_by_lane=selection["selected_feature_by_lane"],
+        fallback_feature=selected_feature,
+    )
     report["program"] = name
     report["program_variant"] = variant_label
     report["variant_index"] = variant
