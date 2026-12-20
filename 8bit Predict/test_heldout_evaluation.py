@@ -43,6 +43,14 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
             [row["active_phase_model_accuracy"] for row in report["holdout"]],
             [1.0, 1.0, 1.0, 1.0],
         )
+        self.assertEqual(
+            [row["phase_conditioned_changed_lane_accuracy"] for row in report["holdout"]],
+            [1.0, 1.0, 1.0, 1.0],
+        )
+        self.assertEqual(
+            [row["active_changed_model_accuracy"] for row in report["holdout"]],
+            [1.0, 1.0, 1.0, 1.0],
+        )
 
     def test_training_prefix_cannot_include_holdout_rows(self):
         snapshots = [bytes([(n * 7) & 0xFF]) for n in range(16)]
