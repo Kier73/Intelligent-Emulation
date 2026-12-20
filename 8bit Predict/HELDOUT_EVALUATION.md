@@ -300,3 +300,14 @@ The initial 32-step open-loop run kept PC, opcode, and operation-family
 contexts aligned with the emulator for all nine variants. Aggregate
 changed-lane accuracy matched the teacher-forced lane-adaptive evaluation.
 The CI benchmark now uses a 128-step suffix to test longer-horizon stability.
+
+
+## 128-step open-loop result
+
+Across all nine variants, the predictor maintained exact source PC, opcode,
+and operation-family alignment for 128 recursive steps. Open-loop
+changed-lane accuracy equaled the teacher-forced lane-adaptive result:
+100.0% for linear, 82.9–87.9% for Fibonacci-style, and 68.7–83.8% for
+scatter. These remain sparse predictions (roughly 20–39% changed-lane model
+coverage); the result is limited to the current static-code, zero-page
+snapshot workloads.
