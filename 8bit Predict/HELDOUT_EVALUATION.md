@@ -274,3 +274,13 @@ the global model on eight and improved the third scatter layout from 73.5% to
 83.8% changed-lane accuracy. Only 1–3 lanes out of 263 specialized per
 variant; the rest used the global context. The mixed predictor is therefore
 a sparse exception layer, not a wholesale replacement for global context.
+
+
+## Runtime API
+
+The selected context mechanism is available as
+`ContextualByteDaemonPredictor`. Fit it on a chronological training prefix
+plus internal validation window, call `predict_next` with source-side context,
+and call `observe_transition` only after the actual target is available. The
+existing `ByteDaemonPredictor` exposes wrapper methods for this path while
+retaining its original global lane predictor.
