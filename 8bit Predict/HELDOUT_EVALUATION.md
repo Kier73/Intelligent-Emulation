@@ -127,3 +127,32 @@ support a stable ranking. The benchmark now scores every one-step transition
 in the held-out suffix and aggregates changed-lane accuracy weighted by the
 number of changed lanes. The five-offset figures should be treated as
 exploratory only; use the full-suffix artifact for any comparative conclusion.
+
+
+## Full-suffix adaptive-context results (2026-12-20)
+
+The next CI run evaluated all 32 held-out transitions after the 100-snapshot
+training prefix, rather than five selected offsets. The changed-lane totals
+were 40 (linear), 70 (Fibonacci), and 67 (scatter).
+
+| Program | Best exploratory context | Persistence on changed lanes | Context hybrid on changed lanes | Delta | Admitted-model coverage of changed lanes | Accuracy on covered changed lanes |
+|---|---|---:|---:|---:|---:|---:|
+| Linear | opcode | 80.0% | 100.0% | +20.0 pp | 20.0% | 100.0% |
+| Fibonacci | PC + opcode | 45.7% | 82.9% | +37.1 pp | 37.1% | 100.0% |
+| Scatter | opcode | 50.7% | 68.7% | +17.9 pp | 17.9% | 100.0% |
+
+The best context differs by program. For Fibonacci, exact PC plus opcode
+provided the strongest measured improvement. For linear and scatter, opcode
+alone achieved the same measured result as PC plus opcode, with less
+conditioning complexity. Adding flags to these contexts did not improve the
+measured result and often increased fragmentation.
+
+These are single deterministic programs, one training prefix, and one
+contiguous held-out suffix per case. The context candidates were compared on
+the same holdout, so the best-of-candidates figures are exploratory and subject
+to selection bias. They are not yet an unbiased estimate of an automatically
+selected context. The next validation step must choose context complexity
+using a training-only validation window, freeze that choice, and evaluate on a
+separate untouched suffix and additional program seeds.
+
+Artifact: [full-suffix benchmark run](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50662280265).
