@@ -382,20 +382,21 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32) -> d
     program = _program(name, iterations=min(200, total + 5))
     snapshots = capture_snapshots(program, total)
     contexts = capture_execution_contexts(program, total)
+    holdout_offsets = range(1, max_offset + 1)
     report = evaluate_snapshots(
         snapshots,
         train_count=train_count,
-        offsets=(1, 4, 8, 16, max_offset),
+        offsets=holdout_offsets,
     )
     report["phase_conditioned"] = evaluate_phase_conditioned(
-        snapshots, train_count=train_count, offsets=(1, 4, 8, 16, max_offset),
+        snapshots, train_count=train_count, offsets=holdout_offsets,
         contexts=contexts, context_name="pc",
     )
     report["context_feature_discovery"] = discover_context_features(contexts[:train_count - 1])
     report["context_conditioned_candidates"] = {
         feature: evaluate_phase_conditioned(
             snapshots, train_count=train_count,
-            offsets=(1, 4, 8, 16, max_offset),
+            offsets=holdout_offsets,
             contexts=contexts, context_name=feature,
         )
         for feature in ("opcode", "opcode_group", "flags", "opcode_flags", "pc_opcode", "pc_opcode_flags", "register_bucket")
