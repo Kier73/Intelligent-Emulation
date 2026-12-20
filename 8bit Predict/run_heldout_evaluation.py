@@ -23,7 +23,8 @@ if str(_VL_ROOT) not in sys.path:
 from BLM_D import ByteDaemon, ByteOrbitEstimator
 from emu6502 import CPU6502
 from programs_6502 import fibonacci, linear_counter, memory_scatter
-from execution_context import capture_execution_contexts
+from execution_context import capture_execution_contexts, context_from_snapshot
+from contextual_byte_predictor import ContextualByteDaemonPredictor
 from structural_evidence import exact_rank, second_moment_report
 
 
@@ -646,6 +647,125 @@ def evaluate_lane_adaptive_holdout(
     }
 
 
+def evaluate_open_loop_rollout(
+    program: bytes,
+    snapshots: list[bytes],
+    contexts: list[dict[str, str]],
+    *,
+    train_count: int,
+    steps: int,
+) -> dict:
+    """Evaluate recursively predicted states without consulting future contexts."""
+    predictor = ContextualByteDaemonPredictor.fit(
+        snapshots,
+        contexts,
+        train_count=train_count,
+        validation_count=min(24, max(8, train_count // 4)),
+    )
+    current = bytes(snapshots[train_count - 1])
+    rows = []
+    for step in range(steps):
+        predicted_source_context = context_from_snapshot(current, program)
+        actual_source_context = contexts[train_count + step - 1]
+        prediction = predictor.predict_next(predicted_source_context)
+        actual_target = snapshots[train_count + step]
+        actual_source = snapshots[train_count + step - 1]
+        active_lanes = set(prediction.modeled_lane_positions)
+        changed_lanes = [
+            lane for lane in range(len(actual_target))
+            if actual_source[lane] != actual_target[lane]
+        ]
+        baseline_changed = sum(
+            prediction.persistence_bytes[lane] == actual_target[lane]
+            for lane in changed_lanes
+        )
+        predicted_changed = sum(
+            prediction.predicted_bytes[lane] == actual_target[lane]
+            for lane in changed_lanes
+        )
+        active_changed = [lane for lane in changed_lanes if lane in active_lanes]
+        active_correct = sum(
+            prediction.predicted_bytes[lane] == actual_target[lane]
+            for lane in active_changed
+        )
+        width = len(actual_target)
+        rows.append({
+            "rollout_step": step + 1,
+            "target_snapshot_index": train_count + step,
+            "all_byte_accuracy": sum(
+                prediction.predicted_bytes[lane] == actual_target[lane]
+                for lane in range(width)
+            ) / width,
+            "changed_lane_count": len(changed_lanes),
+            "persistence_changed_lane_accuracy": (
+                baseline_changed / len(changed_lanes) if changed_lanes else None
+            ),
+            "open_loop_changed_lane_accuracy": (
+                predicted_changed / len(changed_lanes) if changed_lanes else None
+            ),
+            "changed_lane_accuracy_delta": (
+                (predicted_changed - baseline_changed) / len(changed_lanes)
+                if changed_lanes else None
+            ),
+            "active_model_changed_lane_count": len(active_changed),
+            "active_model_changed_lane_coverage": (
+                len(active_changed) / len(changed_lanes) if changed_lanes else 0.0
+            ),
+            "active_model_changed_lane_accuracy": (
+                active_correct / len(active_changed) if active_changed else None
+            ),
+            "predicted_source_pc": predicted_source_context["pc"],
+            "actual_source_pc": actual_source_context["pc"],
+            "source_pc_match": predicted_source_context["pc"] == actual_source_context["pc"],
+            "source_opcode_match": predicted_source_context["opcode"] == actual_source_context["opcode"],
+            "source_operation_family_match": (
+                predicted_source_context["operation_family"]
+                == actual_source_context["operation_family"]
+            ),
+        })
+        predictor.advance_predicted_transition(
+            predicted_source_context, prediction.predicted_bytes
+        )
+        current = prediction.predicted_bytes
+
+    changed = sum(row["changed_lane_count"] for row in rows)
+    baseline_correct = sum(
+        (row["persistence_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
+        for row in rows
+    )
+    predicted_correct = sum(
+        (row["open_loop_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
+        for row in rows
+    )
+    modeled = sum(row["active_model_changed_lane_count"] for row in rows)
+    modeled_correct = sum(
+        (row["active_model_changed_lane_accuracy"] or 0.0) * row["active_model_changed_lane_count"]
+        for row in rows
+    )
+    baseline = baseline_correct / changed if changed else None
+    accuracy = predicted_correct / changed if changed else None
+    return {
+        "schema": "intelligent_emulation.open_loop_contextual_rollout.v1",
+        "scope": "recursive prediction; next context is decoded from the prior predicted snapshot",
+        "selection_source": "training-only fit/validation split; test states are not supplied as context",
+        "selected_feature_by_lane": predictor.selected_feature_by_lane,
+        "changed_lane_observations": changed,
+        "persistence_changed_lane_accuracy": baseline,
+        "open_loop_changed_lane_accuracy": accuracy,
+        "changed_lane_accuracy_delta": accuracy - baseline if accuracy is not None and baseline is not None else None,
+        "active_model_changed_lane_observations": modeled,
+        "active_model_changed_lane_coverage": modeled / changed if changed else 0.0,
+        "active_model_changed_lane_accuracy": modeled_correct / modeled if modeled else None,
+        "source_pc_match_rate": sum(row["source_pc_match"] for row in rows) / len(rows) if rows else 0.0,
+        "source_opcode_match_rate": sum(row["source_opcode_match"] for row in rows) / len(rows) if rows else 0.0,
+        "source_operation_family_match_rate": (
+            sum(row["source_operation_family_match"] for row in rows) / len(rows)
+            if rows else 0.0
+        ),
+        "rollout": rows,
+    }
+
+
 def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, variant: int = 0) -> dict:
     total = train_count + max_offset
     program, variant_label = _program(name, iterations=min(200, total + 5), variant=variant)
@@ -682,6 +802,9 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, vari
         snapshots, contexts, train_count=train_count, offsets=holdout_offsets,
         selected_feature_by_lane=selection["selected_feature_by_lane"],
         fallback_feature=selected_feature,
+    )
+    report["open_loop_rollout"] = evaluate_open_loop_rollout(
+        program, snapshots, contexts, train_count=train_count, steps=max_offset
     )
     report["program"] = name
     report["program_variant"] = variant_label
