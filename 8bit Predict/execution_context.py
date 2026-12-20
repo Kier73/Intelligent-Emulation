@@ -1,0 +1,72 @@
+"""Pre-instruction context extraction from emulator state or serialized snapshots."""
+from __future__ import annotations
+
+from emu6502 import CPU6502
+from opcode_semantics import describe_opcode
+
+
+def context_from_cpu(cpu: CPU6502) -> dict[str, str]:
+    """Describe the next instruction from the current, pre-execution CPU state."""
+    pc = cpu.pc
+    opcode = cpu.read(pc)
+    flags = cpu.p & 0xC3  # N, V, Z, C
+    semantics = describe_opcode(opcode)
+    return {
+        **semantics,
+        "pc": f"{pc:04X}",
+        "opcode": f"{opcode:02X}",
+        "opcode_group": f"{opcode >> 5:03b}",
+        "flags": f"{flags:02X}",
+        "opcode_flags": f"{opcode:02X}:{flags:02X}",
+        "pc_opcode": f"{pc:04X}:{opcode:02X}",
+        "pc_opcode_flags": f"{pc:04X}:{opcode:02X}:{flags:02X}",
+        "register_bucket": f"{cpu.a >> 6}{cpu.x >> 6}{cpu.y >> 6}",
+        "operation_flags": f"{semantics['operation']}:{flags:02X}",
+        "family_flags": f"{semantics['operation_family']}:{flags:02X}",
+        "pc_operation": f"{pc:04X}:{semantics['operation']}",
+        "pc_operation_mode": f"{pc:04X}:{semantics['operation_mode']}",
+        "family_destination": f"{semantics['operation_family']}:{semantics['destination']}",
+    }
+
+
+def context_from_snapshot(
+    snapshot: bytes,
+    program: bytes,
+    *,
+    load_address: int = 0x0600,
+) -> dict[str, str]:
+    """Reconstruct source-side context from a 6502 snapshot and static program.
+
+    Snapshot schema is A, X, Y, SP, PC-low, PC-high, P, then 256 zero-page
+    bytes. Program memory outside zero page is restored from the supplied
+    immutable program image. This does not support self-modifying code.
+    """
+    if len(snapshot) != 263:
+        raise ValueError("6502 context extraction requires a 263-byte snapshot")
+    cpu = CPU6502()
+    cpu.load_program(program, addr=load_address)
+    cpu.a, cpu.x, cpu.y, cpu.sp = snapshot[0:4]
+    cpu.pc = snapshot[4] | (snapshot[5] << 8)
+    cpu.p = snapshot[6]
+    cpu.memory[0:256] = snapshot[7:263]
+    return context_from_cpu(cpu)
+
+
+def capture_execution_contexts(
+    program: bytes,
+    count: int,
+    *,
+    load_address: int = 0x0600,
+) -> list[dict[str, str]]:
+    """Capture one pre-instruction context per snapshot in a real emulator run."""
+    if count < 1:
+        raise ValueError("count must be positive")
+    cpu = CPU6502()
+    cpu.load_program(program, addr=load_address)
+    contexts = []
+    for _ in range(count):
+        if cpu.halted:
+            raise ValueError("program halted before requested context count")
+        contexts.append(context_from_cpu(cpu))
+        cpu.step()
+    return contexts
