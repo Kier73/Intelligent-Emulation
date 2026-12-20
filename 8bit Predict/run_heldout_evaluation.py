@@ -675,6 +675,7 @@ def evaluate_open_loop_rollout(
     untracked_write_events = 0
     semantic_actual_writes = 0
     semantic_predicted_writes = 0
+    semantic_address_covered_writes = 0
     semantic_matched_writes = 0
     semantic_value_correct = 0
     for step in range(steps):
@@ -710,6 +711,9 @@ def evaluate_open_loop_rollout(
         }
         semantic_actual_writes += len(actual_zero_page_writes)
         semantic_predicted_writes += len(semantic_predictions)
+        semantic_address_covered_writes += sum(
+            address in semantic_predictions for address in actual_zero_page_writes
+        )
         semantic_matched_writes += sum(
             address in actual_zero_page_writes and actual_zero_page_writes[address] == value
             for address, value in semantic_predictions.items()
@@ -790,6 +794,9 @@ def evaluate_open_loop_rollout(
             "untracked_write_events": sum(address >= 256 for address in write_addresses),
             "semantic_store_predicted_count": len(semantic_predictions),
             "semantic_store_actual_count": len(actual_zero_page_writes),
+            "semantic_store_address_covered_count": sum(
+                address in semantic_predictions for address in actual_zero_page_writes
+            ),
             "semantic_store_matched_count": sum(
                 address in actual_zero_page_writes and actual_zero_page_writes[address] == value
                 for address, value in semantic_predictions.items()
@@ -862,10 +869,11 @@ def evaluate_open_loop_rollout(
         "untracked_write_events_outside_zero_page": untracked_write_events,
         "semantic_store_actual_writes": semantic_actual_writes,
         "semantic_store_predicted_writes": semantic_predicted_writes,
+        "semantic_store_address_covered_writes": semantic_address_covered_writes,
         "semantic_store_matched_writes": semantic_matched_writes,
         "semantic_store_precision": semantic_matched_writes / semantic_predicted_writes if semantic_predicted_writes else None,
         "semantic_store_recall": semantic_matched_writes / semantic_actual_writes if semantic_actual_writes else None,
-        "semantic_store_value_accuracy_on_covered_writes": semantic_value_correct / semantic_matched_writes if semantic_matched_writes else None,
+        "semantic_store_value_accuracy_on_address_covered_writes": semantic_value_correct / semantic_address_covered_writes if semantic_address_covered_writes else None,
         "rollout": rows,
     }
 
