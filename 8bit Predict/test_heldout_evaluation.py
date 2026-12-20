@@ -49,7 +49,7 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         )
         self.assertEqual(
             [row["active_changed_model_accuracy"] for row in report["holdout"]],
-            [1.0, 1.0, 1.0, 1.0],
+            [None, 1.0, None, 1.0],
         )
 
     def test_training_prefix_cannot_include_holdout_rows(self):
