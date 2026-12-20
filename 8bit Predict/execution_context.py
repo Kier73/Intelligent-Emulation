@@ -71,3 +71,47 @@ def capture_execution_contexts(
         contexts.append(context_from_cpu(cpu))
         cpu.step()
     return contexts
+
+
+def capture_memory_access_traces(
+    program: bytes,
+    instruction_count: int,
+    *,
+    load_address: int = 0x0600,
+) -> list[dict]:
+    """Capture actual read/write footprints for each executed instruction.
+
+    Traces are evaluation evidence only; they are not supplied to the
+    predictor as future context.
+    """
+    if instruction_count < 1:
+        raise ValueError("instruction_count must be positive")
+    cpu = CPU6502()
+    cpu.load_program(program, addr=load_address)
+    cpu.trace_memory_accesses = True
+    traces = []
+    for _ in range(instruction_count):
+        if cpu.halted:
+            raise ValueError("program halted before requested access trace count")
+        source_pc = cpu.pc
+        opcode = cpu.memory[source_pc]
+        cpu.step()
+        accesses = []
+        for index, (kind, address, value) in enumerate(cpu.last_memory_accesses):
+            role = "opcode_fetch" if index == 0 and kind == "read" and address == source_pc else kind
+            accesses.append({
+                "kind": kind,
+                "role": role,
+                "address": address,
+                "value": value,
+            })
+        reads = [item for item in accesses if item["kind"] == "read"]
+        writes = [item for item in accesses if item["kind"] == "write"]
+        traces.append({
+            "source_pc": source_pc,
+            "opcode": opcode,
+            "accesses": accesses,
+            "read_addresses": [item["address"] for item in reads],
+            "write_addresses": [item["address"] for item in writes],
+        })
+    return traces

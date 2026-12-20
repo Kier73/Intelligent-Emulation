@@ -38,6 +38,8 @@ class CPU6502:
     cycles: int = 0
     halted: bool = False
     instruction_count: int = 0
+    trace_memory_accesses: bool = False
+    last_memory_accesses: List[Tuple[str, int, int]] = field(default_factory=list)
 
     # --- Status flag helpers ---
     def _flag(self, bit: int) -> bool:
@@ -56,10 +58,18 @@ class CPU6502:
 
     # --- Memory access ---
     def read(self, addr: int) -> int:
-        return self.memory[addr & 0xFFFF]
+        address = addr & 0xFFFF
+        value = self.memory[address]
+        if self.trace_memory_accesses:
+            self.last_memory_accesses.append(("read", address, value))
+        return value
 
     def write(self, addr: int, val: int) -> None:
-        self.memory[addr & 0xFFFF] = val & 0xFF
+        address = addr & 0xFFFF
+        value = val & 0xFF
+        self.memory[address] = value
+        if self.trace_memory_accesses:
+            self.last_memory_accesses.append(("write", address, value))
 
     def read16(self, addr: int) -> int:
         lo = self.read(addr)
@@ -198,6 +208,8 @@ class CPU6502:
         """Execute one instruction. Return cycles consumed."""
         if self.halted:
             return 0
+        if self.trace_memory_accesses:
+            self.last_memory_accesses.clear()
         opcode = self.read(self.pc)
         self.pc = (self.pc + 1) & 0xFFFF
         extra = 0
