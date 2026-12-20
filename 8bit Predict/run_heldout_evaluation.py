@@ -520,15 +520,53 @@ def select_context_feature(
         )
 
     selected = max(comparisons.items(), key=score)[0]
+    selected_by_lane: dict[str, str] = {}
+    lane_selection_status: dict[str, str] = {}
+    for lane in range(len(snapshots[0])):
+        lane_options = []
+        for feature, summary in comparisons.items():
+            lane_metrics = summary["per_lane"].get(str(lane))
+            if not lane_metrics:
+                continue
+            if lane_metrics["changed_lane_observations"] < 2:
+                continue
+            if lane_metrics["active_model_changed_lane_coverage"] <= 0:
+                continue
+            if lane_metrics["hybrid_delta_vs_persistence"] <= 0:
+                continue
+            lane_score = (
+                lane_metrics["hybrid_delta_vs_persistence"],
+                lane_metrics["active_model_changed_lane_coverage"],
+                -summary["fit_distinct_contexts"],
+                -summary["fit_context_entropy_bits"],
+                -summary["feature_complexity_bits"],
+            )
+            lane_options.append((lane_score, feature))
+        if lane_options:
+            selected_by_lane[str(lane)] = max(lane_options)[1]
+            lane_selection_status[str(lane)] = "validation_supported"
+        else:
+            selected_by_lane[str(lane)] = selected
+            lane_selection_status[str(lane)] = "global_fallback"
+
+    usage: dict[str, int] = {}
+    for feature in selected_by_lane.values():
+        usage[feature] = usage.get(feature, 0) + 1
     return {
         "schema": "intelligent_emulation.training_only_context_selection.v1",
         "fit_transition_count": fit_count - 1,
         "validation_transition_count": validation_count,
         "untouched_test_transition_count": len(snapshots) - fit_count - validation_count,
         "selected_feature": selected,
+        "selected_feature_by_lane": selected_by_lane,
+        "lane_selection_status": lane_selection_status,
+        "lane_feature_usage": usage,
+        "minimum_changed_validation_observations_per_lane": 2,
         "selection_rule": (
-            "maximize changed-lane hybrid accuracy delta over context-local persistence; "
-            "tie-break by changed-lane model coverage, then fewer fit contexts, then lower entropy"
+            "select per lane only when at least two validation changes exist, an admitted model covers "
+            "a changed observation, and hybrid accuracy improves over context-local persistence; "
+            "otherwise use the global validation-selected feature. Tie-break by coverage, fewer fit "
+            "contexts, lower entropy, then lower encoded feature cost."
         ),
         "selection_source": "chronological validation window only; test suffix is not inspected",
         "validation_candidate_comparison": comparisons,
