@@ -1,5 +1,6 @@
 import unittest
 
+from emu6502 import CPU6502
 from run_heldout_evaluation import (
     capture_execution_contexts,
     discover_context_features,
