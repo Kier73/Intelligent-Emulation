@@ -218,3 +218,12 @@ changed-lane observations was 100%.
 These are within-family results on a hand-authored deterministic emulator
 suite, not a claim of general 6502 prediction. The model remains sparse and
 one-step, with source context available before each transition.
+
+
+## Semantic opcode contexts
+
+The candidate set now includes exact operation mnemonic, addressing mode,
+operation family, data-memory effect, destination role, and selected
+combinations with PC / status flags. The metadata table is checked against all
+opcode dispatch cases in the local emulator. It is intentionally limited to
+that implemented subset and does not claim full 6502 ISA coverage.
