@@ -24,9 +24,11 @@ from execution_context import context_from_snapshot
 class ContextualBytePrediction:
     predicted_bytes: bytes
     persistence_bytes: bytes
+    recurrence_bytes: bytes
     modeled_positions: int
     fallback_positions: int
     modeled_lane_positions: tuple[int, ...]
+    rule_predicted_lane_positions: tuple[int, ...]
     selected_feature_by_lane: dict[str, str]
 
 
@@ -131,7 +133,7 @@ class ContextualByteDaemonPredictor:
         """Predict the next snapshot from context observed before the transition."""
         if self.width == 0:
             raise ValueError("fit the predictor before requesting predictions")
-        predicted = bytearray()
+        recurrence = bytearray()
         persistence = bytearray()
         modeled_lanes = []
         for lane in range(self.width):
@@ -144,16 +146,31 @@ class ContextualByteDaemonPredictor:
             persistence.append(fallback_value)
             if daemon is not None:
                 occurrence = self._occurrence_counts.get(key, 0)
-                predicted.append(daemon.eval(occurrence) & 0xFF)
+                recurrence.append(daemon.eval(occurrence) & 0xFF)
                 modeled_lanes.append(lane)
             else:
-                predicted.append(fallback_value)
+                recurrence.append(fallback_value)
+
+        predicted = bytearray(recurrence)
+        rule_lanes = []
+        address_text = source_context.get("memory_write_address", "none")
+        value_text = source_context.get("memory_write_value", "none")
+        if address_text != "none" and value_text != "none":
+            address = int(address_text, 16)
+            lane = 7 + address
+            if 0 <= address < 256 and lane < self.width:
+                predicted[lane] = int(value_text, 16)
+                rule_lanes.append(lane)
+
+        active_positions = set(modeled_lanes) | set(rule_lanes)
         return ContextualBytePrediction(
             predicted_bytes=bytes(predicted),
             persistence_bytes=bytes(persistence),
+            recurrence_bytes=bytes(recurrence),
             modeled_positions=len(modeled_lanes),
-            fallback_positions=self.width - len(modeled_lanes),
+            fallback_positions=self.width - len(active_positions),
             modeled_lane_positions=tuple(modeled_lanes),
+            rule_predicted_lane_positions=tuple(rule_lanes),
             selected_feature_by_lane=dict(self.selected_feature_by_lane),
         )
 
