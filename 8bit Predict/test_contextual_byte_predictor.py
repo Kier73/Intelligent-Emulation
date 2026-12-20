@@ -1,6 +1,7 @@
 import unittest
 
 from contextual_byte_predictor import ContextualByteDaemonPredictor
+from byte_daemon_predict import ByteDaemonPredictor
 
 
 class ContextualBytePredictorTests(unittest.TestCase):
@@ -60,6 +61,18 @@ class ContextualBytePredictorTests(unittest.TestCase):
 
         predictor.observe_transition(contexts[22], snapshots[23])
         self.assertEqual(predictor.diagnostics()["observed_post_fit_transitions"], 1)
+
+    def test_existing_predictor_exposes_contextual_runtime(self):
+        snapshots, contexts = self._crossed_trace()
+        predictor = ByteDaemonPredictor()
+        diagnostics = predictor.fit_contextual(
+            snapshots, contexts, train_count=22, validation_count=8,
+            features=("opcode", "operation_family", "pc"),
+        )
+        prediction = predictor.predict_contextual_next(contexts[22])
+        self.assertGreaterEqual(prediction.modeled_positions, 2)
+        self.assertEqual(diagnostics["width"], len(snapshots[0]))
+        predictor.observe_contextual_transition(contexts[22], snapshots[23])
 
     def test_prediction_does_not_advance_without_observation(self):
         snapshots, contexts = self._crossed_trace()
