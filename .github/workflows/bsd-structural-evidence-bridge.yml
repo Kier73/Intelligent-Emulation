@@ -1,0 +1,28 @@
+name: BSD structural evidence bridge
+on:
+  push:
+    branches: [main, bsd-structural-transfer-20261220]
+    paths:
+      - 'General Bit Predict/**'
+      - 'requirements-structural-evidence.txt'
+      - '.github/workflows/bsd-structural-evidence-bridge.yml'
+  pull_request:
+    paths:
+      - 'General Bit Predict/**'
+      - 'requirements-structural-evidence.txt'
+      - '.github/workflows/bsd-structural-evidence-bridge.yml'
+  workflow_dispatch:
+
+jobs:
+  lane-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned shared structural algebra
+        run: python -m pip install -r requirements-structural-evidence.txt
+      - name: Test byte-lane structural evidence bridge
+        working-directory: General Bit Predict
+        run: python -m unittest -v test_structural_evidence_bridge.py
