@@ -1,0 +1,29 @@
+# Held-out byte-lane prediction evaluation
+
+This experiment addresses a gap in the older byte-daemon path: a recurrence
+candidate must be fitted and admitted using the training prefix only, then
+scored on later emulator states. The holdout is never used to select a law.
+
+Run from this directory:
+
+```bash
+python run_heldout_evaluation.py --program all --train 100 --max-offset 32 --output heldout_report.json
+python -m unittest test_heldout_evaluation.py
+```
+
+The report compares:
+- last-observed-byte persistence (baseline),
+- a hybrid that uses admitted byte recurrences and otherwise persists the last
+  value,
+- recurrence accuracy on admitted lanes,
+- accuracy split by exact finite-window lane innovation labels.
+
+The innovation split is exploratory: rank independence over the observed
+training window is not semantic independence, predictive confidence, or a
+causal explanation. Admission fit is an in-sample filter, not a probability.
+Only the held-out scores measure prediction on unseen states. The experiment
+uses deterministic 6502 programs and must not be presented as evidence of
+generalization to arbitrary programs or hardware.
+
+The older S³/rotor reports are retained as historical experiments, but their
+geometric error and byte-level prediction metrics are not interchangeable.
