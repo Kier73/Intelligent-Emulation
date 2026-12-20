@@ -5,11 +5,19 @@ from run_heldout_evaluation import (
     evaluate_phase_conditioned,
     evaluate_snapshots,
     select_context_feature,
+    _program,
     summarize_context_candidate,
 )
 
 
 class HeldoutByteLaneEvaluationTests(unittest.TestCase):
+    def test_program_variants_change_the_underlying_transition_system(self):
+        for name in ("linear", "fibonacci", "scatter"):
+            first, label_first = _program(name, iterations=120, variant=0)
+            second, label_second = _program(name, iterations=120, variant=1)
+            self.assertNotEqual(first, second)
+            self.assertNotEqual(label_first, label_second)
+
     def test_recurrence_is_fitted_on_prefix_and_scores_future(self):
         # Every lane is a distinct exact recurrence over Z/256Z.
         snapshots = [
