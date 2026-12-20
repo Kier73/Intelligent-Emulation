@@ -23,8 +23,10 @@ from execution_context import context_from_snapshot
 @dataclass(frozen=True)
 class ContextualBytePrediction:
     predicted_bytes: bytes
+    persistence_bytes: bytes
     modeled_positions: int
     fallback_positions: int
+    modeled_lane_positions: tuple[int, ...]
     selected_feature_by_lane: dict[str, str]
 
 
@@ -130,25 +132,28 @@ class ContextualByteDaemonPredictor:
         if self.width == 0:
             raise ValueError("fit the predictor before requesting predictions")
         predicted = bytearray()
-        modeled = 0
+        persistence = bytearray()
+        modeled_lanes = []
         for lane in range(self.width):
             feature = self.selected_feature_by_lane[str(lane)]
             if feature not in source_context:
                 raise KeyError(f"source context is missing selected feature {feature!r}")
             key = (lane, source_context[feature])
             daemon = self._models.get(key)
+            fallback_value = self._last_values.get(key, self._global_fallback[lane])
+            persistence.append(fallback_value)
             if daemon is not None:
                 occurrence = self._occurrence_counts.get(key, 0)
                 predicted.append(daemon.eval(occurrence) & 0xFF)
-                modeled += 1
+                modeled_lanes.append(lane)
             else:
-                predicted.append(
-                    self._last_values.get(key, self._global_fallback[lane])
-                )
+                predicted.append(fallback_value)
         return ContextualBytePrediction(
             predicted_bytes=bytes(predicted),
-            modeled_positions=modeled,
-            fallback_positions=self.width - modeled,
+            persistence_bytes=bytes(persistence),
+            modeled_positions=len(modeled_lanes),
+            fallback_positions=self.width - len(modeled_lanes),
+            modeled_lane_positions=tuple(modeled_lanes),
             selected_feature_by_lane=dict(self.selected_feature_by_lane),
         )
 
