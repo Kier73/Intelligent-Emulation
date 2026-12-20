@@ -244,3 +244,14 @@ This suggests different workloads benefit from different abstraction levels:
 operation family, instruction location, or destination role. The semantic
 table is verified against the emulator's 87 dispatch cases, not against
 independent physical-hardware conformance.
+
+
+## Lane-specific context composition
+
+Context selection is now also performed per byte lane. A lane receives its own
+context only when the chronological validation window contains at least two
+changes, an admitted model covers a changed observation, and the context model
+improves over that lane's context-local persistence baseline. Other lanes use
+the global validation-selected context. The final holdout evaluator composes
+these independently selected lane models without consulting test outcomes
+during selection.
