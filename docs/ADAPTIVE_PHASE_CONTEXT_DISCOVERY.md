@@ -79,3 +79,27 @@ final test suffix:
 A regression test changes every snapshot in the test suffix and verifies that
 the selected feature remains unchanged. This checks the selection boundary,
 not the predictive quality of any real-world model.
+
+
+## Train-only selection benchmark outcome (2026-12-20)
+
+Using 75 fit transitions, 24 chronological validation transitions, and 32
+untouched test transitions, the selector chose different context features:
+
+| Program | Selected context | Changed-lane persistence | Selected hybrid | Delta | Model-covered changed lanes | Accuracy on covered lanes |
+|---|---|---:|---:|---:|---:|---:|
+| Linear | opcode | 80.0% | 100.0% | +20.0 pp | 20.0% | 100.0% |
+| Fibonacci | PC | 45.7% | 82.9% | +37.1 pp | 37.1% | 100.0% |
+| Scatter | opcode | 50.7% | 68.7% | +17.9 pp | 17.9% | 100.0% |
+
+This result is stronger than selecting the best context after inspecting the
+test suffix: the feature was chosen from the internal validation window, then
+refitted on the complete 100-snapshot training prefix. The untouched test
+suffix was used only for the selected feature. The selector's tie-break now
+prefers lower encoded feature cost, so it chooses opcode rather than PC when
+their validation performance and support are otherwise equal.
+
+The benchmark still covers only three deterministic programs and one seed
+each. It is not evidence of generalization across arbitrary 6502 workloads.
+Next: vary program parameters / memory layouts, repeat chronological
+validation, and test whether the same context-selection rule transfers.
