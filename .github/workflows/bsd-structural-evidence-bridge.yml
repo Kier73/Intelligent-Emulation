@@ -34,6 +34,9 @@ jobs:
       - name: Test semantic opcode context map
         working-directory: 8bit Predict
         run: python -m unittest -v test_opcode_semantics.py
+      - name: Test runtime contextual byte predictor
+        working-directory: 8bit Predict
+        run: python -m unittest -v test_contextual_byte_predictor.py
       - name: Test leakage-resistant held-out evaluation
         working-directory: 8bit Predict
         run: python -m unittest -v test_heldout_evaluation.py
