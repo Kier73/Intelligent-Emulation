@@ -34,3 +34,24 @@ This is not dense full-state accuracy: model coverage remains sparse, and
 non-modeled lanes use persistence. The key result is that errors in those lanes
 did not disturb the tested execution context over this short horizon. The CI
 horizon is now expanded to 128 transitions to test whether that remains true.
+
+
+## 128-step result
+
+- Extended CI from 32 to 128 held-out recursive transitions for all nine
+  parameter variants.
+- Predicted source PC, opcode, and operation-family matched the real emulator
+  at 100% of all 128 source states in every variant.
+- Open-loop changed-lane accuracy matched teacher-forced lane-adaptive
+  accuracy: 100.0% for linear, 82.9–87.9% for Fibonacci-style, and 68.7–83.8%
+  for scatter.
+- Admitted models remained 100% accurate on the changed-lane observations
+  they covered; overall changed-lane coverage remained sparse at about 20–39%.
+- Interpretation: errors in persistence-fallback lanes did not disturb
+  execution context in these simple programs. This is not a general 6502
+  claim because snapshots omit stack-page and arbitrary writable RAM and the
+  program image is assumed static.
+- Artifact:
+  https://github.com/Kier73/Intelligent-Emulation/actions/runs/50665031909
+- Follow-up: compacted the benchmark report to retain per-lane summaries
+  without emitting raw per-lane trace detail in CI logs.
