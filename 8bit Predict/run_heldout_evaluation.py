@@ -678,6 +678,8 @@ def evaluate_open_loop_rollout(
     zero_page_write_correct = 0
     zero_page_write_modeled = 0
     zero_page_write_model_correct = 0
+    zero_page_write_rule_modeled = 0
+    zero_page_write_rule_correct = 0
     untracked_write_events = 0
     for step in range(steps):
         predicted_source_context = context_from_snapshot(current, program)
@@ -715,10 +717,17 @@ def evaluate_open_loop_rollout(
             for lane in zero_page_lanes
         )
         active_zero_page_writes = [lane for lane in zero_page_lanes if lane in active_lanes]
+        rule_lanes = set(prediction.rule_predicted_lane_positions)
+        rule_zero_page_writes = [lane for lane in zero_page_lanes if lane in rule_lanes]
         zero_page_write_modeled += len(active_zero_page_writes)
         zero_page_write_model_correct += sum(
-            prediction.predicted_bytes[lane] == actual_target[lane]
+            prediction.recurrence_bytes[lane] == actual_target[lane]
             for lane in active_zero_page_writes
+        )
+        zero_page_write_rule_modeled += len(rule_zero_page_writes)
+        zero_page_write_rule_correct += sum(
+            prediction.predicted_bytes[lane] == actual_target[lane]
+            for lane in rule_zero_page_writes
         )
         active_correct = sum(
             prediction.predicted_bytes[lane] == actual_target[lane]
@@ -769,8 +778,16 @@ def evaluate_open_loop_rollout(
                 len(active_zero_page_writes) / len(zero_page_lanes) if zero_page_lanes else 0.0
             ),
             "active_model_zero_page_write_accuracy": (
-                sum(prediction.predicted_bytes[lane] == actual_target[lane] for lane in active_zero_page_writes)
+                sum(prediction.recurrence_bytes[lane] == actual_target[lane] for lane in active_zero_page_writes)
                 / len(active_zero_page_writes) if active_zero_page_writes else None
+            ),
+            "semantic_rule_zero_page_write_count": len(rule_zero_page_writes),
+            "semantic_rule_zero_page_write_coverage": (
+                len(rule_zero_page_writes) / len(zero_page_lanes) if zero_page_lanes else 0.0
+            ),
+            "semantic_rule_zero_page_write_accuracy": (
+                sum(prediction.predicted_bytes[lane] == actual_target[lane] for lane in rule_zero_page_writes)
+                / len(rule_zero_page_writes) if rule_zero_page_writes else None
             ),
             "untracked_write_events": sum(address >= 256 for address in write_addresses),
         })
@@ -827,6 +844,15 @@ def evaluate_open_loop_rollout(
         "active_model_zero_page_write_accuracy": (
             zero_page_write_model_correct / zero_page_write_modeled
             if zero_page_write_modeled else None
+        ),
+        "semantic_rule_zero_page_write_observations": zero_page_write_rule_modeled,
+        "semantic_rule_zero_page_write_coverage": (
+            zero_page_write_rule_modeled / zero_page_write_observations
+            if zero_page_write_observations else 0.0
+        ),
+        "semantic_rule_zero_page_write_accuracy": (
+            zero_page_write_rule_correct / zero_page_write_rule_modeled
+            if zero_page_write_rule_modeled else None
         ),
         "untracked_write_events_outside_zero_page": untracked_write_events,
         "rollout": rows,
