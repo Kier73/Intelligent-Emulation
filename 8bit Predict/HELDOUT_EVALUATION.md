@@ -311,3 +311,9 @@ changed-lane accuracy equaled the teacher-forced lane-adaptive result:
 scatter. These remain sparse predictions (roughly 20–39% changed-lane model
 coverage); the result is limited to the current static-code, zero-page
 snapshot workloads.
+
+
+The compact 128-step benchmark artifact (run 50665231299) reports per-variant
+changed-lane gains of +20.0 pp for linear, +36.69 to +38.06 pp for
+Fibonacci-style, and +18.55 to +33.33 pp for scatter. Source PC, opcode, and
+operation-family match rates remained 100% across all 128 recursive steps.
