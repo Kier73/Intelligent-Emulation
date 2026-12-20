@@ -177,3 +177,19 @@ validation candidate summaries, the selected feature, and only that selected
 feature's final test-suffix evaluation. This is the first stage toward
 automatically discovering a useful context representation rather than
 choosing one after seeing test results.
+
+
+## Train-only context selection result
+
+With 75 fit transitions, 24 validation transitions, and 32 untouched test
+transitions, the selector chose opcode for linear, PC for Fibonacci, and
+opcode for scatter. On the untouched test suffix, changed-lane accuracy
+improved from 80.0% to 100.0% (linear), 45.7% to 82.9% (Fibonacci), and
+50.7% to 68.7% (scatter). Admitted context models covered 20.0%, 37.1%, and
+17.9% of changed-lane observations, respectively, and were 100% accurate on
+those covered observations.
+
+The selection stage never reads the test suffix. It selects from chronological
+validation metrics, refits on all 100 training snapshots, and then scores the
+32-transition test suffix. This remains a narrow deterministic benchmark.
+Artifact: [train-only selection run](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50662613342).
