@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -168,12 +169,68 @@ def _program_counter(snapshot: bytes) -> int:
     return snapshot[4] | (snapshot[5] << 8)
 
 
+def capture_execution_contexts(program: bytes, count: int) -> list[dict[str, str]]:
+    """Capture pre-instruction context; no target-state fields enter its key."""
+    cpu = CPU6502()
+    cpu.load_program(program)
+    contexts: list[dict[str, str]] = []
+    for _ in range(count):
+        if cpu.halted:
+            raise ValueError("program halted before requested context count")
+        pc = cpu.pc
+        opcode = cpu.read(pc)
+        flags = cpu.p & 0xC3  # N, V, Z, C
+        contexts.append({
+            "pc": f"{pc:04X}",
+            "opcode": f"{opcode:02X}",
+            "opcode_group": f"{opcode >> 5:03b}",
+            "flags": f"{flags:02X}",
+            "opcode_flags": f"{opcode:02X}:{flags:02X}",
+            "pc_opcode": f"{pc:04X}:{opcode:02X}",
+            "pc_opcode_flags": f"{pc:04X}:{opcode:02X}:{flags:02X}",
+            "register_bucket": f"{cpu.a >> 6}{cpu.x >> 6}{cpu.y >> 6}",
+        })
+        cpu.step()
+    return contexts
+
+
+def discover_context_features(contexts: list[dict[str, str]], *, min_support: int = 4) -> dict:
+    """Measure context support/fragmentation using source-side observations only."""
+    if not contexts:
+        raise ValueError("at least one execution context is required")
+    feature_names = tuple(contexts[0])
+    if any(tuple(context) != feature_names for context in contexts):
+        raise ValueError("all contexts must expose the same feature names")
+    report = {}
+    total = len(contexts)
+    for feature in feature_names:
+        counts: dict[str, int] = {}
+        for context in contexts:
+            key = context[feature]
+            counts[key] = counts.get(key, 0) + 1
+        supported = [count for count in counts.values() if count >= min_support]
+        singleton_count = sum(count == 1 for count in counts.values())
+        entropy = -sum((count / total) * math.log2(count / total) for count in counts.values())
+        report[feature] = {
+            "distinct_contexts": len(counts),
+            "supported_contexts": len(supported),
+            "transitions_in_supported_contexts": sum(supported),
+            "supported_transition_coverage": sum(supported) / total,
+            "singleton_contexts": singleton_count,
+            "context_entropy_bits": entropy,
+            "minimum_support": min_support,
+        }
+    return report
+
+
 def evaluate_phase_conditioned(
     snapshots: list[bytes],
     *,
     train_count: int = 100,
     offsets: Iterable[int] = (1, 4, 8, 16, 32),
     admission_threshold: float = 0.8,
+    contexts: list[dict[str, str]] | None = None,
+    context_name: str = "pc",
 ) -> dict:
     """Evaluate one-step lane recurrence conditioned on the *source* PC.
 
@@ -190,17 +247,18 @@ def evaluate_phase_conditioned(
     if not 0.0 <= admission_threshold <= 1.0:
         raise ValueError("admission_threshold must be in [0, 1]")
 
-    phase_values: dict[int, list[list[int]]] = {}
+    if contexts is not None and len(contexts) != len(snapshots):
+        raise ValueError("contexts must align one-to-one with snapshots")
+    phase_values: dict[str, list[list[int]]] = {}
     for source_index in range(train_count - 1):
-        phase = _program_counter(snapshots[source_index])
+        phase = contexts[source_index][context_name] if contexts is not None else f"{_program_counter(snapshots[source_index]):04X}"
         lanes = phase_values.setdefault(phase, [[] for _ in range(width)])
         target = snapshots[source_index + 1]
         for lane, value in enumerate(target):
             lanes[lane].append(value)
 
     estimator = ByteOrbitEstimator()
-    phase_models: dict[int, list[ByteDaemon | None]] = {}
-    phase_fit_rates: dict[int, list[float]] = {}
+    phase_models: dict[str, list[ByteDaemon | None]] = {}
     for phase, lanes in phase_values.items():
         models: list[ByteDaemon | None] = []
         rates: list[float] = []
@@ -217,13 +275,12 @@ def evaluate_phase_conditioned(
             models.append(model)
             rates.append(rate)
         phase_models[phase] = models
-        phase_fit_rates[phase] = rates
 
     phase_counts = {phase: len(lanes[0]) for phase, lanes in phase_values.items()}
     requested = {int(value) for value in offsets if int(value) > 0}
     scores = []
     for source_index in range(train_count - 1, len(snapshots) - 1):
-        phase = _program_counter(snapshots[source_index])
+        phase = contexts[source_index][context_name] if contexts is not None else f"{_program_counter(snapshots[source_index]):04X}"
         phase_index = phase_counts.get(phase, 0)
         history = phase_values.get(phase)
         models = phase_models.get(phase)
@@ -242,10 +299,16 @@ def evaluate_phase_conditioned(
             baseline_matches = sum(fallback[lane] == actual[lane] for lane in range(width))
             hybrid_matches = sum(predicted[lane] == actual[lane] for lane in range(width))
             model_matches = sum(models[lane].eval(phase_index) == actual[lane] for lane in active) if models else 0
+            changed_lanes = [lane for lane in range(width) if snapshots[source_index][lane] != actual[lane]]
+            active_changed = [lane for lane in active if lane in changed_lanes]
+            baseline_changed = sum(fallback[lane] == actual[lane] for lane in changed_lanes)
+            hybrid_changed = sum(predicted[lane] == actual[lane] for lane in changed_lanes)
+            model_changed = sum(models[lane].eval(phase_index) == actual[lane] for lane in active_changed) if models else 0
             scores.append({
                 "offset_from_last_training_state": offset,
                 "target_snapshot_index": source_index + 1,
-                "source_program_counter": phase,
+                "source_context": phase,
+                "context_feature": context_name,
                 "phase_occurrence_index": phase_index,
                 "phase_local_persistence_accuracy": baseline_matches / width,
                 "phase_conditioned_hybrid_accuracy": hybrid_matches / width,
@@ -253,6 +316,11 @@ def evaluate_phase_conditioned(
                 "active_phase_model_accuracy": model_matches / len(active) if active else None,
                 "active_phase_model_lane_count": len(active),
                 "phase_model_coverage": len(active) / width,
+                "changed_lane_count": len(changed_lanes),
+                "phase_local_persistence_changed_lane_accuracy": baseline_changed / len(changed_lanes) if changed_lanes else None,
+                "phase_conditioned_changed_lane_accuracy": hybrid_changed / len(changed_lanes) if changed_lanes else None,
+                "active_changed_model_lane_count": len(active_changed),
+                "active_changed_model_accuracy": model_changed / len(active_changed) if active_changed else None,
             })
         phase_counts[phase] = phase_index + 1
 
@@ -264,7 +332,7 @@ def evaluate_phase_conditioned(
     )
     return {
         "schema": "intelligent_emulation.phase_conditioned_byte_holdout.v1",
-        "conditioning": "source program counter observed before the predicted instruction transition",
+        "conditioning": f"source-side {context_name} observed before the predicted instruction transition",
         "scope": "one-step conditional prediction on a finite held-out suffix; target bytes are not fed back",
         "training_transition_count": train_count - 1,
         "training_phase_count": len(phase_values),
@@ -279,14 +347,25 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32) -> d
     total = train_count + max_offset
     program = _program(name, iterations=min(200, total + 5))
     snapshots = capture_snapshots(program, total)
+    contexts = capture_execution_contexts(program, total)
     report = evaluate_snapshots(
         snapshots,
         train_count=train_count,
         offsets=(1, 4, 8, 16, max_offset),
     )
     report["phase_conditioned"] = evaluate_phase_conditioned(
-        snapshots, train_count=train_count, offsets=(1, 4, 8, 16, max_offset)
+        snapshots, train_count=train_count, offsets=(1, 4, 8, 16, max_offset),
+        contexts=contexts, context_name="pc",
     )
+    report["context_feature_discovery"] = discover_context_features(contexts[:train_count - 1])
+    report["context_conditioned_candidates"] = {
+        feature: evaluate_phase_conditioned(
+            snapshots, train_count=train_count,
+            offsets=(1, 4, 8, 16, max_offset),
+            contexts=contexts, context_name=feature,
+        )
+        for feature in ("opcode", "opcode_group", "flags", "opcode_flags", "pc_opcode", "pc_opcode_flags", "register_bucket")
+    }
     report["program"] = name
     return report
 
