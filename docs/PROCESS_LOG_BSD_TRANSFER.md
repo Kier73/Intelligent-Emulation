@@ -37,3 +37,28 @@
   jobs were still running at the time of this log.
 - E-CPU PR #267 remains open and unmerged pending full verification review:
   https://github.com/Kier73/E-CPU/pull/267
+
+
+## 2026-12-20 — source-PC-conditioned result
+
+- Added source-PC-conditioned recurrence models. The phase key is read from
+  the state *before* the instruction transition; target PC is not used to
+  select a model. Recurrence fitting uses only prior transitions from the same
+  source PC. Held-out target bytes are not fed back.
+- Added a synthetic regression proving that two interleaved arithmetic laws
+  become exactly predictable when conditioned on their distinct source PCs.
+- CI passed the general structural bridge, byte-lane evidence adapter,
+  leakage-resistant evaluator tests, and full linear/Fibonacci/scatter
+  benchmark.
+- Results: global recurrence admission remained 0/263 lanes in all programs.
+  Phase-conditioned admission recovered 4 models for linear, 47 for
+  Fibonacci, and 11 for scatter. At scored offsets, active admitted lanes
+  predicted with 100% accuracy, but coverage was sparse (about 0.19%, 1.19%,
+  and 0.46% of phase/lane slots). Aggregate hybrid improvement over
+  phase-local persistence was about 0.38 percentage points (linear),
+  1.52–1.90 points (Fibonacci), and 0.76 points (scatter).
+- This supports phase-conditioned sparse laws as a useful direction, while
+  clearly bounding the result: deterministic 6502 tasks, 100 training
+  snapshots, finite held-out offsets, and teacher-forced one-step context.
+  It is not an open-loop predictor or evidence of broad hardware generality.
+- Benchmark artifact: https://github.com/Kier73/Intelligent-Emulation/actions/runs/50650528757
