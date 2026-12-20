@@ -767,6 +767,26 @@ def evaluate_open_loop_rollout(
                 predicted_source_context["operation_family"]
                 == actual_source_context["operation_family"]
             ),
+            "source_accumulator_match": (
+                predicted_source_context["accumulator"] == actual_source_context["accumulator"]
+            ),
+            "source_x_register_match": (
+                predicted_source_context["x_register"] == actual_source_context["x_register"]
+            ),
+            "source_y_register_match": (
+                predicted_source_context["y_register"] == actual_source_context["y_register"]
+            ),
+            "source_effective_address_match": (
+                predicted_source_context["effective_address"] == actual_source_context["effective_address"]
+            ),
+            "memory_write_address_match": (
+                predicted_source_context["memory_write_address"] == actual_source_context["memory_write_address"]
+                if actual_source_context["memory_write_address"] != "none" else None
+            ),
+            "memory_write_value_match": (
+                predicted_source_context["memory_write_value"] == actual_source_context["memory_write_value"]
+                if actual_source_context["memory_write_value"] != "none" else None
+            ),
             "unique_memory_read_addresses": len(set(read_addresses)),
             "unique_memory_write_addresses": len(set(write_addresses)),
             "zero_page_write_count": len(zero_page_lanes),
@@ -829,6 +849,28 @@ def evaluate_open_loop_rollout(
         "source_operation_family_match_rate": (
             sum(row["source_operation_family_match"] for row in rows) / len(rows)
             if rows else 0.0
+        ),
+        "source_accumulator_match_rate": (
+            sum(row["source_accumulator_match"] for row in rows) / len(rows) if rows else 0.0
+        ),
+        "source_x_register_match_rate": (
+            sum(row["source_x_register_match"] for row in rows) / len(rows) if rows else 0.0
+        ),
+        "source_y_register_match_rate": (
+            sum(row["source_y_register_match"] for row in rows) / len(rows) if rows else 0.0
+        ),
+        "source_effective_address_match_rate": (
+            sum(row["source_effective_address_match"] for row in rows) / len(rows) if rows else 0.0
+        ),
+        "memory_write_address_match_rate": (
+            sum(row["memory_write_address_match"] is True for row in rows)
+            / sum(row["memory_write_address_match"] is not None for row in rows)
+            if any(row["memory_write_address_match"] is not None for row in rows) else None
+        ),
+        "memory_write_value_match_rate": (
+            sum(row["memory_write_value_match"] is True for row in rows)
+            / sum(row["memory_write_value_match"] is not None for row in rows)
+            if any(row["memory_write_value_match"] is not None for row in rows) else None
         ),
         "unique_memory_read_addresses": len(all_read_addresses),
         "unique_memory_write_addresses": len(all_write_addresses),
