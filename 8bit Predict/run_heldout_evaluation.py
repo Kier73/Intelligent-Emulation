@@ -777,9 +777,11 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, vari
         train_count=train_count,
         offsets=holdout_offsets,
     )
-    report["phase_conditioned"] = evaluate_phase_conditioned(
-        snapshots, train_count=train_count, offsets=holdout_offsets,
-        contexts=contexts, context_name="pc",
+    report["phase_conditioned"] = summarize_context_candidate(
+        evaluate_phase_conditioned(
+            snapshots, train_count=train_count, offsets=holdout_offsets,
+            contexts=contexts, context_name="pc",
+        )
     )
     validation_count = min(24, max(8, train_count // 4))
     fit_count = train_count - validation_count
@@ -796,7 +798,6 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, vari
     report["selected_context_holdout"] = {
         "feature": selected_feature,
         "metrics": summarize_context_candidate(selected_holdout),
-        "evaluation": selected_holdout,
     }
     report["lane_adaptive_holdout"] = evaluate_lane_adaptive_holdout(
         snapshots, contexts, train_count=train_count, offsets=holdout_offsets,
