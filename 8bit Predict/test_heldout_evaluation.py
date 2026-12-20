@@ -198,6 +198,14 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
             else:
                 frame[1] = (2 * family_counts[family] + 90) & 0xFF
             snapshots.append(bytes(frame))
+        final_group = 26 % 4
+        final_opcode = "A" if final_group in (0, 1) else "B"
+        final_family = "X" if final_group in (0, 2) else "Y"
+        contexts.append({
+            "pc": f"{0x0600 + 26:04X}",
+            "opcode": final_opcode,
+            "operation_family": final_family,
+        })
 
         selection = select_context_feature(
             snapshots, contexts, fit_count=14, validation_count=8,
