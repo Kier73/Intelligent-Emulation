@@ -1,0 +1,93 @@
+import unittest
+
+from emu6502 import CPU6502
+from semantic_transition_predictor import predict_semantic_transition
+
+
+class SemanticTransitionPredictorTests(unittest.TestCase):
+    def predict_and_compare(self, program, *, a=0, x=0, y=0, p=0x24, zp=None):
+        cpu = CPU6502(a=a, x=x, y=y, p=p)
+        if zp:
+            for address, value in zp.items():
+                cpu.memory[address] = value
+        cpu.load_program(program)
+        cpu.trace_memory_accesses = True
+        before = cpu.snapshot()
+        predicted = predict_semantic_transition(before, program)
+        self.assertTrue(predicted["supported"], predicted["reason"])
+        cpu.step()
+        after = cpu.snapshot()
+        for name, index in (("A", 0), ("X", 1), ("Y", 2), ("SP", 3)):
+            expected = predicted["register_updates"].get(name, before[index])
+            self.assertEqual(after[index], expected, (program[0], name))
+        expected_status = predicted["status"] if predicted["status"] is not None else before[6]
+        self.assertEqual(after[6], expected_status, program[0])
+        self.assertEqual(predicted["next_pc"], after[4] | (after[5] << 8), program[0])
+        actual_writes = {
+            address: value for kind, address, value in cpu.last_memory_accesses
+            if kind == "write"
+        }
+        self.assertEqual(predicted["memory_writes"], actual_writes, program[0])
+        return predicted
+
+    def test_immediate_load_and_flag_effects(self):
+        self.predict_and_compare(bytes((0xA9, 0x80)))
+        self.predict_and_compare(bytes((0xA2, 0x00)))
+        self.predict_and_compare(bytes((0xA0, 0x7F)))
+
+    def test_adc_and_sbc_boundary_flags(self):
+        self.predict_and_compare(bytes((0x69, 0x01)), a=0x7F, p=0x24)
+        self.predict_and_compare(bytes((0x69, 0x00)), a=0xFF, p=0x25)
+        self.predict_and_compare(bytes((0xE9, 0x01)), a=0x00, p=0x25)
+
+    def test_zero_page_load_arithmetic_and_logic(self):
+        for program in (
+            bytes((0xA5, 0x20)), bytes((0xB5, 0x20)),
+            bytes((0x65, 0x20)), bytes((0xE5, 0x20)),
+            bytes((0x25, 0x20)), bytes((0x05, 0x20)),
+            bytes((0x45, 0x20)), bytes((0xC5, 0x20)),
+        ):
+            self.predict_and_compare(program, a=0x91, x=3, zp={0x20: 0x27, 0x23: 0x44})
+
+    def test_register_arithmetic_and_transfers(self):
+        for opcode in (0xE8, 0xC8, 0xCA, 0x88, 0xAA, 0xA8, 0x8A, 0x98, 0x9A, 0xBA):
+            self.predict_and_compare(bytes((opcode,)), a=0xF0, x=0xFF, y=0x02)
+
+    def test_accumulator_shifts_and_rotates(self):
+        for opcode in (0x0A, 0x4A, 0x2A, 0x6A):
+            self.predict_and_compare(bytes((opcode,)), a=0x81, p=0x25)
+
+    def test_flag_operations_and_nop(self):
+        for opcode in (0x18, 0x38, 0xB8, 0xD8, 0xF8, 0x58, 0x78, 0xEA):
+            self.predict_and_compare(bytes((opcode,)), p=0xFF)
+
+    def test_all_supported_store_modes_match_emulator(self):
+        cases = (
+            (bytes((0x85, 0x20)), {}),
+            (bytes((0x95, 0x20)), {}),
+            (bytes((0x8D, 0x20, 0x00)), {}),
+            (bytes((0x9D, 0x20, 0x00)), {}),
+            (bytes((0x99, 0x20, 0x00)), {}),
+            (bytes((0x86, 0x20)), {}),
+            (bytes((0x8E, 0x20, 0x00)), {}),
+            (bytes((0x84, 0x20)), {}),
+            (bytes((0x8C, 0x20, 0x00)), {}),
+        )
+        for program, _ in cases:
+            self.predict_and_compare(program, a=0x61, x=2, y=3)
+
+    def test_unsupported_opcode_is_explicit(self):
+        cpu = CPU6502()
+        program = bytes((0x20, 0x00, 0x07))  # JSR uses stack state not in snapshot
+        cpu.load_program(program)
+        result = predict_semantic_transition(cpu.snapshot(), program)
+        self.assertFalse(result["supported"])
+        self.assertIn("outside", result["reason"])
+
+    def test_snapshot_width_is_validated(self):
+        with self.assertRaises(ValueError):
+            predict_semantic_transition(b"bad", b"\xEA")
+
+
+if __name__ == "__main__":
+    unittest.main()
