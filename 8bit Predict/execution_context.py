@@ -38,8 +38,9 @@ def context_from_snapshot(
     """Reconstruct source-side context from a 6502 snapshot and static program.
 
     Snapshot schema is A, X, Y, SP, PC-low, PC-high, P, then 256 zero-page
-    bytes. Program memory outside zero page is restored from the supplied
-    immutable program image. This does not support self-modifying code.
+    bytes. Static program bytes outside zero page are restored from the supplied
+    program image. Stack-page memory and other writable RAM are not captured;
+    self-modifying code is not supported.
     """
     if len(snapshot) != 263:
         raise ValueError("6502 context extraction requires a 263-byte snapshot")
