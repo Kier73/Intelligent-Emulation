@@ -528,9 +528,9 @@ def select_context_feature(
             lane_metrics = summary["per_lane"].get(str(lane))
             if not lane_metrics:
                 continue
-            if lane_metrics["changed_lane_observations"] < 2:
+            if lane_metrics["changed_lane_observations"] < 4:
                 continue
-            if lane_metrics["active_model_changed_lane_coverage"] <= 0:
+            if lane_metrics["active_model_changed_lane_coverage"] < 0.5:
                 continue
             if lane_metrics["hybrid_delta_vs_persistence"] <= 0:
                 continue
@@ -561,7 +561,8 @@ def select_context_feature(
         "selected_feature_by_lane": selected_by_lane,
         "lane_selection_status": lane_selection_status,
         "lane_feature_usage": usage,
-        "minimum_changed_validation_observations_per_lane": 2,
+        "minimum_changed_validation_observations_per_lane": 4,
+        "minimum_active_model_coverage_per_lane": 0.5,
         "selection_rule": (
             "select per lane only when at least two validation changes exist, an admitted model covers "
             "a changed observation, and hybrid accuracy improves over context-local persistence; "
