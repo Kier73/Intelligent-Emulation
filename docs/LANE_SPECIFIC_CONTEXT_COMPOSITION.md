@@ -9,8 +9,9 @@ instruction-phase law while a memory lane may follow a destination-role law.
 ## Mechanism
 
 - Validation candidate reports now retain transition evidence per byte lane.
-- Each lane independently selects a context only when it has at least two
-  validation changes, an admitted model covers a changed observation, and
+- Each lane independently selects a context only when it has at least four
+  validation changes, an admitted model covers at least half of its changed
+  observations, and
   hybrid accuracy improves over that lane's context-local persistence.
 - Lane-level ties prefer coverage, fewer distinct contexts, lower context
   entropy, and lower encoded feature cost.
