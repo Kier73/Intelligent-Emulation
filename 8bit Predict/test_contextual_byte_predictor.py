@@ -1,6 +1,9 @@
 import unittest
 
 from contextual_byte_predictor import ContextualByteDaemonPredictor
+from emu6502 import CPU6502
+from execution_context import capture_execution_contexts
+from programs_6502 import linear_counter
 from byte_daemon_predict import ByteDaemonPredictor
 
 
@@ -87,6 +90,22 @@ class ContextualBytePredictorTests(unittest.TestCase):
         second = predictor.predict_next(contexts[22])
         self.assertEqual(first.predicted_bytes, second.predicted_bytes)
         self.assertEqual(predictor.diagnostics()["observed_post_fit_transitions"], 0)
+
+    def test_open_loop_rollout_advances_predicted_state_separately(self):
+        program, _ = linear_counter(step_val=3, iterations=180)
+        cpu = CPU6502()
+        cpu.load_program(program)
+        snapshots = [cpu.snapshot()] + cpu.run_instructions(131)
+        contexts = capture_execution_contexts(program, len(snapshots))
+        predictor = ContextualByteDaemonPredictor.fit(
+            snapshots, contexts, train_count=100, validation_count=24,
+        )
+        rollout = predictor.rollout(program, snapshots[99], steps=4)
+        self.assertEqual(len(rollout), 4)
+        self.assertTrue(all(len(state) == len(snapshots[0]) for state in rollout))
+        diagnostics = predictor.diagnostics()
+        self.assertEqual(diagnostics["predicted_rollout_steps"], 4)
+        self.assertEqual(diagnostics["observed_post_fit_transitions"], 0)
 
     def test_requires_source_features_and_matching_target_width(self):
         snapshots, contexts = self._crossed_trace()
