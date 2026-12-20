@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Iterable
 
 _HERE = Path(__file__).resolve().parent
-_VL_ROOT = _HERE.parent.parent / "VL_Continuity"
+_VL_ROOT = _HERE.parent / "VL_Continuity"
 if str(_VL_ROOT) not in sys.path:
     sys.path.insert(0, str(_VL_ROOT))
 
