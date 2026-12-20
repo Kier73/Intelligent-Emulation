@@ -218,7 +218,7 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
             selected_feature_by_lane=selection["selected_feature_by_lane"],
             fallback_feature=selection["selected_feature"],
         )
-        self.assertEqual(mixed["lane_adaptive_changed_lane_accuracy"], 1.0)
+        self.assertEqual(mixed["lane_adaptive_changed_lane_accuracy"], 1.0, mixed)
         self.assertEqual(mixed["active_model_changed_lane_accuracy"], 1.0)
         self.assertGreater(mixed["feature_usage_by_lane"]["opcode"], 0)
         self.assertGreater(mixed["feature_usage_by_lane"]["operation_family"], 0)
