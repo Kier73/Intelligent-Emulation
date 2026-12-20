@@ -23,6 +23,7 @@ if str(_VL_ROOT) not in sys.path:
 from BLM_D import ByteDaemon, ByteOrbitEstimator
 from emu6502 import CPU6502
 from programs_6502 import fibonacci, linear_counter, memory_scatter
+from opcode_semantics import describe_opcode
 from structural_evidence import exact_rank, second_moment_report
 
 
@@ -187,7 +188,9 @@ def capture_execution_contexts(program: bytes, count: int) -> list[dict[str, str
         pc = cpu.pc
         opcode = cpu.read(pc)
         flags = cpu.p & 0xC3  # N, V, Z, C
+        semantics = describe_opcode(opcode)
         contexts.append({
+            **semantics,
             "pc": f"{pc:04X}",
             "opcode": f"{opcode:02X}",
             "opcode_group": f"{opcode >> 5:03b}",
@@ -196,6 +199,11 @@ def capture_execution_contexts(program: bytes, count: int) -> list[dict[str, str
             "pc_opcode": f"{pc:04X}:{opcode:02X}",
             "pc_opcode_flags": f"{pc:04X}:{opcode:02X}:{flags:02X}",
             "register_bucket": f"{cpu.a >> 6}{cpu.x >> 6}{cpu.y >> 6}",
+            "operation_flags": f"{semantics['operation']}:{flags:02X}",
+            "family_flags": f"{semantics['operation_family']}:{flags:02X}",
+            "pc_operation": f"{pc:04X}:{semantics['operation']}",
+            "pc_operation_mode": f"{pc:04X}:{semantics['operation_mode']}",
+            "family_destination": f"{semantics['operation_family']}:{semantics['destination']}",
         })
         cpu.step()
     return contexts
@@ -393,6 +401,17 @@ _CONTEXT_FEATURE_BITS = {
     "pc_opcode": 24,
     "pc_opcode_flags": 28,
     "register_bucket": 6,
+    "operation": 8,
+    "operation_family": 3,
+    "addressing_mode": 4,
+    "memory_effect": 2,
+    "destination": 3,
+    "operation_mode": 10,
+    "operation_flags": 12,
+    "family_flags": 7,
+    "pc_operation": 24,
+    "pc_operation_mode": 28,
+    "family_destination": 6,
 }
 
 
@@ -405,6 +424,9 @@ def select_context_feature(
     features: Iterable[str] = (
         "pc", "opcode", "opcode_group", "flags", "opcode_flags",
         "pc_opcode", "pc_opcode_flags", "register_bucket",
+        "operation", "operation_family", "addressing_mode", "memory_effect",
+        "destination", "operation_mode", "operation_flags", "family_flags",
+        "pc_operation", "pc_operation_mode", "family_destination",
     ),
 ) -> dict:
     """Select context complexity on a chronological validation window only."""

@@ -1,6 +1,7 @@
 import unittest
 
 from run_heldout_evaluation import (
+    capture_execution_contexts,
     discover_context_features,
     evaluate_phase_conditioned,
     evaluate_snapshots,
@@ -11,6 +12,15 @@ from run_heldout_evaluation import (
 
 
 class HeldoutByteLaneEvaluationTests(unittest.TestCase):
+    def test_preinstruction_context_decodes_semantic_operation(self):
+        program, _ = _program("linear", iterations=120, variant=0)
+        contexts = capture_execution_contexts(program, 5)
+        self.assertEqual(contexts[0]["operation"], "CLC")
+        self.assertEqual(contexts[1]["operation"], "LDA")
+        self.assertEqual(contexts[1]["addressing_mode"], "imm")
+        self.assertEqual(contexts[3]["operation_family"], "arithmetic")
+        self.assertEqual(contexts[3]["operation_mode"], "ADC:imm")
+
     def test_program_variants_change_the_underlying_transition_system(self):
         for name in ("linear", "fibonacci", "scatter"):
             first, label_first = _program(name, iterations=120, variant=0)
@@ -132,6 +142,12 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
             frames.append(bytes(frame))
             opcode = "A" if pc == 0x0600 else "B"
             contexts.append({
+                "operation": opcode,
+                "addressing_mode": "imm",
+                "operation_family": "data-move",
+                "memory_effect": "read",
+                "destination": "A",
+                "operation_mode": opcode + ":imm",
                 "pc": f"{index:04X}",
                 "opcode": opcode,
                 "opcode_group": "all",
@@ -140,6 +156,11 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
                 "pc_opcode": f"{index:04X}:{opcode}",
                 "pc_opcode_flags": f"{index:04X}:{opcode}:00",
                 "register_bucket": "000",
+                "operation_flags": opcode + ":00",
+                "family_flags": "data-move:00",
+                "pc_operation": f"{index:04X}:{opcode}",
+                "pc_operation_mode": f"{index:04X}:{opcode}:imm",
+                "family_destination": "data-move:A",
             })
         first = select_context_feature(frames, contexts, fit_count=14, validation_count=6)
         changed_test = list(frames)

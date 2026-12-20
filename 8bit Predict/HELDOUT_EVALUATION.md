@@ -218,3 +218,29 @@ changed-lane observations was 100%.
 These are within-family results on a hand-authored deterministic emulator
 suite, not a claim of general 6502 prediction. The model remains sparse and
 one-step, with source context available before each transition.
+
+
+## Semantic opcode contexts
+
+The candidate set now includes exact operation mnemonic, addressing mode,
+operation family, data-memory effect, destination role, and selected
+combinations with PC / status flags. The metadata table is checked against all
+opcode dispatch cases in the local emulator. It is intentionally limited to
+that implemented subset and does not claim full 6502 ISA coverage.
+
+
+## Semantic context selection outcome
+
+Across the nine parameter variants, training-only selection chose
+`operation_family` for linear, `pc` for Fibonacci-style, and
+`destination` / `family_destination` for scatter. The selected context
+preserved the changed-lane gains from the previous stage: +20.0 pp (linear),
++37.1 to +39.4 pp (Fibonacci-style), and +17.4 to +17.9 pp (scatter).
+Selected-model changed-lane coverage was 20.0% for linear, 37.1–39.4% for
+Fibonacci-style, and approximately 22.1–26.9% for scatter. Covered observations
+were 100% accurate.
+
+This suggests different workloads benefit from different abstraction levels:
+operation family, instruction location, or destination role. The semantic
+table is verified against the emulator's 87 dispatch cases, not against
+independent physical-hardware conformance.
