@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "f00317f38a1798f6563b614f23a6ca6f68f843d3104182517ccfaa75212b39e4",
-  "generated_at": "2026-12-20T11:52:30+00:00",
+  "atlas_digest": "0c02ae88b11bac6f17593bc004acfd0b03f2d91fe093fd4fc69d1e54d246e4ce",
+  "generated_at": "2026-12-20T17:04:40+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1502,34 +1502,34 @@
       ".html": 1,
       ".json": 39,
       ".jsonl": 6,
-      ".md": 250,
-      ".py": 418,
+      ".md": 253,
+      ".py": 424,
       ".pyc": 2,
       ".toml": 5,
-      ".txt": 1,
-      ".yml": 2,
+      ".txt": 2,
+      ".yml": 3,
       "<none>": 3
     },
-    "byte_count": 14936059,
-    "file_count": 727,
+    "byte_count": 14974789,
+    "file_count": 738,
     "indexed_by_suffix": {
       ".json": 24,
       ".jsonl": 5,
-      ".md": 250,
-      ".py": 417,
+      ".md": 253,
+      ".py": 423,
       ".toml": 5,
-      ".txt": 1
+      ".txt": 2
     },
-    "indexed_file_count": 702,
+    "indexed_file_count": 712,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
     "sensitive_name_file_count": 0,
     "suffix_count": 10,
-    "top_level_count": 29
+    "top_level_count": 30
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 702,
+  "source_surface_count": 712,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -6908,6 +6908,28 @@
       "top_level": "64bit Predict"
     },
     {
+      "bytes": 4104,
+      "file_digest": "a22075dfa4117629e92482aaf71408bf",
+      "markdown_surface": {
+        "heading_count": 4,
+        "headings": [
+          "Held-out byte-lane prediction evaluation",
+          "Historical result reconciliation",
+          "Phase-conditioned extension",
+          "First benchmark result (2026-12-20)"
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/HELDOUT_EVALUATION.md",
+      "suffix": ".md",
+      "tags": [
+        "proof",
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
       "bytes": 252,
       "file_digest": "d84c96717e8b354fa16bb8a7e49ca4c8",
       "python_surface": {
@@ -6926,11 +6948,11 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 13334,
-      "file_digest": "c2936e226f8f0306c3618a8ca7243534",
+      "bytes": 13894,
+      "file_digest": "17798e9ee1564497c828ec3533319441",
       "python_surface": {
         "class_count": 3,
-        "function_count": 7,
+        "function_count": 8,
         "parse_status": "ok",
         "symbols": [
           {
@@ -6948,7 +6970,7 @@
           {
             "kind": "class",
             "line": 82,
-            "method_count": 6,
+            "method_count": 7,
             "name": "ByteDaemonPredictor"
           },
           {
@@ -7036,8 +7058,22 @@
             }
           },
           {
+            "kind": "method",
+            "line": 254,
+            "name": "structural_lane_evidence",
+            "owner": "ByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
             "kind": "function",
-            "line": 255,
+            "line": 267,
             "name": "run_byte_daemon_experiment",
             "owner": "",
             "signature_shape": {
@@ -8130,6 +8166,170 @@
       "top_level": "8bit Predict"
     },
     {
+      "bytes": 13932,
+      "file_digest": "ffaea3cec709697114e0ecb586112d16",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 8,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 28,
+            "name": "capture_snapshots",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 43,
+            "name": "_program",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 53,
+            "name": "_innovative_lane_indices",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 71,
+            "name": "evaluate_snapshots",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 3,
+              "keyword_only_count": 3,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 165,
+            "name": "_program_counter",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 171,
+            "name": "evaluate_phase_conditioned",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 3,
+              "keyword_only_count": 3,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 278,
+            "name": "run_program",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 294,
+            "name": "main",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/run_heldout_evaluation.py",
+      "suffix": ".py",
+      "tags": [
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 1705,
+      "file_digest": "3e34a466d1b87dae15111b5ba0a4d55b",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 1,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 9,
+            "name": "analyze_snapshot_lanes",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/structural_lane_evidence.py",
+      "suffix": ".py",
+      "tags": [
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
       "bytes": 18033,
       "file_digest": "c10c6b68e5b6e1ed68ef6ee6283ead2f",
       "python_surface": {
@@ -8277,6 +8477,170 @@
       "tags": [
         "virtual_layer",
         "agent",
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 2967,
+      "file_digest": "fa2f9bc3f5baf48373084dfa1c867e10",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 4,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 6,
+            "method_count": 4,
+            "name": "HeldoutByteLaneEvaluationTests"
+          },
+          {
+            "kind": "method",
+            "line": 7,
+            "name": "test_recurrence_is_fitted_on_prefix_and_scores_future",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 18,
+            "name": "test_constant_fallback_is_not_counted_as_model_coverage",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 25,
+            "name": "test_source_pc_conditioned_recurrence_predicts_phase_local_sequence",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 47,
+            "name": "test_training_prefix_cannot_include_holdout_rows",
+            "owner": "HeldoutByteLaneEvaluationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/test_heldout_evaluation.py",
+      "suffix": ".py",
+      "tags": [
+        "agent",
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 1258,
+      "file_digest": "86aa2a39efc50208fd418830a3a6fb55",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 4,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 5,
+            "method_count": 4,
+            "name": "ByteLaneEvidenceTests"
+          },
+          {
+            "kind": "method",
+            "line": 6,
+            "name": "test_duplicate_lanes_have_exact_rank_one",
+            "owner": "ByteLaneEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 13,
+            "name": "test_orthogonal_lanes_have_rank_two",
+            "owner": "ByteLaneEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 18,
+            "name": "test_window_scope_is_not_future_guarantee",
+            "owner": "ByteLaneEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 23,
+            "name": "test_invalid_width_rejected",
+            "owner": "ByteLaneEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/test_structural_lane_evidence.py",
+      "suffix": ".py",
+      "tags": [
+        "proof",
         "compression",
         "reference"
       ],
@@ -42849,6 +43213,162 @@
       },
       "role_hint": "general recurrence extraction, orbit prediction, and universal emulator direction",
       "source_ref": "General Bit Predict/llm_bridge.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "compression",
+        "reference"
+      ],
+      "top_level": "General Bit Predict"
+    },
+    {
+      "bytes": 3287,
+      "file_digest": "7e95db49e31567f1f79fff743ca12dcb",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 2,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 15,
+            "method_count": 0,
+            "name": "LaneEvidenceError"
+          },
+          {
+            "kind": "function",
+            "line": 19,
+            "name": "analyze_snapshot_lanes",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 58,
+            "name": "summarize_daemon_fit",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "general recurrence extraction, orbit prediction, and universal emulator direction",
+      "source_ref": "General Bit Predict/structural_evidence_bridge.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "compression",
+        "reference"
+      ],
+      "top_level": "General Bit Predict"
+    },
+    {
+      "bytes": 2152,
+      "file_digest": "29c0df7efad5348ea71493bb3f6d1990",
+      "python_surface": {
+        "class_count": 2,
+        "function_count": 5,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 9,
+            "method_count": 5,
+            "name": "StructuralEvidenceBridgeTests"
+          },
+          {
+            "kind": "method",
+            "line": 10,
+            "name": "test_duplicate_byte_lanes_have_rank_one",
+            "owner": "StructuralEvidenceBridgeTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 17,
+            "name": "test_orthogonal_byte_lanes_are_independent_on_observed_window",
+            "owner": "StructuralEvidenceBridgeTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 23,
+            "name": "test_rank_claim_is_explicitly_finite_window",
+            "owner": "StructuralEvidenceBridgeTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 28,
+            "name": "test_daemon_fit_is_separate_from_held_out_validation",
+            "owner": "StructuralEvidenceBridgeTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 30,
+            "method_count": 0,
+            "name": "Lane"
+          },
+          {
+            "kind": "method",
+            "line": 39,
+            "name": "test_invalid_snapshot_and_daemon_inputs",
+            "owner": "StructuralEvidenceBridgeTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "general recurrence extraction, orbit prediction, and universal emulator direction",
+      "source_ref": "General Bit Predict/test_structural_evidence_bridge.py",
       "suffix": ".py",
       "tags": [
         "emulation",
@@ -80035,7 +80555,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "41ed68994fc70a1e2aa86a6cab0e7241",
+      "file_digest": "28fc9f35f5f1e9d9c763e5b11dbe89aa",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -80066,7 +80586,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "9e3a508de8e6eb38cf0e74509dbc1f16",
+      "file_digest": "63e24c86b91606213e8cd6019c64177a",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -80127,6 +80647,26 @@
       "suffix": ".md",
       "tags": [
         "emulation"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 2991,
+      "file_digest": "601ffe2a397a9f43a5f64083b4f603d0",
+      "markdown_surface": {
+        "heading_count": 4,
+        "headings": [
+          "BSD-inspired structural evidence in bit prediction",
+          "Claim boundaries",
+          "Run",
+          "Held-out prediction follow-through"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/BSD_STRUCTURAL_LANE_INTEGRATION.md",
+      "suffix": ".md",
+      "tags": [
+        "compression"
       ],
       "top_level": "docs"
     },
@@ -80397,6 +80937,27 @@
       "suffix": ".md",
       "tags": [
         "emulation"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 3859,
+      "file_digest": "61f88ec7b8d8dfaf33a3a68cb7ea74c2",
+      "markdown_surface": {
+        "heading_count": 4,
+        "headings": [
+          "BSD structural transfer process log",
+          "2026-12-20 \u2014 byte-lane evaluation",
+          "E-CPU integration status",
+          "2026-12-20 \u2014 source-PC-conditioned result"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/PROCESS_LOG_BSD_TRANSFER.md",
+      "suffix": ".md",
+      "tags": [
+        "emulation",
+        "compression"
       ],
       "top_level": "docs"
     },
@@ -80747,7 +81308,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "4e4aeab73635469fc9a971837b67d3c9",
+      "file_digest": "04002a2f305c0f20a99e8d7d6e8a9603",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -80770,7 +81331,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "1f43f2d826b28b1b2bc4b2f8f3a750a0",
+      "file_digest": "35a226d30922d4947e695eee2d272999",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -80802,7 +81363,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "ee140309994fc8a61e0911578a45f9d2",
+      "file_digest": "98e8700740c5df872cea912cea478457",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -80823,7 +81384,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "d09de53f396fd6f1b4b0c7f603e54cc9",
+      "file_digest": "6a1764bf58383023321cf53a7d7f113f",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -80855,8 +81416,8 @@
       "top_level": "docs"
     },
     {
-      "bytes": 1389,
-      "file_digest": "49f1f50386ebe1f7c0696f9d1a79146c",
+      "bytes": 1391,
+      "file_digest": "7db1a6d5022b3e3ec707cab5d0ecfdb1",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -80881,7 +81442,7 @@
     },
     {
       "bytes": 14945,
-      "file_digest": "309ad78aa508e1b89129ba9b474f67ea",
+      "file_digest": "f63840c926a8c794500c9554c4affd0c",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -87569,6 +88130,15 @@
       "top_level": "intelligent_emulation"
     },
     {
+      "bytes": 168,
+      "file_digest": "bfc6e64b52f8bfb62d062a2fc73a544b",
+      "role_hint": "",
+      "source_ref": "requirements-structural-evidence.txt",
+      "suffix": ".txt",
+      "tags": [],
+      "top_level": "requirements-structural-evidence.txt"
+    },
+    {
       "bytes": 3381,
       "file_digest": "8f74820e67f1ed9351ebf5c929d3c048",
       "python_surface": {
@@ -93421,13 +93991,13 @@
   "subsystems": [
     {
       "dominant_tags": [],
-      "file_count": 2,
+      "file_count": 3,
       "indexed_file_count": 0,
       "python_class_count": 0,
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": ".github",
-      "subsystem_digest": "a058860d77281ba5c3bb16a2",
+      "subsystem_digest": "c5b775f72da0806120e332cb",
       "visibility": "public_safe"
     },
     {
@@ -93529,15 +94099,16 @@
         "reference",
         "virtual_layer",
         "agent",
-        "emulation"
+        "emulation",
+        "proof"
       ],
-      "file_count": 19,
-      "indexed_file_count": 19,
-      "python_class_count": 15,
-      "python_function_count": 85,
+      "file_count": 24,
+      "indexed_file_count": 24,
+      "python_class_count": 17,
+      "python_function_count": 103,
       "role_hint": "6502 byte prediction and structural recurrence experiments",
       "subsystem": "8bit Predict",
-      "subsystem_digest": "80ca19b7fe170d426cf2eb74",
+      "subsystem_digest": "604362e771cbbe027fe623e2",
       "visibility": "public_safe"
     },
     {
@@ -93633,13 +94204,13 @@
         "proof",
         "virtual_layer"
       ],
-      "file_count": 13,
-      "indexed_file_count": 13,
-      "python_class_count": 36,
-      "python_function_count": 151,
+      "file_count": 15,
+      "indexed_file_count": 15,
+      "python_class_count": 39,
+      "python_function_count": 158,
       "role_hint": "general recurrence extraction, orbit prediction, and universal emulator direction",
       "subsystem": "General Bit Predict",
-      "subsystem_digest": "f8be17a4367829b827c90e75",
+      "subsystem_digest": "860f68d862916005ed658262",
       "visibility": "public_safe"
     },
     {
@@ -93814,13 +94385,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 41,
-      "indexed_file_count": 36,
+      "file_count": 43,
+      "indexed_file_count": 38,
       "python_class_count": 0,
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": "docs",
-      "subsystem_digest": "52502f86339e4b2e1b346026",
+      "subsystem_digest": "06eb272beacdd68dc42b1ac6",
       "visibility": "public_safe"
     },
     {
@@ -93851,6 +94422,17 @@
       "role_hint": "",
       "subsystem": "intelligent_emulation",
       "subsystem_digest": "295a5ff72988d9ce72eec6ea",
+      "visibility": "public_safe"
+    },
+    {
+      "dominant_tags": [],
+      "file_count": 1,
+      "indexed_file_count": 1,
+      "python_class_count": 0,
+      "python_function_count": 0,
+      "role_hint": "",
+      "subsystem": "requirements-structural-evidence.txt",
+      "subsystem_digest": "8b9e408b0c3c73be7aaeea70",
       "visibility": "public_safe"
     },
     {
