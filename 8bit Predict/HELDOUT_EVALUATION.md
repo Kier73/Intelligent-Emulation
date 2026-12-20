@@ -284,3 +284,13 @@ plus internal validation window, call `predict_next` with source-side context,
 and call `observe_transition` only after the actual target is available. The
 existing `ByteDaemonPredictor` exposes wrapper methods for this path while
 retaining its original global lane predictor.
+
+
+## Open-loop rollout evaluation
+
+The benchmark now includes a recursive rollout from the final training
+snapshot. After each predicted state, the next PC/opcode/flags/register context
+is reconstructed from that predicted state and a static program image. No
+future emulator context is supplied to the predictor. The report measures
+changed-lane accuracy by horizon and tracks source-context drift. This is
+distinct from the teacher-forced one-step metrics above.
