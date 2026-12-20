@@ -60,3 +60,22 @@ additional program seeds.
 
 Benchmark artifact:
 https://github.com/Kier73/Intelligent-Emulation/actions/runs/50662280265
+
+
+## Next-stage selection architecture
+
+The follow-on evaluator avoids selecting a context feature by looking at the
+final test suffix:
+
+1. The first chronological portion of the training prefix fits candidate
+   context-specific recurrence models.
+2. A later validation window compares candidates using changed-lane accuracy
+   against context-local persistence.
+3. Ties prefer more changed-lane model coverage, fewer distinct contexts,
+   and lower context entropy.
+4. The chosen context feature is refitted on the complete training prefix.
+5. Only that frozen feature is evaluated on the untouched test suffix.
+
+A regression test changes every snapshot in the test suffix and verifies that
+the selected feature remains unchanged. This checks the selection boundary,
+not the predictive quality of any real-world model.
