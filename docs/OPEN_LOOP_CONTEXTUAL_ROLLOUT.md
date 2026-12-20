@@ -82,3 +82,13 @@ The 128-step aggregate differs from the earlier 32-step figures because it
 includes a longer suffix and more changed-lane observations. Do not combine
 the two horizons into one score. The compact CI artifact is available from
 [run 50665231299](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50665231299).
+
+
+## Memory footprint evidence
+
+Optional per-instruction read/write tracing now measures the actual memory
+footprint of each transition. The predictor does not receive those future
+addresses; they are used only to score predictions on memory locations that
+the emulator actually wrote. Zero-page writes map directly to snapshot lanes,
+while writes outside zero page are reported as unrepresented by the current
+snapshot schema.
