@@ -294,3 +294,9 @@ is reconstructed from that predicted state and a static program image. No
 future emulator context is supplied to the predictor. The report measures
 changed-lane accuracy by horizon and tracks source-context drift. This is
 distinct from the teacher-forced one-step metrics above.
+
+
+The initial 32-step open-loop run kept PC, opcode, and operation-family
+contexts aligned with the emulator for all nine variants. Aggregate
+changed-lane accuracy matched the teacher-forced lane-adaptive evaluation.
+The CI benchmark now uses a 128-step suffix to test longer-horizon stability.
