@@ -30,3 +30,27 @@ This distinguishes three different questions:
 Read/write traces describe the local emulator's executed access path. They are
 not a hardware bus-cycle trace and do not establish cycle-accurate external
 device behaviour. The trace is evaluation evidence, not a predictor input.
+
+
+## Nine-variant result
+
+The 128-step benchmark produced a critical distinction:
+
+| Workload | Unique zero-page write addresses | Write observations | Predicted write accuracy | Recurrence-model coverage on writes |
+|---|---:|---:|---:|---:|
+| Linear | 1 | 32 | 100% | 0% |
+| Fibonacci-style | 3 | 38 | 100% | 100% |
+| Memory scatter | 26 | 26 | 0% | 0% |
+
+The linear result is explained by persistence: the same address is written
+repeatedly and its value is predicted without an admitted recurrence model.
+Fibonacci's small repeated write footprint is covered by admitted models.
+Scatter is the important negative result: despite 70.9–85.6% aggregate
+changed-lane accuracy, the predictor got **none of the 26 actual zero-page
+writes right**. Each address was written only once in the observed prefix and
+the fallback retained its initial value.
+
+This shows why aggregate byte accuracy is insufficient. The next improvement
+should add an instruction-semantic store rule: for STA/STX/STY, predict the
+target zero-page byte directly from the source register and effective address.
+That is a deterministic transition relation, not a recurrence fit.
