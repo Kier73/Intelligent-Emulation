@@ -24,8 +24,10 @@ predictor must use its own predicted state to decide what context comes next.
 
 ## Limits
 
-The current reconstruction assumes static code outside zero page. It does not
-support self-modifying code or arbitrary memory-mapped devices. Rollout is
+The current snapshot schema captures registers and zero-page RAM, not the stack
+page or arbitrary writable RAM. Reconstruction assumes static program bytes
+outside zero page. It does not support self-modifying code or memory-mapped
+devices; the current benchmark programs avoid these omitted state regions. Rollout is
 still a learned state predictor, not a complete substitute for executing the
 instruction semantics. Results must be compared with the teacher-forced
 one-step baseline and interpreted as horizon-dependent error accumulation.
