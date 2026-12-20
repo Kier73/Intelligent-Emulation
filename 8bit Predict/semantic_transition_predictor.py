@@ -1,0 +1,249 @@
+"""Source-state semantic transitions for a bounded MOS 6502 instruction subset.
+
+Predictions are derived only from the pre-instruction snapshot and static
+program image. The module is deliberately partial: unsupported instructions
+return an explicit unsupported result rather than inventing state changes.
+"""
+from __future__ import annotations
+
+FLAG_C = 0
+FLAG_Z = 1
+FLAG_I = 2
+FLAG_D = 3
+FLAG_B = 4
+FLAG_U = 5
+FLAG_V = 6
+FLAG_N = 7
+_REGISTER_INDEX = {"A": 0, "X": 1, "Y": 2, "SP": 3}
+
+
+def _nz(status: int, value: int) -> int:
+    status &= ~((1 << FLAG_N) | (1 << FLAG_Z))
+    if value & 0x80:
+        status |= 1 << FLAG_N
+    if (value & 0xFF) == 0:
+        status |= 1 << FLAG_Z
+    return status & 0xFF
+
+
+def _set_flag(status: int, bit: int, enabled: bool) -> int:
+    if enabled:
+        return status | (1 << bit)
+    return status & ~(1 << bit)
+
+
+def _read_zp(snapshot: bytes, address: int) -> int:
+    return snapshot[7 + (address & 0xFF)]
+
+
+def _unsupported(opcode: int | None, pc: int | None, reason: str) -> dict:
+    return {
+        "schema": "intelligent_emulation.semantic_transition.v1",
+        "supported": False,
+        "opcode": opcode,
+        "source_pc": pc,
+        "next_pc": None,
+        "register_updates": {},
+        "status": None,
+        "memory_writes": {},
+        "reason": reason,
+    }
+
+
+def predict_semantic_transition(
+    snapshot: bytes,
+    program: bytes,
+    *,
+    load_address: int = 0x0600,
+) -> dict:
+    """Predict supported register/status/zero-page-write effects of one opcode.
+
+    Snapshot layout is A, X, Y, SP, PC-low, PC-high, P, ZP[0..255].
+    This is a semantic side-channel to recurrence models, not a full emulator.
+    """
+    if len(snapshot) != 263:
+        raise ValueError("6502 semantic prediction requires a 263-byte snapshot")
+
+    pc = snapshot[4] | (snapshot[5] << 8)
+    offset = pc - load_address
+    if offset < 0 or offset >= len(program):
+        return _unsupported(None, pc, "program counter is outside the static image")
+
+    opcode = program[offset]
+    a, x, y, sp = snapshot[:4]
+    status = snapshot[6]
+    register_updates: dict[str, int] = {}
+    memory_writes: dict[int, int] = {}
+    next_pc = (pc + 1) & 0xFFFF
+
+    def operand(width: int = 1) -> int | None:
+        if offset + width >= len(program):
+            return None
+        if width == 1:
+            return program[offset + 1]
+        return program[offset + 1] | (program[offset + 2] << 8)
+
+    def set_nz(value: int) -> None:
+        nonlocal status
+        status = _nz(status, value)
+
+    def adc(value: int) -> None:
+        nonlocal a, status
+        carry = 1 if status & (1 << FLAG_C) else 0
+        result = a + value + carry
+        status = _set_flag(status, FLAG_C, result > 0xFF)
+        status = _set_flag(
+            status, FLAG_V, bool((~(a ^ value) & (a ^ result) & 0x80))
+        )
+        a = result & 0xFF
+        set_nz(a)
+
+    # Immediate operations whose source byte is present in the static image.
+    immediate = operand()
+    if opcode in (0xA9, 0xA2, 0xA0, 0x69, 0xE9, 0x29, 0x09, 0x49, 0xC9, 0xE0, 0xC0):
+        if immediate is None:
+            return _unsupported(opcode, pc, "truncated immediate operand")
+        next_pc = (pc + 2) & 0xFFFF
+        if opcode == 0xA9:
+            a = immediate; set_nz(a)
+        elif opcode == 0xA2:
+            x = immediate; set_nz(x)
+        elif opcode == 0xA0:
+            y = immediate; set_nz(y)
+        elif opcode == 0x69:
+            adc(immediate)
+        elif opcode == 0xE9:
+            adc(immediate ^ 0xFF)
+        elif opcode == 0x29:
+            a &= immediate; set_nz(a)
+        elif opcode == 0x09:
+            a |= immediate; set_nz(a)
+        elif opcode == 0x49:
+            a ^= immediate; set_nz(a)
+        else:
+            register = a if opcode == 0xC9 else x if opcode == 0xE0 else y
+            result = register - immediate
+            status = _set_flag(status, FLAG_C, register >= immediate)
+            set_nz(result & 0xFF)
+
+    # Zero-page loads and arithmetic/logical/compare operations.
+    elif opcode in (0xA5, 0xB5, 0xA6, 0xA4, 0x65, 0xE5, 0x25, 0x05, 0x45, 0xC5):
+        zp = operand()
+        if zp is None:
+            return _unsupported(opcode, pc, "truncated zero-page operand")
+        address = (zp + x) & 0xFF if opcode == 0xB5 else zp
+        value = _read_zp(snapshot, address)
+        next_pc = (pc + 2) & 0xFFFF
+        if opcode in (0xA5, 0xB5):
+            a = value; set_nz(a)
+        elif opcode == 0xA6:
+            x = value; set_nz(x)
+        elif opcode == 0xA4:
+            y = value; set_nz(y)
+        elif opcode == 0x65:
+            adc(value)
+        elif opcode == 0xE5:
+            adc(value ^ 0xFF)
+        elif opcode == 0x25:
+            a &= value; set_nz(a)
+        elif opcode == 0x05:
+            a |= value; set_nz(a)
+        elif opcode == 0x45:
+            a ^= value; set_nz(a)
+        else:
+            result = a - value
+            status = _set_flag(status, FLAG_C, a >= value)
+            set_nz(result & 0xFF)
+
+    # Store operations: full 16-bit destination calculation; only zero-page
+    # writes can be represented in the current snapshot, but all are reported.
+    elif opcode in (0x85, 0x95, 0x8D, 0x9D, 0x99, 0x86, 0x8E, 0x84, 0x8C):
+        source = a if opcode in (0x85, 0x95, 0x8D, 0x9D, 0x99) else x if opcode in (0x86, 0x8E) else y
+        if opcode in (0x85, 0x95, 0x86, 0x84):
+            base = operand()
+            if base is None:
+                return _unsupported(opcode, pc, "truncated zero-page operand")
+            address = (base + x) & 0xFF if opcode == 0x95 else base
+            next_pc = (pc + 2) & 0xFFFF
+        else:
+            base = operand(2)
+            if base is None:
+                return _unsupported(opcode, pc, "truncated absolute operand")
+            if opcode == 0x9D:
+                address = (base + x) & 0xFFFF
+            elif opcode == 0x99:
+                address = (base + y) & 0xFFFF
+            else:
+                address = base
+            next_pc = (pc + 3) & 0xFFFF
+        memory_writes[address] = source
+
+    # Register increments/decrements and transfers.
+    elif opcode in (0xE8, 0xC8, 0xCA, 0x88, 0xAA, 0xA8, 0x8A, 0x98, 0x9A, 0xBA):
+        if opcode == 0xE8:
+            x = (x + 1) & 0xFF; set_nz(x)
+        elif opcode == 0xC8:
+            y = (y + 1) & 0xFF; set_nz(y)
+        elif opcode == 0xCA:
+            x = (x - 1) & 0xFF; set_nz(x)
+        elif opcode == 0x88:
+            y = (y - 1) & 0xFF; set_nz(y)
+        elif opcode == 0xAA:
+            x = a; set_nz(x)
+        elif opcode == 0xA8:
+            y = a; set_nz(y)
+        elif opcode == 0x8A:
+            a = x; set_nz(a)
+        elif opcode == 0x98:
+            a = y; set_nz(a)
+        elif opcode == 0x9A:
+            sp = x
+        else:
+            x = sp; set_nz(x)
+
+    # Accumulator shifts and rotates.
+    elif opcode in (0x0A, 0x4A, 0x2A, 0x6A):
+        old_carry = 1 if status & (1 << FLAG_C) else 0
+        if opcode == 0x0A:
+            status = _set_flag(status, FLAG_C, bool(a & 0x80))
+            a = (a << 1) & 0xFF
+        elif opcode == 0x4A:
+            status = _set_flag(status, FLAG_C, bool(a & 0x01))
+            a >>= 1
+        elif opcode == 0x2A:
+            status = _set_flag(status, FLAG_C, bool(a & 0x80))
+            a = ((a << 1) | old_carry) & 0xFF
+        else:
+            status = _set_flag(status, FLAG_C, bool(a & 0x01))
+            a = (a >> 1) | (0x80 if old_carry else 0)
+        set_nz(a)
+
+    # Single-flag operations and NOP.
+    elif opcode in (0x18, 0x38, 0xB8, 0xD8, 0xF8, 0x58, 0x78, 0xEA):
+        bit_value = {
+            0x18: (FLAG_C, False), 0x38: (FLAG_C, True),
+            0xB8: (FLAG_V, False), 0xD8: (FLAG_D, False),
+            0xF8: (FLAG_D, True), 0x58: (FLAG_I, False),
+            0x78: (FLAG_I, True),
+        }.get(opcode)
+        if bit_value is not None:
+            status = _set_flag(status, bit_value[0], bit_value[1])
+
+    else:
+        return _unsupported(opcode, pc, "opcode is outside the semantic predictor subset")
+
+    for name, value in (("A", a), ("X", x), ("Y", y), ("SP", sp)):
+        if value != snapshot[_REGISTER_INDEX[name]]:
+            register_updates[name] = value & 0xFF
+
+    return {
+        "schema": "intelligent_emulation.semantic_transition.v1",
+        "supported": True,
+        "opcode": opcode,
+        "source_pc": pc,
+        "next_pc": next_pc,
+        "register_updates": register_updates,
+        "status": status & 0xFF if status != snapshot[6] else None,
+        "memory_writes": memory_writes,
+        "reason": None,
+    }
