@@ -31,6 +31,9 @@ jobs:
       - name: Test byte-daemon lane evidence adapter
         working-directory: 8bit Predict
         run: python -m unittest -v test_structural_lane_evidence.py
+      - name: Test semantic opcode context map
+        working-directory: 8bit Predict
+        run: python -m unittest -v test_opcode_semantics.py
       - name: Test leakage-resistant held-out evaluation
         working-directory: 8bit Predict
         run: python -m unittest -v test_heldout_evaluation.py
