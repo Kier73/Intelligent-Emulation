@@ -23,7 +23,7 @@ if str(_VL_ROOT) not in sys.path:
 from BLM_D import ByteDaemon, ByteOrbitEstimator
 from emu6502 import CPU6502
 from programs_6502 import fibonacci, linear_counter, memory_scatter
-from opcode_semantics import describe_opcode
+from execution_context import capture_execution_contexts
 from structural_evidence import exact_rank, second_moment_report
 
 
@@ -175,38 +175,6 @@ def _program_counter(snapshot: bytes) -> int:
     if len(snapshot) < 6:
         raise ValueError("6502 snapshots must include the two-byte program counter")
     return snapshot[4] | (snapshot[5] << 8)
-
-
-def capture_execution_contexts(program: bytes, count: int) -> list[dict[str, str]]:
-    """Capture pre-instruction context; no target-state fields enter its key."""
-    cpu = CPU6502()
-    cpu.load_program(program)
-    contexts: list[dict[str, str]] = []
-    for _ in range(count):
-        if cpu.halted:
-            raise ValueError("program halted before requested context count")
-        pc = cpu.pc
-        opcode = cpu.read(pc)
-        flags = cpu.p & 0xC3  # N, V, Z, C
-        semantics = describe_opcode(opcode)
-        contexts.append({
-            **semantics,
-            "pc": f"{pc:04X}",
-            "opcode": f"{opcode:02X}",
-            "opcode_group": f"{opcode >> 5:03b}",
-            "flags": f"{flags:02X}",
-            "opcode_flags": f"{opcode:02X}:{flags:02X}",
-            "pc_opcode": f"{pc:04X}:{opcode:02X}",
-            "pc_opcode_flags": f"{pc:04X}:{opcode:02X}:{flags:02X}",
-            "register_bucket": f"{cpu.a >> 6}{cpu.x >> 6}{cpu.y >> 6}",
-            "operation_flags": f"{semantics['operation']}:{flags:02X}",
-            "family_flags": f"{semantics['operation_family']}:{flags:02X}",
-            "pc_operation": f"{pc:04X}:{semantics['operation']}",
-            "pc_operation_mode": f"{pc:04X}:{semantics['operation_mode']}",
-            "family_destination": f"{semantics['operation_family']}:{semantics['destination']}",
-        })
-        cpu.step()
-    return contexts
 
 
 def discover_context_features(contexts: list[dict[str, str]], *, min_support: int = 4) -> dict:
