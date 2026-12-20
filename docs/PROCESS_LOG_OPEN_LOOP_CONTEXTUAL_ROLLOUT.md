@@ -55,3 +55,20 @@ horizon is now expanded to 128 transitions to test whether that remains true.
   https://github.com/Kier73/Intelligent-Emulation/actions/runs/50665031909
 - Follow-up: compacted the benchmark report to retain per-lane summaries
   without emitting raw per-lane trace detail in CI logs.
+
+
+### Compact 128-step CI artifact
+
+The compact-report revision passed both structural bridge and pulse checks.
+The artifact was 106 KB rather than the multi-megabyte raw-trace report.
+
+| Family | Changed-lane accuracy | Persistence | Gain | Model coverage |
+|---|---:|---:|---:|---:|
+| Linear | 100.0% | 80.0% | +20.0 pp | 20.0% |
+| Fibonacci-style | 86.33–90.30% | 49.64–52.24% | +36.69–38.06 pp | 36.82–38.10% |
+| Scatter | 70.91–85.56% | 52.04–52.36% | +18.55–33.33 pp | 28.00–33.33% |
+
+All 9 variants had 100% source PC, opcode, and operation-family match rates
+across 128 rollout steps. Admitted models were 100% accurate on covered
+changed-lane observations. Artifact:
+https://github.com/Kier73/Intelligent-Emulation/actions/runs/50665231299
