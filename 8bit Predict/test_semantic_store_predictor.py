@@ -1,5 +1,7 @@
 import unittest
 from semantic_store_predictor import predict_zero_page_store
+from emu6502 import CPU6502
+from programs_6502 import memory_scatter
 
 def snapshot(*, a=0, x=0, y=0, pc=0x0600):
     state = bytearray(263)
@@ -27,6 +29,28 @@ class SemanticStorePredictorTests(unittest.TestCase):
         self.assertEqual(predict_zero_page_store(snapshot(), bytes((0xA9, 0x01))), {})
         self.assertEqual(predict_zero_page_store(snapshot(), bytes((0x85,))), {})
         self.assertEqual(predict_zero_page_store(snapshot(pc=0x0700), bytes((0x85, 0x10))), {})
+
+    def test_predictions_match_emulator_zero_page_stores_on_scatter(self):
+        program, _ = memory_scatter(count=30, start_value=0x41, base_address=0x30)
+        cpu = CPU6502()
+        cpu.load_program(program)
+        cpu.trace_memory_accesses = True
+        checked = 0
+        for _ in range(180):
+            if cpu.halted:
+                break
+            before = cpu.snapshot()
+            predicted = predict_zero_page_store(before, program)
+            cpu.step()
+            actual = {
+                address: value
+                for kind, address, value in cpu.last_memory_accesses
+                if kind == "write" and address < 256
+            }
+            if actual:
+                self.assertEqual(predicted, actual)
+                checked += len(actual)
+        self.assertGreater(checked, 0)
 
     def test_snapshot_width_is_checked(self):
         with self.assertRaises(ValueError):
