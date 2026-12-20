@@ -17,6 +17,7 @@ if str(_vl_root) not in sys.path:
     sys.path.insert(0, str(_vl_root))
 
 from BLM_D import ByteDaemon, ByteOrbitEstimator
+from execution_context import context_from_snapshot
 
 
 @dataclass(frozen=True)
@@ -48,6 +49,7 @@ class ContextualByteDaemonPredictor:
         self._global_fallback = b""
         self._estimator = ByteOrbitEstimator()
         self._observed_transitions = 0
+        self._predicted_rollout_steps = 0
 
     @classmethod
     def fit(
@@ -150,24 +152,79 @@ class ContextualByteDaemonPredictor:
             selected_feature_by_lane=dict(self.selected_feature_by_lane),
         )
 
-    def observe_transition(
+    def _advance_transition(
         self,
         source_context: dict[str, str],
-        actual_target: bytes,
+        target_snapshot: bytes,
+        *,
+        predicted: bool,
     ) -> None:
-        """Advance context counters only after the actual target is observed."""
         if self.width == 0:
-            raise ValueError("fit the predictor before observing transitions")
-        if len(actual_target) != self.width:
-            raise ValueError("actual target width must match the training snapshots")
+            raise ValueError("fit the predictor before advancing transitions")
+        if len(target_snapshot) != self.width:
+            raise ValueError("target width must match the training snapshots")
         for lane in range(self.width):
             feature = self.selected_feature_by_lane[str(lane)]
             if feature not in source_context:
                 raise KeyError(f"source context is missing selected feature {feature!r}")
             key = (lane, source_context[feature])
             self._occurrence_counts[key] = self._occurrence_counts.get(key, 0) + 1
-            self._last_values[key] = actual_target[lane]
-        self._observed_transitions += 1
+            self._last_values[key] = target_snapshot[lane]
+        if predicted:
+            self._predicted_rollout_steps += 1
+        else:
+            self._observed_transitions += 1
+
+    def observe_transition(
+        self,
+        source_context: dict[str, str],
+        actual_target: bytes,
+    ) -> None:
+        """Advance context counters only after the actual target is observed."""
+        self._advance_transition(source_context, actual_target, predicted=False)
+
+    def advance_predicted_transition(
+        self,
+        source_context: dict[str, str],
+        predicted_target: bytes,
+    ) -> None:
+        """Advance an explicit open-loop rollout using its own predicted state.
+
+        This state is synthetic model output, not an observation and not
+        additional evidence for model fitting.
+        """
+        self._advance_transition(source_context, predicted_target, predicted=True)
+
+    def rollout(
+        self,
+        program: bytes,
+        initial_snapshot: bytes,
+        *,
+        steps: int,
+        load_address: int = 0x0600,
+    ) -> list[bytes]:
+        """Perform open-loop one-step rollouts from predicted states.
+
+        The supplied program image is assumed static and is used only to
+        decode the next opcode from the predicted PC. Each predicted state
+        advances the rollout counter through advance_predicted_transition;
+        no real emulator target is read during the rollout.
+        """
+        if steps < 1:
+            raise ValueError("steps must be positive")
+        current = bytes(initial_snapshot)
+        if len(current) != self.width:
+            raise ValueError("initial snapshot width must match the fitted predictor")
+        outputs = []
+        for _ in range(steps):
+            source_context = context_from_snapshot(
+                current, program, load_address=load_address
+            )
+            prediction = self.predict_next(source_context)
+            current = prediction.predicted_bytes
+            self.advance_predicted_transition(source_context, current)
+            outputs.append(current)
+        return outputs
 
     def diagnostics(self) -> dict:
         """Return model coverage and the selected context distribution."""
@@ -185,5 +242,6 @@ class ContextualByteDaemonPredictor:
             "known_context_lane_series": len(self._occurrence_counts),
             "model_coverage": len(self._models) / len(self._occurrence_counts) if self._occurrence_counts else 0.0,
             "observed_post_fit_transitions": self._observed_transitions,
+            "predicted_rollout_steps": self._predicted_rollout_steps,
             "admission_threshold": self.admission_threshold,
         }
