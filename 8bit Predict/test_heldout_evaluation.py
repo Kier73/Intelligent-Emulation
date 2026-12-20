@@ -1,6 +1,7 @@
 import unittest
 
 from run_heldout_evaluation import (
+    capture_execution_contexts,
     discover_context_features,
     evaluate_phase_conditioned,
     evaluate_snapshots,
@@ -11,6 +12,15 @@ from run_heldout_evaluation import (
 
 
 class HeldoutByteLaneEvaluationTests(unittest.TestCase):
+    def test_preinstruction_context_decodes_semantic_operation(self):
+        program, _ = _program("linear", iterations=120, variant=0)
+        contexts = capture_execution_contexts(program, 5)
+        self.assertEqual(contexts[0]["operation"], "CLC")
+        self.assertEqual(contexts[1]["operation"], "LDA")
+        self.assertEqual(contexts[1]["addressing_mode"], "imm")
+        self.assertEqual(contexts[3]["operation_family"], "arithmetic")
+        self.assertEqual(contexts[3]["operation_mode"], "ADC:imm")
+
     def test_program_variants_change_the_underlying_transition_system(self):
         for name in ("linear", "fibonacci", "scatter"):
             first, label_first = _program(name, iterations=120, variant=0)
