@@ -80,7 +80,7 @@ A held-out match is evidence about the observed trace. It is not a proof of inde
 - `docs/TRACE_FORMAT.md` — trace encoding, reconstruction and integrity contract.
 - `tests/` — tests for the v2 kernel, byte-law discovery, microVM equivalence, observer quotients, Ground compilation, and cross-abstraction correspondence.
 - `VL_Continuity/` — byte daemon, recurrence and geometric continuity research.
-- `8bit Predict/` — 6502 byte-state prediction experiments, including leakage-resistant contextual rollout, deterministic store prediction, and a bounded semantic transition predictor for register/status/PC/memory effects with separate held-out scoring.
+- `8bit Predict/` — 6502 byte-state prediction experiments, including leakage-resistant contextual rollout, deterministic store prediction, and a bounded semantic transition predictor for register/status/PC/memory effects, conflict-aware recurrence composition, source-bound four-valued evidence, and a full-state 64 KiB adapter.
 - `General Bit Predict/` — generalized recurrence, ISA and atlas experiments.
 - `A_Infra/` — agent-facing runtime, receipts, Cell-0 surface and legacy organism automation.
 - `Intelligent Emulator/` — earlier neural/manifold emulation experiments.
