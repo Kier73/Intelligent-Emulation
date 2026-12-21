@@ -10,7 +10,7 @@ declared scope.
 
 ## State contract
 
-The input snapshot is the 263-byte 6502 representation:
+The base input snapshot is the 263-byte 6502 representation:
 
 - A, X, Y, SP
 - PC low byte, PC high byte
@@ -34,8 +34,11 @@ The initial bounded subset includes:
 
 - Immediate loads, arithmetic, logic and comparisons.
 - Zero-page loads, arithmetic, logic and comparisons supported by the emulator.
+- Absolute, indexed-absolute and indexed-indirect loads/arithmetic when a full
+  64 KiB memory image is supplied; without it, reads are limited to zero page.
 - STA, STX and STY store forms implemented by the local emulator.
 - Zero-page INC/DEC and ASL/LSR/ROL/ROR read-modify-write operations.
+- Absolute INC/DEC when a full 64 KiB memory image is supplied.
 - Register increments/decrements and register transfers.
 - Accumulator shifts and rotates.
 - Conditional branches using the pre-instruction status flags.
@@ -47,9 +50,9 @@ binary arithmetic semantics. This is not an independent MOS 6502 conformance
 claim. Decimal-mode arithmetic is not implemented by the local emulator and
 is therefore not inferred here.
 
-Stack operations, general indirect addressing, absolute-address read-modify-write
-operations, memory-mapped devices, interrupts and self-modifying code remain
-unsupported in this first transition slice. Indirect JMP is supported only
+Stack operations, general indirect addressing modes not explicitly listed
+above, absolute-address shifts/rotates, memory-mapped devices, interrupts and
+self-modifying code remain unsupported in this transition slice. Indirect JMP is supported only
 when its pointer bytes are inside the observed zero page; other pointer
 locations remain explicitly unsupported. In particular, the current
 snapshot does not include the stack page, so stack-dependent instructions
@@ -108,10 +111,10 @@ checks that the supplied static program bytes still match the corresponding
 region of the observed full memory image. A mismatch is refused as unsupported
 rather than decoded from stale program bytes.
 
-The core adapter retains the full memory image in its state and receipts; the
-semantic predictor's narrower snapshot is only a declared observation view.
-Writes outside zero page remain present in the prediction result, even though
-they cannot be written into the 263-byte rollout projection.
+The core adapter retains the full memory image in its state and receipts and
+passes it as the optional memory view. The 263-byte snapshot remains the
+rollout projection. Writes outside zero page remain present in the prediction
+result, even though they cannot be written into that projection.
 
 ## Four-valued transition evidence
 
