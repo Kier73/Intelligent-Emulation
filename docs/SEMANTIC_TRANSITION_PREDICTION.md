@@ -35,6 +35,7 @@ The initial bounded subset includes:
 - Immediate loads, arithmetic, logic and comparisons.
 - Zero-page loads, arithmetic, logic and comparisons supported by the emulator.
 - STA, STX and STY store forms implemented by the local emulator.
+- Zero-page INC/DEC and ASL/LSR/ROL/ROR read-modify-write operations.
 - Register increments/decrements and register transfers.
 - Accumulator shifts and rotates.
 - Conditional branches using the pre-instruction status flags.
@@ -46,7 +47,7 @@ binary arithmetic semantics. This is not an independent MOS 6502 conformance
 claim. Decimal-mode arithmetic is not implemented by the local emulator and
 is therefore not inferred here.
 
-Stack operations, general indirect addressing, read-modify-write memory
+Stack operations, general indirect addressing, absolute-address read-modify-write
 operations, memory-mapped devices, interrupts and self-modifying code remain
 unsupported in this first transition slice. Indirect JMP is supported only
 when its pointer bytes are inside the observed zero page; other pointer
