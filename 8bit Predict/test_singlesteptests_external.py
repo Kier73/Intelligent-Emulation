@@ -17,7 +17,12 @@ from semantic_transition_predictor import predict_semantic_transition
 
 
 DATA_DIR = os.environ.get("SINGLESTEP_TEST_DIR")
-OPCODES = ("a9", "a5", "ad", "69", "e9", "85", "e6", "f0", "4c", "0a")
+SEMANTIC_OPCODES = ("a9", "a5", "ad", "69", "e9", "85", "e6", "f0", "4c", "0a")
+BUS_TRACE_ONLY_OPCODES = (
+    "b5", "bd", "9d", "b1", "a1", "95", "06", "ee", "c6",
+    "b9", "99", "4a", "2a", "6a", "d0",
+)
+OPCODES = SEMANTIC_OPCODES + BUS_TRACE_ONLY_OPCODES
 BUS_TRACE_OPCODES = set(OPCODES)
 MAX_CASES_PER_OPCODE = 2000
 
@@ -67,6 +72,17 @@ class SingleStepExternalDifferentialTests(unittest.TestCase):
                     self.assertEqual(actual_bus, expected_bus, (case["name"], "bus trace"))
                     self.assertEqual(consumed, len(expected_bus), (case["name"], "cycle count"))
                     bus_matched += 1
+
+                # New instruction families are bus-only until their semantic
+                # predictor contract is independently implemented.
+                if opcode_hex not in SEMANTIC_OPCODES:
+                    per_opcode[opcode_hex] = {
+                        "matched": 0, "unsupported": 0,
+                        "decimal_skipped": 0, "bus_trace_matches": bus_matched,
+                        "semantic_scope": "not-in-current-predictor-contract",
+                    }
+                    bus_trace_matches += bus_matched
+                    continue
 
                 # Binary ADC/SBC are the current predictor contract. Do not
                 # conflate this with NMOS decimal-mode ALU/flag behavior.
