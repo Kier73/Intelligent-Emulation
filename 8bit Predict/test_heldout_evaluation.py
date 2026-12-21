@@ -38,6 +38,10 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         self.assertGreaterEqual(report["source_pc_match_rate"], 0.0)
         self.assertLessEqual(report["source_pc_match_rate"], 1.0)
         self.assertEqual(report["scope"], "recursive prediction; next context is decoded from the prior predicted snapshot")
+        self.assertGreater(report["semantic_transition_supported_steps"], 0)
+        self.assertIsNotNone(report["semantic_transition_register_accuracy"])
+        self.assertIsNotNone(report["semantic_transition_status_accuracy"])
+        self.assertIsNotNone(report["semantic_transition_pc_accuracy"])
 
     def test_program_variants_change_the_underlying_transition_system(self):
         for name in ("linear", "fibonacci", "scatter"):
