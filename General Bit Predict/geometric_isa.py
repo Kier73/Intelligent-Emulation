@@ -32,7 +32,6 @@ from __future__ import annotations
 
 import math
 import hashlib
-import struct
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple, Any
 
