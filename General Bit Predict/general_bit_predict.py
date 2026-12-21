@@ -252,6 +252,10 @@ class GeneralBitDaemon:
     using O(log N) matrix exponentiation over Z/MZ for order-k recurrences.
     """
     def __init__(self, key: OrbitKey):
+        if not isinstance(key, OrbitKey) or key.order < 1:
+            raise ValueError("GeneralBitDaemon requires a non-empty OrbitKey")
+        if len(key.initial_conditions) < key.order:
+            raise ValueError("OrbitKey initial conditions do not cover its recurrence order")
         self.key = key
         self.modulus = key.modulus
 
@@ -276,8 +280,17 @@ class GeneralBitDaemon:
             n >>= 1
         return result
 
-    def predict_state(self, n: int) -> int:
-        """Computes the state at cycle N instantaneously."""
+    def predict_state(self, n: int, *, apply_heuristic_holonomy: bool = False) -> int:
+        """Predict cycle n in O(log n) modular matrix multiplications.
+
+        Holonomy corrections are exploratory heuristics and are disabled by
+        default. They must be requested explicitly and are not part of a
+        holdout-verified recurrence claim.
+        """
+        if type(n) is not int or n < 0:
+            raise ValueError("target cycle must be a non-negative integer")
+        if type(apply_heuristic_holonomy) is not bool:
+            raise ValueError("apply_heuristic_holonomy must be a strict boolean")
         k = self.key.order
         if n < k: return self.key.initial_conditions[n] % self.modulus
 
@@ -294,7 +307,7 @@ class GeneralBitDaemon:
         for j in range(k):
             raw = (raw + m_pow[0][j] * state_vec[j]) % self.modulus
 
-        if self.key.has_curvature:
+        if apply_heuristic_holonomy and self.key.has_curvature:
             holonomy = self.key.holonomy
             amplitude = abs(holonomy.spectral_radius - 1.0) * self.modulus * 0.01
             correction = int(round(amplitude * math.sin(holonomy.correction_angle * n)))
