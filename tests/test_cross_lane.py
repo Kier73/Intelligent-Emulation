@@ -185,6 +185,25 @@ def test_discovers_two_source_modular_addition_law():
     assert report.candidate_triples_examined == 1
 
 
+def test_discovers_directional_two_source_subtraction_without_reordering_lanes():
+    frames = []
+    for index in range(30):
+        lane0 = (index * 7) & 0xFF
+        lane1 = (index * 13) & 0xFF
+        frames.append(bytes((lane0, lane1, (lane1 - lane0 + 17) & 0xFF)))
+    report = discover_multi_lane_relations(
+        frames, source_lanes=(1, 0), target_lanes=(2,),
+        validation=5, holdout=5,
+    )
+    relation, = report.relations
+    assert relation.kind == "sub_pair_mod256"
+    assert relation.source_lanes == (1, 0)
+    assert relation.parameters == (17,)
+    assert relation.validation_exact
+    assert relation.holdout_exact
+    assert relation.evaluate(bytes((20, 30, 0))) == 27
+
+
 def test_discovers_two_source_xor_law():
     report = discover_multi_lane_relations(
         _multi_source_frames(family="xor"), source_lanes=(0, 1),
