@@ -233,14 +233,17 @@ class ContextualByteDaemonPredictor:
             key = (lane, source_context[feature])
             daemon = self._models.get(key)
             reason = None
-            if daemon is None:
-                reason = "no-admitted-context-model"
-            elif validation_changes < min_validation_changes:
+            # Report the weakest evidence boundary first: a lane with no
+            # repeated validation changes has not earned model admission,
+            # regardless of whether a training-prefix fit happened to exist.
+            if validation_changes < min_validation_changes:
                 reason = "insufficient-validation-changes"
             elif coverage < min_model_coverage:
                 reason = "insufficient-validation-model-coverage"
             elif delta is None or delta <= min_validation_delta:
                 reason = "no-positive-validation-improvement"
+            elif daemon is None:
+                reason = "no-admitted-context-model"
 
             if reason is not None:
                 values.append(None)
