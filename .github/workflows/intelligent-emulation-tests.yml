@@ -1,13 +1,19 @@
-name: Intelligent Emulation 8-bit tests
+name: Intelligent Emulation 8-bit and adapter tests
 
 on:
   push:
     paths:
       - "8bit Predict/**"
+      - "intelligent_emulation/**"
+      - "tests/**"
+      - "requirements-structural-evidence.txt"
       - ".github/workflows/intelligent-emulation-tests.yml"
   pull_request:
     paths:
       - "8bit Predict/**"
+      - "intelligent_emulation/**"
+      - "tests/**"
+      - "requirements-structural-evidence.txt"
       - ".github/workflows/intelligent-emulation-tests.yml"
 
 jobs:
@@ -25,3 +31,17 @@ jobs:
       - name: Run 8-bit prediction and emulator tests
         working-directory: 8bit Predict
         run: python -m unittest discover -v
+
+  core-6502-bridge-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest numpy -r requirements-structural-evidence.txt
+      - name: Test full-state 6502 semantic adapter
+        run: python -m pytest -q tests/test_cpu6502_adapter.py
