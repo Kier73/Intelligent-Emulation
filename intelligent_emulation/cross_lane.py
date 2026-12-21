@@ -374,6 +374,8 @@ def plan_cross_lane_probe(
     if isinstance(relations, (str, bytes)):
         raise CrossLaneError("relations must be a sequence of candidate models")
     candidates = tuple(relations)
+    if type(max_relations) is not int or max_relations < 2:
+        raise CrossLaneError("max_relations must be at least two")
     if not 2 <= len(candidates) <= max_relations:
         raise CrossLaneError("probe planning requires 2..max_relations candidates")
     if any(not isinstance(item, CrossLaneRelation) for item in candidates):
@@ -388,8 +390,6 @@ def plan_cross_lane_probe(
     digests = tuple(item.relation_digest for item in candidates)
     if len(digests) != len(set(digests)):
         raise CrossLaneError("candidate relation digests must be unique")
-    if type(max_relations) is not int or max_relations < 2:
-        raise CrossLaneError("max_relations must be at least two")
     if isinstance(candidate_values, (str, bytes)):
         raise CrossLaneError("candidate_values must be a sequence of byte values")
     values = tuple(candidate_values)
