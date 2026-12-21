@@ -43,6 +43,52 @@ class SemanticTransitionPredictorTests(unittest.TestCase):
         self.predict_and_compare(bytes((0x69, 0x00)), a=0xFF, p=0x25)
         self.predict_and_compare(bytes((0xE9, 0x01)), a=0x00, p=0x25)
 
+    def test_full_memory_addressing_modes_and_absolute_rmw(self):
+        cases = (
+            (bytes((0xAD, 0x34, 0x12)), {0x1234: 0x9A}, {}),
+            (bytes((0xBD, 0x30, 0x12)), {0x1232: 0x5B}, {"x": 2}),
+            (bytes((0xA1, 0x10)), {0x20: 0x34, 0x21: 0x12, 0x1234: 0xA5}, {"x": 0x10}),
+            (bytes((0xB1, 0x10)), {0x10: 0x33, 0x11: 0x12, 0x1234: 0xA5}, {"y": 1}),
+            (bytes((0xEE, 0x34, 0x12)), {0x1234: 0xFF}, {}),
+        )
+        for program, memory_values, registers in cases:
+            cpu = CPU6502(
+                a=0x37, x=registers.get("x", 0),
+                y=registers.get("y", 0), p=0x25,
+            )
+            for address, value in memory_values.items():
+                cpu.memory[address] = value
+            cpu.load_program(program)
+            cpu.trace_memory_accesses = True
+            before = cpu.snapshot()
+            predicted = predict_semantic_transition(
+                before, program, memory=bytes(cpu.memory)
+            )
+            self.assertTrue(predicted["supported"], predicted["reason"])
+            cpu.step()
+            after = cpu.snapshot()
+            for name, index in (("A", 0), ("X", 1), ("Y", 2), ("SP", 3)):
+                self.assertEqual(
+                    after[index],
+                    predicted["register_updates"].get(name, before[index]),
+                )
+            expected_status = predicted["status"] if predicted["status"] is not None else before[6]
+            self.assertEqual(after[6], expected_status)
+            self.assertEqual(predicted["next_pc"], after[4] | (after[5] << 8))
+            actual_writes = {
+                address: value for kind, address, value in cpu.last_memory_accesses
+                if kind == "write"
+            }
+            self.assertEqual(predicted["memory_writes"], actual_writes)
+
+    def test_absolute_read_without_full_memory_is_explicitly_unsupported(self):
+        cpu = CPU6502()
+        program = bytes((0xAD, 0x34, 0x12))
+        cpu.load_program(program)
+        result = predict_semantic_transition(cpu.snapshot(), program)
+        self.assertFalse(result["supported"])
+        self.assertIn("provide full memory", result["reason"])
+
     def test_zero_page_load_arithmetic_and_logic(self):
         for program in (
             bytes((0xA5, 0x20)), bytes((0xB5, 0x20)),
