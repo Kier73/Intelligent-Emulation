@@ -10,7 +10,7 @@ from intelligent_emulation.discovery_memory import (
 )
 from intelligent_emulation.interchange import VerificationOutcome, VerificationRecord
 from intelligent_emulation.structural_memory import (
-    MemoryStatus, StructuralMemoryError, StructuralMemoryStore,
+    MemoryStatus, StructuralMemoryStore,
 )
 
 
@@ -104,11 +104,12 @@ def test_memory_adapter_rejects_witness_borrowing_and_unknown_relation():
     relation = report.relations[0]
     store = StructuralMemoryStore()
     wrong = _witness("f" * 64, VerificationOutcome.SUPPORTED, "observer.other")
-    with pytest.raises(StructuralMemoryError, match="precondition borrowing"):
+    with pytest.raises(DiscoveryMemoryError, match="exact relation"):
         record_cross_lane_discoveries(
             store, report,
             witnesses_by_relation={relation.relation_digest: (wrong,)},
         )
+    assert store.current_revision.revision_number == 0
     with pytest.raises(DiscoveryMemoryError, match="unknown relations"):
         record_cross_lane_discoveries(store, report, witnesses_by_relation={"e" * 64: ()})
 
