@@ -49,15 +49,19 @@ assert final_state.data["value"] == 10
 assert all(receipt.committed for receipt in receipts)
 ```
 
+## Bit-prediction research
+
+`intelligent_emulation.bit_prediction` discovers constant, periodic and uniquely identified GF(2) recurrence laws over one-bit traces. `intelligent_emulation.boolean_flow` discovers exact scalar observable recurrences from fully declared coupled Boolean transition maps, including nonlinear ANFs, and exhaustively verifies the finite source domain before admission. Models must predict a held-out suffix exactly; recurrence coefficients are solved exactly and distant coordinates use packed companion-matrix exponentiation. See [the bit-prediction Ground](docs/BIT_PREDICTION_GROUND.md). A bit forecast remains a model prediction, not an acquired observation or proof of whole-machine equivalence.
+
 ## Byte-language research
 
 `intelligent_emulation.byte_language` currently discovers constant, affine, periodic, and second-order recurrence laws independently for each byte lane. A candidate must fit a training prefix and predict a held-out suffix exactly before it is exposed as a model.
 
-A held-out match is evidence about the observed trace. It is not a proof of indefinite future behaviour, and independent byte lanes do not yet capture cross-byte carry, shared control state, or variable-width transitions.
+The legacy `8bit Predict/byte_daemon_predict.py` now reserves a disjoint suffix for its confidence score; the regression tests guard against in-sample confidence inflation. A held-out match is evidence about the observed trace. It is not a proof of indefinite future behaviour, and independent byte lanes do not yet capture cross-byte carry, shared control state, or variable-width transitions.
 
 ## Repository map
 
-- `intelligent_emulation/` — bounded execution kernel, byte-trace model, observer-relative finite Grounds with row-scoped completeness, deterministic and relational runtimes, finite cross-abstraction correspondence proofs, state-scoped action mappings, verified trace-to-Ground conversion, and a first cross-ISA microVM/6502 bridge, plus exact observer-relative finite Ground minimization, task-sufficiency analysis, cost-aware observer acquisition planning, and active discrimination of finite Ground hypotheses.
+- `intelligent_emulation/` — bounded execution kernel, exact bit-trace predictor, byte-trace model, observer-relative finite Grounds with row-scoped completeness, deterministic and relational runtimes, finite cross-abstraction correspondence proofs, state-scoped action mappings, verified trace-to-Ground conversion, and a first cross-ISA microVM/6502 bridge, plus exact observer-relative finite Ground minimization, task-sufficiency analysis, cost-aware observer acquisition planning, and active discrimination of finite Ground hypotheses.
 - `intelligent_emulation/microvm.py` — bytecode and structured-instruction VM with an independent reference interpreter. `microvm_correspondence.py` compares its two realizers; `microvm_6502_correspondence.py` compiles a bounded subset to MOS 6502 and checks macro-step correspondence.
 - `intelligent_emulation/cpu6502_adapter.py` — adapter for the repository's existing 6502 emulator, with full 64 KiB state receipts.
 - `intelligent_emulation/genome.py` and `examples/microvm8_genome.json` — portable data-only system description and allow-listed primitive compiler.
@@ -94,7 +98,7 @@ See [deterministic semantic store prediction](docs/SEMANTIC_STORE_PREDICTION.md)
 The v2 core has no third-party runtime dependency. Run:
 
 ```bash
-python -m pytest tests/test_emulation_v2.py tests/test_legacy_byte_orbit.py tests/test_microvm.py -q
+python -m pytest tests/test_bit_prediction.py tests/test_boolean_flow.py tests/test_emulation_v2.py tests/test_legacy_byte_orbit.py tests/test_microvm.py -q
 python -m compileall -q intelligent_emulation
 ```
 

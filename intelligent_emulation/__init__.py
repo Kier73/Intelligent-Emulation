@@ -12,6 +12,11 @@ from .kernel import (
     run_program,
 )
 from .byte_language import ByteTraceModel, infer_byte_trace
+from .bit_prediction import BitTraceModel, infer_bit_trace
+from .boolean_flow import (
+    BooleanFlowRefused, BooleanObservableFlow, BooleanStatePrediction,
+    BooleanStateFlow, infer_boolean_observable_flow, infer_boolean_state_flow,
+)
 from .cross_lane import (
     CrossLaneError, CrossLaneRelation, CrossLaneDiscoveryReport,
     CrossLaneProbePlan, MultiLaneRelation, MultiLaneDiscoveryReport, MultiLaneProbePlan,
@@ -136,6 +141,9 @@ from .observer_quorum import (
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
     "Operation", "StepResult", "SystemDefinition", "execute_step",
+    "run_program", "ByteTraceModel", "infer_byte_trace", "BitTraceModel", "infer_bit_trace",
+    "BooleanFlowRefused", "BooleanObservableFlow", "BooleanStatePrediction",
+    "BooleanStateFlow", "infer_boolean_observable_flow", "infer_boolean_state_flow",
     "run_program", "ByteTraceModel", "infer_byte_trace",
     "CrossLaneError", "CrossLaneRelation", "CrossLaneDiscoveryReport",
     "CrossLaneProbePlan", "MultiLaneRelation", "MultiLaneDiscoveryReport", "MultiLaneProbePlan",
