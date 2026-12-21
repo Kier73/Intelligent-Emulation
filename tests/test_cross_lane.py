@@ -85,7 +85,7 @@ def test_rejects_invalid_splits_and_inconsistent_frames():
     with pytest.raises(CrossLaneError, match="common"):
         discover_cross_lane_relations([b"ab", b"abc", b"ab", b"ab", b"ab"])
     with pytest.raises(CrossLaneError, match="training"):
-        discover_cross_lane_relations(_affine_frames(4), validation=2, holdout=2)
+        discover_cross_lane_relations(_affine_frames(5), validation=2, holdout=2)
     with pytest.raises(CrossLaneError, match="unique"):
         discover_cross_lane_relations(
             _affine_frames(), source_lanes=(0, 0), target_lanes=(1,),
