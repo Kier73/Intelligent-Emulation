@@ -4,7 +4,9 @@ import hashlib
 
 import pytest
 
-from intelligent_emulation.cross_lane import discover_cross_lane_relations
+from intelligent_emulation.cross_lane import (
+    discover_cross_lane_relations, discover_multi_lane_relations,
+)
 from intelligent_emulation.discovery_memory import (
     DiscoveryMemoryError, record_cross_lane_discoveries,
 )
@@ -117,3 +119,20 @@ def test_memory_adapter_rejects_witness_borrowing_and_unknown_relation():
 def test_memory_adapter_rejects_invalid_residual_threshold():
     with pytest.raises(DiscoveryMemoryError, match="threshold_ppm"):
         record_cross_lane_discoveries(StructuralMemoryStore(), _report(), threshold_ppm=-1)
+
+
+
+def test_multi_lane_discovery_enters_structural_memory_as_hypothesis():
+    frames = []
+    for index in range(12):
+        left = (index * 7) & 0xFF
+        right = (index * 13) & 0xFF
+        frames.append(bytes((left, right, (left + right + 9) & 0xFF)))
+    report = discover_multi_lane_relations(
+        frames, source_lanes=(0, 1), target_lanes=(2,),
+        validation=3, holdout=3,
+    )
+    store = StructuralMemoryStore()
+    decision, = record_cross_lane_discoveries(store, report)
+    assert decision.status is MemoryStatus.HYPOTHESIS
+    assert decision.residual_ppm == 0
