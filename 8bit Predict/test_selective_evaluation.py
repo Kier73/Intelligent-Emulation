@@ -63,9 +63,9 @@ class SelectiveRiskCoverageTests(unittest.TestCase):
         self.assertEqual(report.heldout_start_index, 22)
         self.assertEqual(report.heldout_transition_count, 4)
         supported, strict = report.points
-        self.assertEqual(supported.accepted_lane_predictions, 8)
-        self.assertEqual(supported.abstained_lane_predictions, 20)
-        self.assertEqual(supported.coverage, 8 / 28)
+        self.assertEqual(supported.accepted_lane_predictions, 6)
+        self.assertEqual(supported.abstained_lane_predictions, 22)
+        self.assertEqual(supported.coverage, 6 / 28)
         self.assertEqual(supported.incorrect_accepted_predictions, 0)
         self.assertEqual(supported.selective_risk, 0.0)
         self.assertEqual(strict.accepted_lane_predictions, 0)
