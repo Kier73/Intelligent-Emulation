@@ -132,3 +132,25 @@ Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL
 - Each policy receives an independent predictor copy; only observed held-out targets advance the copy.
 - The held-out suffix is not used to tune thresholds or calibrate probabilities.
 - Added tests for coverage/risk accounting, zero-coverage abstention, baseline comparisons and predictor-state isolation. Awaiting CI.
+
+
+## 2026-12-21 — Stages 1, 4 and 9 further expanded
+
+### Stage 1: decimal arithmetic and indexed RMW
+- PR #62 merged absolute, zero-page-indexed and absolute-indexed INC/DEC and ASL/LSR/ROL/ROR bus operations.
+- The external bus campaign now reports **134,000 exact ordered traces across 67 opcode files**.
+- PR #65 merged NMOS decimal ADC/SBC in the emulator and semantic predictor.
+- The semantic campaign now reports **20,000 exact matches**, zero unsupported cases and zero decimal-mode skips across its ten selected opcode files.
+- All required CI checks passed.
+
+### Stage 4: held-out selective risk/coverage
+- PR #64 merged the fixed-policy held-out evaluator.
+- The synthetic regression fixture measured 6 accepted predictions out of 28 possible lane predictions, with 2 errors: empirical selective risk 1/3 and coverage 6/28.
+- A stricter policy abstained on all predictions. This is a finite fixture result, not a generalization guarantee.
+- All required CI checks passed.
+
+### Stage 9: multi-source active probes
+- PR #63 merged bounded active input selection for competing two-source byte laws.
+- Source-lane order is preserved for directional subtraction.
+- Probe plans report predicted partitions and remain explicitly unexecuted until an external observer supplies the actual observation.
+- All required CI checks passed.
