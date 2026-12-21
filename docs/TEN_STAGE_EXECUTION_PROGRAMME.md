@@ -1,0 +1,241 @@
+# Ten-stage execution programme
+
+**Repository:** `Kier73/Intelligent-Emulation`  
+**Status:** active programme; stages are cumulative, not a linear rewrite  
+**Revision:** 2026-12-21
+
+## Governing objective
+
+Build a general, evidence-governed computational modelling environment. It should acquire observations, form bounded Grounds and candidate models, execute models through declared realizers, compare predictions with independent evidence, discover reusable transition laws, and preserve verified discoveries for later composition.
+
+The programme does **not** assume universal inferability, universal prediction, or universal speedup. A model is never the target; a prediction is never an observation; a digest is not authentication; and finite agreement is never promoted beyond its declared domain.
+
+## Existing foundation discovered during programme kickoff
+
+The repository already contains substantial parts of the intended architecture:
+
+- `intelligent_emulation/kernel.py`: bounded deterministic execution, invariant gates, chained receipts.
+- `model.py`, `relational.py`, `observer_quotient.py`, `correspondence.py`: finite Grounds, four-valued evidence, relational successors, observer congruence, and cross-model correspondence.
+- `interchange.py`: source-linked observation envelopes, candidate model envelopes, and scope-limited verification records.
+- `trace.py`, `trace_ground.py`: receipt-bound trace serialization, page-delta compression, replay comparison, and Ground construction.
+- `byte_language.py`, `active_ground.py`, `measurement.py`: held-out byte-law discovery, active finite-hypothesis discrimination, observer composition and cost-aware acquisition.
+- `microvm.py`, `microvm_correspondence.py`, `microvm_6502_correspondence.py`: structured and bytecode VM realizers, independent reference execution, and bounded 6502 correspondence.
+- `cpu6502_adapter.py`, `structural_vision_adapter.py`, `recovery_adapter.py`, `ecpu_checkpoint_adapter.py`, plus VGI, VL-64, VL-K, vDNA, GTN, GTNS, I_Star and capsule adapters: cross-repository integration seams.
+- `structural_memory.py`, `range_first_sensing.py`, `observer_quorum.py`: gated structural memory, range-first acquisition planning, and independent observer joins.
+
+The programme therefore prioritizes **gap closure, integration, and independent evaluation** over duplicating these modules.
+
+## Stage 1 — Cycle-faithful emulation
+
+**Purpose:** Establish a grounded, observable reference system at instruction and bus-operation granularity.
+
+**Current evidence:** PRs #47 and #48 established bounded semantic and bus-trace campaigns. PR #49 was merged on 2026-12-21. The selected pinned SingleStepTests campaign reports 17,972 supported semantic matches and 20,000 exact bus-trace matches across ten selected opcode files. Decimal-mode ADC/SBC vectors are excluded only from the binary semantic predictor comparison; bus traces remain checked.
+
+**Remaining work:**
+1. Expand indexed zero-page and indexed-indirect dummy reads.
+2. Add absolute-indexed and indirect-indexed wrong-page reads, including unconditional store dummy reads.
+3. Expand memory RMW old-value/final-value write sequences.
+4. Add remaining implied, stack, JSR/RTS/RTI, interrupt and BRK bus sequences.
+5. Add NMOS decimal ADC/SBC semantics as a separate explicitly profiled operation.
+6. Add variant profiles (NMOS 6502, 2A03, 65C02) rather than silently mixing semantics.
+7. Grow opcode-vector coverage and report exact tested domains.
+
+**Gate:** Every promoted opcode/addressing-mode profile has independent final-state and ordered bus-trace agreement over a pinned, reproducible corpus. No claim of full conformance until the full declared profile is covered.
+
+## Stage 2 — Universal transition evidence
+
+**Purpose:** Give every predicted transition a portable, source-linked evidence record.
+
+**Existing base:** `interchange.py` separates ObservationEnvelope, ModelEnvelope and VerificationRecord; `trace.py` binds observations to execution receipts.
+
+**Programme addition:** `transition_evidence.py` introduces a TransitionEvidenceBundle. It binds:
+- target and revision;
+- operation and inputs;
+- initial observation digest;
+- model digest and predicted output;
+- optional observed outcome;
+- event/receipt digests;
+- declared scope and assumptions;
+- optional independent verification record.
+
+Its claim digest excludes later observations and verifier output, avoiding circularity. Its bundle digest includes the completed evidence links. Validation checks that the supplied envelopes match the references and that the verifier binds the required evidence.
+
+**Remaining work:**
+1. Add adapters from 6502, microVM, FileVisor and E-CPU receipts.
+2. Add JSONL bundle streaming and append-only bundle catalogues.
+3. Add stable operation and event identity rules.
+4. Add evidence freshness and source-revalidation policies.
+5. Add a compact binary representation only after the data contract stabilizes.
+
+**Gate:** A consumer can validate a transition bundle without trusting the producer's in-memory objects, and cannot mistake a prediction for an acquired observation.
+
+## Stage 3 — Automatic transition-law discovery
+
+**Purpose:** Extract generalizable candidate laws from observations, not merely fit isolated traces.
+
+**Existing base:** `byte_language.py` discovers constant, affine, periodic and second-order recurrence laws with exact held-out checks. `active_ground.py` chooses bounded probes that discriminate finite deterministic hypotheses.
+
+**Remaining work:**
+1. Move from independent byte lanes toward cross-lane relations, carry dependencies and shared latent control.
+2. Discover operation-conditioned laws, not only time-indexed trace recurrences.
+3. Generate symbolic candidate rules with explicit domains and preconditions.
+4. Use boundary-focused and adversarial test generation.
+5. Minimize counterexamples and preserve them as regression fixtures.
+6. Track model complexity, evidence count and holdout performance.
+7. Retain competing hypotheses rather than overwriting them.
+
+**Gate:** A discovered law predicts an independent holdout and survives generated boundary cases; every claim records its finite scope and unresolved alternatives.
+
+## Stage 4 — Transition-aware bit prediction
+
+**Purpose:** Join bit-local prediction with structural, contextual and temporal evidence.
+
+**Existing base:** `8bit Predict/`, `General Bit Predict/`, contextual byte predictors, semantic transition predictors, held-out evaluation and the lane-evidence adapters.
+
+**Remaining work:**
+1. Audit all bit-prediction mechanisms and separate reusable primitives from experiment-specific code.
+2. Build a common evaluation interface for bit-local, byte-contextual and structural predictors.
+3. Feed verified transition events as contextual evidence without leaking target outputs.
+4. Add calibration, selective prediction and abstention.
+5. Compare models on identical held-out splits and under distribution shift.
+6. Measure accuracy, latency, memory, throughput and energy proxies.
+7. Explore sparse event-driven updates and rolling-cache/structural-memory separation.
+
+**Gate:** Improvements beat simple baselines on held-out and shifted distributions at a measured cost; unsupported bits remain explicitly unknown.
+
+## Stage 5 — Compositional execution
+
+**Purpose:** Compose verified primitive operations into larger programs while preserving intermediate observability.
+
+**Existing base:** bounded kernel, Emulation Genome, microVM, relational runtime, observer quotients and correspondence witnesses.
+
+**Remaining work:**
+1. Define an operation descriptor with state schema, preconditions, effects, observations and invariants.
+2. Add composition rules for compatible operation domains.
+3. Propagate invariants and evidence scope through sequences.
+4. Preserve event order and intermediate observation boundaries.
+5. Compare composed execution with direct reference execution.
+6. Add partial-order/dependency representation where operations commute.
+7. Add explicit reversibility contracts and inverse witnesses where available.
+
+**Gate:** Composition preserves the declared semantics, event ordering and proof obligations; invalid or under-specified compositions fail closed.
+
+## Stage 6 — Recovery-aware execution
+
+**Purpose:** Resume from verified work without conflating operation replay with source re-reading or result delivery.
+
+**Existing base:** `recovery_adapter.py`, `ecpu_checkpoint_adapter.py`, trace receipts, and FileVisor/E-CPU checkpoint contracts.
+
+**Remaining work:**
+1. Normalize operation identity, idempotency keys and commit states.
+2. Separate attempted, committed, published and acknowledged events.
+3. Bind checkpoints to model, realizer, source revisions, evidence catalogue and dependency DAG.
+4. Resume only from compatible checkpoints.
+5. Revalidate remote observations when source freshness is uncertain.
+6. Test crashes between every commit/publication boundary.
+7. Verify exactly-once effect claims only where the underlying substrate supports them.
+
+**Gate:** Crash/restart tests demonstrate safe recovery; stale or incompatible evidence is revalidated or rejected, never silently trusted.
+
+## Stage 7 — Cross-architecture emulation
+
+**Purpose:** Separate generic execution and evidence machinery from ISA-specific semantics.
+
+**Existing base:** 8-, 16-, 32-, 64-, 256- and 2048-bit research areas, CPU adapters, microVM and bounded microVM-to-6502 correspondence.
+
+**Remaining work:**
+1. Define an architecture adapter protocol for state, instruction, events, memory and profile identity.
+2. Start with the existing 65816 and RV32I adapters as contrasting targets.
+3. Add independent reference realizers and exact bounded fixtures.
+4. Normalize only the shared concepts; preserve ISA-specific flags, memory models and exception behaviour.
+5. Compare operation laws across architectures.
+6. Measure portability cost and identify abstractions that leak architecture details.
+
+**Gate:** A second architecture uses the common evidence/runtime layer without importing 6502 assumptions; cross-ISA equivalence is claimed only for an explicit mapped subset.
+
+## Stage 8 — Virtual Layer representation and interoperability
+
+**Purpose:** Establish a common data model for state, relations, observations, transformations, invariants and evidence.
+
+**Existing base:** ecosystem adapters and the observation/model/verification interchange envelopes.
+
+**Working abstraction:**
+`V = (S, R, O, T, I, E)`
+where S is state, R relationships, O observations, T transformations, I invariants, and E evidence.
+
+This is an engineering schema proposal, not a mathematical theorem.
+
+**Remaining work:**
+1. Define canonical identifiers, schema evolution and version negotiation.
+2. Map existing adapter outputs into the shared representation.
+3. Preserve modality-specific geometry and source locators.
+4. Add loss reports when translating between abstractions.
+5. Verify round trips and cross-repository correspondence.
+6. Keep authority and side-effect permissions separate from model/evidence exchange.
+
+**Gate:** Independent adapters can exchange and round-trip declared information without silently dropping semantic distinctions, provenance or uncertainty.
+
+## Stage 9 — Autonomous experimental discovery
+
+**Purpose:** Generate discriminating experiments, not merely execute supplied tests.
+
+**Existing base:** `active_ground.py`, `measurement.py`, observer quorum and Cell-0's orchestration environment.
+
+**Remaining work:**
+1. Build a hypothesis registry with immutable revisions.
+2. Generate candidate experiments from unresolved model boundaries.
+3. Rank experiments by expected discrimination, information gain and cost.
+4. Require external/independent observations for promotion.
+5. Automatically minimize counterexamples.
+6. Preserve failed hypotheses and conflicting evidence.
+7. Feed verified discoveries back into model libraries and test generation.
+
+**Gate:** The system produces reproducible new discoveries that improve held-out performance or reduce experiment cost, not merely more hypotheses.
+
+## Stage 10 — Evidence-governed computational laboratory
+
+**Purpose:** Integrate acquisition, modeling, execution, verification, discovery and recovery into a continuously improving research environment.
+
+**Existing base:** the v2 kernel, Ground/evidence modules, adapters, active experiments, structural memory and repository automation.
+
+**Remaining work:**
+1. Create a versioned registry of targets, Grounds, models, realizers, experiments and verification records.
+2. Track dependency graphs and evidence freshness.
+3. Require independent promotion gates and regression checks.
+4. Add rollback and reproducible environment capture.
+5. Measure verified discoveries per unit cost.
+6. Add cross-repository orchestration only through typed, bounded interfaces.
+7. Publish experiment reports with assumptions, failures and counterexamples.
+8. Keep autonomous proposal separate from autonomous promotion or external side effects.
+
+**Gate:** Each improvement is reproducible, independently assessed, reversible, and measurably useful compared with the prior registry revision.
+
+## Programme-wide scorecard
+
+Track at minimum:
+- semantic and event-trace agreement;
+- opcode/addressing/profile coverage;
+- held-out and distribution-shift generalization;
+- counterexample discovery and minimization;
+- predictor latency, memory and throughput;
+- recovery correctness under injected crashes;
+- cross-architecture reuse and translation loss;
+- evidence freshness and provenance completeness;
+- verified discoveries per unit compute.
+
+## Promotion vocabulary
+
+Every artifact must be labeled as one of:
+- **Observed:** acquired from a named source/observer.
+- **Derived:** computed from stated observations and assumptions.
+- **Hypothesized:** proposed but not yet independently established.
+- **Verified (scoped):** passed a named independent method within a declared domain.
+- **Refuted:** contradicted by evidence in the declared domain.
+- **Conflicted:** both supporting and refuting evidence exist.
+- **Unknown:** required evidence is absent.
+
+Do not silently upgrade one status to another.
+
+## Execution policy
+
+Work in small, independently reviewable increments. Prefer a new adapter over invasive rewrites. Merge only after the relevant tests and required CI checks pass. Keep research experiments isolated until their interfaces and evidence boundaries are stable. When a stage is already substantially implemented, improve its weakest measured boundary rather than rewriting it.
