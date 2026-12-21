@@ -8,6 +8,8 @@ from general_bit_predict import (
     HolonomyResult, OrbitKey, TraceCompressor, gauss_elim_mod,
 )
 from holographic_heap import HolographicHeap
+from geometric_isa import InstructionBlock, GeometricProgram
+from living_atlas import AtlasQuaternion
 
 
 class GeneralBitPredictorEvidenceTests(unittest.TestCase):
@@ -114,6 +116,33 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
         self.assertEqual(
             trace.reconstruct_with_status(10**6)["lane_statuses"],
             ["abstained-validation-mismatch"],
+        )
+
+    def test_geometric_isa_marks_within_block_and_program_extrapolation(self):
+        key = OrbitKey(
+            modulus=256, coefficients=[2, 255], initial_conditions=[1, 3],
+        )
+        block = InstructionBlock(
+            block_id="block-a", start_cycle=0, length=5,
+            orbit_keys=[key, None],
+            position=AtlasQuaternion(1.0, 0.0, 0.0, 0.0),
+            fallback_values=[0, 9],
+        )
+        program = GeometricProgram(
+            blocks=[block], modulus=256, total_cycles=5,
+        )
+        within = program.evaluate_with_status(4)
+        beyond = program.evaluate_with_status(10)
+        self.assertEqual(within["status"], "within-observed-program")
+        self.assertEqual(
+            within["lane_statuses"],
+            ["recurrence-verified-within-observed-block", "abstained-no-verified-orbit-key"],
+        )
+        self.assertEqual(within["values"][1], 9)
+        self.assertEqual(beyond["status"], "program-extrapolation-beyond-observed-trace")
+        self.assertEqual(
+            beyond["lane_statuses"][0],
+            "recurrence-extrapolation-beyond-observed-block",
         )
 
     def test_holographic_heap_requires_holdout_for_spatial_regions(self):
