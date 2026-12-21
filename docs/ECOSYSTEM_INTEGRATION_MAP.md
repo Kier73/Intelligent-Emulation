@@ -282,3 +282,39 @@ The next implementation should be a small **interoperability layer**, not a larg
 6. record the route, cost, proof scope and unresolved obligations in a durable integration receipt.
 
 This gives the ecosystem a shared seam while leaving each repository free to develop its own mathematics and realizers.
+
+
+## 12. Current semantic-transition integration (2026-12-21)
+
+The latest 8-bit build turns several cross-repository ideas into one tested
+prediction lifecycle:
+
+- **In-Formation-Space / Structural Vision:** the shared exact structural
+  evidence package is consumed by `structural_lane_evidence.py` and
+  held-out lane analysis. Its finite-window rank and innovation witnesses
+  describe observed byte-lane dependence without claiming future invariance.
+- **VL-Math:** the transition evidence ledger preserves neither,
+  support-only, refutation-only and conflict states. A model disagreement is
+  kept distinct from evidence about the actual target.
+- **Virtual Ground Interpreter:** semantic execution is admitted only from a
+  trusted source projection. Unsupported operations and observed refutations
+  invalidate that trust rather than silently promoting predictions to facts.
+- **E-CPU / FileVisor:** the full-state adapter binds the prediction to the
+  complete source-state and program digests, verifies the static program image,
+  and retains out-of-projection writes. Recovery must resume from the same
+  verified source frontier, not from a guessed local copy.
+- **VL-64 / R-CPU / VL-K / VL-I / vDNA-Lang / VLD-Genomic Algebra:** these
+  remain the natural next realizer families for transferring the same
+  source-bound transition contract beyond the current 6502 instruction set.
+- **V.I.P / SAVCE / i_star / Navigable-Compute:** these are the next
+  observation-selection and navigation targets. The current work establishes
+  a reliable transition substrate on which to test when additional state
+  should be observed, retained or discarded.
+
+The new memory-transform workload combines carry-dependent arithmetic,
+read-modify-write operations and branches. It exposed an unsafe composition
+policy in which semantic results could be propagated from an ungrounded
+source. The revised trust-gated policy reached 100% composed changed-lane
+accuracy across 12 linear, Fibonacci, scatter and memory-transform variants.
+See [the benchmark report](SEMANTIC_TRANSITION_BENCHMARK.md) for provenance,
+per-variant metrics and limits.
