@@ -355,20 +355,24 @@ writes; unsupported instructions return an explicit refusal. The base
 MOS 6502 adapter can additionally supply the complete 64 KiB memory image,
 bound to the source-state and program digests.
 
-The composition rule is deliberately conservative:
+The composition rule is source-trust gated:
 
-- a semantic prediction fills a state lane when the recurrence model does not
-  actively model that lane;
-- agreement between active recurrence and semantic models is recorded;
-- disagreement between active models remains explicit and is not silently
-  overwritten;
-- effects outside the 263-byte projection remain represented as
+- At an observed source state, a supported semantic instruction computes the
+  complete next 263-byte projection: declared writes are applied and all
+  non-written fields remain unchanged.
+- Recurrence agreement is recorded. Active recurrence disagreement is retained
+  as an explicit model conflict, but the tested deterministic semantic
+  transition takes precedence while its source remains trusted.
+- If an instruction is unsupported, the system falls back to recurrence and
+  invalidates semantic source trust for later open-loop steps. Semantic
+  overrides are not silently re-admitted without a new observation.
+- Effects outside the 263-byte projection remain represented as
   out-of-snapshot writes.
 
 The composed state advances the next open-loop step, while recurrence-only
 and composed accuracy remain separately reported. This is a first executable
-example of a specialist-model ensemble in which model coverage and model
-agreement are separate quantities.
+example of a specialist-model ensemble with explicit source provenance,
+model coverage and model disagreement.
 
 Transition evidence has a stricter admission rule than sequence forecasting.
 A next-state forecast can be scored after the synthetic rollout has drifted
