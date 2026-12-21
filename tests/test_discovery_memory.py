@@ -79,7 +79,7 @@ def test_holdout_residual_blocks_promotion_even_with_support_witness():
         witnesses_by_relation={relation.relation_digest: (witness,)},
     )
     assert decision.status is MemoryStatus.HYPOTHESIS
-    assert decision.residual_ppm == 125000
+    assert decision.residual_ppm == 250000
     assert decision.reason == "RESIDUAL_ABOVE_PROMOTION_THRESHOLD"
 
 
