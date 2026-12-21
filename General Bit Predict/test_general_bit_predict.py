@@ -9,6 +9,7 @@ from general_bit_predict import (
 )
 from holographic_heap import HolographicHeap
 from geometric_isa import InstructionBlock, GeometricProgram
+from geometric_gpu import GeometricWarpEngine
 from living_atlas import AtlasQuaternion
 
 
@@ -117,6 +118,45 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
             trace.reconstruct_with_status(10**6)["lane_statuses"],
             ["abstained-validation-mismatch"],
         )
+
+    def test_geometric_gpu_respects_thread_lattice_and_reports_extrapolation(self):
+        engine = GeometricWarpEngine(256)
+        snapshots = {
+            100 + 2 * index: [
+                (5 + 3 * index) % 256,
+                7,
+                (index * 73 + index * index * 19 + 11) % 256,
+            ]
+            for index in range(12)
+        }
+        geometry = engine.train(snapshots)
+        self.assertEqual(geometry.training_thread_start, 100)
+        self.assertEqual(geometry.training_thread_step, 2)
+        within = engine.predict_with_status(122)
+        beyond = engine.predict_with_status(124)
+        self.assertEqual(within["sequence_index"], 11)
+        self.assertEqual(
+            within["lane_statuses"][0],
+            "recurrence-verified-within-observed-threads",
+        )
+        self.assertEqual(
+            beyond["lane_statuses"][0],
+            "recurrence-extrapolation-beyond-training-threads",
+        )
+        self.assertEqual(beyond["values"][0], (5 + 3 * 12) % 256)
+        self.assertEqual(
+            beyond["lane_statuses"][2],
+            "abstained-last-observed-fallback",
+        )
+        with self.assertRaisesRegex(ValueError, "thread-index lattice"):
+            engine.predict(123)
+
+    def test_geometric_gpu_rejects_irregular_training_thread_ids(self):
+        engine = GeometricWarpEngine(256)
+        snapshots = {index: [index] for index in range(9)}
+        snapshots[10] = [10]
+        with self.assertRaisesRegex(ValueError, "regular positive-step lattice"):
+            engine.train(snapshots)
 
     def test_geometric_isa_marks_within_block_and_program_extrapolation(self):
         key = OrbitKey(
