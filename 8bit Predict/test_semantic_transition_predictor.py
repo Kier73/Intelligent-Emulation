@@ -203,9 +203,28 @@ class SemanticTransitionPredictorTests(unittest.TestCase):
         result = compose_semantic_transition(
             bytes(source), bytes(recurrence), semantic, active_lanes={0}
         )
-        self.assertEqual(result["snapshot"][0], 9)
+        self.assertEqual(result["snapshot"][0], 5)
         self.assertEqual(result["conflicts"][0]["field"], "A")
         self.assertEqual(result["conflicts"][0]["semantic_value"], 5)
+
+    def test_composition_blocks_semantics_from_untrusted_source(self):
+        source = bytearray(263)
+        recurrence = bytearray(source)
+        recurrence[0] = 9
+        semantic = {
+            "supported": True,
+            "register_updates": {"A": 5},
+            "status": None,
+            "next_pc": 0x0601,
+            "memory_writes": {0x1234: 0x88},
+        }
+        result = compose_semantic_transition(
+            bytes(source), bytes(recurrence), semantic, source_trusted=False
+        )
+        self.assertEqual(result["snapshot"], bytes(recurrence))
+        self.assertFalse(result["semantic_applied"])
+        self.assertTrue(result["blocked_by_untrusted_source"])
+        self.assertEqual(result["out_of_snapshot_writes"], {0x1234: 0x88})
 
     def test_composition_records_agreement_and_unrepresented_writes(self):
         source = bytearray(263)
