@@ -154,3 +154,19 @@ Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL
 - Source-lane order is preserved for directional subtraction.
 - Probe plans report predicted partitions and remain explicitly unexecuted until an external observer supplies the actual observation.
 - All required CI checks passed.
+
+
+## 2026-12-21 — Stage 4 General Bit Predict audit and evidence gates (PR #67)
+
+- Replaced the unsafe composite-modulus divide-by-power-of-two fallback in `gauss_elim_mod` with unit-pivot-only elimination. Non-unit-pivot systems abstain; this avoids false coefficient solutions but is incomplete.
+- Added `fit_verified_orbit_key`, a shared prefix-fit/disjoint-suffix-validation contract.
+- Refactored TraceCompressor, geometric ISA/GPU and Holographic Heap to retain only exact holdout-verified recurrence keys.
+- Expanded geometric ISA recurrence identity to include the full coefficient vector and modulus, not just the first two coefficients.
+- Set geometric ISA's window to twelve observations (ten fit plus two validation) to support recurrence orders up to five.
+- Required twelve regular-lattice GPU thread observations; mapped actual thread IDs to sequence indices and rejected irregular training lattices.
+- Added observed-window/extrapolation/abstention status methods and last-observed fallbacks.
+- Removed synthetic-zero treatment for missing temporal memory addresses.
+- Made holonomy correction opt-in and documented spectral chaos flags as heuristics, not proofs.
+- Corrected recurrence complexity statements to O(log N); made benchmark scripts portable.
+- CI: 17 General Bit Predict tests and 81 8-bit tests passed; CPU bridge, lane-evidence and pulse checks passed.
+- Remaining mathematical limitation: complete solving over composite rings needs Smith normal form or prime-power/CRT treatment.
