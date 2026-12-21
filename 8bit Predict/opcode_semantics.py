@@ -107,6 +107,7 @@ _add("4C", "JMP", "abs", "control-flow", "none", "PC")
 _add("6C", "JMP", "ind", "control-flow", "read", "PC")
 _add("20", "JSR", "abs", "control-flow", "stack-write", "PC")
 _add("60", "RTS", "impl", "control-flow", "stack-read", "PC")
+_add("40", "RTI", "impl", "control-flow", "stack-read", "PC/status")
 
 # Stack, transfers and status
 _add("48", "PHA", "impl", "stack", "stack-write", "stack")
