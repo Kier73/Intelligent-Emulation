@@ -280,10 +280,7 @@ class GeometricGPU:
     Usage:
         gpu = GeometricGPU(modulus=2**256, warp_size=256)
         gpu.train_kernel("my_kernel", {
-            0: [0, 100, 5],
-            1: [3, 103, 5],
-            2: [6, 106, 5],
-            3: [9, 109, 5],
+            tid: [3 * tid, 100 + 3 * tid, 5] for tid in range(10)
         })
         result = gpu.execute(thread_id=1000, kernel="my_kernel")
     """
@@ -315,9 +312,9 @@ class GeometricGPU:
         """
         Train the geometric model for a specific kernel.
 
-        The snapshots should map thread_id -> final register values,
-        captured from executing the kernel on a small number of training
-        threads (minimum 4).
+        The snapshots should map regularly spaced thread IDs to final
+        register values. At least ten training threads are required so a
+        disjoint two-thread validation suffix remains after fitting.
         """
         engine = GeometricWarpEngine(self.modulus)
         geometry = engine.train(thread_snapshots)
