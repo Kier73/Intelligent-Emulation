@@ -3,6 +3,7 @@ import unittest
 from emu6502 import CPU6502
 from run_heldout_evaluation import (
     capture_execution_contexts,
+    capture_memory_access_traces,
     discover_context_features,
     evaluate_lane_adaptive_holdout,
     evaluate_open_loop_rollout,
