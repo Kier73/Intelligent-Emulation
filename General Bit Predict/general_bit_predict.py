@@ -324,6 +324,94 @@ class GeneralBitDaemon:
 
         return raw
 
+@dataclass(frozen=True)
+class OrbitFitResult:
+    """A recurrence candidate plus its independent validation outcome."""
+
+    key: Optional[OrbitKey]
+    status: str
+    fit_count: int
+    validation_count: int
+    training_mismatches: int
+    validation_mismatches: int
+    coefficients: Tuple[int, ...]
+
+    @property
+    def verified(self) -> bool:
+        return self.key is not None and self.status == "holdout-verified-recurrence"
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "status": self.status,
+            "fit_count": self.fit_count,
+            "validation_count": self.validation_count,
+            "training_mismatches": self.training_mismatches,
+            "validation_mismatches": self.validation_mismatches,
+            "coefficients": list(self.coefficients),
+            "verified": self.verified,
+        }
+
+
+def fit_verified_orbit_key(
+    sequence: List[int],
+    modulus: int,
+    *,
+    validation_count: int = 2,
+) -> OrbitFitResult:
+    """Fit on a prefix and retain an OrbitKey only after exact suffix validation."""
+    estimator = GeneralOrbitEstimator(modulus)
+    if isinstance(sequence, (str, bytes, bytearray)):
+        raise ValueError("sequence must contain modular integer values")
+    values = list(sequence)
+    if type(validation_count) is not int or validation_count < 1:
+        raise ValueError("validation_count must be a positive integer")
+    fit_count = len(values) - validation_count
+    if fit_count < 4:
+        return OrbitFitResult(
+            None, "insufficient-observations", max(0, fit_count),
+            validation_count, 0, 0, (),
+        )
+    if any(type(value) is not int or not 0 <= value < modulus for value in values):
+        raise ValueError("sequence values must be integers within the configured modulus")
+
+    training = values[:fit_count]
+    validation = values[fit_count:]
+    coefficients = estimator.estimate_sequence(training)
+    if coefficients is None:
+        return OrbitFitResult(
+            None, "no-exact-training-recurrence", fit_count,
+            validation_count, 0, 0, (),
+        )
+
+    order = len(coefficients)
+    key = OrbitKey(
+        modulus=modulus,
+        coefficients=coefficients,
+        initial_conditions=training[:order],
+    )
+    daemon = GeneralBitDaemon(key)
+    training_mismatches = sum(
+        daemon.predict_state(index) != value
+        for index, value in enumerate(training)
+    )
+    validation_mismatches = sum(
+        daemon.predict_state(fit_count + offset) != value
+        for offset, value in enumerate(validation)
+    )
+    if training_mismatches:
+        status = "training-mismatch"
+        key = None
+    elif validation_mismatches:
+        status = "validation-mismatch"
+        key = None
+    else:
+        status = "holdout-verified-recurrence"
+    return OrbitFitResult(
+        key, status, fit_count, validation_count,
+        training_mismatches, validation_mismatches, tuple(coefficients),
+    )
+
+
 @dataclass
 class CompressedExecutionTrace:
     """Per-lane recurrence models plus explicit abstention/fallback status."""
