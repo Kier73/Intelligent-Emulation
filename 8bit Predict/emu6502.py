@@ -170,18 +170,54 @@ class CPU6502:
 
     # --- ALU operations ---
     def _adc(self, val: int) -> None:
-        """Math: A = A + val + C in Z/256Z with carry and overflow detection."""
-        a = self.a; c = 1 if self._flag(FLAG_C) else 0
-        result = a + val + c
-        self._set_flag(FLAG_C, result > 0xFF)
-        # Math: overflow = same-sign inputs produce different-sign output
-        self._set_flag(FLAG_V, bool(~(a ^ val) & (a ^ result) & 0x80))
-        self.a = result & 0xFF
+        """Add with NMOS 6502 binary or BCD arithmetic and NMOS flag behavior."""
+        a = self.a
+        carry = 1 if self._flag(FLAG_C) else 0
+        binary_result = a + val + carry
+        self._set_flag(FLAG_V, bool(~(a ^ val) & (a ^ binary_result) & 0x80))
+
+        if self._flag(FLAG_D):
+            low = (a & 0x0F) + (val & 0x0F) + carry
+            high = (a >> 4) + (val >> 4)
+            if low >= 0x0A:
+                low += 0x06
+                high += 1
+            if high >= 0x0A:
+                high += 0x06
+            self._set_flag(FLAG_C, high >= 0x10)
+            self.a = (((high << 4) & 0xF0) | (low & 0x0F)) & 0xFF
+            # NMOS 6502 N and Z reflect the unadjusted binary ALU result.
+            self._set_flag(FLAG_N, bool(binary_result & 0x80))
+            self._set_flag(FLAG_Z, (binary_result & 0xFF) == 0)
+            return
+
+        self._set_flag(FLAG_C, binary_result > 0xFF)
+        self.a = binary_result & 0xFF
         self._update_nz(self.a)
 
     def _sbc(self, val: int) -> None:
-        """Math: A = A - val - (1-C), equivalent to ADC with one's complement."""
-        self._adc(val ^ 0xFF)
+        """Subtract with NMOS 6502 binary or BCD arithmetic and NMOS flags."""
+        a = self.a
+        carry = 1 if self._flag(FLAG_C) else 0
+        binary_result = a - val - (1 - carry)
+        self._set_flag(FLAG_C, binary_result >= 0)
+        self._set_flag(FLAG_V, bool((a ^ val) & (a ^ binary_result) & 0x80))
+        # NMOS 6502 N and Z reflect the unadjusted binary ALU result.
+        self._set_flag(FLAG_N, bool(binary_result & 0x80))
+        self._set_flag(FLAG_Z, (binary_result & 0xFF) == 0)
+
+        if self._flag(FLAG_D):
+            low = (a & 0x0F) - (val & 0x0F) - (1 - carry)
+            high = (a >> 4) - (val >> 4)
+            if low < 0:
+                low -= 0x06
+                high -= 1
+            if high < 0:
+                high -= 0x06
+            self.a = (((high << 4) & 0xF0) | (low & 0x0F)) & 0xFF
+            return
+
+        self.a = binary_result & 0xFF
 
     def _cmp(self, reg: int, val: int) -> None:
         """Math: set flags from (reg - val) mod 256 without storing result."""
