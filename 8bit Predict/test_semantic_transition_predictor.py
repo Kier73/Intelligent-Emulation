@@ -38,6 +38,14 @@ class SemanticTransitionPredictorTests(unittest.TestCase):
         self.predict_and_compare(bytes((0xA2, 0x00)))
         self.predict_and_compare(bytes((0xA0, 0x7F)))
 
+    def test_predictor_matches_nmos_decimal_adc_and_sbc(self):
+        # NMOS decimal mode stores BCD-adjusted A while N/Z/V reflect the
+        # unadjusted binary ALU result and C reflects decimal carry/no-borrow.
+        self.predict_and_compare(bytes([0x69, 0x55]), a=0x45, p=0x2C)
+        self.predict_and_compare(bytes([0x69, 0x01]), a=0x09, p=0x2C)
+        self.predict_and_compare(bytes([0xE9, 0x01]), a=0x00, p=0x2D)
+        self.predict_and_compare(bytes([0xE9, 0x01]), a=0x10, p=0x2D)
+
     def test_adc_and_sbc_boundary_flags(self):
         self.predict_and_compare(bytes((0x69, 0x01)), a=0x7F, p=0x24)
         self.predict_and_compare(bytes((0x69, 0x00)), a=0xFF, p=0x25)
