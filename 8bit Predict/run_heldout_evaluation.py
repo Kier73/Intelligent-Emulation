@@ -26,7 +26,9 @@ from programs_6502 import fibonacci, linear_counter, memory_scatter
 from execution_context import capture_execution_contexts, capture_memory_access_traces, context_from_snapshot
 from contextual_byte_predictor import ContextualByteDaemonPredictor
 from semantic_store_predictor import predict_zero_page_store
-from semantic_transition_predictor import predict_semantic_transition
+from semantic_transition_predictor import (
+    compose_semantic_transition, predict_semantic_transition,
+)
 from structural_evidence import exact_rank, second_moment_report
 
 
@@ -627,6 +629,10 @@ def evaluate_lane_adaptive_holdout(
         for row in rows
     )
     modeled = sum(row["active_model_changed_lane_count"] for row in rows)
+    composed_correct = sum(
+        (row["composed_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
+        for row in rows
+    )
     modeled_correct = sum(
         (row["active_model_changed_lane_accuracy"] or 0.0) * row["active_model_changed_lane_count"]
         for row in rows
@@ -690,6 +696,9 @@ def evaluate_open_loop_rollout(
     semantic_transition_predicted_writes = 0
     semantic_transition_address_covered = 0
     semantic_transition_matched_writes = 0
+    composition_semantic_only_fields = 0
+    composition_agreements = 0
+    composition_conflicts = 0
     for step in range(steps):
         predicted_source_context = context_from_snapshot(current, program)
         actual_source_context = contexts[train_count + step - 1]
@@ -717,6 +726,14 @@ def evaluate_open_loop_rollout(
         write_addresses = trace["write_addresses"]
         semantic_predictions = predict_zero_page_store(current, program)
         transition_prediction = predict_semantic_transition(current, program)
+        composition = compose_semantic_transition(
+            current, prediction.predicted_bytes, transition_prediction,
+            active_lanes=active_lanes,
+        )
+        composed_snapshot = composition["snapshot"]
+        composition_semantic_only_fields += len(composition["semantic_only_fields"])
+        composition_agreements += len(composition["agreements"])
+        composition_conflicts += len(composition["conflicts"])
         actual_memory_writes = {
             item["address"]: item["value"]
             for item in trace.get("accesses", [])
@@ -808,6 +825,17 @@ def evaluate_open_loop_rollout(
                 prediction.predicted_bytes[lane] == actual_target[lane]
                 for lane in range(width)
             ) / width,
+            "composed_all_byte_accuracy": sum(
+                composed_snapshot[lane] == actual_target[lane]
+                for lane in range(width)
+            ) / width,
+            "composed_changed_lane_accuracy": (
+                sum(composed_snapshot[lane] == actual_target[lane] for lane in changed_lanes)
+                / len(changed_lanes) if changed_lanes else None
+            ),
+            "composition_semantic_only_field_count": len(composition["semantic_only_fields"]),
+            "composition_agreement_count": len(composition["agreements"]),
+            "composition_conflict_count": len(composition["conflicts"]),
             "changed_lane_count": len(changed_lanes),
             "persistence_changed_lane_accuracy": (
                 baseline_changed / len(changed_lanes) if changed_lanes else None
@@ -876,9 +904,9 @@ def evaluate_open_loop_rollout(
             ),
         })
         predictor.advance_predicted_transition(
-            predicted_source_context, prediction.predicted_bytes
+            predicted_source_context, composed_snapshot
         )
-        current = prediction.predicted_bytes
+        current = composed_snapshot
 
     changed = sum(row["changed_lane_count"] for row in rows)
     baseline_correct = sum(
@@ -904,6 +932,14 @@ def evaluate_open_loop_rollout(
         "changed_lane_observations": changed,
         "persistence_changed_lane_accuracy": baseline,
         "open_loop_changed_lane_accuracy": accuracy,
+        "composed_open_loop_changed_lane_accuracy": composed_correct / changed if changed else None,
+        "composed_accuracy_delta_vs_recurrence": (
+            composed_correct / changed - accuracy
+            if changed and accuracy is not None else None
+        ),
+        "semantic_composition_semantic_only_fields": composition_semantic_only_fields,
+        "semantic_composition_agreements": composition_agreements,
+        "semantic_composition_conflicts": composition_conflicts,
         "changed_lane_accuracy_delta": accuracy - baseline if accuracy is not None and baseline is not None else None,
         "active_model_changed_lane_observations": modeled,
         "active_model_changed_lane_coverage": modeled / changed if changed else 0.0,
