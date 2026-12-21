@@ -637,8 +637,15 @@ def verify_cross_isa_quorum(
     isa_digests: Mapping[str, str],
     *,
     require_portable: bool = False,
+    context_evidence_digests: Sequence[str] = (),
 ) -> VerificationRecord:
-    """Verify that supplied native ISA builds emit the same decision witness digest."""
+    """Verify cross-ISA parity and optionally bind the claim's context evidence.
+
+    Context digests are references supplied by the caller. They are included
+    in the resulting VerificationRecord so a higher-level transition bundle
+    can validate evidence links; this verifier does not fetch or authenticate
+    those context artifacts.
+    """
     if not isinstance(decision, QuorumDecision):
         raise ObserverQuorumError("decision must be a QuorumDecision")
     if type(require_portable) is not bool:
@@ -652,8 +659,16 @@ def verify_cross_isa_quorum(
     if missing:
         raise ObserverQuorumError(f"missing ISA result digests: {', '.join(missing)}")
     supplied = {name: _sha256(isa_digests[name], f"isa_digests.{name}") for name in required}
+    if not isinstance(context_evidence_digests, Sequence) or isinstance(context_evidence_digests, (str, bytes)):
+        raise ObserverQuorumError("context_evidence_digests must be a sequence")
+    context = tuple(
+        _sha256(value, f"context_evidence_digests[{index}]")
+        for index, value in enumerate(context_evidence_digests)
+    )
+    if len(context) != len(set(context)):
+        raise ObserverQuorumError("context evidence digests must be unique")
     exact = all(value == decision.witness_digest for value in supplied.values())
-    evidence = tuple(dict.fromkeys((decision.witness_digest, *supplied.values())))
+    evidence = tuple(dict.fromkeys((decision.witness_digest, *supplied.values(), *context)))
     return VerificationRecord(
         subject_digest=decision.subject_digest,
         verifier_id="intelligent-emulation.cross-isa-quorum-verifier",
@@ -665,12 +680,15 @@ def verify_cross_isa_quorum(
             "target_digests": supplied,
             "expected_decision_digest": decision.witness_digest,
             "bit_exact": exact,
+            "context_evidence_digests": list(context),
+            "context_evidence_authenticated_by_this_verifier": False,
             "excludes": ["binary compilation provenance", "native host integrity"],
         },
         evidence_digests=evidence,
         assumptions=(
             "each supplied digest is the output of the named native target for the same receipt",
             "this comparison checks result parity, not the compiler or execution environment",
+            "caller-supplied context evidence digests are linked but not fetched or authenticated by this verifier",
         ),
     )
 
