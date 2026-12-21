@@ -81,7 +81,7 @@ class ContextualBytePredictorTests(unittest.TestCase):
         self.assertEqual(result.predicted_values[1], snapshots[23][1])
         self.assertEqual(result.abstained_positions, (2, 3, 4, 5, 6))
         self.assertTrue(all(value is None for value in result.predicted_values[2:]))
-        self.assertEqual(result.predicted_mask[:2], b"\\x01\\x01")
+        self.assertEqual(result.predicted_mask[:2], bytes((1, 1)))
         self.assertIn("insufficient-validation-changes", result.reasons_by_lane["2"])
         self.assertIn("not a probability", result.validation_support_by_lane["0"]["interpretation"])
         self.assertEqual(predictor.diagnostics(), before)
