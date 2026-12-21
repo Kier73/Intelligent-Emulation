@@ -120,7 +120,7 @@ def predict_cpu6502_semantic_transition(
             + memory[:256]
         )
         prediction = predict_semantic_transition(
-            snapshot, program, load_address=load_address
+            snapshot, program, load_address=load_address, memory=memory
         )
     return {
         "schema": "intelligent_emulation.cpu6502_semantic_prediction.v1",
