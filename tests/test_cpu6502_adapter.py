@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 from intelligent_emulation.kernel import EmulatedState
-from intelligent_emulation.cpu6502_adapter import run_cpu6502_program
+from intelligent_emulation.cpu6502_adapter import (
+    build_cpu6502_system, predict_cpu6502_semantic_transition,
+    run_cpu6502_program,
+)
 
 
 def test_existing_6502_runs_through_kernel_with_full_memory_receipts() -> None:
@@ -52,3 +55,29 @@ def test_existing_6502_runs_through_kernel_with_full_memory_receipts() -> None:
         expected = EmulatedState(revision=index + 1, data=expected_states[index])
         assert receipt.after_digest == expected.state_digest
         assert receipt.committed is True
+
+
+def test_semantic_prediction_is_bound_to_full_6502_state_and_program() -> None:
+    program = bytes([0xA9, 0x05])
+    system = build_cpu6502_system(program)
+    report = predict_cpu6502_semantic_transition(system.initial_state, program)
+
+    assert report["schema"] == "intelligent_emulation.cpu6502_semantic_prediction.v1"
+    assert len(report["source_state_digest"]) == 64
+    assert len(report["program_digest"]) == 64
+    assert report["prediction"]["supported"] is True
+    assert report["prediction"]["register_updates"] == {"A": 5}
+    assert report["prediction"]["next_pc"] == 0x0602
+
+
+def test_semantic_prediction_refuses_stale_static_program_image() -> None:
+    program = bytes([0xA9, 0x05])
+    system = build_cpu6502_system(program)
+    state = dict(system.initial_state)
+    memory = bytearray.fromhex(state["memory_hex"])
+    memory[0x0601] = 0x06
+    state["memory_hex"] = memory.hex()
+
+    report = predict_cpu6502_semantic_transition(state, program)
+    assert report["prediction"]["supported"] is False
+    assert "differs from the full observed memory state" in report["prediction"]["reason"]
