@@ -75,3 +75,10 @@
 - Added full-memory regression cases for absolute, absolute-X, (zero-page,X),
   (zero-page),Y reads and absolute INC, plus a partial-view refusal test.
 - Pending: verify the expanded memory-addressing suite in CI.
+
+- The first full-memory CI run exposed one opcode-dispatch error: absolute
+  INC/DEC were routed through the rotate-right fallback. The dispatch now
+  groups absolute and zero-page INC/DEC explicitly; the regression test
+  exercises the FF-to-00 zero-flag boundary.
+- Added a core adapter regression proving an absolute read at $1234 uses the
+  full observed memory image. The corrected run is pending.
