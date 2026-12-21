@@ -45,11 +45,22 @@ def record_cross_lane_discoveries(
     witness_map = witnesses_by_relation or {}
     if not isinstance(witness_map, Mapping):
         raise DiscoveryMemoryError("witnesses_by_relation must be a mapping")
+    if any(type(key) is not str for key in witness_map):
+        raise DiscoveryMemoryError("witness mapping keys must be relation digests")
     unknown = set(witness_map) - set(relation_digests)
     if unknown:
         raise DiscoveryMemoryError(
             "witness mapping references unknown relations: " + ", ".join(sorted(unknown))
         )
+    # Validate the complete witness map before mutating the append-only store.
+    for relation_digest, witnesses in witness_map.items():
+        if not isinstance(witnesses, Sequence) or isinstance(witnesses, (str, bytes)):
+            raise DiscoveryMemoryError("relation witnesses must be a sequence")
+        for witness in witnesses:
+            if not isinstance(witness, VerificationRecord):
+                raise DiscoveryMemoryError("relation witnesses must be VerificationRecord values")
+            if witness.subject_digest != relation_digest:
+                raise DiscoveryMemoryError("witness subject digest must match its exact relation")
 
     decisions = []
     for relation in report.relations:
@@ -57,8 +68,6 @@ def record_cross_lane_discoveries(
         mismatches = relation.validation_mismatches + relation.holdout_mismatches
         residual_ppm = (mismatches * 1_000_000) // denominator
         witnesses = witness_map.get(relation.relation_digest, ())
-        if not isinstance(witnesses, Sequence) or isinstance(witnesses, (str, bytes)):
-            raise DiscoveryMemoryError("relation witnesses must be a sequence")
         decisions.append(store.record_observation(
             subject_digest=relation.relation_digest,
             residual_ppm=residual_ppm,
