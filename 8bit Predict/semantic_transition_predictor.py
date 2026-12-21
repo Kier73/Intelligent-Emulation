@@ -55,14 +55,21 @@ def predict_semantic_transition(
     program: bytes,
     *,
     load_address: int = 0x0600,
+    memory: bytes | bytearray | None = None,
 ) -> dict:
-    """Predict supported register/status/zero-page-write effects of one opcode.
+    """Predict supported register/status/memory effects of one opcode.
 
     Snapshot layout is A, X, Y, SP, PC-low, PC-high, P, ZP[0..255].
-    This is a semantic side-channel to recurrence models, not a full emulator.
+    An optional full 64 KiB memory image enables reads outside zero page.
+    This remains a bounded semantic side-channel, not a full emulator.
     """
     if len(snapshot) != 263:
         raise ValueError("6502 semantic prediction requires a 263-byte snapshot")
+    if memory is not None:
+        if not isinstance(memory, (bytes, bytearray)) or len(memory) != 65536:
+            raise ValueError("full memory input must contain exactly 65536 bytes")
+        if bytes(memory[:256]) != snapshot[7:]:
+            raise ValueError("full memory zero page must match the source snapshot")
 
     pc = snapshot[4] | (snapshot[5] << 8)
     offset = pc - load_address
@@ -82,6 +89,44 @@ def predict_semantic_transition(
         if width == 1:
             return program[offset + 1]
         return program[offset + 1] | (program[offset + 2] << 8)
+
+    def read_memory(address: int) -> int | None:
+        address &= 0xFFFF
+        if memory is not None:
+            return memory[address]
+        if address < 256:
+            return _read_zp(snapshot, address)
+        return None
+
+    def effective_address(mode: str) -> int | None:
+        if mode in ("zp", "zpx", "zpy", "indx", "indy"):
+            base = operand()
+            if base is None:
+                return None
+            if mode == "zp":
+                return base
+            if mode == "zpx":
+                return (base + x) & 0xFF
+            if mode == "zpy":
+                return (base + y) & 0xFF
+            if mode == "indx":
+                pointer = (base + x) & 0xFF
+                low = _read_zp(snapshot, pointer)
+                high = _read_zp(snapshot, (pointer + 1) & 0xFF)
+                return (high << 8) | low
+            low = _read_zp(snapshot, base)
+            high = _read_zp(snapshot, (base + 1) & 0xFF)
+            return (((high << 8) | low) + y) & 0xFFFF
+        if mode in ("abs", "absx", "absy"):
+            base = operand(2)
+            if base is None:
+                return None
+            if mode == "absx":
+                return (base + x) & 0xFFFF
+            if mode == "absy":
+                return (base + y) & 0xFFFF
+            return base
+        return None
 
     def set_nz(value: int) -> None:
         nonlocal status
@@ -126,23 +171,41 @@ def predict_semantic_transition(
             status = _set_flag(status, FLAG_C, register >= immediate)
             set_nz(result & 0xFF)
 
-    # Zero-page loads and arithmetic/logical/compare operations.
-    elif opcode in (0xA5, 0xB5, 0xA6, 0xA4, 0x65, 0xE5, 0x25, 0x05, 0x45, 0xC5):
-        zp = operand()
-        if zp is None:
-            return _unsupported(opcode, pc, "truncated zero-page operand")
-        address = (zp + x) & 0xFF if opcode == 0xB5 else zp
-        value = _read_zp(snapshot, address)
-        next_pc = (pc + 2) & 0xFFFF
-        if opcode in (0xA5, 0xB5):
+    # Memory loads, arithmetic, logic and compare operations.
+    elif opcode in (
+        0xA5, 0xB5, 0xAD, 0xBD, 0xB9, 0xA1, 0xB1,
+        0xA6, 0xAE, 0xA4, 0xAC,
+        0x65, 0x6D, 0xE5, 0xED, 0x25, 0x05, 0x45, 0xC5, 0xCD,
+    ):
+        modes = {
+            0xA5: "zp", 0xB5: "zpx", 0xAD: "abs",
+            0xBD: "absx", 0xB9: "absy", 0xA1: "indx", 0xB1: "indy",
+            0xA6: "zp", 0xAE: "abs", 0xA4: "zp", 0xAC: "abs",
+            0x65: "zp", 0x6D: "abs", 0xE5: "zp", 0xED: "abs",
+            0x25: "zp", 0x05: "zp", 0x45: "zp",
+            0xC5: "zp", 0xCD: "abs",
+        }
+        mode = modes[opcode]
+        address = effective_address(mode)
+        if address is None:
+            return _unsupported(opcode, pc, "truncated or unresolved memory operand")
+        value = read_memory(address)
+        if value is None:
+            return _unsupported(
+                opcode, pc,
+                "effective memory address is outside observed zero page; provide full memory",
+            )
+        operand_bytes = 1 if mode in ("zp", "zpx", "zpy", "indx", "indy") else 2
+        next_pc = (pc + 1 + operand_bytes) & 0xFFFF
+        if opcode in (0xA5, 0xB5, 0xAD, 0xBD, 0xB9, 0xA1, 0xB1):
             a = value; set_nz(a)
-        elif opcode == 0xA6:
+        elif opcode in (0xA6, 0xAE):
             x = value; set_nz(x)
-        elif opcode == 0xA4:
+        elif opcode in (0xA4, 0xAC):
             y = value; set_nz(y)
-        elif opcode == 0x65:
+        elif opcode in (0x65, 0x6D):
             adc(value)
-        elif opcode == 0xE5:
+        elif opcode in (0xE5, 0xED):
             adc(value ^ 0xFF)
         elif opcode == 0x25:
             a &= value; set_nz(a)
@@ -178,12 +241,19 @@ def predict_semantic_transition(
             next_pc = (pc + 3) & 0xFFFF
         memory_writes[address] = source
 
-    # Zero-page read-modify-write operations.
-    elif opcode in (0xE6, 0xC6, 0x06, 0x46, 0x26, 0x66):
-        address = operand()
+    # Read-modify-write operations. Absolute INC/DEC require full memory
+    # when the target address is outside the observed zero page.
+    elif opcode in (0xE6, 0xC6, 0xEE, 0xCE, 0x06, 0x46, 0x26, 0x66):
+        mode = "abs" if opcode in (0xEE, 0xCE) else "zp"
+        address = effective_address(mode)
         if address is None:
-            return _unsupported(opcode, pc, "truncated zero-page operand")
-        value = _read_zp(snapshot, address)
+            return _unsupported(opcode, pc, "truncated memory operand")
+        value = read_memory(address)
+        if value is None:
+            return _unsupported(
+                opcode, pc,
+                "read-modify-write address is outside observed zero page; provide full memory",
+            )
         old_carry = 1 if status & (1 << FLAG_C) else 0
         if opcode == 0xE6:
             value = (value + 1) & 0xFF
@@ -208,7 +278,7 @@ def predict_semantic_transition(
             value = (value >> 1) | (0x80 if old_carry else 0)
             set_nz(value)
         memory_writes[address] = value
-        next_pc = (pc + 2) & 0xFFFF
+        next_pc = (pc + (3 if mode == "abs" else 2)) & 0xFFFF
 
     # Register increments/decrements and transfers.
     elif opcode in (0xE8, 0xC8, 0xCA, 0x88, 0xAA, 0xA8, 0x8A, 0x98, 0x9A, 0xBA):
