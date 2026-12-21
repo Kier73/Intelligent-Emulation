@@ -61,13 +61,14 @@ class KernelGeometry:
 
     For example, a kernel that computes output[tid] = tid * 3 + 5
     has orbit key (c1=0, c2=3) with initial conditions (5, 8).
-    The Geometric GPU evaluates this for any thread_id in O(log N).
+    The prototype evaluates IDs on the trained regular thread lattice. Values
+    beyond the held-out suffix are extrapolations, not independently verified.
     """
     kernel_name: str
     modulus: int
     n_registers: int
 
-    # Per-register spatial orbit keys (None = chaotic/irregular)
+    # Per-register spatial keys (None = no holdout-verified recurrence)
     spatial_keys: List[Optional[OrbitKey]]
 
     # Per-register temporal orbit keys (how each register evolves per cycle)
@@ -273,9 +274,9 @@ class GeometricGPU:
                         ANY thread at ANY cycle in O(log N)
 
     This provides:
-        1. Spatial extrapolation: predict any thread's registers
-        2. Temporal extrapolation: predict any cycle's state
-        3. Combined: predict thread T at cycle C in O(log T + log C)
+        1. Predict supported register lanes on the trained thread lattice
+        2. Label observed-window values, extrapolations and abstentions
+        3. Keep spatial and temporal evidence scopes separate
 
     Usage:
         gpu = GeometricGPU(modulus=2**256, warp_size=256)
