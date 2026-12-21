@@ -11,14 +11,14 @@ The existing GPU works like this:
     Cost: O(k*I + W) per instruction
 
 The Geometric GPU works like this:
-    1. Execute the kernel on k>=10 threads (training)
-    2. Lift the per-thread register trajectories into OrbitKeys
-    3. For any thread T and any cycle N, evaluate the orbit key directly
-    Cost: O(k*I + B*log(N)) for the entire kernel, where B = blocks
+    1. Observe a regularly indexed set of training threads
+    2. Fit each register lane on a prefix and verify a disjoint suffix
+    3. Predict only lanes with retained recurrence keys; abstain otherwise
 
-For a kernel with I=100 instructions across W=256 threads:
-    Existing GPU:  O(2*100 + 256) = 456 per instruction = 45,600 total
-    Geometric GPU: O(10*100 + 1*7) = 1007 total (one-shot)
+For one supported lane, recurrence evaluation costs O(log T) matrix
+multiplications in target thread index T. A batch still scales with the number
+of requested threads and modeled lanes. No universal speedup is claimed;
+the benchmark fixtures measure this prototype's actual costs.
 
 Architecture:
     GeometricWarpEngine:  Replaces per-instruction extrapolation with
@@ -35,7 +35,9 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
 # Import the Universal Emulator pipeline
-from general_bit_predict import GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon
+from general_bit_predict import (
+    OrbitKey, GeneralBitDaemon, fit_verified_orbit_key,
+)
 from geometric_isa import InstructionBlock, GeometricProgram, ProgramLifter
 from bifurcation_engine import BifurcationEngine
 from holographic_heap import HolographicHeap
@@ -50,22 +52,23 @@ from living_atlas import LivingAtlas, AtlasQuaternion
 @dataclass
 class KernelGeometry:
     """
-    The geometric structure of a GPU kernel.
+    The observed and inferred structure of a kernel's register lanes.
 
-    A kernel's behavior across thread indices is a spatial orbit:
+    A kernel's behavior across thread indices is modeled as a spatial sequence:
         register[r](thread_id) = f_r(thread_id)
 
     where f_r is governed by orbit keys in Z/M*Z.
 
     For example, a kernel that computes output[tid] = tid * 3 + 5
     has orbit key (c1=0, c2=3) with initial conditions (5, 8).
-    The Geometric GPU evaluates this for any thread_id in O(log N).
+    The prototype evaluates IDs on the trained regular thread lattice. Values
+    beyond the held-out suffix are extrapolations, not independently verified.
     """
     kernel_name: str
     modulus: int
     n_registers: int
 
-    # Per-register spatial orbit keys (None = chaotic/irregular)
+    # Per-register spatial keys (None = no holdout-verified recurrence)
     spatial_keys: List[Optional[OrbitKey]]
 
     # Per-register temporal orbit keys (how each register evolves per cycle)
@@ -78,6 +81,9 @@ class KernelGeometry:
     training_threads: int = 0
     training_cycles: int = 0
     compile_time_ms: float = 0.0
+    training_thread_start: int = 0
+    training_thread_step: int = 1
+    fallback_values: List[int] = field(default_factory=list)
 
     @property
     def spatial_coverage(self) -> float:
@@ -99,6 +105,9 @@ class KernelGeometry:
             "spatial_coverage": f"{self.spatial_coverage:.1%}",
             "temporal_coverage": f"{self.temporal_coverage:.1%}",
             "training_threads": self.training_threads,
+            "training_thread_start": self.training_thread_start,
+            "training_thread_step": self.training_thread_step,
+            "fallback_values": list(self.fallback_values),
             "compile_time_ms": f"{self.compile_time_ms:.2f}",
         }
 
@@ -113,22 +122,27 @@ class GeometricWarpEngine:
     instead of per-instruction execution or affine extrapolation.
 
     Workflow:
-        1. train(thread_snapshots) -- observe k>=10 threads executing the kernel
-        2. predict(thread_id) -- predict any thread's final state in O(log N)
+        1. train(thread_snapshots) -- observe regularly spaced thread IDs
+        2. predict_with_status(thread_id) -- return lane values and evidence scope
 
-    The engine discovers the spatial law governing how register values
-    vary across thread IDs, captures it as orbit keys, and evaluates
-    those keys for arbitrary thread indices.
+    Prediction is restricted to the trained thread-index lattice. Results
+    inside the observed suffix are distinguished from extrapolations beyond
+    the training window; unsupported lanes return last-observed fallbacks.
     """
 
-    MIN_TRAINING_THREADS = 10  # Enough observations for up to order-5 recurrences
+    MIN_TRAINING_THREADS = 12  # Ten fit observations plus two held-out checks
 
     def __init__(self, modulus: int):
+        if type(modulus) is not int or modulus < 2:
+            raise ValueError("modulus must be an integer greater than one")
         self.modulus = modulus
-        self.estimator = GeneralOrbitEstimator(modulus)
         self._spatial_keys: List[Optional[OrbitKey]] = []
+        self._fallback_values: List[int] = []
         self._trained = False
         self._n_registers = 0
+        self._thread_base = 0
+        self._thread_step = 1
+        self._training_threads = 0
 
     def train(
         self,
@@ -146,47 +160,44 @@ class GeometricWarpEngine:
         """
         t0 = time.perf_counter()
 
-        # Sort thread IDs for sequential orbit key extraction
+        # The recurrence index is the position on a regular thread-ID lattice.
         tids = sorted(thread_snapshots.keys())
         if len(tids) < self.MIN_TRAINING_THREADS:
             raise ValueError(
                 f"Need >= {self.MIN_TRAINING_THREADS} training threads, "
                 f"got {len(tids)}"
             )
+        if any(type(tid) is not int or tid < 0 for tid in tids):
+            raise ValueError("thread IDs must be non-negative integers")
+        steps = [right - left for left, right in zip(tids, tids[1:])]
+        if not steps or steps[0] <= 0 or any(step != steps[0] for step in steps):
+            raise ValueError("training thread IDs must form a regular positive-step lattice")
 
+        self._thread_base = tids[0]
+        self._thread_step = steps[0]
+        self._training_threads = len(tids)
         self._n_registers = len(thread_snapshots[tids[0]])
+        if self._n_registers < 1 or any(
+            len(thread_snapshots[tid]) != self._n_registers for tid in tids
+        ):
+            raise ValueError("all training threads must have one common non-zero register width")
+        if any(
+            type(value) is not int or not 0 <= value < self.modulus
+            for tid in tids for value in thread_snapshots[tid]
+        ):
+            raise ValueError("register values must be integers within the configured modulus")
+
         spatial_keys: List[Optional[OrbitKey]] = []
-
-        # Extract orbit keys for each register position
         for reg_idx in range(self._n_registers):
-            # Gather values across thread IDs for this register
             values = [thread_snapshots[tid][reg_idx] for tid in tids]
-
-            # Extract orbit keys from the full sequence
-            c_vals = self.estimator.estimate_sequence(values)
-
-            if c_vals is not None:
-                key = OrbitKey(
-                    coefficients=c_vals,
-                    initial_conditions=values[:len(c_vals)],
-                    modulus=self.modulus,
-                )
-                # Validate against ALL training threads
-                daemon = GeneralBitDaemon(key)
-                correct = sum(
-                    1 for i, tid in enumerate(tids)
-                    if daemon.predict_state(i) == values[i]
-                )
-                if correct == len(tids):
-                    spatial_keys.append(key)
-                else:
-                    spatial_keys.append(None)
-            else:
-                spatial_keys.append(None)
+            fit = fit_verified_orbit_key(
+                values, self.modulus, validation_count=2,
+            )
+            spatial_keys.append(fit.key)
 
         self._spatial_keys = spatial_keys
+        self._fallback_values = list(thread_snapshots[tids[-1]])
         self._trained = True
-
         t1 = time.perf_counter()
 
         return KernelGeometry(
@@ -197,29 +208,54 @@ class GeometricWarpEngine:
             temporal_keys=[None] * self._n_registers,
             training_threads=len(tids),
             compile_time_ms=(t1 - t0) * 1000,
+            training_thread_start=self._thread_base,
+            training_thread_step=self._thread_step,
+            fallback_values=list(self._fallback_values),
         )
 
-    def predict(self, thread_id: int) -> List[int]:
-        """
-        Predict the register state for any thread ID using orbit keys.
-
-        This is O(log N) where N = thread_id, vs O(I) for full execution.
-        """
+    def predict_with_status(self, thread_id: int) -> Dict[str, Any]:
         if not self._trained:
             raise RuntimeError("Engine must be trained first")
-
-        result = []
+        if type(thread_id) is not int or thread_id < self._thread_base:
+            raise ValueError("thread_id must be an integer on the trained thread lattice")
+        delta = thread_id - self._thread_base
+        if delta % self._thread_step:
+            raise ValueError("thread_id is not on the trained thread-index lattice")
+        sequence_index = delta // self._thread_step
+        values = []
+        lane_statuses = []
         for reg_idx, key in enumerate(self._spatial_keys):
             if key is not None:
-                daemon = GeneralBitDaemon(key)
-                result.append(daemon.predict_state(thread_id))
+                values.append(GeneralBitDaemon(key).predict_state(sequence_index))
+                lane_statuses.append(
+                    "recurrence-verified-within-observed-threads"
+                    if sequence_index < self._training_threads
+                    else "recurrence-extrapolation-beyond-training-threads"
+                )
             else:
-                result.append(0)
-        return result
+                values.append(self._fallback_values[reg_idx])
+                lane_statuses.append("abstained-last-observed-fallback")
+        return {
+            "thread_id": thread_id,
+            "sequence_index": sequence_index,
+            "values": values,
+            "lane_statuses": lane_statuses,
+            "training_thread_start": self._thread_base,
+            "training_thread_step": self._thread_step,
+            "training_threads": self._training_threads,
+        }
+
+    def predict(self, thread_id: int) -> List[int]:
+        """Return values; use predict_with_status to inspect evidence scope."""
+        return self.predict_with_status(thread_id)["values"]
 
     def predict_batch(self, thread_ids: List[int]) -> Dict[int, List[int]]:
         """Predict register states for multiple threads."""
         return {tid: self.predict(tid) for tid in thread_ids}
+
+    def predict_batch_with_status(self, thread_ids: List[int]) -> Dict[int, Dict[str, Any]]:
+        """Predict register states and evidence scope for multiple threads."""
+        return {tid: self.predict_with_status(tid) for tid in thread_ids}
 
 
 # ======================================================================
@@ -238,17 +274,14 @@ class GeometricGPU:
                         ANY thread at ANY cycle in O(log N)
 
     This provides:
-        1. Spatial extrapolation: predict any thread's registers
-        2. Temporal extrapolation: predict any cycle's state
-        3. Combined: predict thread T at cycle C in O(log T + log C)
+        1. Predict supported register lanes on the trained thread lattice
+        2. Label observed-window values, extrapolations and abstentions
+        3. Keep spatial and temporal evidence scopes separate
 
     Usage:
         gpu = GeometricGPU(modulus=2**256, warp_size=256)
         gpu.train_kernel("my_kernel", {
-            0: [0, 100, 5],
-            1: [3, 103, 5],
-            2: [6, 106, 5],
-            3: [9, 109, 5],
+            tid: [3 * tid, 100 + 3 * tid, 5] for tid in range(12)
         })
         result = gpu.execute(thread_id=1000, kernel="my_kernel")
     """
@@ -269,6 +302,7 @@ class GeometricGPU:
         # Execution statistics
         self.total_predictions = 0
         self.total_extrapolated = 0
+        self.total_abstained_lanes = 0
         self.total_exact = 0
 
     def train_kernel(
@@ -279,9 +313,9 @@ class GeometricGPU:
         """
         Train the geometric model for a specific kernel.
 
-        The snapshots should map thread_id -> final register values,
-        captured from executing the kernel on a small number of training
-        threads (minimum 4).
+        The snapshots should map regularly spaced thread IDs to final
+        register values. At least twelve training threads are required so a
+        disjoint two-thread validation suffix remains after fitting.
         """
         engine = GeometricWarpEngine(self.modulus)
         geometry = engine.train(thread_snapshots)
@@ -300,46 +334,80 @@ class GeometricGPU:
 
         return geometry
 
+    def execute_with_status(
+        self,
+        kernel_name: str,
+        thread_id: int,
+    ) -> Dict[str, Any]:
+        """Evaluate one thread and account only actual extrapolation/abstention."""
+        if kernel_name not in self._kernels:
+            raise KeyError(f"Unknown kernel: {kernel_name}")
+        engine, _ = self._kernels[kernel_name]
+        result = engine.predict_with_status(thread_id)
+        self.total_predictions += 1
+        if any(status == "recurrence-extrapolation-beyond-training-threads"
+               for status in result["lane_statuses"]):
+            self.total_extrapolated += 1
+        self.total_abstained_lanes += sum(
+            status == "abstained-last-observed-fallback"
+            for status in result["lane_statuses"]
+        )
+        return result
+
     def execute(
         self,
         kernel_name: str,
         thread_id: int,
     ) -> List[int]:
-        """
-        Execute a kernel for a specific thread ID.
-
-        Uses orbit key evaluation: O(log thread_id) per register.
-        """
-        if kernel_name not in self._kernels:
-            raise KeyError(f"Unknown kernel: {kernel_name}")
-
-        engine, geometry = self._kernels[kernel_name]
-        self.total_predictions += 1
-        self.total_extrapolated += 1
-        return engine.predict(thread_id)
+        """Return values; use execute_with_status to inspect evidence scope."""
+        return self.execute_with_status(kernel_name, thread_id)["values"]
 
     def execute_warp(
         self,
         kernel_name: str,
-        warp_start: int = 0,
+        warp_start: Optional[int] = None,
     ) -> Dict[int, List[int]]:
-        """Execute a full warp starting at the given thread ID."""
-        thread_ids = list(range(warp_start, warp_start + self.warp_size))
+        """Execute a warp along the kernel's trained thread-index lattice."""
+        if kernel_name not in self._kernels:
+            raise KeyError(f"Unknown kernel: {kernel_name}")
+        _, geometry = self._kernels[kernel_name]
+        if warp_start is None:
+            warp_start = geometry.training_thread_start
+        thread_ids = [
+            warp_start + index * geometry.training_thread_step
+            for index in range(self.warp_size)
+        ]
         return self.execute_batch(kernel_name, thread_ids)
+
+    def execute_batch_with_status(
+        self,
+        kernel_name: str,
+        thread_ids: List[int],
+    ) -> Dict[int, Dict[str, Any]]:
+        """Execute multiple threads and retain each lane's evidence status."""
+        if kernel_name not in self._kernels:
+            raise KeyError(f"Unknown kernel: {kernel_name}")
+        engine, _ = self._kernels[kernel_name]
+        results = engine.predict_batch_with_status(thread_ids)
+        self.total_predictions += len(thread_ids)
+        for result in results.values():
+            if any(status == "recurrence-extrapolation-beyond-training-threads"
+                   for status in result["lane_statuses"]):
+                self.total_extrapolated += 1
+            self.total_abstained_lanes += sum(
+                status == "abstained-last-observed-fallback"
+                for status in result["lane_statuses"]
+            )
+        return results
 
     def execute_batch(
         self,
         kernel_name: str,
         thread_ids: List[int],
     ) -> Dict[int, List[int]]:
-        """Execute a kernel for multiple thread IDs."""
-        if kernel_name not in self._kernels:
-            raise KeyError(f"Unknown kernel: {kernel_name}")
-
-        engine, _ = self._kernels[kernel_name]
-        self.total_predictions += len(thread_ids)
-        self.total_extrapolated += len(thread_ids)
-        return engine.predict_batch(thread_ids)
+        """Return values for multiple threads; statuses are available separately."""
+        results = self.execute_batch_with_status(kernel_name, thread_ids)
+        return {thread_id: result["values"] for thread_id, result in results.items()}
 
     def kernel_geometry(self, kernel_name: str) -> Optional[KernelGeometry]:
         """Get the geometric metadata for a trained kernel."""
@@ -352,6 +420,7 @@ class GeometricGPU:
             "total_kernels": len(self._kernels),
             "total_predictions": self.total_predictions,
             "total_extrapolated": self.total_extrapolated,
+            "total_abstained_lanes": self.total_abstained_lanes,
             "warp_size": self.warp_size,
             "modulus_bits": self.modulus.bit_length(),
             "atlas_grounds": len(self.atlas.grounds),

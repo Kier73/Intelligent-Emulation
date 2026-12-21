@@ -8,6 +8,7 @@ not probabilities or claims of semantic independence.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -22,9 +23,14 @@ if str(_VL_ROOT) not in sys.path:
 
 from BLM_D import ByteDaemon, ByteOrbitEstimator
 from emu6502 import CPU6502
-from programs_6502 import fibonacci, linear_counter, memory_scatter
+from programs_6502 import fibonacci, linear_counter, memory_scatter, memory_transform
 from execution_context import capture_execution_contexts, capture_memory_access_traces, context_from_snapshot
 from contextual_byte_predictor import ContextualByteDaemonPredictor
+from semantic_store_predictor import predict_zero_page_store
+from semantic_transition_predictor import (
+    compose_semantic_transition, predict_semantic_transition,
+    TransitionEvidenceLedger,
+)
 from structural_evidence import exact_rank, second_moment_report
 
 
@@ -57,6 +63,16 @@ def _program(name: str, iterations: int, variant: int = 0) -> tuple[bytes, str]:
         start_value, base_address = layouts[variant]
         count = max(40, iterations // 2)
         return memory_scatter(count=count, start_value=start_value, base_address=base_address)[0], f"base-{base_address:02x}-value-{start_value:02x}"
+    if name == "memory_transform":
+        settings = (
+            (1, (0x7F, 0xFF, 0x00, 0x81, 0x01)),
+            (3, (0x10, 0x7F, 0x01, 0xFF, 0x80)),
+            (7, (0xF0, 0x00, 0xFF, 0x55, 0xAA)),
+        )
+        step, initial = settings[variant]
+        return memory_transform(
+            iterations=iterations, step_value=step, initial=initial
+        )[0], f"step-{step}-initial-" + "-".join(f"{value:02x}" for value in initial)
     raise ValueError(f"unknown program: {name}")
 
 
@@ -681,6 +697,30 @@ def evaluate_open_loop_rollout(
     zero_page_write_rule_modeled = 0
     zero_page_write_rule_correct = 0
     untracked_write_events = 0
+    semantic_actual_writes = 0
+    semantic_predicted_writes = 0
+    semantic_address_covered_writes = 0
+    semantic_matched_writes = 0
+    semantic_value_correct = 0
+    semantic_transition_steps = 0
+    semantic_register_observations = 0
+    semantic_register_correct = 0
+    semantic_status_observations = 0
+    semantic_status_correct = 0
+    semantic_pc_observations = 0
+    semantic_pc_correct = 0
+    semantic_transition_actual_writes = 0
+    semantic_transition_predicted_writes = 0
+    semantic_transition_address_covered = 0
+    semantic_transition_matched_writes = 0
+    composition_semantic_only_fields = 0
+    composition_agreements = 0
+    composition_conflicts = 0
+    semantic_evidence_ledger = TransitionEvidenceLedger()
+    semantic_source_trusted = True
+    semantic_source_match_steps = 0
+    semantic_evidence_comparisons = 0
+    semantic_unverifiable_source_steps = 0
     for step in range(steps):
         predicted_source_context = context_from_snapshot(current, program)
         actual_source_context = contexts[train_count + step - 1]
@@ -706,6 +746,113 @@ def evaluate_open_loop_rollout(
         }
         read_addresses = trace["read_addresses"]
         write_addresses = trace["write_addresses"]
+        semantic_predictions = predict_zero_page_store(current, program)
+        transition_prediction = predict_semantic_transition(current, program)
+        composition = compose_semantic_transition(
+            current, prediction.predicted_bytes, transition_prediction,
+            active_lanes=active_lanes,
+            source_trusted=semantic_source_trusted,
+        )
+        composed_snapshot = composition["snapshot"]
+        semantic_source_trusted = composition["semantic_applied"]
+        composition_semantic_only_fields += len(composition["semantic_only_fields"])
+        composition_agreements += len(composition["agreements"])
+        composition_conflicts += len(composition["conflicts"])
+        actual_memory_writes = {
+            item["address"]: item["value"]
+            for item in trace.get("accesses", [])
+            if item.get("kind") == "write"
+        }
+        semantic_transition_register_accuracy = None
+        semantic_transition_status_correct = None
+        semantic_transition_pc_correct = None
+        semantic_transition_source_match = current == actual_source
+        semantic_transition_evidence_status = None
+        if semantic_transition_source_match:
+            semantic_source_match_steps += 1
+        else:
+            semantic_unverifiable_source_steps += 1
+        if transition_prediction["supported"]:
+            semantic_transition_steps += 1
+            predicted_registers = {
+                "A": current[0], "X": current[1],
+                "Y": current[2], "SP": current[3],
+            }
+            predicted_registers.update(transition_prediction["register_updates"])
+            register_indices = {"A": 0, "X": 1, "Y": 2, "SP": 3}
+            semantic_register_observations += len(register_indices)
+            register_correct = sum(
+                predicted_registers[name] == actual_target[index]
+                for name, index in register_indices.items()
+            )
+            semantic_register_correct += register_correct
+            semantic_transition_register_accuracy = register_correct / len(register_indices)
+            predicted_status = (
+                transition_prediction["status"]
+                if transition_prediction["status"] is not None else current[6]
+            )
+            semantic_status_observations += 1
+            semantic_transition_status_correct = predicted_status == actual_target[6]
+            semantic_status_correct += int(semantic_transition_status_correct)
+            actual_pc = actual_target[4] | (actual_target[5] << 8)
+            semantic_pc_observations += 1
+            semantic_transition_pc_correct = transition_prediction["next_pc"] == actual_pc
+            semantic_pc_correct += int(semantic_transition_pc_correct)
+            predicted_writes = transition_prediction["memory_writes"]
+            semantic_transition_predicted_writes += len(predicted_writes)
+            semantic_transition_actual_writes += len(actual_memory_writes)
+            semantic_transition_address_covered += sum(
+                address in predicted_writes for address in actual_memory_writes
+            )
+            semantic_transition_matched_writes += sum(
+                address in actual_memory_writes and actual_memory_writes[address] == value
+                for address, value in predicted_writes.items()
+            )
+            if semantic_transition_source_match:
+                semantic_only_projection = compose_semantic_transition(
+                    current, current, transition_prediction, active_lanes=set()
+                )["snapshot"]
+                projection_matches = semantic_only_projection == actual_target
+                has_write_trace = "accesses" in trace
+                evidence_scope = (
+                    "263-byte-snapshot-plus-memory-write-trace"
+                    if has_write_trace else "263-byte-snapshot-projection"
+                )
+                evidence_matches = (
+                    projection_matches and (
+                        transition_prediction["memory_writes"] == actual_memory_writes
+                        if has_write_trace else True
+                    )
+                )
+                evidence = semantic_evidence_ledger.record(
+                    hashlib.sha256(current).hexdigest(),
+                    hashlib.sha256(program).hexdigest(),
+                    evidence_scope,
+                    evidence_matches,
+                )
+                semantic_evidence_comparisons += 1
+                semantic_transition_evidence_status = evidence["status"]
+                if not evidence_matches:
+                    semantic_source_trusted = False
+        actual_zero_page_writes = {
+            item["address"]: item["value"]
+            for item in trace.get("accesses", [])
+            if item.get("kind") == "write" and 0 <= item.get("address", -1) < 256
+        }
+        semantic_actual_writes += len(actual_zero_page_writes)
+        semantic_predicted_writes += len(semantic_predictions)
+        semantic_address_covered_writes += sum(
+            address in semantic_predictions for address in actual_zero_page_writes
+        )
+        semantic_matched_writes += sum(
+            address in actual_zero_page_writes and actual_zero_page_writes[address] == value
+            for address, value in semantic_predictions.items()
+        )
+        semantic_value_correct += sum(
+            semantic_predictions.get(address) == value
+            for address, value in actual_zero_page_writes.items()
+            if address in semantic_predictions
+        )
         all_read_addresses.update(read_addresses)
         all_write_addresses.update(write_addresses)
         zero_page_writes = sorted({address for address in write_addresses if 0 <= address < 256})
@@ -741,6 +888,19 @@ def evaluate_open_loop_rollout(
                 prediction.predicted_bytes[lane] == actual_target[lane]
                 for lane in range(width)
             ) / width,
+            "composed_all_byte_accuracy": sum(
+                composed_snapshot[lane] == actual_target[lane]
+                for lane in range(width)
+            ) / width,
+            "composed_changed_lane_accuracy": (
+                sum(composed_snapshot[lane] == actual_target[lane] for lane in changed_lanes)
+                / len(changed_lanes) if changed_lanes else None
+            ),
+            "composition_semantic_applied": composition["semantic_applied"],
+            "composition_blocked_by_untrusted_source": composition["blocked_by_untrusted_source"],
+            "composition_semantic_only_field_count": len(composition["semantic_only_fields"]),
+            "composition_agreement_count": len(composition["agreements"]),
+            "composition_conflict_count": len(composition["conflicts"]),
             "changed_lane_count": len(changed_lanes),
             "persistence_changed_lane_accuracy": (
                 baseline_changed / len(changed_lanes) if changed_lanes else None
@@ -810,11 +970,38 @@ def evaluate_open_loop_rollout(
                 / len(rule_zero_page_writes) if rule_zero_page_writes else None
             ),
             "untracked_write_events": sum(address >= 256 for address in write_addresses),
+            "semantic_transition_supported": transition_prediction["supported"],
+            "semantic_transition_source_match": semantic_transition_source_match,
+            "semantic_transition_evidence_status": semantic_transition_evidence_status,
+            "semantic_transition_register_accuracy": semantic_transition_register_accuracy,
+            "semantic_transition_status_correct": semantic_transition_status_correct,
+            "semantic_transition_pc_correct": semantic_transition_pc_correct,
+            "semantic_transition_predicted_write_count": len(transition_prediction["memory_writes"]) if transition_prediction["supported"] else 0,
+            "semantic_transition_actual_write_count": len(actual_memory_writes),
+            "semantic_store_predicted_count": len(semantic_predictions),
+            "semantic_store_actual_count": len(actual_zero_page_writes),
+            "semantic_store_address_covered_count": sum(
+                address in semantic_predictions for address in actual_zero_page_writes
+            ),
+            "semantic_store_matched_count": sum(
+                address in actual_zero_page_writes and actual_zero_page_writes[address] == value
+                for address, value in semantic_predictions.items()
+            ),
+            "semantic_store_precision": (
+                sum(address in actual_zero_page_writes and actual_zero_page_writes[address] == value
+                    for address, value in semantic_predictions.items()) / len(semantic_predictions)
+                if semantic_predictions else None
+            ),
+            "semantic_store_recall": (
+                sum(address in semantic_predictions and semantic_predictions[address] == value
+                    for address, value in actual_zero_page_writes.items()) / len(actual_zero_page_writes)
+                if actual_zero_page_writes else None
+            ),
         })
         predictor.advance_predicted_transition(
-            predicted_source_context, prediction.predicted_bytes
+            predicted_source_context, composed_snapshot
         )
-        current = prediction.predicted_bytes
+        current = composed_snapshot
 
     changed = sum(row["changed_lane_count"] for row in rows)
     baseline_correct = sum(
@@ -823,6 +1010,10 @@ def evaluate_open_loop_rollout(
     )
     predicted_correct = sum(
         (row["open_loop_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
+        for row in rows
+    )
+    composed_correct = sum(
+        (row["composed_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
         for row in rows
     )
     modeled = sum(row["active_model_changed_lane_count"] for row in rows)
@@ -840,6 +1031,14 @@ def evaluate_open_loop_rollout(
         "changed_lane_observations": changed,
         "persistence_changed_lane_accuracy": baseline,
         "open_loop_changed_lane_accuracy": accuracy,
+        "composed_open_loop_changed_lane_accuracy": composed_correct / changed if changed else None,
+        "composed_accuracy_delta_vs_recurrence": (
+            composed_correct / changed - accuracy
+            if changed and accuracy is not None else None
+        ),
+        "semantic_composition_semantic_only_fields": composition_semantic_only_fields,
+        "semantic_composition_agreements": composition_agreements,
+        "semantic_composition_conflicts": composition_conflicts,
         "changed_lane_accuracy_delta": accuracy - baseline if accuracy is not None and baseline is not None else None,
         "active_model_changed_lane_observations": modeled,
         "active_model_changed_lane_coverage": modeled / changed if changed else 0.0,
@@ -897,6 +1096,28 @@ def evaluate_open_loop_rollout(
             if zero_page_write_rule_modeled else None
         ),
         "untracked_write_events_outside_zero_page": untracked_write_events,
+        "semantic_transition_supported_steps": semantic_transition_steps,
+        "semantic_transition_source_match_steps": semantic_source_match_steps,
+        "semantic_transition_source_match_rate": semantic_source_match_steps / steps if steps else 0.0,
+        "semantic_transition_evidence_comparisons": semantic_evidence_comparisons,
+        "semantic_transition_unverifiable_source_steps": semantic_unverifiable_source_steps,
+        "semantic_transition_evidence_ledger": semantic_evidence_ledger.summary(),
+        "semantic_transition_register_accuracy": semantic_register_correct / semantic_register_observations if semantic_register_observations else None,
+        "semantic_transition_status_accuracy": semantic_status_correct / semantic_status_observations if semantic_status_observations else None,
+        "semantic_transition_pc_accuracy": semantic_pc_correct / semantic_pc_observations if semantic_pc_observations else None,
+        "semantic_transition_actual_writes": semantic_transition_actual_writes,
+        "semantic_transition_predicted_writes": semantic_transition_predicted_writes,
+        "semantic_transition_address_covered_writes": semantic_transition_address_covered,
+        "semantic_transition_matched_writes": semantic_transition_matched_writes,
+        "semantic_transition_write_precision": semantic_transition_matched_writes / semantic_transition_predicted_writes if semantic_transition_predicted_writes else None,
+        "semantic_transition_write_recall": semantic_transition_matched_writes / semantic_transition_actual_writes if semantic_transition_actual_writes else None,
+        "semantic_store_actual_writes": semantic_actual_writes,
+        "semantic_store_predicted_writes": semantic_predicted_writes,
+        "semantic_store_address_covered_writes": semantic_address_covered_writes,
+        "semantic_store_matched_writes": semantic_matched_writes,
+        "semantic_store_precision": semantic_matched_writes / semantic_predicted_writes if semantic_predicted_writes else None,
+        "semantic_store_recall": semantic_matched_writes / semantic_actual_writes if semantic_actual_writes else None,
+        "semantic_store_value_accuracy_on_address_covered_writes": semantic_value_correct / semantic_address_covered_writes if semantic_address_covered_writes else None,
         "rollout": rows,
     }
 
@@ -952,13 +1173,13 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, vari
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--program", choices=("linear", "fibonacci", "scatter", "all"), default="all")
+    parser.add_argument("--program", choices=("linear", "fibonacci", "scatter", "memory_transform", "all"), default="all")
     parser.add_argument("--train", type=int, default=100)
     parser.add_argument("--variants", type=int, choices=(1, 2, 3), default=1)
     parser.add_argument("--max-offset", type=int, default=32)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    names = ("linear", "fibonacci", "scatter") if args.program == "all" else (args.program,)
+    names = ("linear", "fibonacci", "scatter", "memory_transform") if args.program == "all" else (args.program,)
     reports = [
         run_program(name, train_count=args.train, max_offset=args.max_offset, variant=variant)
         for name in names

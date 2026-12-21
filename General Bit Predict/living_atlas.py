@@ -1,22 +1,20 @@
 """
 living_atlas.py — S³ Geodesic Index of Confirmed Structural Laws
 
-The Living Atlas is a persistent, dynamically maintained geometric structure
-that indexes confirmed orbit key signatures by their S³ coordinates and
-holonomic properties.
+The Living Atlas is a persistent geometric index of recurrence signatures
+that have passed a finite training/validation check, together with their
+S³ coordinates, exploratory holonomy metadata and source-architecture tags.
 
-When a new execution trace is ingested, the predictors query the Atlas.
-If a geodesic match is found (a previously confirmed structural law with
-matching monodromy signature), the system adopts the known holonomic
-structure instantly instead of re-computing it.
+A nearest-neighbor result is a candidate for structural similarity only.
+It does not establish semantic equivalence or authorize reuse of an execution
+law without checking the new target's state, operation and evidence context.
 
 Architecture:
-    - Each entry is a GroundCoordinate: an orbit key + holonomy metadata
-      + S³ quaternion position + ISA origin tag.
+    - Each entry is a GroundCoordinate: an orbit key + provenance/holonomy
+      metadata + S³ quaternion position + ISA origin tag.
     - The index uses a k-d tree adapted for S³ geodesic distance.
-    - Cross-architecture equivalence: an x86 fibonacci and a RISC-V
-      fibonacci will map to nearby S³ coordinates, allowing the Atlas
-      to recognize structural isomorphisms across ISAs.
+    - Cross-architecture matches are candidate correspondences. Equivalence
+      requires independent transition evidence from both architectures.
 
 Key Equations:
     Geodesic distance on S³:  d(q₁, q₂) = arccos(|q₁ · q₂|)
