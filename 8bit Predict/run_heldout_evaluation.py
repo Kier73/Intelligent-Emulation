@@ -823,6 +823,8 @@ def evaluate_open_loop_rollout(
                 )
                 semantic_evidence_comparisons += 1
                 semantic_transition_evidence_status = evidence["status"]
+                if not evidence_matches:
+                    semantic_source_trusted = False
         actual_zero_page_writes = {
             item["address"]: item["value"]
             for item in trace.get("accesses", [])
