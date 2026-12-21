@@ -30,20 +30,22 @@ excluded because the present predictor specifies binary arithmetic only.
 
 ## Bus-trace campaign
 
-The bus-trace campaign now covers 51 selected opcode files. The original
+The bus-trace campaign now covers 67 selected opcode files. The original
 ten semantic files are `a9`, `a5`, `ad`, `69`, `e9`, `85`,
-`e6`, `f0`, `4c`, and `0a`. The 41 additional bus-only files are
+`e6`, `f0`, `4c`, and `0a`. The 57 additional bus-only files are
 `b5`, `bd`, `9d`, `b1`, `a1`, `95`, `06`, `ee`, `c6`,
 `b9`, `99`, `4a`, `2a`, `6a`, `d0`, `48`, `68`, `08`,
 `28`, `20`, `60`, `40`, `00`, `ea`, `e8`, `c8`, `ca`,
 `88`, `aa`, `a8`, `8a`, `98`, `ba`, `9a`, `18`, `38`,
-`b8`, `d8`, `f8`, `58`, and `78`.
+`b8`, `d8`, `f8`, `58`, `78`, `f6`, `fe`, `d6`,
+`de`, `0e`, `16`, `1e`, `4e`, `56`, `5e`, `2e`, `36`,
+`3e`, `6e`, `76`, and `7e`.
 
 For every selected case, the local emulator's ordered bus operations are
 compared exactly with the external `cycles` sequence, including address,
 value and read/write direction. The returned cycle count must also equal the
 external trace length. At 2,000 sampled cases per file, the campaign evaluates
-up to 102,000 bus traces. The 41 added files are bus-trace-only: they are not
+up to 134,000 bus traces. The 57 added files are bus-trace-only: they are not
 included in semantic-predictor accuracy claims.
 
 The micro-operation set now includes zero-page indexed dummy reads, indexed
@@ -64,7 +66,7 @@ opcodes and complete opcode coverage remain future targets.
 
 ## Reproduction
 
-Set `SINGLESTEP_TEST_DIR` to a directory containing the 51 selected JSON
+Set `SINGLESTEP_TEST_DIR` to a directory containing the 67 selected JSON
 files, then run:
 
 ```bash
