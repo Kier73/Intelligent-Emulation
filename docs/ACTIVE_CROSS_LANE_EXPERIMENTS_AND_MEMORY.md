@@ -38,3 +38,24 @@ Pairwise affine/XOR candidates are not a complete law language. The probe
 planner is bounded by candidate count and a caller-supplied byte domain. A
 successful probe distinguishes the supplied candidates only; it does not
 prove that the true law belongs to that candidate set.
+
+
+## Two-source law discovery
+
+`discover_multi_lane_relations` extends the pairwise search to two-source
+relations with three bounded families:
+
+- (z = (x + y + c) \bmod 256);
+- (z = (x - y + c) \bmod 256);
+- (z = x \oplus y \oplus m).
+
+Both source lanes and the target lane must be explicitly selected. Candidate
+triples are budgeted before search, and all parameters are fitted on the
+training prefix only. Validation and holdout mismatch counts are reported
+separately. The memory adapter accepts these reports too, retaining each
+candidate as a hypothesis unless exact-subject verification and residual
+thresholds permit promotion.
+
+This is still a small law language. Carry-conditioned relations, more than
+two source lanes, bit permutations and operation-conditioned guards remain
+future extensions.
