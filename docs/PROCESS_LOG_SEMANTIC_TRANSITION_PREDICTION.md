@@ -64,3 +64,14 @@
 - Repeated projected source states preserve support/refutation conflicts,
   making omitted hidden state observable rather than averaging disagreement.
 - Pending: run the updated 8-bit suite against the source-bound evidence path.
+
+- Added an optional full 64 KiB memory view to semantic prediction. This
+  enables absolute/indexed/indirect loads and arithmetic reads, plus absolute
+  INC/DEC, while preserving explicit refusal when a partial snapshot cannot
+  observe the required address.
+- The core full-state adapter now passes its complete memory image to the
+  semantic predictor after verifying the static program bytes against that
+  image. The 263-byte rollout remains a deliberately narrower observer.
+- Added full-memory regression cases for absolute, absolute-X, (zero-page,X),
+  (zero-page),Y reads and absolute INC, plus a partial-view refusal test.
+- Pending: verify the expanded memory-addressing suite in CI.
