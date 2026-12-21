@@ -1,4 +1,4 @@
-# Independent semantic-transition validation with SingleStepTests
+# Independent semantic and bus-trace validation with SingleStepTests
 
 ## Dataset and pin
 
@@ -14,7 +14,7 @@ Upstream:
 - Repository: https://github.com/SingleStepTests/65x02
 - Dataset guide: https://github.com/SingleStepTests/65x02/blob/2f6980a2d95757486c7bee24355c360e40e2a224/6502/README.md
 
-## Current campaign
+## Semantic campaign
 
 The first bounded campaign samples up to 2,000 deterministic cases from each
 of these opcode files: `a9`, `a5`, `ad`, `69`, `e9`, `85`, `e6`,
@@ -27,7 +27,20 @@ emulator as the expected-result oracle.
 The predictor's currently unsupported cases are counted and excluded rather
 than being treated as passes. Decimal-mode ADC/SBC vectors are separately
 excluded because the present predictor specifies binary arithmetic only.
-Every opcode file must still contribute at least one supported matching case.
+
+## Bus-trace campaign
+
+For the cycle-regular subset `a9`, `a5`, `ad`, `69`, `e9`, `85`,
+and `4c`, the local emulator's recorded ordered bus operations are compared
+exactly with the external `cycles` sequence, including address, value and
+read/write direction. The returned cycle count must also equal the external
+trace length.
+
+This intentionally excludes read-modify-write instructions, accumulator
+operations, taken branches, and page-crossing indexed accesses. Those require
+dummy reads/writes or other bus activity not currently represented by the
+emulator's access trace. They are future micro-operation fidelity targets,
+not silently accepted mismatches.
 
 ## Reproduction
 
@@ -45,9 +58,10 @@ discovery. The dataset is not vendored into this repository.
 ## Evidence boundary
 
 A passing campaign is independent-vector differential evidence for the
-supported instruction cases sampled from these files. It is not a proof of
-complete 6502 conformance, does not validate bus-cycle timing, and does not
-cover decimal-mode arithmetic or unsupported addressing/operation domains.
-The next stages should expand opcode and addressing-mode coverage, compare
-cycle traces where the emulator exposes a faithful bus trace, and add
+supported instruction cases sampled from these files. The bus campaign
+establishes exact trace agreement only for its explicitly named subset. It is
+not a proof of complete 6502 conformance, does not validate every bus-visible
+micro-operation, and does not cover decimal-mode arithmetic or unsupported
+addressing/operation domains. The next stages should expand opcode and
+addressing-mode coverage, implement/verify dummy bus operations, and add
 variant-specific campaigns (NES 2A03, 65C02) separately.

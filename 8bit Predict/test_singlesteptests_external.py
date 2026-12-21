@@ -3,6 +3,7 @@
 Set SINGLESTEP_TEST_DIR to a directory containing the selected opcode JSON
 files from SingleStepTests/65x02. Unsupported predictor cases and decimal-mode
 ADC/SBC cases are counted and excluded, never treated as successful matches.
+A deliberately small cycle-regular subset also checks exact bus traces.
 """
 from __future__ import annotations
 
@@ -11,21 +12,24 @@ import os
 from pathlib import Path
 import unittest
 
+from emu6502 import CPU6502
 from semantic_transition_predictor import predict_semantic_transition
 
 
 DATA_DIR = os.environ.get("SINGLESTEP_TEST_DIR")
 OPCODES = ("a9", "a5", "ad", "69", "e9", "85", "e6", "f0", "4c", "0a")
+BUS_TRACE_OPCODES = {"a9", "a5", "ad", "69", "e9", "85", "4c"}
 MAX_CASES_PER_OPCODE = 2000
 
 
 @unittest.skipUnless(DATA_DIR, "set SINGLESTEP_TEST_DIR to pinned SingleStepTests JSON")
 class SingleStepExternalDifferentialTests(unittest.TestCase):
-    def test_semantic_predictions_against_external_instruction_vectors(self):
+    def test_semantic_predictions_and_selected_bus_traces_against_external_vectors(self):
         root = Path(DATA_DIR)
         total_supported = 0
         skipped_unsupported = 0
         skipped_decimal = 0
+        bus_trace_matches = 0
         per_opcode = {}
 
         for opcode_hex in OPCODES:
@@ -37,22 +41,39 @@ class SingleStepExternalDifferentialTests(unittest.TestCase):
             matched = 0
             unsupported = 0
             decimal = 0
+            bus_matched = 0
 
             for case in selected:
                 initial = case["initial"]
                 final = case["final"]
-
-                # Binary ADC/SBC are the current predictor contract. Do not
-                # conflate this with NMOS decimal-mode flag/ALU behavior.
-                if int(opcode_hex, 16) in (0x69, 0xE9) and initial["p"] & 0x08:
-                    decimal += 1
-                    continue
-
                 memory = bytearray(65536)
                 for address, value in initial["ram"]:
                     memory[address] = value
 
                 pc = initial["pc"]
+                if opcode_hex in BUS_TRACE_OPCODES:
+                    cpu = CPU6502(
+                        a=initial["a"], x=initial["x"], y=initial["y"],
+                        sp=initial["s"], pc=pc, p=initial["p"],
+                    )
+                    cpu.memory[:] = memory
+                    cpu.trace_memory_accesses = True
+                    consumed = cpu.step()
+                    actual_bus = [
+                        (address, value, kind)
+                        for kind, address, value in cpu.last_memory_accesses
+                    ]
+                    expected_bus = [tuple(cycle) for cycle in case["cycles"]]
+                    self.assertEqual(actual_bus, expected_bus, (case["name"], "bus trace"))
+                    self.assertEqual(consumed, len(expected_bus), (case["name"], "cycle count"))
+                    bus_matched += 1
+
+                # Binary ADC/SBC are the current predictor contract. Do not
+                # conflate this with NMOS decimal-mode ALU/flag behavior.
+                if int(opcode_hex, 16) in (0x69, 0xE9) and initial["p"] & 0x08:
+                    decimal += 1
+                    continue
+
                 program = bytes((
                     memory[pc],
                     memory[(pc + 1) & 0xFFFF],
@@ -104,20 +125,25 @@ class SingleStepExternalDifferentialTests(unittest.TestCase):
                 f"no supported external cases matched for opcode {opcode_hex}; "
                 f"unsupported={unsupported}, decimal={decimal}",
             )
+            if opcode_hex in BUS_TRACE_OPCODES:
+                self.assertEqual(bus_matched, len(selected), f"incomplete bus trace coverage for {opcode_hex}")
             per_opcode[opcode_hex] = {
-                "matched": matched, "unsupported": unsupported, "decimal_skipped": decimal,
+                "matched": matched, "unsupported": unsupported,
+                "decimal_skipped": decimal, "bus_trace_matches": bus_matched,
             }
             total_supported += matched
             skipped_unsupported += unsupported
             skipped_decimal += decimal
+            bus_trace_matches += bus_matched
 
         self.assertGreater(total_supported, 0)
+        self.assertGreater(bus_trace_matches, 0)
         self.assertEqual(set(per_opcode), set(OPCODES))
-        # Keep a concise, inspectable coverage summary in the test output.
         print({
             "external_vector_matches": total_supported,
             "unsupported_skipped": skipped_unsupported,
             "decimal_skipped": skipped_decimal,
+            "bus_trace_matches": bus_trace_matches,
             "per_opcode": per_opcode,
         })
 
