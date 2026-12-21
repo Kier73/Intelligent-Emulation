@@ -1,76 +1,93 @@
-# Semantic transition benchmark: nine 6502 variants
+# Semantic transition benchmark: 12 6502 variants
 
-## Run provenance
+## Latest expanded run
 
-- Workflow: [BSD structural evidence bridge run #125](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50698684344)
-- Commit: `bfc7e09a702b1d7033dd2ebf53705f3f9a5d95de`
-- Artifact: `byte-lane-heldout-report`
-- Artifact SHA-256: `a4355192e0af32d7ad0317f094fb905eaf86fadfd7e5e1f3febe38ca633f3527`
-- Workload: three linear variants, three Fibonacci variants, three memory-scatter variants; up to 128 recursive open-loop steps per variant.
+- Workflow: [BSD structural evidence bridge run #135](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50699441100)
+- Commit: `a4a4f02958d1df29c759c5476315c73d2c3e9807`
+- Artifact: `byte-lane-heldout-report` (artifact ID `17395970832`)
+- Artifact SHA-256: `5c4e343d515c3dadea5dc5b45bef7f5d42380e2a7b7bd1333d4a339c4b9f7b21`
+- Workload: four program families, three variants each, up to 128 recursive open-loop steps per variant.
 
-The report compares persistence, contextual recurrence prediction, and the
-conflict-aware semantic/recurrence composition. The composition advances the
-next rollout step; recurrence-only metrics remain separately reported.
+This run uses source-trust-gated semantic composition. The semantic predictor
+starts from an observed source state and, while its instruction subset remains
+supported, computes the complete next 263-byte projection: changed fields are
+updated and non-written fields are carried forward. Recurrence disagreement is
+retained as a conflict, but the tested deterministic semantic transition is
+selected while its source remains trusted.
 
 ## Changed-lane accuracy
 
-| Program variant | Persistence | Recurrence only | Composed |
-|---|---:|---:|---:|
-| Linear, step 1 | 80.0% | 100.0% | 100.0% |
-| Linear, step 3 | 80.0% | 100.0% | 100.0% |
-| Linear, step 7 | 80.0% | 100.0% | 100.0% |
-| Fibonacci, seeds 1-1 | 48.7% | 85.6% | 100.0% |
-| Fibonacci, seeds 2-3 | 50.0% | 86.7% | 100.0% |
-| Fibonacci, seeds 7-11 | 51.1% | 89.2% | 100.0% |
-| Scatter, base 30/value 41 | 47.6% | 66.5% | 100.0% |
-| Scatter, base 40/value 55 | 46.5% | 65.1% | 100.0% |
-| Scatter, base 50/value 80 | 47.4% | 80.7% | 100.0% |
+| Program variant | Persistence | Recurrence only | Composed | Gain vs recurrence |
+|---|---:|---:|---:|---:|
+| Linear, step 1 | 80.0% | 100.0% | 100.0% | 0.0 pp |
+| Linear, step 3 | 80.0% | 100.0% | 100.0% | 0.0 pp |
+| Linear, step 7 | 80.0% | 100.0% | 100.0% | 0.0 pp |
+| Fibonacci, seeds 1-1 | 48.7% | 85.6% | 100.0% | +14.4 pp |
+| Fibonacci, seeds 2-3 | 50.0% | 86.7% | 100.0% | +13.3 pp |
+| Fibonacci, seeds 7-11 | 51.1% | 89.2% | 100.0% | +10.8 pp |
+| Scatter, base 30/value 41 | 47.6% | 66.5% | 100.0% | +33.5 pp |
+| Scatter, base 40/value 55 | 46.5% | 65.1% | 100.0% | +34.9 pp |
+| Scatter, base 50/value 80 | 47.4% | 80.7% | 100.0% | +19.3 pp |
+| Memory transform, step 1 | 68.9% | 84.8% | 100.0% | +15.2 pp |
+| Memory transform, step 3 | 70.1% | 86.0% | 100.0% | +14.0 pp |
+| Memory transform, step 7 | 60.6% | 75.6% | 100.0% | +24.5 pp |
 
-The composed predictor matched every changed lane in all nine variants in this
-run. Relative to recurrence alone, the observed gains were 10.8-14.4 percentage
-points on Fibonacci and 19.3-34.9 points on scatter. Linear recurrence was
-already perfect on the changed-lane metric, so composition added no measured
-accuracy there.
+The composed predictor matched every changed lane in all 12 variants in this
+run. The recurrence-only predictor ranged from 65.1% to 100.0%; persistence
+ranged from 46.5% to 80.0%.
 
-## Semantic and evidence diagnostics
+## Source alignment and evidence
 
-Across all nine variants:
-
-- Semantic register accuracy: 100%.
-- Semantic status accuracy: 100%.
-- Semantic PC accuracy: 100%.
-- Semantic store precision and recall: 100%.
-- Semantic transition write precision and recall: 100%.
-- Composition conflicts: zero.
-
-The exact predicted-source/actual-source match rate varied by workload:
-
-| Workload | Source match | Source-bound support claims |
+| Workload | Exact source match rate | Support-only evidence claims |
 |---|---:|---:|
-| Linear variants | 100.0% | 96 per variant |
-| Fibonacci variants | 71.1% | 91 per variant |
-| Scatter variants | 21.1% | 27 per variant |
+| Linear variants | 75.0% | 64 per variant |
+| Fibonacci variants | 100.0% | 128 per variant |
+| Scatter variants | 100.0% | 128 per variant |
+| Memory-transform variants | 100.0% | 128 per variant |
 
-This distinction matters. Open-loop sequence prediction can remain accurate
-after the synthetic source state has drifted from the actual state. Such a
-forecast is still scoreable, but it is not evidence for the transition law at
-the actual source state. The evidence ledger records only exact source-state
-matches. Every recorded claim in this run was support-only; no refutation or
-conflict was observed in the admitted scope.
+All admitted evidence claims in this run were support-only. No target
+refutations or evidence conflicts were recorded. The evidence ledger admits a
+comparison only when the predicted source snapshot exactly equals the actual
+pre-instruction snapshot. Forecast errors after source divergence remain
+sequence-forecast errors, not refutations of a transition at a different
+source state.
 
-## Interpretation and limits
+The memory-transform variants produced 292, 56 and 24 disagreements with
+active recurrence lanes, respectively. Those are model disagreements, not
+target refutations. Because the source was trusted and the semantic transition
+was supported, the semantic result was selected while the disagreements were
+preserved in the report. This is precisely the case that the earlier
+fallback-first composition policy handled poorly.
 
-This is strong evidence that a bounded instruction-semantic model can
-complement contextual recurrence prediction on these workloads. It is not a
-claim of universal 6502 prediction, complete ISA coverage, cross-architecture
-transfer, cycle accuracy, or proof of future equivalence.
+Semantic write precision and recall were 100% across the 12 variants. Semantic
+status and PC accuracy were 100%; register accuracy was 100% except the linear
+variants' 91.7% open-loop register score. These are forecast metrics; the
+source-bound evidence ledger is the separate verification measure.
 
-The benchmark is tied to one local emulator, a static program image, a
-263-byte rollout projection, and nine related program variants. The benchmark
-commit preceded the later absolute INC/DEC full-memory extension; those
-instructions were not part of these nine workloads. Subsequent CI separately
-validated the expanded semantic subset and full-state adapter.
+## Why the trust gate changed the result
 
-The next evaluation should add independently authored programs, randomized
-instruction sequences within the supported subset, adversarial source-state
-perturbations, and at least one second realizer or independent ISA reference.
+The first expanded experiment added the memory-transform family but allowed
+semantic fills from an ungrounded predicted source and preserved recurrence
+values even when a trusted deterministic semantic transition disagreed. That
+produced 84.4-86.0% composed accuracy on two memory-transform variants and
+77.7% on the third, with source match below 1%.
+
+The revised composer starts from the trusted source snapshot, applies the
+complete supported instruction effect, and carries known non-writes forward.
+An unsupported instruction or an observed refutation invalidates semantic
+source trust; subsequent semantic overrides are blocked until a new
+observation. The revised 12-variant run then reached 100% composed changed-lane
+accuracy across all four families.
+
+## Validation and limits
+
+The expanded unit suite passed in [Intelligent Emulation test run #35](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50699441127): 56 8-bit tests and 4 full-state core adapter tests.
+
+This is strong evidence for compositional instruction-semantic prediction on
+these workloads, not a claim of universal 6502 prediction, complete ISA
+coverage, cycle accuracy, cross-architecture transfer, or formal equivalence.
+The rollout benchmark uses a 263-byte projection, static program images, one
+local emulator and four related program families. The full-state adapter also
+has targeted tests for optional 64 KiB memory reads and source/program binding.
+A second independent realizer, randomized program generation and adversarial
+hidden-state tests remain necessary before broader claims.
