@@ -169,12 +169,18 @@ class CPU6502:
         self._update_nz(result & 0xFF)
 
     def _branch(self, target: int, condition: bool) -> int:
-        """Return extra cycles consumed by a taken branch."""
+        """Perform the bus reads for a taken branch and return extra cycles."""
         if not condition:
             return 0
+        fallthrough_pc = self.pc
+        # Every taken branch performs a discarded read at the fall-through PC.
+        self.read(fallthrough_pc)
         extra = 1
-        if (self.pc & 0xFF00) != (target & 0xFF00):
-            extra = 2  # page crossing penalty
+        if (fallthrough_pc & 0xFF00) != (target & 0xFF00):
+            # A page-crossing branch performs a second discarded read using
+            # the original page and the target low byte.
+            self.read((fallthrough_pc & 0xFF00) | (target & 0x00FF))
+            extra = 2
         self.pc = target
         return extra
 
@@ -291,13 +297,17 @@ class CPU6502:
 
         # --- INC/DEC memory ---
         elif opcode == 0xE6:  # INC zp
-            addr, _ = self._zp(); v = (self.read(addr) + 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
+            addr, _ = self._zp(); old = self.read(addr); self.write(addr, old)
+            v = (old + 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
         elif opcode == 0xEE:  # INC abs
-            addr, _ = self._abs(); v = (self.read(addr) + 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+            addr, _ = self._abs(); old = self.read(addr); self.write(addr, old)
+            v = (old + 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
         elif opcode == 0xC6:  # DEC zp
-            addr, _ = self._zp(); v = (self.read(addr) - 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
+            addr, _ = self._zp(); old = self.read(addr); self.write(addr, old)
+            v = (old - 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
         elif opcode == 0xCE:  # DEC abs
-            addr, _ = self._abs(); v = (self.read(addr) - 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+            addr, _ = self._abs(); old = self.read(addr); self.write(addr, old)
+            v = (old - 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
 
         # --- Register inc/dec ---
         elif opcode == 0xE8:  # INX
@@ -351,16 +361,20 @@ class CPU6502:
 
         # --- Shifts (accumulator) ---
         elif opcode == 0x0A:  # ASL A
+            self.read(self.pc)  # discarded second-cycle read
             self._set_flag(FLAG_C, bool(self.a & 0x80))
             self.a = (self.a << 1) & 0xFF; self._update_nz(self.a); base_cycles = 2
         elif opcode == 0x4A:  # LSR A
+            self.read(self.pc)
             self._set_flag(FLAG_C, bool(self.a & 0x01))
             self.a = (self.a >> 1) & 0xFF; self._update_nz(self.a); base_cycles = 2
         elif opcode == 0x2A:  # ROL A
+            self.read(self.pc)
             c = 1 if self._flag(FLAG_C) else 0
             self._set_flag(FLAG_C, bool(self.a & 0x80))
             self.a = ((self.a << 1) | c) & 0xFF; self._update_nz(self.a); base_cycles = 2
         elif opcode == 0x6A:  # ROR A
+            self.read(self.pc)
             c = 0x80 if self._flag(FLAG_C) else 0
             self._set_flag(FLAG_C, bool(self.a & 0x01))
             self.a = ((self.a >> 1) | c) & 0xFF; self._update_nz(self.a); base_cycles = 2
