@@ -52,7 +52,7 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         self.assertGreaterEqual(report["semantic_composition_agreements"], 0)
 
     def test_program_variants_change_the_underlying_transition_system(self):
-        for name in ("linear", "fibonacci", "scatter"):
+        for name in ("linear", "fibonacci", "scatter", "memory_transform"):
             first, label_first = _program(name, iterations=120, variant=0)
             second, label_second = _program(name, iterations=120, variant=1)
             self.assertNotEqual(first, second)
@@ -68,6 +68,22 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         self.assertEqual(report["admitted_lane_count"], 2)
         self.assertEqual([x["admitted_lane_accuracy"] for x in report["holdout"]], [1.0, 1.0, 1.0])
         self.assertEqual(report["holdout"][0]["target_snapshot_index"], 12)
+
+    def test_memory_transform_rollout_composes_rmw_semantics(self):
+        program, _ = _program("memory_transform", iterations=80, variant=0)
+        cpu = CPU6502()
+        cpu.load_program(program)
+        snapshots = [cpu.snapshot()] + cpu.run_instructions(60)
+        contexts = capture_execution_contexts(program, len(snapshots))
+        traces = capture_memory_access_traces(program, len(snapshots) - 1)
+        report = evaluate_open_loop_rollout(
+            program, snapshots, contexts, train_count=30, steps=16,
+            memory_traces=traces,
+        )
+        self.assertGreater(report["semantic_transition_supported_steps"], 0)
+        self.assertEqual(report["semantic_transition_write_precision"], 1.0)
+        self.assertEqual(report["semantic_transition_write_recall"], 1.0)
+        self.assertEqual(report["composed_open_loop_changed_lane_accuracy"], 1.0)
 
     def test_constant_fallback_is_not_counted_as_model_coverage(self):
         snapshots = [bytes([n & 0xFF, 9]) for n in range(20)]
