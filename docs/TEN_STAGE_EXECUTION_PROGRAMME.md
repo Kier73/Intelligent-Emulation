@@ -12,7 +12,7 @@ The programme does **not** assume universal inferability, universal prediction, 
 
 ## Current implementation progress
 
-- **Stage 1:** PRs #49, #53 and #59 merged. The pinned external campaign reports 17,972 supported semantic matches and 102,000 exact ordered bus-trace matches across 51 selected opcode files. Forty-one added files are bus-only and do not inflate semantic-predictor accuracy.
+- **Stage 1:** PRs #49, #53, #59, #62 and #65 merged. The pinned external campaign reports 20,000 exact semantic matches across ten selected opcode files and 134,000 exact ordered bus-trace matches across 67 selected opcode files. Fifty-seven added files are bus-only and do not inflate semantic-predictor accuracy.
 - **Stage 2:** PR #50 merged. `TransitionEvidenceBundle` links observations, candidate model, prediction, optional outcome, event receipts and independent verification.
 - **Stage 3:** PR #52 merged. Pairwise affine-mod-256 and XOR cross-lane laws are fitted on a training prefix and scored on separate validation/holdout suffixes. This increment adds an active discriminating-probe planner.
 - **Stage 4:** PR #54 merged. Contextual prediction now has a validation-gated selective mode that abstains instead of substituting persistence for unsupported lanes.
@@ -39,7 +39,7 @@ The programme therefore prioritizes **gap closure, integration, and independent 
 
 **Purpose:** Establish a grounded, observable reference system at instruction and bus-operation granularity.
 
-**Current evidence:** PRs #47, #48, #49, #53 and #59 established and expanded the pinned SingleStepTests campaigns. The semantic campaign remains the original ten-file scope and reports 17,972 supported matches. The bus campaign now covers 51 opcode files with 102,000 exact ordered trace matches; 41 files are bus-only. Decimal-mode ADC/SBC vectors are excluded only from the binary semantic predictor comparison; their bus traces remain checked.
+**Current evidence:** PRs #47, #48, #49, #53, #59, #62 and #65 established and expanded the pinned SingleStepTests campaigns. The semantic campaign covers ten opcode files and reports 20,000 exact matches, including NMOS decimal-mode ADC/SBC, with zero unsupported cases and zero decimal skips. The bus campaign covers 67 opcode files with 134,000 exact ordered trace matches; 57 files are bus-only. This remains a selected campaign, not complete 6502 conformance.
 
 **Remaining work:**
 1. Expand indexed zero-page and indexed-indirect dummy reads.
@@ -104,7 +104,7 @@ Its claim digest excludes later observations and verifier output, avoiding circu
 
 **Existing base:** `8bit Predict/`, `General Bit Predict/`, contextual byte predictors, semantic transition predictors, held-out evaluation and the lane-evidence adapters.
 
-**Programme addition:** PR #54 added `predict_selective_next` to the contextual byte predictor. It admits lanes only when a context model exists, validation support is sufficient, model coverage clears a threshold and the validation hybrid improves on persistence. This increment adds a held-out risk/coverage evaluator that compares fixed policies against full-width and persistence baselines. Unsupported lanes are explicit abstentions; validation support and empirical risk are not represented as probabilities.
+**Programme addition:** PR #54 added `predict_selective_next`. PR #64 added a held-out risk/coverage evaluator comparing fixed policies against full-width and persistence baselines. In the synthetic regression fixture, the default policy accepted 6 of 28 lane predictions, with 2 errors (empirical selective risk 1/3); a stricter policy abstained on all lanes. Unsupported lanes are explicit abstentions; empirical risk is not a calibrated probability or future guarantee.
 
 **Remaining work:**
 1. Audit all bit-prediction mechanisms and separate reusable primitives from experiment-specific code.
@@ -201,7 +201,7 @@ This is an engineering schema proposal, not a mathematical theorem.
 
 **Existing base:** `active_ground.py`, `measurement.py`, observer quorum and Cell-0's orchestration environment.
 
-**Programme addition:** `plan_cross_lane_probe` provides bounded active experiments for pairwise laws, and `plan_multi_lane_probe` now selects ordered source-byte pairs that distinguish competing two-source laws. Both report predicted partitions and explicitly mark probes as not executed.
+**Programme addition:** PR #56 added `plan_cross_lane_probe`; PR #63 added `plan_multi_lane_probe` for ordered source-byte pairs. Both select bounded inputs that distinguish supplied candidate laws, report predicted partitions, and explicitly mark probes as not executed.
 
 **Remaining work:**
 1. Build a hypothesis registry with immutable revisions.
