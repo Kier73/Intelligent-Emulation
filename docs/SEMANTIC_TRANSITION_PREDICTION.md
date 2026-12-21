@@ -37,6 +37,8 @@ The initial bounded subset includes:
 - STA, STX and STY store forms implemented by the local emulator.
 - Register increments/decrements and register transfers.
 - Accumulator shifts and rotates.
+- Conditional branches using the pre-instruction status flags.
+- Absolute JMP and indirect JMP when its pointer is within observed zero page.
 - Single-flag operations and NOP.
 
 ADC/SBC and compare flag calculations mirror the local emulator's current
@@ -44,9 +46,11 @@ binary arithmetic semantics. This is not an independent MOS 6502 conformance
 claim. Decimal-mode arithmetic is not implemented by the local emulator and
 is therefore not inferred here.
 
-Stack operations, indirect addressing, read-modify-write memory operations,
-branches, jumps, memory-mapped devices, interrupts and self-modifying code
-remain unsupported in this first transition slice. In particular, the current
+Stack operations, general indirect addressing, read-modify-write memory
+operations, memory-mapped devices, interrupts and self-modifying code remain
+unsupported in this first transition slice. Indirect JMP is supported only
+when its pointer bytes are inside the observed zero page; other pointer
+locations remain explicitly unsupported. In particular, the current
 snapshot does not include the stack page, so stack-dependent instructions
 cannot be predicted faithfully from this representation.
 
