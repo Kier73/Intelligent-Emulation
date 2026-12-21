@@ -122,3 +122,12 @@
 - An observed refutation now invalidates semantic source trust for subsequent
   steps. The updated full CI run #36 passed: 56 8-bit tests and 4 full-state
   core adapter tests. A fresh 12-variant benchmark is running in workflow #136.
+
+- Final trust-invalidation benchmark run #136 completed successfully on commit
+  `fa053d9`. All 12 variants again achieved 100% composed changed-lane
+  accuracy; all admitted source-bound claims remained support-only, with no
+  refutations or evidence conflicts. The three memory-transform variants
+  retained 292/56/24 recurrence-model disagreements, respectively, while the
+  trusted semantic transition produced the exact next projection.
+- Artifact provenance and per-variant metrics are recorded in
+  `docs/SEMANTIC_TRANSITION_BENCHMARK.md`.
