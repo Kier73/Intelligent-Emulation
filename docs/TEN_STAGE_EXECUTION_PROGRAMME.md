@@ -104,7 +104,7 @@ Its claim digest excludes later observations and verifier output, avoiding circu
 
 **Existing base:** `8bit Predict/`, `General Bit Predict/`, contextual byte predictors, semantic transition predictors, held-out evaluation and the lane-evidence adapters.
 
-**Programme addition:** PR #54 added `predict_selective_next` to the contextual byte predictor. It admits lanes only when a context model exists, validation support is sufficient, model coverage clears a threshold and the validation hybrid improves on persistence. Unsupported lanes are explicit abstentions; validation support is not represented as a probability.
+**Programme addition:** PR #54 added `predict_selective_next` to the contextual byte predictor. It admits lanes only when a context model exists, validation support is sufficient, model coverage clears a threshold and the validation hybrid improves on persistence. This increment adds a held-out risk/coverage evaluator that compares fixed policies against full-width and persistence baselines. Unsupported lanes are explicit abstentions; validation support and empirical risk are not represented as probabilities.
 
 **Remaining work:**
 1. Audit all bit-prediction mechanisms and separate reusable primitives from experiment-specific code.
