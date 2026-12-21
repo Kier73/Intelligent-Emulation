@@ -3,7 +3,8 @@ from __future__ import annotations
 import pytest
 
 from intelligent_emulation.cross_lane import (
-    CrossLaneError, discover_cross_lane_relations,
+    CrossLaneError, CrossLaneRelation, discover_cross_lane_relations,
+    plan_cross_lane_probe,
 )
 
 
@@ -89,4 +90,68 @@ def test_rejects_invalid_splits_and_inconsistent_frames():
     with pytest.raises(CrossLaneError, match="unique"):
         discover_cross_lane_relations(
             _affine_frames(), source_lanes=(0, 0), target_lanes=(1,),
+        )
+
+
+
+def test_active_probe_plan_selects_a_byte_that_separates_candidate_laws():
+    affine = CrossLaneRelation(
+        source_lane=0, target_lane=1, kind="affine_mod256",
+        parameters=(3, 5), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    xor = CrossLaneRelation(
+        source_lane=0, target_lane=1, kind="xor_mask",
+        parameters=(0xA5,), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    plan = plan_cross_lane_probe(
+        (affine, xor), source_lane=0, target_lane=1,
+    )
+    predictions = dict(plan.candidate_predictions)
+    assert plan.status == "discriminating-input-found"
+    assert plan.distinguished_pairs == 1
+    assert predictions[affine.relation_digest] != predictions[xor.relation_digest]
+    assert plan.to_dict()["execution_status"] == "not-executed"
+    assert plan.plan_digest == plan.to_dict()["plan_digest"]
+
+
+def test_active_probe_plan_reports_when_candidate_domain_cannot_discriminate():
+    identity = CrossLaneRelation(
+        source_lane=0, target_lane=1, kind="affine_mod256",
+        parameters=(1, 0), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    double = CrossLaneRelation(
+        source_lane=0, target_lane=1, kind="affine_mod256",
+        parameters=(2, 0), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    plan = plan_cross_lane_probe(
+        (identity, double), source_lane=0, target_lane=1,
+        candidate_values=(0,),
+    )
+    assert plan.status == "no-discriminating-input-in-candidate-domain"
+    assert plan.distinguished_pairs == 0
+
+
+def test_active_probe_plan_enforces_candidate_and_input_budgets():
+    relation = CrossLaneRelation(
+        source_lane=0, target_lane=1, kind="affine_mod256",
+        parameters=(1, 0), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    other = CrossLaneRelation(
+        source_lane=0, target_lane=1, kind="xor_mask",
+        parameters=(1,), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    with pytest.raises(CrossLaneError, match="max_relations"):
+        plan_cross_lane_probe(
+            (relation, other), source_lane=0, target_lane=1, max_relations=1,
+        )
+    with pytest.raises(CrossLaneError, match="byte values"):
+        plan_cross_lane_probe(
+            (relation, other), source_lane=0, target_lane=1,
+            candidate_values=(0, 256),
         )
