@@ -109,36 +109,57 @@ class CPU6502:
         addr = self.read(self.pc); self.pc = (self.pc + 1) & 0xFFFF; return addr, 0
 
     def _zpx(self) -> Tuple[int, int]:
-        addr = (self.read(self.pc) + self.x) & 0xFF; self.pc = (self.pc + 1) & 0xFFFF; return addr, 0
+        base = self.read(self.pc)
+        self.pc = (self.pc + 1) & 0xFFFF
+        self.read(base)  # discarded zero-page read before indexed access
+        return (base + self.x) & 0xFF, 0
 
     def _zpy(self) -> Tuple[int, int]:
-        addr = (self.read(self.pc) + self.y) & 0xFF; self.pc = (self.pc + 1) & 0xFFFF; return addr, 0
+        base = self.read(self.pc)
+        self.pc = (self.pc + 1) & 0xFFFF
+        self.read(base)  # discarded zero-page read before indexed access
+        return (base + self.y) & 0xFF, 0
 
     def _abs(self) -> Tuple[int, int]:
         addr = self.read16(self.pc); self.pc = (self.pc + 2) & 0xFFFF; return addr, 0
 
-    def _abx(self) -> Tuple[int, int]:
-        base = self.read16(self.pc); self.pc = (self.pc + 2) & 0xFFFF
+    def _abx(self, *, always_dummy: bool = False) -> Tuple[int, int]:
+        base = self.read16(self.pc)
+        self.pc = (self.pc + 2) & 0xFFFF
         addr = (base + self.x) & 0xFFFF
         cross = 1 if (base & 0xFF00) != (addr & 0xFF00) else 0
+        if cross or always_dummy:
+            self.read((base & 0xFF00) | (addr & 0x00FF))
         return addr, cross
 
-    def _aby(self) -> Tuple[int, int]:
-        base = self.read16(self.pc); self.pc = (self.pc + 2) & 0xFFFF
+    def _aby(self, *, always_dummy: bool = False) -> Tuple[int, int]:
+        base = self.read16(self.pc)
+        self.pc = (self.pc + 2) & 0xFFFF
         addr = (base + self.y) & 0xFFFF
         cross = 1 if (base & 0xFF00) != (addr & 0xFF00) else 0
+        if cross or always_dummy:
+            self.read((base & 0xFF00) | (addr & 0x00FF))
         return addr, cross
 
     def _izx(self) -> Tuple[int, int]:
-        zp = (self.read(self.pc) + self.x) & 0xFF; self.pc = (self.pc + 1) & 0xFFFF
-        lo = self.read(zp); hi = self.read((zp + 1) & 0xFF)
+        operand = self.read(self.pc)
+        self.pc = (self.pc + 1) & 0xFFFF
+        self.read(operand)  # discarded read at the unindexed zero-page operand
+        zp = (operand + self.x) & 0xFF
+        lo = self.read(zp)
+        hi = self.read((zp + 1) & 0xFF)
         return (hi << 8) | lo, 0
 
     def _izy(self) -> Tuple[int, int]:
-        zp = self.read(self.pc); self.pc = (self.pc + 1) & 0xFFFF
-        lo = self.read(zp); hi = self.read((zp + 1) & 0xFF)
-        base = (hi << 8) | lo; addr = (base + self.y) & 0xFFFF
+        zp = self.read(self.pc)
+        self.pc = (self.pc + 1) & 0xFFFF
+        lo = self.read(zp)
+        hi = self.read((zp + 1) & 0xFF)
+        base = (hi << 8) | lo
+        addr = (base + self.y) & 0xFFFF
         cross = 1 if (base & 0xFF00) != (addr & 0xFF00) else 0
+        if cross:
+            self.read((base & 0xFF00) | (addr & 0x00FF))
         return addr, cross
 
     def _rel(self) -> Tuple[int, int]:
@@ -263,9 +284,9 @@ class CPU6502:
         elif opcode == 0x8D:  # STA abs
             addr, _ = self._abs(); self.write(addr, self.a); base_cycles = 4
         elif opcode == 0x9D:  # STA abs,X
-            addr, _ = self._abx(); self.write(addr, self.a); base_cycles = 5
+            addr, _ = self._abx(always_dummy=True); self.write(addr, self.a); base_cycles = 5
         elif opcode == 0x99:  # STA abs,Y
-            addr, _ = self._aby(); self.write(addr, self.a); base_cycles = 5
+            addr, _ = self._aby(always_dummy=True); self.write(addr, self.a); base_cycles = 5
 
         # --- STX ---
         elif opcode == 0x86:  # STX zp
@@ -381,21 +402,21 @@ class CPU6502:
 
         # --- Shifts (zero page) ---
         elif opcode == 0x06:  # ASL zp
-            addr, _ = self._zp(); v = self.read(addr)
-            self._set_flag(FLAG_C, bool(v & 0x80))
-            v = (v << 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
+            addr, _ = self._zp(); old = self.read(addr); self.write(addr, old)
+            self._set_flag(FLAG_C, bool(old & 0x80))
+            v = (old << 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
         elif opcode == 0x46:  # LSR zp
-            addr, _ = self._zp(); v = self.read(addr)
-            self._set_flag(FLAG_C, bool(v & 0x01))
-            v = (v >> 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
+            addr, _ = self._zp(); old = self.read(addr); self.write(addr, old)
+            self._set_flag(FLAG_C, bool(old & 0x01))
+            v = (old >> 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
         elif opcode == 0x26:  # ROL zp
-            addr, _ = self._zp(); v = self.read(addr); c = 1 if self._flag(FLAG_C) else 0
-            self._set_flag(FLAG_C, bool(v & 0x80))
-            v = ((v << 1) | c) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
+            addr, _ = self._zp(); old = self.read(addr); self.write(addr, old); c = 1 if self._flag(FLAG_C) else 0
+            self._set_flag(FLAG_C, bool(old & 0x80))
+            v = ((old << 1) | c) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
         elif opcode == 0x66:  # ROR zp
-            addr, _ = self._zp(); v = self.read(addr); c = 0x80 if self._flag(FLAG_C) else 0
-            self._set_flag(FLAG_C, bool(v & 0x01))
-            v = ((v >> 1) | c) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
+            addr, _ = self._zp(); old = self.read(addr); self.write(addr, old); c = 0x80 if self._flag(FLAG_C) else 0
+            self._set_flag(FLAG_C, bool(old & 0x01))
+            v = ((old >> 1) | c) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
 
         # --- Branches ---
         elif opcode == 0xF0:  # BEQ
