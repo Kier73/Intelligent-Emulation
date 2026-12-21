@@ -9,7 +9,7 @@ from general_bit_predict import (
 )
 from holographic_heap import HolographicHeap
 from geometric_isa import InstructionBlock, GeometricProgram
-from geometric_gpu import GeometricWarpEngine
+from geometric_gpu import GeometricGPU, GeometricWarpEngine
 from living_atlas import AtlasQuaternion
 
 
@@ -151,6 +151,21 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "thread-index lattice"):
             engine.predict(123)
+
+    def test_geometric_gpu_statistics_count_only_real_extrapolation(self):
+        rng = random.Random(52)
+        snapshots = {
+            index: [index * 2, 5, rng.randrange(256)]
+            for index in range(10)
+        }
+        gpu = GeometricGPU(modulus=256, warp_size=2)
+        gpu.train_kernel("fixture", snapshots)
+        gpu.execute_with_status("fixture", 0)
+        gpu.execute_with_status("fixture", 12)
+        stats = gpu.statistics()
+        self.assertEqual(stats["total_predictions"], 2)
+        self.assertEqual(stats["total_extrapolated"], 1)
+        self.assertEqual(stats["total_abstained_lanes"], 2)
 
     def test_geometric_gpu_rejects_irregular_training_thread_ids(self):
         engine = GeometricWarpEngine(256)
