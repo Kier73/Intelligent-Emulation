@@ -76,6 +76,9 @@ from .ecpu_checkpoint_adapter import (
     ECPUCheckpointAdapterError, ECPUNavigableCheckpointEnvelope,
     import_ecpu_navigable_checkpoint,
 )
+from .recovery_continuity import (
+    RecoveryContinuityError, RecoveryContinuityAssessment, RecoveryContinuityGate,
+)
 from .vlk_k1_adapter import (
     VLKK1AdapterError, VLKK1Import, VLKK1Request, VLKK1Result,
     VLKK1ResourceLimit, affine_ground_cost, evaluate_vlk_k1_reference,
@@ -163,6 +166,7 @@ __all__ = [
     "import_filevisor_recovery_envelope",
     "ECPUCheckpointAdapterError", "ECPUNavigableCheckpointEnvelope",
     "import_ecpu_navigable_checkpoint",
+    "RecoveryContinuityError", "RecoveryContinuityAssessment", "RecoveryContinuityGate",
     "VLKK1AdapterError", "VLKK1ResourceLimit", "VLKK1Request",
     "VLKK1Result", "VLKK1Import", "import_vlk_k1_request",
     "affine_ground_cost", "evaluate_vlk_k1_reference",
