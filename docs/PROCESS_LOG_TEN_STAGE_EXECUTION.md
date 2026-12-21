@@ -73,21 +73,19 @@ Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL
 
 ## 2026-12-21 — Stage 7 cross-ISA evidence bridge
 
-- Added optional caller-supplied context evidence references to `verify_cross_isa_quorum`.
-- The resulting VerificationRecord now links transition inputs, model, observed output and event receipts, allowing TransitionEvidenceBundle to validate the same claim context.
+- PR #57 merged optional caller-supplied context evidence references into `verify_cross_isa_quorum`.
+- The resulting VerificationRecord can link transition inputs, model, observed output and event receipts, allowing TransitionEvidenceBundle to validate the same claim context.
 - The verifier explicitly marks context references as not authenticated by the cross-ISA parity check.
-- Added integration tests for supported parity, refuted parity, missing context references and malformed/duplicate digests.
-- Added this test to Cell-0 Pulse. Awaiting CI.
+- Integration tests passed for supported parity, refuted parity, missing context references and malformed/duplicate digests.
 
 
 ## 2026-12-21 — Stage 5 compositional transition evidence
 
-- Added `ComposedTransitionBundle` and `compose_transition_bundles`.
+- PR #58 merged `ComposedTransitionBundle` and `compose_transition_bundles`; CI passed.
 - Composition requires at least two observed steps, exact previous-output/next-input observation digest continuity, and a stable target identity and revision.
 - Each step retains its own claim, model, operation, event receipts, scope and verifier reference.
-- Added per-step evidence validation and an opt-in strict mode requiring every verification outcome to be SUPPORTED.
-- Added tests for continuity gaps, target/revision mismatches, missing outcomes, refuted steps and evidence-map completeness.
-- Added the test to Cell-0 Pulse. Awaiting CI.
+- Per-step evidence validation and opt-in strict mode require every verification outcome to be SUPPORTED when requested.
+- Tests cover continuity gaps, target/revision mismatches, missing outcomes, refuted steps and evidence-map completeness.
 
 
 ## 2026-12-21 — Stage 3 multi-source law discovery
@@ -97,3 +95,12 @@ Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL
 - Parameters are fitted on the training prefix only, with validation and holdout suffixes independently scored.
 - Extended the structural-memory bridge to retain multi-lane candidates as hypotheses and promote only with exact-subject witnesses plus acceptable suffix residual.
 - Added tests for addition, XOR, holdout refutation, search budget and memory retention. Awaiting CI.
+
+
+## 2026-12-21 — Stage 3 two-source relation expansion
+
+- Added `MultiLaneRelation` and `discover_multi_lane_relations` for addition, directional subtraction and XOR over two source byte lanes.
+- Preserved source-lane order because subtraction is directional; source pairs are not silently canonicalized.
+- Candidate triples are bounded before search, and the training/validation/holdout split remains strict.
+- Extended structural-memory retention to accept both pairwise and two-source discovery reports.
+- Added tests for directional source order, modular addition, XOR, holdout refutation, candidate budgets and hypothesis retention. Awaiting CI.
