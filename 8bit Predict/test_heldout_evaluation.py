@@ -42,6 +42,9 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         self.assertIsNotNone(report["semantic_transition_register_accuracy"])
         self.assertIsNotNone(report["semantic_transition_status_accuracy"])
         self.assertIsNotNone(report["semantic_transition_pc_accuracy"])
+        self.assertIn("composed_open_loop_changed_lane_accuracy", report)
+        self.assertIn("semantic_composition_conflicts", report)
+        self.assertGreaterEqual(report["semantic_composition_conflicts"], 0)
 
     def test_program_variants_change_the_underlying_transition_system(self):
         for name in ("linear", "fibonacci", "scatter"):
