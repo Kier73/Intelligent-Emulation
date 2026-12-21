@@ -201,7 +201,7 @@ This is an engineering schema proposal, not a mathematical theorem.
 
 **Existing base:** `active_ground.py`, `measurement.py`, observer quorum and Cell-0's orchestration environment.
 
-**Programme addition:** `plan_cross_lane_probe` now provides a bounded active-experiment primitive for competing byte-lane laws. It reports predicted partitions and explicitly marks the probe as not executed.
+**Programme addition:** `plan_cross_lane_probe` provides bounded active experiments for pairwise laws, and `plan_multi_lane_probe` now selects ordered source-byte pairs that distinguish competing two-source laws. Both report predicted partitions and explicitly mark probes as not executed.
 
 **Remaining work:**
 1. Build a hypothesis registry with immutable revisions.

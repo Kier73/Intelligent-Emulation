@@ -667,3 +667,131 @@ def discover_multi_lane_relations(
         holdout_count=holdout, candidate_triples_examined=len(triples),
         relations=tuple(relations),
     )
+
+
+@dataclass(frozen=True, slots=True)
+class MultiLaneProbePlan:
+    """A bounded source-byte pair that separates competing two-source laws."""
+
+    source_lanes: tuple[int, int]
+    target_lane: int
+    source_values: tuple[int, int]
+    candidate_relation_digests: tuple[str, ...]
+    candidate_predictions: tuple[tuple[str, int], ...]
+    partitions: tuple[tuple[int, tuple[str, ...]], ...]
+    distinguished_pairs: int
+    status: str
+    schema: str = "intelligent_emulation.multi-lane-probe-plan.v1"
+
+    def to_dict(self, *, include_digest: bool = True) -> dict[str, object]:
+        payload = {
+            "schema": self.schema,
+            "source_lanes": list(self.source_lanes),
+            "target_lane": self.target_lane,
+            "source_values": list(self.source_values),
+            "candidate_relation_digests": list(self.candidate_relation_digests),
+            "candidate_predictions": [
+                {"relation_digest": relation_digest, "predicted_value": value}
+                for relation_digest, value in self.candidate_predictions
+            ],
+            "partitions": [
+                {"predicted_value": value, "relation_digests": list(digests)}
+                for value, digests in self.partitions
+            ],
+            "distinguished_pairs": self.distinguished_pairs,
+            "candidate_count": len(self.candidate_relation_digests),
+            "status": self.status,
+            "execution_status": "not-executed",
+        }
+        if include_digest:
+            payload["plan_digest"] = digest(payload)
+        return payload
+
+    @property
+    def plan_digest(self) -> str:
+        return digest(self.to_dict(include_digest=False))
+
+
+def plan_multi_lane_probe(
+    relations: Sequence[MultiLaneRelation],
+    *,
+    source_lanes: Sequence[int],
+    target_lane: int,
+    source_value_pairs: Sequence[tuple[int, int]],
+    max_relations: int = 32,
+    max_probes: int = 4096,
+) -> MultiLaneProbePlan:
+    """Choose a bounded two-byte input that separates multi-lane candidates."""
+    if isinstance(relations, (str, bytes)):
+        raise CrossLaneError("relations must be a sequence of multi-lane candidates")
+    candidates = tuple(relations)
+    if type(max_relations) is not int or max_relations < 2:
+        raise CrossLaneError("max_relations must be at least two")
+    if not 2 <= len(candidates) <= max_relations:
+        raise CrossLaneError("multi-lane probe requires 2..max_relations candidates")
+    if any(not isinstance(item, MultiLaneRelation) for item in candidates):
+        raise CrossLaneError("relations must contain MultiLaneRelation values")
+    sources = tuple(source_lanes)
+    if len(sources) != 2 or any(type(value) is not int or value < 0 for value in sources):
+        raise CrossLaneError("source_lanes must contain two non-negative lane indexes")
+    if sources[0] == sources[1]:
+        raise CrossLaneError("source_lanes must be distinct and ordered")
+    if type(target_lane) is not int or target_lane < 0 or target_lane in sources:
+        raise CrossLaneError("target_lane must be distinct from both source lanes")
+    if any(item.source_lanes != sources or item.target_lane != target_lane for item in candidates):
+        raise CrossLaneError("all candidates must describe the requested ordered lane pair")
+    digests = tuple(item.relation_digest for item in candidates)
+    if len(digests) != len(set(digests)):
+        raise CrossLaneError("candidate relation digests must be unique")
+    if type(max_probes) is not int or max_probes < 1:
+        raise CrossLaneError("max_probes must be a positive integer")
+    if isinstance(source_value_pairs, (str, bytes)):
+        raise CrossLaneError("source_value_pairs must be a sequence of byte pairs")
+    pairs = tuple(tuple(pair) for pair in source_value_pairs)
+    if not pairs or len(pairs) > max_probes:
+        raise CrossLaneError("source-value pair count is empty or exceeds max_probes")
+    if any(
+        len(pair) != 2
+        or any(type(value) is not int or not 0 <= value <= 255 for value in pair)
+        for pair in pairs
+    ):
+        raise CrossLaneError("source_value_pairs must contain pairs of byte values")
+    if len(pairs) != len(set(pairs)):
+        raise CrossLaneError("source_value_pairs must be unique")
+
+    best = None
+    for source_values in pairs:
+        predictions = tuple(
+            (relation_digest, relation.predict_values(source_values))
+            for relation_digest, relation in zip(digests, candidates)
+        )
+        groups: dict[int, list[str]] = {}
+        for relation_digest, predicted in predictions:
+            groups.setdefault(predicted, []).append(relation_digest)
+        distinguished = (len(candidates) * (len(candidates) - 1) // 2) - sum(
+            len(group) * (len(group) - 1) // 2 for group in groups.values()
+        )
+        largest_group = max(len(group) for group in groups.values())
+        score = (distinguished, -largest_group, -source_values[0], -source_values[1])
+        if best is None or score > best[0]:
+            best = (score, source_values, predictions, groups, distinguished)
+
+    assert best is not None
+    _, source_values, predictions, groups, distinguished = best
+    partitions = tuple(
+        (value, tuple(sorted(group)))
+        for value, group in sorted(groups.items())
+    )
+    return MultiLaneProbePlan(
+        source_lanes=sources,
+        target_lane=target_lane,
+        source_values=source_values,
+        candidate_relation_digests=tuple(sorted(digests)),
+        candidate_predictions=tuple(sorted(predictions)),
+        partitions=partitions,
+        distinguished_pairs=distinguished,
+        status=(
+            "discriminating-input-found" if distinguished > 0
+            else "no-discriminating-input-in-candidate-domain"
+        ),
+    )

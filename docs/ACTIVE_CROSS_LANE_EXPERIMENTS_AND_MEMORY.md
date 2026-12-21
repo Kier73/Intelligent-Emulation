@@ -59,3 +59,17 @@ thresholds permit promotion.
 This is still a small law language. Carry-conditioned relations, more than
 two source lanes, bit permutations and operation-conditioned guards remain
 future extensions.
+
+
+## Active probes for two-source laws
+
+`plan_multi_lane_probe` extends the same bounded disagreement search to
+ordered pairs of source-byte values. Candidate relations must share the same
+ordered source lanes and target lane. The caller supplies a bounded set of
+input pairs; the planner selects the pair maximizing distinguished candidate
+pairs, then prefers a balanced partition and lexicographically smaller input.
+
+The source-lane order is preserved because subtraction is directional. The
+plan contains only predicted outputs and candidate partitions; it is marked
+`not-executed`. The observer must still perform the selected experiment and
+supply a new observation before any candidate can be refuted or promoted.

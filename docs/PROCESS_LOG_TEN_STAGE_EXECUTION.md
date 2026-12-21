@@ -114,3 +114,12 @@ Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL
 - PR #60 merged two-source modular addition, directional subtraction and XOR relation discovery. Candidate triples are bounded before search; training, validation and holdout remain separate.
 - The structural-memory adapter now accepts both pairwise and two-source discovery reports.
 - All required CI checks passed for both PRs.
+
+
+## 2026-12-21 — Stage 9 active probing for multi-source laws
+
+- Added `MultiLaneProbePlan` and `plan_multi_lane_probe`.
+- Candidate relations must share the same ordered source lanes and target lane; source order is retained for directional subtraction.
+- The planner searches only caller-supplied byte pairs within an explicit probe budget and maximizes pairwise disagreement among candidate predictions.
+- Plans carry predicted partitions and an explicit `not-executed` status.
+- Added tests for discriminating and non-discriminating domains, lane-order mismatch and probe budgets. Awaiting CI.
