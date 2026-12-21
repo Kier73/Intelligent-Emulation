@@ -4,7 +4,7 @@ import pytest
 
 from intelligent_emulation.cross_lane import (
     CrossLaneError, CrossLaneRelation, discover_cross_lane_relations,
-    plan_cross_lane_probe,
+    plan_cross_lane_probe, discover_multi_lane_relations,
 )
 
 
@@ -154,4 +154,71 @@ def test_active_probe_plan_enforces_candidate_and_input_budgets():
         plan_cross_lane_probe(
             (relation, other), source_lane=0, target_lane=1,
             candidate_values=(0, 256),
+        )
+
+
+
+def _multi_source_frames(count=30, family="add"):
+    frames = []
+    for index in range(count):
+        left = (index * 7) & 0xFF
+        right = (index * 13) & 0xFF
+        if family == "add":
+            target = (left + right + 9) & 0xFF
+        else:
+            target = left ^ right ^ 0xA5
+        frames.append(bytes((left, right, target)))
+    return frames
+
+
+def test_discovers_two_source_modular_addition_law():
+    report = discover_multi_lane_relations(
+        _multi_source_frames(), source_lanes=(0, 1), target_lanes=(2,),
+        validation=5, holdout=5,
+    )
+    relation, = report.relations
+    assert relation.kind == "add_pair_mod256"
+    assert relation.parameters == (9,)
+    assert relation.validation_exact
+    assert relation.holdout_exact
+    assert relation.evaluate(bytes((20, 30, 0))) == 59
+    assert report.candidate_triples_examined == 1
+
+
+def test_discovers_two_source_xor_law():
+    report = discover_multi_lane_relations(
+        _multi_source_frames(family="xor"), source_lanes=(0, 1),
+        target_lanes=(2,), validation=5, holdout=5,
+    )
+    relation, = report.relations
+    assert relation.kind == "xor_pair"
+    assert relation.parameters == (0xA5,)
+    assert relation.validation_exact
+    assert relation.holdout_exact
+
+
+def test_multi_source_holdout_can_refute_training_law():
+    frames = _multi_source_frames()
+    left, right, _ = frames[-1]
+    frames[-1] = bytes((left, right, (left + right + 10) & 0xFF))
+    report = discover_multi_lane_relations(
+        frames, source_lanes=(0, 1), target_lanes=(2,),
+        validation=5, holdout=5,
+    )
+    relation, = report.relations
+    assert relation.validation_exact
+    assert not relation.holdout_exact
+    assert relation.holdout_mismatches == 1
+
+
+def test_multi_source_discovery_enforces_triple_budget_and_lane_selection():
+    frames = [bytes((i, i + 1, i + 2, i + 3, i + 4)) for i in range(10)]
+    with pytest.raises(CrossLaneError, match="exceeds max_candidates"):
+        discover_multi_lane_relations(
+            frames, source_lanes=(0, 1, 2, 3), target_lanes=(4,),
+            validation=2, holdout=2, max_candidates=5,
+        )
+    with pytest.raises(CrossLaneError, match="unique"):
+        discover_multi_lane_relations(
+            frames, source_lanes=(0, 0), target_lanes=(2,),
         )
