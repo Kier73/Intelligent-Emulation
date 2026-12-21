@@ -107,3 +107,18 @@
   tests.
 - The expanded 12-variant held-out benchmark is running in BSD structural
   evidence bridge workflow #131.
+
+- The 12-variant experiment exposed why source provenance matters: an earlier
+  composer could propagate wrong memory values when it treated a predicted
+  source as grounded and only patched selected fields. The trust-gated
+  composer now starts from the source snapshot, applies the complete supported
+  instruction transition, and preserves non-writes. Recurrence disagreements
+  are retained while the semantic transition is selected only from a trusted
+  source.
+- The expanded run #135 reached 100% composed changed-lane accuracy across
+  linear, Fibonacci, scatter and the new carry-coupled memory-transform family.
+  The latter produced 24-292 recurrence disagreements per variant, all
+  preserved as model conflicts without target refutations.
+- An observed refutation now invalidates semantic source trust for subsequent
+  steps. The updated full CI run #36 passed: 56 8-bit tests and 4 full-state
+  core adapter tests. A fresh 12-variant benchmark is running in workflow #136.
