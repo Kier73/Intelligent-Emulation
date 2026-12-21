@@ -121,12 +121,11 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
 
     def test_geometric_gpu_respects_thread_lattice_and_reports_extrapolation(self):
         engine = GeometricWarpEngine(256)
-        rng = random.Random(41)
         snapshots = {
             100 + 2 * index: [
                 (5 + 3 * index) % 256,
                 7,
-                rng.randrange(256),
+                0 if index < 10 else index - 9,
             ]
             for index in range(12)
         }
@@ -153,9 +152,8 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
             engine.predict(123)
 
     def test_geometric_gpu_statistics_count_only_real_extrapolation(self):
-        rng = random.Random(52)
         snapshots = {
-            index: [index * 2, 5, rng.randrange(256)]
+            index: [index * 2, 5, 0 if index < 8 else index - 7]
             for index in range(10)
         }
         gpu = GeometricGPU(modulus=256, warp_size=2)
