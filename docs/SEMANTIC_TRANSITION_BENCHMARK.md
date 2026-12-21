@@ -2,10 +2,10 @@
 
 ## Latest expanded run
 
-- Workflow: [BSD structural evidence bridge run #135](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50699441100)
-- Commit: `a4a4f02958d1df29c759c5476315c73d2c3e9807`
-- Artifact: `byte-lane-heldout-report` (artifact ID `17395970832`)
-- Artifact SHA-256: `5c4e343d515c3dadea5dc5b45bef7f5d42380e2a7b7bd1333d4a339c4b9f7b21`
+- Workflow: [BSD structural evidence bridge run #136](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50699504735)
+- Commit: `fa053d98c18a9975f057eaf88bb628c54a1a7b7d`
+- Artifact: `byte-lane-heldout-report` (artifact ID `17395767042`)
+- Artifact SHA-256: `c649a7bd869b68b57de87b6e4b3cd3b30925c0c62725b004292aeccfaa9fb8f0`
 - Workload: four program families, three variants each, up to 128 recursive open-loop steps per variant.
 
 This run uses source-trust-gated semantic composition. The semantic predictor
@@ -81,7 +81,7 @@ accuracy across all four families.
 
 ## Validation and limits
 
-The expanded unit suite passed in [Intelligent Emulation test run #35](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50699441127): 56 8-bit tests and 4 full-state core adapter tests.
+The expanded unit suite passed in [Intelligent Emulation test run #36](https://github.com/Kier73/Intelligent-Emulation/actions/runs/50699504516): 56 8-bit tests and 4 full-state core adapter tests. The final benchmark run #136 includes trust invalidation after an observed semantic refutation.
 
 This is strong evidence for compositional instruction-semantic prediction on
 these workloads, not a claim of universal 6502 prediction, complete ISA
