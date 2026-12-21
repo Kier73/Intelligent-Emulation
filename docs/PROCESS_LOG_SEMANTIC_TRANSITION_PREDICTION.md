@@ -38,3 +38,9 @@
   there instead of only in open-loop rollout). The error was corrected and a
   fresh full-suite run has been requested; do not treat the earlier failed run
   as a predictor-semantic failure.
+
+- The corrected recursive-composition and branch/jump suite passed in GitHub
+  Actions run #14: all 49 tests completed successfully in 0.680 seconds.
+- This validates the bounded implementation against the local emulator on the
+  declared cases; it does not establish complete 6502 conformance or future
+  equivalence beyond the tested state and instruction subset.
