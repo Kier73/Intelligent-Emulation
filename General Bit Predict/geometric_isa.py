@@ -1,15 +1,13 @@
 """
-geometric_isa.py — The Universal Intermediate Representation (UIR)
+geometric_isa.py — Experimental geometric intermediate representation
 
-Stage 1 of the Universality Pipeline.
+Translates observed register traces into candidate modular recurrence blocks
+and optional S3 coordinates. This is a structural analysis representation,
+not a replacement for executing the source ISA.
 
-Translates raw byte-level execution blocks into continuous S3 trajectory
-equations. A program is no longer a sequence of opcodes; it is a curve
-on the S3 manifold parameterized by orbit keys and Berry phase metadata.
-
-The UIR is architecture-agnostic: an x86 `add rax, 1` and an ARM
-`add x0, x0, #1` produce the same GeometricInstruction — a unit
-quaternion trajectory with identical orbit key signature.
+Two blocks with matching orbit keys are candidates for structural similarity;
+that match alone does not establish semantic equivalence across architectures.
+Cross-ISA equivalence requires independently verified transition evidence.
 
 Architecture:
     1. InstructionBlock: A contiguous run of register states that share
@@ -27,7 +25,8 @@ Key Equations:
     Block trajectory:  q(t) = M^t * q(0)   where M = [[c1, c2], [1, 0]]
     Block boundary:    q_end(block_i) ~= q_start(block_{i+1})
     Program curve:     gamma(t) = concat(block_0(t), block_1(t), ...)
-    Cross-ISA equiv:   gamma_x86(t) ~= gamma_arm(t)  iff  orbit keys match
+    Cross-ISA claim:   matching orbit keys are a hypothesis, not proof of
+                       equivalent instruction semantics
 """
 from __future__ import annotations
 
@@ -81,6 +80,7 @@ class InstructionBlock:
 
     @property
     def is_chaotic(self) -> bool:
+        """Legacy heuristic flag; holonomy classification is not a chaos proof."""
         return self.holonomy is not None and self.holonomy.is_chaotic
 
     @property
@@ -152,16 +152,13 @@ class GeometricProgram:
     A complete program represented as an ordered sequence of
     InstructionBlocks on the S3 manifold.
 
-    The program's execution is fully described by:
-        1. The block sequence (which algebraic laws govern each phase)
-        2. The transition points (where the law changes)
-        3. The holonomy at each transition (Berry phase curvature)
+    The representation summarizes observed blocks and candidate recurrence
+    laws. It does not establish that the source program can be replaced by
+    recurrence evaluation.
 
-    To "run" this program at any cycle N:
-        1. Binary-search for the block containing cycle N
-        2. Evaluate that block's orbit keys at the local offset
-        3. Apply holonomic correction if needed
-        => O(log B + log N) where B = number of blocks
+    Lookup is O(log B) over B blocks; a recurrence evaluation is O(log N)
+    matrix multiplications. Results carry an explicit observed/extrapolated
+    status, and holonomy remains metadata rather than a default correction.
     """
     blocks: List[InstructionBlock]
     modulus: int
