@@ -18,7 +18,7 @@ from semantic_transition_predictor import predict_semantic_transition
 
 DATA_DIR = os.environ.get("SINGLESTEP_TEST_DIR")
 OPCODES = ("a9", "a5", "ad", "69", "e9", "85", "e6", "f0", "4c", "0a")
-BUS_TRACE_OPCODES = {"a9", "a5", "ad", "69", "e9", "85", "4c"}
+BUS_TRACE_OPCODES = set(OPCODES)
 MAX_CASES_PER_OPCODE = 2000
 
 
