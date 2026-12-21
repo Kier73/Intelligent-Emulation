@@ -35,7 +35,9 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
 # Import the Universal Emulator pipeline
-from general_bit_predict import GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon
+from general_bit_predict import (
+    GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon, fit_verified_orbit_key,
+)
 from geometric_isa import InstructionBlock, GeometricProgram, ProgramLifter
 from bifurcation_engine import BifurcationEngine
 from holographic_heap import HolographicHeap
@@ -162,27 +164,11 @@ class GeometricWarpEngine:
             # Gather values across thread IDs for this register
             values = [thread_snapshots[tid][reg_idx] for tid in tids]
 
-            # Extract orbit keys from the full sequence
-            c_vals = self.estimator.estimate_sequence(values)
-
-            if c_vals is not None:
-                key = OrbitKey(
-                    coefficients=c_vals,
-                    initial_conditions=values[:len(c_vals)],
-                    modulus=self.modulus,
-                )
-                # Validate against ALL training threads
-                daemon = GeneralBitDaemon(key)
-                correct = sum(
-                    1 for i, tid in enumerate(tids)
-                    if daemon.predict_state(i) == values[i]
-                )
-                if correct == len(tids):
-                    spatial_keys.append(key)
-                else:
-                    spatial_keys.append(None)
-            else:
-                spatial_keys.append(None)
+            # Fit on the prefix and require exact agreement on held-out threads.
+            fit = fit_verified_orbit_key(
+                values, self.modulus, validation_count=2,
+            )
+            spatial_keys.append(fit.key)
 
         self._spatial_keys = spatial_keys
         self._trained = True
