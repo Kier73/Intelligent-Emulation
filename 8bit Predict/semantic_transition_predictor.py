@@ -392,3 +392,81 @@ def compose_semantic_transition(
         "conflicts": conflicts,
         "out_of_snapshot_writes": outside,
     }
+
+
+
+class TransitionEvidenceLedger:
+    """Accumulate support/refutation without collapsing contradictory outcomes.
+
+    Claims are keyed by source-state digest, program digest and declared
+    observation scope. A recognized opcode is a candidate model, not evidence
+    that the target followed that transition.
+    """
+
+    def __init__(self) -> None:
+        self._claims: dict[tuple[str, str, str], dict[str, int | bool]] = {}
+
+    def record(
+        self,
+        source_state_digest: str,
+        program_digest: str,
+        scope: str,
+        matches: bool | None,
+    ) -> dict:
+        if not all(isinstance(value, str) and value for value in (
+            source_state_digest, program_digest, scope
+        )):
+            raise ValueError("evidence keys and scope must be non-empty strings")
+        if matches is not None and type(matches) is not bool:
+            raise ValueError("matches must be bool or None")
+        key = (source_state_digest, program_digest, scope)
+        claim = self._claims.setdefault(
+            key, {"supports": False, "refutes": False, "comparisons": 0, "unknown": 0}
+        )
+        if matches is None:
+            claim["unknown"] += 1
+        else:
+            claim["comparisons"] += 1
+            if matches:
+                claim["supports"] = True
+            else:
+                claim["refutes"] = True
+        supports = bool(claim["supports"])
+        refutes = bool(claim["refutes"])
+        status = (
+            "conflict" if supports and refutes
+            else "support_only" if supports
+            else "refutation_only" if refutes
+            else "neither"
+        )
+        return {
+            "status": status,
+            "supports": supports,
+            "refutes": refutes,
+            "comparisons": claim["comparisons"],
+            "unknown_observations": claim["unknown"],
+        }
+
+    def summary(self) -> dict:
+        counts = {
+            "neither": 0, "support_only": 0,
+            "refutation_only": 0, "conflict": 0,
+        }
+        for claim in self._claims.values():
+            supports = bool(claim["supports"])
+            refutes = bool(claim["refutes"])
+            status = (
+                "conflict" if supports and refutes
+                else "support_only" if supports
+                else "refutation_only" if refutes
+                else "neither"
+            )
+            counts[status] += 1
+        return {
+            "schema": "intelligent_emulation.transition_evidence_ledger.v1",
+            "scope": "claims grouped by source-state digest, program digest and observation projection",
+            "claim_count": len(self._claims),
+            "status_counts": counts,
+            "comparison_count": sum(int(item["comparisons"]) for item in self._claims.values()),
+            "unknown_observation_count": sum(int(item["unknown"]) for item in self._claims.values()),
+        }
