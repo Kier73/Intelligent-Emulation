@@ -108,14 +108,22 @@ class OrbitKey:
 
     def __init__(self, modulus: int, coefficients: List[int] = None, initial_conditions: List[int] = None,
                  c1: int = None, c2: int = None, a0: int = None, a1: int = None, holonomy=None):
+        if type(modulus) is not int or modulus < 2:
+            raise ValueError("modulus must be an integer greater than one")
         self.modulus = modulus
         self.holonomy = holonomy
         if coefficients is not None:
-            self.coefficients = coefficients
-            self.initial_conditions = initial_conditions if initial_conditions is not None else []
+            self.coefficients = [int(value) % modulus for value in coefficients]
+            self.initial_conditions = [
+                int(value) % modulus for value in (initial_conditions or [])
+            ]
         else:
             self.coefficients = [c1, c2] if c1 is not None and c2 is not None else []
             self.initial_conditions = [a0, a1] if a0 is not None and a1 is not None else []
+            self.coefficients = [int(value) % modulus for value in self.coefficients]
+            self.initial_conditions = [int(value) % modulus for value in self.initial_conditions]
+        if self.coefficients and len(self.initial_conditions) < len(self.coefficients):
+            raise ValueError("one initial condition is required for each recurrence coefficient")
 
     @property
     def order(self) -> int: return len(self.coefficients)
@@ -139,6 +147,8 @@ class OrbitKey:
 class GeneralOrbitEstimator:
     """Extracts linear recurrence coefficients (up to 5th order) over arbitrary moduli."""
     def __init__(self, modulus: int):
+        if type(modulus) is not int or modulus < 2:
+            raise ValueError("modulus must be an integer greater than one")
         self.modulus = modulus
 
     def estimate(self, a0: int, a1: int, a2: int, a3: int) -> Optional[Tuple[int, int]]:
@@ -155,7 +165,13 @@ class GeneralOrbitEstimator:
         Adaptively discovers the minimal recurrence order k (up to 5)
         and returns the coefficients [c_1, ..., c_k].
         """
-        if not sequence: return None
+        if isinstance(sequence, (str, bytes, bytearray)):
+            raise ValueError("sequence must contain modular integer values")
+        sequence = list(sequence)
+        if not sequence:
+            return None
+        if any(type(value) is not int or not 0 <= value < self.modulus for value in sequence):
+            raise ValueError("sequence values must be integers within the configured modulus")
 
         # 1. Constant check (k=1)
         if all(x == sequence[0] for x in sequence):
