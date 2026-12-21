@@ -45,6 +45,8 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
         self.assertIn("composed_open_loop_changed_lane_accuracy", report)
         self.assertIn("semantic_composition_conflicts", report)
         self.assertGreaterEqual(report["semantic_composition_conflicts"], 0)
+        self.assertGreaterEqual(report["semantic_composition_semantic_only_fields"], 0)
+        self.assertGreaterEqual(report["semantic_composition_agreements"], 0)
 
     def test_program_variants_change_the_underlying_transition_system(self):
         for name in ("linear", "fibonacci", "scatter"):
