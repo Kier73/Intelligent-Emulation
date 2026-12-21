@@ -457,7 +457,6 @@ class MultiLaneRelation:
             raise CrossLaneError("multi-lane relations require two non-negative source lanes")
         if sources[0] == sources[1]:
             raise CrossLaneError("multi-lane source lanes must be distinct")
-        sources = tuple(sorted(sources))
         if type(self.target_lane) is not int or self.target_lane < 0 or self.target_lane in sources:
             raise CrossLaneError("target_lane must be distinct from both source lanes")
         if self.kind not in {"add_pair_mod256", "sub_pair_mod256", "xor_pair"}:
