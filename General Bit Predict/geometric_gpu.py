@@ -36,7 +36,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 # Import the Universal Emulator pipeline
 from general_bit_predict import (
-    GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon, fit_verified_orbit_key,
+    OrbitKey, GeneralBitDaemon, fit_verified_orbit_key,
 )
 from geometric_isa import InstructionBlock, GeometricProgram, ProgramLifter
 from bifurcation_engine import BifurcationEngine
