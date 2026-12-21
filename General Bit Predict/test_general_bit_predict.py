@@ -133,7 +133,7 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
             region.predict_byte_with_status(32)["status"],
             "recurrence-extrapolation-beyond-observed-region",
         )
-        self.assertIn("coefficients", region.to_dict()["orbit_key"])
+        self.assertIn("coefficients", region.to_dict()["orbit_key_full"])
 
     def test_holographic_heap_temporal_regions_keep_observation_scope(self):
         snapshots = []
