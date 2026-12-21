@@ -44,3 +44,9 @@
 - This validates the bounded implementation against the local emulator on the
   declared cases; it does not establish complete 6502 conformance or future
   equivalence beyond the tested state and instruction subset.
+
+- Added a core adapter bridge from the full 64 KiB MOS 6502 state into the
+  bounded semantic predictor. The bridge binds the prediction to complete
+  source-state and program digests and refuses stale static program images.
+- Added core tests for source/program binding and stale-image refusal.
+- Expanded CI to run both the 8-bit suite and the core full-state adapter tests.
