@@ -154,7 +154,7 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
     def test_geometric_gpu_statistics_count_only_real_extrapolation(self):
         snapshots = {
             index: [index * 2, 5, 0 if index < 8 else index - 7]
-            for index in range(10)
+            for index in range(12)
         }
         gpu = GeometricGPU(modulus=256, warp_size=2)
         gpu.train_kernel("fixture", snapshots)
@@ -167,8 +167,8 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
 
     def test_geometric_gpu_rejects_irregular_training_thread_ids(self):
         engine = GeometricWarpEngine(256)
-        snapshots = {index: [index] for index in range(9)}
-        snapshots[10] = [10]
+        snapshots = {index: [index] for index in range(11)}
+        snapshots[12] = [12]
         with self.assertRaisesRegex(ValueError, "regular positive-step lattice"):
             engine.train(snapshots)
 
