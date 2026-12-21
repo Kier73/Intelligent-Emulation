@@ -1,0 +1,70 @@
+# Semantic transition prediction
+
+## Purpose
+
+The semantic transition predictor forecasts a bounded set of effects from a
+single pre-instruction snapshot and a static program image. It is a distinct
+mechanism from recurrence-based byte prediction. It returns an explicit
+unsupported result when the instruction or required evidence is outside its
+declared scope.
+
+## State contract
+
+The input snapshot is the 263-byte 6502 representation:
+
+- A, X, Y, SP
+- PC low byte, PC high byte
+- processor status P
+- zero-page memory bytes 0..255
+
+The output separates:
+- register updates (A, X, Y, SP)
+- status-register update
+- next program counter
+- memory writes as address/value pairs
+- support status and a reason when unsupported
+
+A missing register update means the register is predicted unchanged. A null
+status update means P is predicted unchanged. Memory writes use full 16-bit
+addresses; the snapshot itself only contains zero-page RAM.
+
+## Supported operation families
+
+The initial bounded subset includes:
+
+- Immediate loads, arithmetic, logic and comparisons.
+- Zero-page loads, arithmetic, logic and comparisons supported by the emulator.
+- STA, STX and STY store forms implemented by the local emulator.
+- Register increments/decrements and register transfers.
+- Accumulator shifts and rotates.
+- Single-flag operations and NOP.
+
+ADC/SBC and compare flag calculations mirror the local emulator's current
+binary arithmetic semantics. This is not an independent MOS 6502 conformance
+claim. Decimal-mode arithmetic is not implemented by the local emulator and
+is therefore not inferred here.
+
+Stack operations, indirect addressing, read-modify-write memory operations,
+branches, jumps, memory-mapped devices, interrupts and self-modifying code
+remain unsupported in this first transition slice. In particular, the current
+snapshot does not include the stack page, so stack-dependent instructions
+cannot be predicted faithfully from this representation.
+
+## Evaluation
+
+The open-loop evaluator scores semantic predictions against the emulator's
+post-instruction snapshots and write traces. It reports separate register,
+status, PC and memory-write measures. Actual targets and traces are evaluation
+evidence only; they are never passed into the predictor.
+
+Semantic transition scores are kept separate from contextual recurrence
+scores. A predictor may be supported but wrong; support coverage must not be
+mistaken for accuracy.
+
+## Composition path
+
+The next integration stage should treat semantic transitions as candidate
+partial transitions. A composition controller can compare each candidate's
+declared write set and state-field coverage with recurrence predictions,
+admit non-conflicting predictions, and preserve conflicts as unresolved
+evidence rather than silently choosing one model.
