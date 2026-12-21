@@ -629,10 +629,6 @@ def evaluate_lane_adaptive_holdout(
         for row in rows
     )
     modeled = sum(row["active_model_changed_lane_count"] for row in rows)
-    composed_correct = sum(
-        (row["composed_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
-        for row in rows
-    )
     modeled_correct = sum(
         (row["active_model_changed_lane_accuracy"] or 0.0) * row["active_model_changed_lane_count"]
         for row in rows
@@ -915,6 +911,10 @@ def evaluate_open_loop_rollout(
     )
     predicted_correct = sum(
         (row["open_loop_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
+        for row in rows
+    )
+    composed_correct = sum(
+        (row["composed_changed_lane_accuracy"] or 0.0) * row["changed_lane_count"]
         for row in rows
     )
     modeled = sum(row["active_model_changed_lane_count"] for row in rows)
