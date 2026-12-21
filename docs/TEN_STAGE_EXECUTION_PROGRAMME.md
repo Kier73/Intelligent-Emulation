@@ -14,11 +14,11 @@ The programme does **not** assume universal inferability, universal prediction, 
 
 - **Stage 1:** PRs #49, #53, #59, #62 and #65 merged. The pinned external campaign reports 20,000 exact semantic matches across ten selected opcode files and 134,000 exact ordered bus-trace matches across 67 selected opcode files. Fifty-seven added files are bus-only and do not inflate semantic-predictor accuracy.
 - **Stage 2:** PR #50 merged. `TransitionEvidenceBundle` links observations, candidate model, prediction, optional outcome, event receipts and independent verification.
-- **Stage 3:** PR #52 merged. Pairwise affine-mod-256 and XOR cross-lane laws are fitted on a training prefix and scored on separate validation/holdout suffixes. This increment adds an active discriminating-probe planner.
-- **Stage 4:** PR #54 merged. Contextual prediction now has a validation-gated selective mode that abstains instead of substituting persistence for unsupported lanes.
+- **Stage 3:** PRs #52, #60 and #63 merged. Pairwise affine-mod-256 and XOR cross-lane laws are fitted on a training prefix and scored on separate validation/holdout suffixes. Bounded two-source relations are retained as candidates, and an active discriminating-probe planner selects source-byte pairs that distinguish competing laws.
+- **Stage 4:** PRs #54, #64 and #67 merged. Contextual prediction has held-out risk/coverage evaluation; General Bit Predict now uses conservative modular solving, shared prefix/holdout recurrence fitting, explicit abstention/fallback statuses, and observed-versus-extrapolated result scopes across trace, ISA, GPU and Holographic Heap paths.
 - **Stage 6:** PR #55 merged. FileVisor and E-CPU checkpoints can be composed into a live-precondition gate; the gate never restores or authorizes a runtime.
 - **Stages 5, 7 and 8:** substantial existing foundations are present in the compositional kernel/microVM correspondence, cross-ISA observer quorum, and typed ecosystem adapters/interchange contracts.
-- **Stages 9 and 10:** active finite-hypothesis discrimination and append-only structural memory already exist. This increment connects cross-lane candidate discovery to probe planning and promotion-gated structural memory.
+- **Stages 9 and 10:** active finite-hypothesis discrimination and append-only structural memory already exist. PR #63 adds bounded multi-source active probes; cross-lane candidate discovery remains connected to probe planning and promotion-gated structural memory.
 
 ## Existing foundation discovered during programme kickoff
 
@@ -104,14 +104,24 @@ Its claim digest excludes later observations and verifier output, avoiding circu
 
 **Existing base:** `8bit Predict/`, `General Bit Predict/`, contextual byte predictors, semantic transition predictors, held-out evaluation and the lane-evidence adapters.
 
-**Programme addition:** PR #54 added `predict_selective_next`. PR #64 added a held-out risk/coverage evaluator comparing fixed policies against full-width and persistence baselines. In the synthetic regression fixture, the default policy accepted 6 of 28 lane predictions, with 2 errors (empirical selective risk 1/3); a stricter policy abstained on all lanes. Unsupported lanes are explicit abstentions; empirical risk is not a calibrated probability or future guarantee.
+**Programme addition:** PR #54 added `predict_selective_next`; PR #64 added a held-out risk/coverage evaluator comparing fixed policies against full-width and persistence baselines. In the synthetic regression fixture, the default policy accepted 6 of 28 lane predictions, with 2 errors (empirical selective risk 1/3); a stricter policy abstained on all lanes. PR #67 audited the General Bit Predict stack and introduced:
+
+- A unit-pivot-only modular solver. Non-unit-pivot systems over composite rings now abstain rather than using invalid integer division. This is sound but incomplete; Smith normal form or a prime-power/CRT solver remains future work.
+- A shared `fit_verified_orbit_key` contract: fit on a prefix, validate on a disjoint suffix, retain a key only on exact agreement.
+- Full recurrence-order support through order five where at least ten fit observations plus two held-out observations are available.
+- Evidence-aware TraceCompressor, geometric ISA, geometric GPU and Holographic Heap paths. Unsupported lanes use last-observed fallbacks with explicit statuses; missing addresses are not silently converted to zero.
+- GPU thread-ID lattice validation and explicit mapping from actual thread IDs to recurrence sequence indices.
+- Observed-window versus beyond-holdout status reporting. Recurrence evaluation is O(log N), not O(1).
+- Holonomy correction disabled by default and retained only as an opt-in heuristic; spectral flags are not treated as proofs of chaos.
+
+The new General Bit Predict suite passed 17 tests; the 8-bit suite passed 81 tests, with cross-repository lane-evidence, pulse and CPU bridge checks green. These are regression results, not a broad benchmark claim.
 
 **Remaining work:**
-1. Audit all bit-prediction mechanisms and separate reusable primitives from experiment-specific code.
-2. Build a common evaluation interface for bit-local, byte-contextual and structural predictors.
+1. Complete a mathematically complete modular linear solver for non-unit pivots, preferably through Smith normal form or prime-power decomposition with CRT.
+2. Build one evaluation interface for bit-local, byte-contextual, recurrence and structural predictors.
 3. Feed verified transition events as contextual evidence without leaking target outputs.
-4. Add calibration, selective prediction and abstention.
-5. Compare models on identical held-out splits and under distribution shift.
+4. Add calibration, selective prediction and abstention across identical held-out splits.
+5. Evaluate on real execution traces and shifted distributions, not only generated recurrence fixtures.
 6. Measure accuracy, latency, memory, throughput and energy proxies.
 7. Explore sparse event-driven updates and rolling-cache/structural-memory separation.
 
