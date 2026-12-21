@@ -247,7 +247,7 @@ class ProgramLifter:
     but delay block boundary detection.
     """
 
-    WINDOW_SIZE = 4       # Minimum snapshots for orbit key extraction
+    WINDOW_SIZE = 6       # Four fit observations plus two independent validation observations
     STABILITY_THRESHOLD = 0.9  # Match rate required to confirm a key
 
     def __init__(self, modulus: int, atlas: Optional[LivingAtlas] = None):
