@@ -96,3 +96,18 @@ A model disagreement is not itself contradictory target evidence. Only an
 independent comparison with an acquired target observation can support or
 refute a transition claim; the repository's four-valued evidence and
 verification envelopes remain the appropriate place to retain that result.
+
+## Full-state core adapter
+
+`intelligent_emulation.cpu6502_adapter.predict_cpu6502_semantic_transition`
+exposes the bounded predictor through the core's full 64 KiB 6502 state
+contract. It binds the partial register/status/zero-page projection to a digest
+of the complete source observation and to the static program digest. It also
+checks that the supplied static program bytes still match the corresponding
+region of the observed full memory image. A mismatch is refused as unsupported
+rather than decoded from stale program bytes.
+
+The core adapter retains the full memory image in its state and receipts; the
+semantic predictor's narrower snapshot is only a declared observation view.
+Writes outside zero page remain present in the prediction result, even though
+they cannot be written into the 263-byte rollout projection.
