@@ -38,7 +38,10 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple, Any
 
 # Import from siblings
-from general_bit_predict import GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon, mod_inv
+from general_bit_predict import (
+    GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon, mod_inv,
+    fit_verified_orbit_key,
+)
 from holonomy_engine import HolonomyEngine, HolonomyResult
 from living_atlas import LivingAtlas, AtlasQuaternion, GroundCoordinate
 
@@ -233,24 +236,10 @@ class ProgramLifter:
         keys = []
         for pos in range(n_regs):
             values = [window[t][pos] for t in range(len(window))]
-            a0, a1, a2, a3 = values[0], values[1], values[2], values[3]
-            c_vals = self.estimator.estimate(a0, a1, a2, a3)
-
-            if c_vals is not None:
-                key = OrbitKey(c1=c_vals[0], c2=c_vals[1],
-                               a0=a0, a1=a1, modulus=self.modulus)
-                # Verify against the window
-                daemon = GeneralBitDaemon(key)
-                correct = sum(
-                    1 for t in range(len(window))
-                    if daemon.predict_state(t) == values[t]
-                )
-                if correct / len(window) >= self.STABILITY_THRESHOLD:
-                    keys.append(key)
-                else:
-                    keys.append(None)
-            else:
-                keys.append(None)
+            fit = fit_verified_orbit_key(
+                values, self.modulus, validation_count=2,
+            )
+            keys.append(fit.key)
         return keys
 
     def _keys_match(
