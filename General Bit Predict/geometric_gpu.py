@@ -304,6 +304,7 @@ class GeometricGPU:
         # Execution statistics
         self.total_predictions = 0
         self.total_extrapolated = 0
+        self.total_abstained_lanes = 0
         self.total_exact = 0
 
     def train_kernel(
@@ -335,23 +336,33 @@ class GeometricGPU:
 
         return geometry
 
+    def execute_with_status(
+        self,
+        kernel_name: str,
+        thread_id: int,
+    ) -> Dict[str, Any]:
+        """Evaluate one thread and account only actual extrapolation/abstention."""
+        if kernel_name not in self._kernels:
+            raise KeyError(f"Unknown kernel: {kernel_name}")
+        engine, _ = self._kernels[kernel_name]
+        result = engine.predict_with_status(thread_id)
+        self.total_predictions += 1
+        if any(status == "recurrence-extrapolation-beyond-training-threads"
+               for status in result["lane_statuses"]):
+            self.total_extrapolated += 1
+        self.total_abstained_lanes += sum(
+            status == "abstained-last-observed-fallback"
+            for status in result["lane_statuses"]
+        )
+        return result
+
     def execute(
         self,
         kernel_name: str,
         thread_id: int,
     ) -> List[int]:
-        """
-        Execute a kernel for a specific thread ID.
-
-        Uses orbit key evaluation: O(log thread_id) per register.
-        """
-        if kernel_name not in self._kernels:
-            raise KeyError(f"Unknown kernel: {kernel_name}")
-
-        engine, geometry = self._kernels[kernel_name]
-        self.total_predictions += 1
-        self.total_extrapolated += 1
-        return engine.predict(thread_id)
+        """Return values; use execute_with_status to inspect evidence scope."""
+        return self.execute_with_status(kernel_name, thread_id)["values"]
 
     def execute_warp(
         self,
@@ -362,19 +373,35 @@ class GeometricGPU:
         thread_ids = list(range(warp_start, warp_start + self.warp_size))
         return self.execute_batch(kernel_name, thread_ids)
 
+    def execute_batch_with_status(
+        self,
+        kernel_name: str,
+        thread_ids: List[int],
+    ) -> Dict[int, Dict[str, Any]]:
+        """Execute multiple threads and retain each lane's evidence status."""
+        if kernel_name not in self._kernels:
+            raise KeyError(f"Unknown kernel: {kernel_name}")
+        engine, _ = self._kernels[kernel_name]
+        results = engine.predict_batch_with_status(thread_ids)
+        self.total_predictions += len(thread_ids)
+        for result in results.values():
+            if any(status == "recurrence-extrapolation-beyond-training-threads"
+                   for status in result["lane_statuses"]):
+                self.total_extrapolated += 1
+            self.total_abstained_lanes += sum(
+                status == "abstained-last-observed-fallback"
+                for status in result["lane_statuses"]
+            )
+        return results
+
     def execute_batch(
         self,
         kernel_name: str,
         thread_ids: List[int],
     ) -> Dict[int, List[int]]:
-        """Execute a kernel for multiple thread IDs."""
-        if kernel_name not in self._kernels:
-            raise KeyError(f"Unknown kernel: {kernel_name}")
-
-        engine, _ = self._kernels[kernel_name]
-        self.total_predictions += len(thread_ids)
-        self.total_extrapolated += len(thread_ids)
-        return engine.predict_batch(thread_ids)
+        """Return values for multiple threads; statuses are available separately."""
+        results = self.execute_batch_with_status(kernel_name, thread_ids)
+        return {thread_id: result["values"] for thread_id, result in results.items()}
 
     def kernel_geometry(self, kernel_name: str) -> Optional[KernelGeometry]:
         """Get the geometric metadata for a trained kernel."""
@@ -387,6 +414,7 @@ class GeometricGPU:
             "total_kernels": len(self._kernels),
             "total_predictions": self.total_predictions,
             "total_extrapolated": self.total_extrapolated,
+            "total_abstained_lanes": self.total_abstained_lanes,
             "warp_size": self.warp_size,
             "modulus_bits": self.modulus.bit_length(),
             "atlas_grounds": len(self.atlas.grounds),
