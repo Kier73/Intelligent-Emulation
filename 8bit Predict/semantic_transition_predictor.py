@@ -141,17 +141,24 @@ def predict_semantic_transition(
         )
         if status & (1 << FLAG_D):
             low = (a & 0x0F) + (value & 0x0F) + carry
-            high = (a >> 4) + (value >> 4)
-            if low >= 0x0A:
-                low += 0x06
-                high += 1
-            if high >= 0x0A:
-                high += 0x06
-            status = _set_flag(status, FLAG_C, high >= 0x10)
-            a = (((high << 4) & 0xF0) | (low & 0x0F)) & 0xFF
-            # NMOS 6502 N/Z flags reflect the unadjusted binary ALU result.
-            status = _set_flag(status, FLAG_N, bool(binary_result & 0x80))
+            low_carry = low > 0x09
+            if low_carry:
+                low = (low - 0x0A) & 0x0F
+            high = (a >> 4) + (value >> 4) + int(low_carry)
+            intermediate_negative = bool(high & 0x08)
+            overflow = bool(
+                (((a >> 7) & 1) ^ int(intermediate_negative))
+                & (((value >> 7) & 1) ^ int(intermediate_negative))
+            )
+            decimal_carry = high > 0x09
+            if decimal_carry:
+                high = (high - 0x0A) & 0x0F
+            status = _set_flag(status, FLAG_C, decimal_carry)
+            status = _set_flag(status, FLAG_V, overflow)
+            status = _set_flag(status, FLAG_N, intermediate_negative)
+            # NMOS 6502 Z is taken from the unadjusted binary ALU result.
             status = _set_flag(status, FLAG_Z, (binary_result & 0xFF) == 0)
+            a = ((high << 4) | low) & 0xFF
             return
         status = _set_flag(status, FLAG_C, binary_result > 0xFF)
         a = binary_result & 0xFF
