@@ -218,6 +218,43 @@ def predict_semantic_transition(
             a = (a >> 1) | (0x80 if old_carry else 0)
         set_nz(a)
 
+    # Conditional branches use only the pre-instruction status flags.
+    elif opcode in (0xF0, 0xD0, 0xB0, 0x90, 0x10, 0x30, 0x70, 0x50):
+        displacement = operand()
+        if displacement is None:
+            return _unsupported(opcode, pc, "truncated relative operand")
+        signed = displacement - 256 if displacement & 0x80 else displacement
+        next_pc = (pc + 2) & 0xFFFF
+        conditions = {
+            0xF0: bool(status & (1 << FLAG_Z)),
+            0xD0: not bool(status & (1 << FLAG_Z)),
+            0xB0: bool(status & (1 << FLAG_C)),
+            0x90: not bool(status & (1 << FLAG_C)),
+            0x10: not bool(status & (1 << FLAG_N)),
+            0x30: bool(status & (1 << FLAG_N)),
+            0x70: bool(status & (1 << FLAG_V)),
+            0x50: not bool(status & (1 << FLAG_V)),
+        }
+        if conditions[opcode]:
+            next_pc = (next_pc + signed) & 0xFFFF
+
+    # Direct absolute JMP and zero-page-addressed indirect JMP.
+    elif opcode == 0x4C:
+        target = operand(2)
+        if target is None:
+            return _unsupported(opcode, pc, "truncated absolute jump target")
+        next_pc = target
+    elif opcode == 0x6C:
+        pointer = operand(2)
+        if pointer is None:
+            return _unsupported(opcode, pc, "truncated indirect jump pointer")
+        if pointer >= 256:
+            return _unsupported(opcode, pc, "indirect jump pointer is outside observed zero page")
+        low = _read_zp(snapshot, pointer)
+        high_address = (pointer & 0xFF00) | ((pointer + 1) & 0xFF)
+        high = _read_zp(snapshot, high_address)
+        next_pc = (high << 8) | low
+
     # Single-flag operations and NOP.
     elif opcode in (0x18, 0x38, 0xB8, 0xD8, 0xF8, 0x58, 0x78, 0xEA):
         bit_value = {
