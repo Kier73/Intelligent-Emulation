@@ -178,6 +178,38 @@ def predict_semantic_transition(
             next_pc = (pc + 3) & 0xFFFF
         memory_writes[address] = source
 
+    # Zero-page read-modify-write operations.
+    elif opcode in (0xE6, 0xC6, 0x06, 0x46, 0x26, 0x66):
+        address = operand()
+        if address is None:
+            return _unsupported(opcode, pc, "truncated zero-page operand")
+        value = _read_zp(snapshot, address)
+        old_carry = 1 if status & (1 << FLAG_C) else 0
+        if opcode == 0xE6:
+            value = (value + 1) & 0xFF
+            set_nz(value)
+        elif opcode == 0xC6:
+            value = (value - 1) & 0xFF
+            set_nz(value)
+        elif opcode == 0x06:
+            status = _set_flag(status, FLAG_C, bool(value & 0x80))
+            value = (value << 1) & 0xFF
+            set_nz(value)
+        elif opcode == 0x46:
+            status = _set_flag(status, FLAG_C, bool(value & 0x01))
+            value >>= 1
+            set_nz(value)
+        elif opcode == 0x26:
+            status = _set_flag(status, FLAG_C, bool(value & 0x80))
+            value = ((value << 1) | old_carry) & 0xFF
+            set_nz(value)
+        else:
+            status = _set_flag(status, FLAG_C, bool(value & 0x01))
+            value = (value >> 1) | (0x80 if old_carry else 0)
+            set_nz(value)
+        memory_writes[address] = value
+        next_pc = (pc + 2) & 0xFFFF
+
     # Register increments/decrements and transfers.
     elif opcode in (0xE8, 0xC8, 0xCA, 0x88, 0xAA, 0xA8, 0x8A, 0x98, 0x9A, 0xBA):
         if opcode == 0xE8:
