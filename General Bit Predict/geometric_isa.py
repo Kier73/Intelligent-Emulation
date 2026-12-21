@@ -38,8 +38,7 @@ from typing import Dict, List, Optional, Tuple, Any
 
 # Import from siblings
 from general_bit_predict import (
-    GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon, mod_inv,
-    fit_verified_orbit_key,
+    OrbitKey, GeneralBitDaemon, fit_verified_orbit_key,
 )
 from holonomy_engine import HolonomyEngine, HolonomyResult
 from living_atlas import LivingAtlas, AtlasQuaternion, GroundCoordinate
@@ -253,7 +252,6 @@ class ProgramLifter:
 
     def __init__(self, modulus: int, atlas: Optional[LivingAtlas] = None):
         self.modulus = modulus
-        self.estimator = GeneralOrbitEstimator(modulus)
         self.holonomy_engine = HolonomyEngine(modulus)
         self.atlas = atlas or LivingAtlas()
 
