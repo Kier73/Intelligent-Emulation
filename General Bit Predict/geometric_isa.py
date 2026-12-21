@@ -77,6 +77,7 @@ class InstructionBlock:
     holonomy: Optional[HolonomyResult] = None
     isa_origin: str = ""
     match_rates: List[float] = field(default_factory=list)
+    fallback_values: List[int] = field(default_factory=list)
 
     @property
     def is_chaotic(self) -> bool:
@@ -94,18 +95,38 @@ class InstructionBlock:
         return sigs
 
     def predict_state_at(self, cycle: int) -> List[int]:
-        """Predict the full state vector at an absolute cycle index."""
+        """Return values; use predict_state_at_with_status for evidence scope."""
+        return self.predict_state_at_with_status(cycle)["values"]
+
+    def predict_state_at_with_status(self, cycle: int) -> Dict[str, Any]:
+        if type(cycle) is not int or cycle < self.start_cycle:
+            raise ValueError("cycle must be an integer at or after block start")
         relative = cycle - self.start_cycle
         predicted = []
-        for key in self.orbit_keys:
+        statuses = []
+        for index, key in enumerate(self.orbit_keys):
             if key is not None:
-                daemon = GeneralBitDaemon(key)
-                predicted.append(daemon.predict_state(relative))
+                predicted.append(GeneralBitDaemon(key).predict_state(relative))
+                statuses.append(
+                    "recurrence-verified-within-observed-block"
+                    if relative < self.length
+                    else "recurrence-extrapolation-beyond-observed-block"
+                )
             else:
-                # No orbit key — return the initial condition (a0) if available
-                # from a neighboring key, otherwise 0
-                predicted.append(0)
-        return predicted
+                fallback = (
+                    self.fallback_values[index]
+                    if index < len(self.fallback_values) else 0
+                )
+                predicted.append(fallback)
+                statuses.append("abstained-no-verified-orbit-key")
+        return {
+            "cycle": cycle,
+            "relative_cycle": relative,
+            "values": predicted,
+            "lane_statuses": statuses,
+            "block_id": self.block_id,
+            "observed_block_length": self.length,
+        }
 
     def to_dict(self) -> Dict:
         return {
@@ -115,6 +136,8 @@ class InstructionBlock:
             "signature": self.signature_vector,
             "position": self.position.to_list(),
             "is_chaotic": self.is_chaotic,
+            "holonomy_flagged": self.is_chaotic,
+            "fallback_values": list(self.fallback_values),
             "isa_origin": self.isa_origin,
         }
 
@@ -160,19 +183,32 @@ class GeometricProgram:
         return None
 
     def evaluate(self, cycle: int) -> List[int]:
-        """
-        Evaluate the program state at any cycle — O(log B + log N).
+        """Return values; use evaluate_with_status to inspect evidence scope."""
+        return self.evaluate_with_status(cycle)["values"]
 
-        This replaces the traditional fetch-decode-execute loop.
-        """
+    def evaluate_with_status(self, cycle: int) -> Dict[str, Any]:
+        if type(cycle) is not int or cycle < 0:
+            raise ValueError("cycle must be a non-negative integer")
         block = self.block_at_cycle(cycle)
         if block is None:
-            # Cycle beyond known blocks — extrapolate from last block
-            if self.blocks:
-                block = self.blocks[-1]
-            else:
-                return []
-        return block.predict_state_at(cycle)
+            if not self.blocks:
+                return {
+                    "cycle": cycle, "values": [], "lane_statuses": [],
+                    "status": "no-observed-blocks",
+                }
+            if cycle < self.total_cycles:
+                return {
+                    "cycle": cycle, "values": [], "lane_statuses": [],
+                    "status": "no-block-for-observed-cycle",
+                }
+            block = self.blocks[-1]
+            program_status = "program-extrapolation-beyond-observed-trace"
+        else:
+            program_status = "within-observed-program"
+        result = block.predict_state_at_with_status(cycle)
+        result["status"] = program_status
+        result["total_observed_cycles"] = self.total_cycles
+        return result
 
     def trajectory_summary(self) -> Dict:
         """Summary statistics of the geometric program."""
