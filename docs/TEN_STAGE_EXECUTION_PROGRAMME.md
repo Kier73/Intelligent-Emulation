@@ -123,6 +123,8 @@ Its claim digest excludes later observations and verifier output, avoiding circu
 
 **Existing base:** bounded kernel, Emulation Genome, microVM, relational runtime, observer quotients and correspondence witnesses.
 
+**Programme addition:** `composition.py` composes observed TransitionEvidenceBundles into a contiguous sequence, requiring exact observation-digest continuity and stable target identity/revision. Each step can be validated independently; an optional strict mode requires every step's verifier outcome to be `SUPPORTED`. A linked chain is not silently treated as a verified chain.
+
 **Remaining work:**
 1. Define an operation descriptor with state schema, preconditions, effects, observations and invariants.
 2. Add composition rules for compatible operation domains.

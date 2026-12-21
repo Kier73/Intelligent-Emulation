@@ -62,6 +62,7 @@ from .interchange import (
     VerificationOutcome, VerificationRecord,
 )
 from .transition_evidence import TransitionEvidenceBundle
+from .composition import CompositionError, ComposedTransitionBundle, compose_transition_bundles
 from .external_ground_adapters import (
     ExternalGroundAdapterError, GroundImportResult,
     import_vgi_signal8_ground, import_vl64_affine_ground,
@@ -161,6 +162,7 @@ __all__ = [
     "plan_distinguishing_probe",
     "ObservationEnvelope", "ModelEnvelope", "VerificationRecord",
     "VerificationOutcome", "InterchangeError", "TransitionEvidenceBundle",
+    "CompositionError", "ComposedTransitionBundle", "compose_transition_bundles",
     "GroundImportResult", "ExternalGroundAdapterError",
     "import_vgi_signal8_ground", "import_vl64_affine_ground",
     "StructuralVisionAdapterError", "import_structural_vision_report",
