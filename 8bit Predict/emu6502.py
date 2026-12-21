@@ -330,6 +330,19 @@ class CPU6502:
             addr, _ = self._abs(); old = self.read(addr); self.write(addr, old)
             v = (old - 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
 
+        elif opcode == 0xF6:  # INC zp,X
+            addr, _ = self._zpx(); old = self.read(addr); self.write(addr, old)
+            v = (old + 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+        elif opcode == 0xD6:  # DEC zp,X
+            addr, _ = self._zpx(); old = self.read(addr); self.write(addr, old)
+            v = (old - 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+        elif opcode == 0xFE:  # INC abs,X
+            addr, _ = self._abx(always_dummy=True); old = self.read(addr); self.write(addr, old)
+            v = (old + 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 7
+        elif opcode == 0xDE:  # DEC abs,X
+            addr, _ = self._abx(always_dummy=True); old = self.read(addr); self.write(addr, old)
+            v = (old - 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 7
+
         # --- Register inc/dec ---
         elif opcode == 0xE8:  # INX
             self.read(self.pc); self.x = (self.x + 1) & 0xFF; self._update_nz(self.x); base_cycles = 2
@@ -417,6 +430,56 @@ class CPU6502:
             addr, _ = self._zp(); old = self.read(addr); self.write(addr, old); c = 0x80 if self._flag(FLAG_C) else 0
             self._set_flag(FLAG_C, bool(old & 0x01))
             v = ((old >> 1) | c) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 5
+
+        # --- Shifts and rotates (absolute and indexed memory) ---
+        elif opcode == 0x0E:  # ASL abs
+            addr, _ = self._abs(); old = self.read(addr); self.write(addr, old)
+            self._set_flag(FLAG_C, bool(old & 0x80))
+            v = (old << 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+        elif opcode == 0x16:  # ASL zp,X
+            addr, _ = self._zpx(); old = self.read(addr); self.write(addr, old)
+            self._set_flag(FLAG_C, bool(old & 0x80))
+            v = (old << 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+        elif opcode == 0x1E:  # ASL abs,X
+            addr, _ = self._abx(always_dummy=True); old = self.read(addr); self.write(addr, old)
+            self._set_flag(FLAG_C, bool(old & 0x80))
+            v = (old << 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 7
+        elif opcode == 0x4E:  # LSR abs
+            addr, _ = self._abs(); old = self.read(addr); self.write(addr, old)
+            self._set_flag(FLAG_C, bool(old & 0x01))
+            v = (old >> 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+        elif opcode == 0x56:  # LSR zp,X
+            addr, _ = self._zpx(); old = self.read(addr); self.write(addr, old)
+            self._set_flag(FLAG_C, bool(old & 0x01))
+            v = (old >> 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+        elif opcode == 0x5E:  # LSR abs,X
+            addr, _ = self._abx(always_dummy=True); old = self.read(addr); self.write(addr, old)
+            self._set_flag(FLAG_C, bool(old & 0x01))
+            v = (old >> 1) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 7
+        elif opcode == 0x2E:  # ROL abs
+            addr, _ = self._abs(); old = self.read(addr); self.write(addr, old); carry_in = 1 if self._flag(FLAG_C) else 0
+            self._set_flag(FLAG_C, bool(old & 0x80))
+            v = ((old << 1) | carry_in) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+        elif opcode == 0x36:  # ROL zp,X
+            addr, _ = self._zpx(); old = self.read(addr); self.write(addr, old); carry_in = 1 if self._flag(FLAG_C) else 0
+            self._set_flag(FLAG_C, bool(old & 0x80))
+            v = ((old << 1) | carry_in) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+        elif opcode == 0x3E:  # ROL abs,X
+            addr, _ = self._abx(always_dummy=True); old = self.read(addr); self.write(addr, old); carry_in = 1 if self._flag(FLAG_C) else 0
+            self._set_flag(FLAG_C, bool(old & 0x80))
+            v = ((old << 1) | carry_in) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 7
+        elif opcode == 0x6E:  # ROR abs
+            addr, _ = self._abs(); old = self.read(addr); self.write(addr, old); carry_in = 0x80 if self._flag(FLAG_C) else 0
+            self._set_flag(FLAG_C, bool(old & 0x01))
+            v = ((old >> 1) | carry_in) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+        elif opcode == 0x76:  # ROR zp,X
+            addr, _ = self._zpx(); old = self.read(addr); self.write(addr, old); carry_in = 0x80 if self._flag(FLAG_C) else 0
+            self._set_flag(FLAG_C, bool(old & 0x01))
+            v = ((old >> 1) | carry_in) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 6
+        elif opcode == 0x7E:  # ROR abs,X
+            addr, _ = self._abx(always_dummy=True); old = self.read(addr); self.write(addr, old); carry_in = 0x80 if self._flag(FLAG_C) else 0
+            self._set_flag(FLAG_C, bool(old & 0x01))
+            v = ((old >> 1) | carry_in) & 0xFF; self.write(addr, v); self._update_nz(v); base_cycles = 7
 
         # --- Branches ---
         elif opcode == 0xF0:  # BEQ
