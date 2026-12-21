@@ -44,6 +44,8 @@ def mod_inv(a: int, m: int) -> Optional[int]:
     """Return the modular inverse, or None when the value is not a unit."""
     if type(m) is not int or m < 2:
         raise ValueError("modulus must be an integer greater than one")
+    if type(a) is not int:
+        raise ValueError("value must be an integer")
     common, x, _ = ext_euclid(a % m, m)
     if common != 1:
         return None
@@ -64,7 +66,9 @@ def gauss_elim_mod(matrix: List[List[int]], modulus: int) -> Optional[List[int]]
     n = len(matrix)
     if any(len(row) != n + 1 for row in matrix):
         raise ValueError("matrix must be square with one augmented column")
-    original = [[int(value) % modulus for value in row] for row in matrix]
+    if any(type(value) is not int for row in matrix for value in row):
+        raise ValueError("matrix entries must be integers")
+    original = [[value % modulus for value in row] for row in matrix]
     mat = [row[:] for row in original]
 
     for i in range(n):
@@ -113,15 +117,20 @@ class OrbitKey:
         self.modulus = modulus
         self.holonomy = holonomy
         if coefficients is not None:
-            self.coefficients = [int(value) % modulus for value in coefficients]
-            self.initial_conditions = [
-                int(value) % modulus for value in (initial_conditions or [])
-            ]
+            if any(type(value) is not int for value in coefficients):
+                raise ValueError("recurrence coefficients must be integers")
+            initial = initial_conditions or []
+            if any(type(value) is not int for value in initial):
+                raise ValueError("initial conditions must be integers")
+            self.coefficients = [value % modulus for value in coefficients]
+            self.initial_conditions = [value % modulus for value in initial]
         else:
             self.coefficients = [c1, c2] if c1 is not None and c2 is not None else []
             self.initial_conditions = [a0, a1] if a0 is not None and a1 is not None else []
-            self.coefficients = [int(value) % modulus for value in self.coefficients]
-            self.initial_conditions = [int(value) % modulus for value in self.initial_conditions]
+            if any(type(value) is not int for value in self.coefficients + self.initial_conditions):
+                raise ValueError("legacy recurrence values must be integers")
+            self.coefficients = [value % modulus for value in self.coefficients]
+            self.initial_conditions = [value % modulus for value in self.initial_conditions]
         if self.coefficients and len(self.initial_conditions) < len(self.coefficients):
             raise ValueError("one initial condition is required for each recurrence coefficient")
 
