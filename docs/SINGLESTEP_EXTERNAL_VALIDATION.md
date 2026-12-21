@@ -32,12 +32,12 @@ excluded because the present predictor specifies binary arithmetic only.
 
 The bus-trace campaign now covers 51 selected opcode files. The original
 ten semantic files are `a9`, `a5`, `ad`, `69`, `e9`, `85`,
-`e6`, `f0`, `4c`, and `0a`. Fifteen additional bus-only files are
+`e6`, `f0`, `4c`, and `0a`. The 41 additional bus-only files are
 `b5`, `bd`, `9d`, `b1`, `a1`, `95`, `06`, `ee`, `c6`,
-`b9`, `99`, `4a`, `2a`, `6a`, and `d0`. The next 26 bus-only files cover stack, subroutine and interrupt
-operations (`48`, `68`, `08`, `28`, `20`, `60`, `40`, `00`),
-NOP, implied register transfers/increments/decrements, and status-flag
-instructions.
+`b9`, `99`, `4a`, `2a`, `6a`, `d0`, `48`, `68`, `08`,
+`28`, `20`, `60`, `40`, `00`, `ea`, `e8`, `c8`, `ca`,
+`88`, `aa`, `a8`, `8a`, `98`, `ba`, `9a`, `18`, `38`,
+`b8`, `d8`, `f8`, `58`, and `78`.
 
 For every selected case, the local emulator's ordered bus operations are
 compared exactly with the external `cycles` sequence, including address,
