@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pytest
+from dataclasses import replace
 
 from intelligent_emulation.interchange import (
     ModelEnvelope, ObservationEnvelope, VerificationOutcome, VerificationRecord,
@@ -86,6 +87,7 @@ def test_cross_isa_verification_binds_transition_context_for_bundle_validation()
         decision, {name: decision.witness_digest for name in ISAS},
         context_evidence_digests=context,
     )
+    bundle = replace(bundle, verification_record_digest=verification.record_digest)
     assert verification.outcome is VerificationOutcome.SUPPORTED
     assert verification.scope["context_evidence_authenticated_by_this_verifier"] is False
     assert set(context) <= set(verification.evidence_digests)
@@ -97,6 +99,7 @@ def test_cross_isa_parity_without_context_cannot_satisfy_transition_bundle_links
     verification = verify_cross_isa_quorum(
         decision, {name: decision.witness_digest for name in ISAS},
     )
+    bundle = replace(bundle, verification_record_digest=verification.record_digest)
     with pytest.raises(ValueError, match="omits required evidence"):
         bundle.validate_links((initial, observed), model, verification)
 
@@ -121,5 +124,6 @@ def test_cross_isa_refutation_remains_refutation_when_context_is_linked():
     verification = verify_cross_isa_quorum(
         decision, targets, context_evidence_digests=context,
     )
+    bundle = replace(bundle, verification_record_digest=verification.record_digest)
     assert verification.outcome is VerificationOutcome.REFUTED
     assert bundle.validate_links((initial, observed), model, verification)
