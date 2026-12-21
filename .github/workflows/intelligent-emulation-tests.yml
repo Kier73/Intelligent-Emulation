@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "8bit Predict/**"
+      - "General Bit Predict/**"
       - "intelligent_emulation/**"
       - "tests/**"
       - "requirements-structural-evidence.txt"
@@ -11,6 +12,7 @@ on:
   pull_request:
     paths:
       - "8bit Predict/**"
+      - "General Bit Predict/**"
       - "intelligent_emulation/**"
       - "tests/**"
       - "requirements-structural-evidence.txt"
@@ -41,6 +43,8 @@ jobs:
         env:
           SINGLESTEP_TEST_DIR: /tmp/singlestep-6502
         run: python -m unittest discover -v
+      - name: Run general bit predictor verification tests
+        run: python -m unittest discover -s "General Bit Predict" -p "test_general_bit_predict.py" -v
 
   core-6502-bridge-tests:
     runs-on: ubuntu-latest

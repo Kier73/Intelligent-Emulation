@@ -1,28 +1,14 @@
-"""
-general_bit_predict.py — General Bit Predict System
+"""Generalized modular recurrence prediction with explicit evidence boundaries.
 
-Provides O(1) state prediction and extreme execution trace compression
-across arbitrary bit-width modular rings (Z/MZ).
-
-By mapping sequences to structural Orbit Keys, raw computational traces
-are algebraically compressed, transforming active sequential execution
-into static, searchable, and infinitely fast-forwardable data.
-
-When linear orbit keys fail (entropy collision), the HolonomyEngine
-computes the Berry phase curvature of the orbit key trajectory,
-enabling prediction of chaotic/nonlinear sequences by correcting
-for geometric curvature in parameter space.
-
-Core Mathematics:
-1. Extended Euclidean Algorithm (Modular Inverse)
-2. Gaussian Elimination for k-th order Diophantine Systems (Orbit Key Extraction)
-3. Generalized Matrix Exponentiation over Z/MZ (O(1) state prediction via O(log N) operations)
-4. Berry Phase Decomposition (Holonomic correction for chaotic sequences)
+Linear recurrence evaluation uses modular matrix exponentiation in O(log N)
+time for target cycle N. Spectral/holonomy analysis is exploratory metadata;
+it is not applied to default predictions unless explicitly requested.
 """
 
 from __future__ import annotations
 from dataclasses import dataclass, field
-from typing import List, Optional, Tuple
+from typing import List, Optional, Tuple, Dict, Any
+from math import gcd
 import time
 import math
 
@@ -41,71 +27,66 @@ def ext_euclid(a: int, m: int) -> Tuple[int, int, int]:
     return (gcd, x, y)
 
 def mod_inv(a: int, m: int) -> Optional[int]:
-    """Computes a^-1 mod m. Returns None if a and m are not coprime."""
-    gcd, x, _ = ext_euclid(a, m)
-    if gcd != 1:
+    """Return the modular inverse, or None when the value is not a unit."""
+    if type(m) is not int or m < 2:
+        raise ValueError("modulus must be an integer greater than one")
+    if type(a) is not int:
+        raise ValueError("value must be an integer")
+    common, x, _ = ext_euclid(a % m, m)
+    if common != 1:
         return None
-    return (x % m + m) % m
+    return x % m
 
 def gauss_elim_mod(matrix: List[List[int]], modulus: int) -> Optional[List[int]]:
+    """Solve a square modular system using unit pivots only.
+
+    Z/modulus Z is not generally a field when the modulus is composite.
+    Elimination is therefore performed only when each pivot is invertible.
+    If a unit pivot is unavailable, this solver abstains rather than dividing
+    rows by a non-unit (which can silently change the original system).
     """
-    Solves A * x = B mod M using Gaussian Elimination.
-    Matrix should be augmented: [A | B]
-    """
+    if type(modulus) is not int or modulus < 2:
+        raise ValueError("modulus must be an integer greater than one")
+    if not matrix:
+        return []
     n = len(matrix)
-    M = [row[:] for row in matrix]
+    if any(len(row) != n + 1 for row in matrix):
+        raise ValueError("matrix must be square with one augmented column")
+    if any(type(value) is not int for row in matrix for value in row):
+        raise ValueError("matrix entries must be integers")
+    original = [[value % modulus for value in row] for row in matrix]
+    mat = [row[:] for row in original]
 
     for i in range(n):
-        pivot_row = -1
+        pivot_row = next(
+            (row for row in range(i, n) if gcd(mat[row][i], modulus) == 1),
+            None,
+        )
+        if pivot_row is None:
+            return None
+        mat[i], mat[pivot_row] = mat[pivot_row], mat[i]
+        inverse = mod_inv(mat[i][i], modulus)
+        if inverse is None:
+            return None
+        for j in range(i, n + 1):
+            mat[i][j] = (mat[i][j] * inverse) % modulus
+        for k in range(n):
+            if k == i:
+                continue
+            factor = mat[k][i]
+            if factor:
+                for j in range(i, n + 1):
+                    mat[k][j] = (mat[k][j] - factor * mat[i][j]) % modulus
 
-        # Try to find a coprime pivot
-        for j in range(i, n):
-            if ext_euclid(M[j][i], modulus)[0] == 1:
-                pivot_row = j
-                break
+    solution = [mat[i][n] % modulus for i in range(n)]
+    if any(
+        sum(original[row][col] * solution[col] for col in range(n)) % modulus
+        != original[row][n]
+        for row in range(n)
+    ):
+        return None
+    return solution
 
-        if pivot_row == -1:
-            # Fallback: Can we factor out a common power of 2?
-            # Since modulus is 2^64, any even number fails the coprime test.
-            # Let's find the minimum trailing zeros in the column.
-            min_tz = 64
-            for j in range(i, n):
-                if M[j][i] != 0:
-                    tz = (M[j][i] & -M[j][i]).bit_length() - 1
-                    if tz < min_tz: min_tz = tz
-
-            if min_tz == 64 or min_tz == 0:
-                return None
-
-            # Divide the entire matrix by 2^min_tz
-            # Note: This technically changes the modulus to M / 2^min_tz for these rows,
-            # but since we are looking for integer coefficients that hold universally,
-            # this relaxation often perfectly discovers the true coefficients.
-            factor = 1 << min_tz
-            for r in range(n):
-                for c in range(len(M[0])):
-                    M[r][c] //= factor
-
-            # Try again
-            for j in range(i, n):
-                if ext_euclid(M[j][i], modulus)[0] == 1:
-                    pivot_row = j
-                    break
-
-        if pivot_row == -1: return None
-
-        M[i], M[pivot_row] = M[pivot_row], M[i]
-        inv = mod_inv(M[i][i], modulus)
-        for j in range(i, len(M[0])):
-            M[i][j] = (M[i][j] * inv) % modulus
-
-        for j in range(n):
-            if i != j:
-                factor = M[j][i]
-                for k in range(i, len(M[0])):
-                    M[j][k] = (M[j][k] - factor * M[i][k]) % modulus
-
-    return [row[-1] for row in M]
 
 @dataclass
 class OrbitKey:
@@ -117,14 +98,27 @@ class OrbitKey:
 
     def __init__(self, modulus: int, coefficients: List[int] = None, initial_conditions: List[int] = None,
                  c1: int = None, c2: int = None, a0: int = None, a1: int = None, holonomy=None):
+        if type(modulus) is not int or modulus < 2:
+            raise ValueError("modulus must be an integer greater than one")
         self.modulus = modulus
         self.holonomy = holonomy
         if coefficients is not None:
-            self.coefficients = coefficients
-            self.initial_conditions = initial_conditions if initial_conditions is not None else []
+            if any(type(value) is not int for value in coefficients):
+                raise ValueError("recurrence coefficients must be integers")
+            initial = initial_conditions or []
+            if any(type(value) is not int for value in initial):
+                raise ValueError("initial conditions must be integers")
+            self.coefficients = [value % modulus for value in coefficients]
+            self.initial_conditions = [value % modulus for value in initial]
         else:
             self.coefficients = [c1, c2] if c1 is not None and c2 is not None else []
             self.initial_conditions = [a0, a1] if a0 is not None and a1 is not None else []
+            if any(type(value) is not int for value in self.coefficients + self.initial_conditions):
+                raise ValueError("legacy recurrence values must be integers")
+            self.coefficients = [value % modulus for value in self.coefficients]
+            self.initial_conditions = [value % modulus for value in self.initial_conditions]
+        if self.coefficients and len(self.initial_conditions) < len(self.coefficients):
+            raise ValueError("one initial condition is required for each recurrence coefficient")
 
     @property
     def order(self) -> int: return len(self.coefficients)
@@ -148,6 +142,8 @@ class OrbitKey:
 class GeneralOrbitEstimator:
     """Extracts linear recurrence coefficients (up to 5th order) over arbitrary moduli."""
     def __init__(self, modulus: int):
+        if type(modulus) is not int or modulus < 2:
+            raise ValueError("modulus must be an integer greater than one")
         self.modulus = modulus
 
     def estimate(self, a0: int, a1: int, a2: int, a3: int) -> Optional[Tuple[int, int]]:
@@ -164,7 +160,13 @@ class GeneralOrbitEstimator:
         Adaptively discovers the minimal recurrence order k (up to 5)
         and returns the coefficients [c_1, ..., c_k].
         """
-        if not sequence: return None
+        if isinstance(sequence, (str, bytes, bytearray)):
+            raise ValueError("sequence must contain modular integer values")
+        sequence = list(sequence)
+        if not sequence:
+            return None
+        if any(type(value) is not int or not 0 <= value < self.modulus for value in sequence):
+            raise ValueError("sequence values must be integers within the configured modulus")
 
         # 1. Constant check (k=1)
         if all(x == sequence[0] for x in sequence):
@@ -245,6 +247,10 @@ class GeneralBitDaemon:
     using O(log N) matrix exponentiation over Z/MZ for order-k recurrences.
     """
     def __init__(self, key: OrbitKey):
+        if not isinstance(key, OrbitKey) or key.order < 1:
+            raise ValueError("GeneralBitDaemon requires a non-empty OrbitKey")
+        if len(key.initial_conditions) < key.order:
+            raise ValueError("OrbitKey initial conditions do not cover its recurrence order")
         self.key = key
         self.modulus = key.modulus
 
@@ -269,8 +275,17 @@ class GeneralBitDaemon:
             n >>= 1
         return result
 
-    def predict_state(self, n: int) -> int:
-        """Computes the state at cycle N instantaneously."""
+    def predict_state(self, n: int, *, apply_heuristic_holonomy: bool = False) -> int:
+        """Predict cycle n in O(log n) modular matrix multiplications.
+
+        Holonomy corrections are exploratory heuristics and are disabled by
+        default. They must be requested explicitly and are not part of a
+        holdout-verified recurrence claim.
+        """
+        if type(n) is not int or n < 0:
+            raise ValueError("target cycle must be a non-negative integer")
+        if type(apply_heuristic_holonomy) is not bool:
+            raise ValueError("apply_heuristic_holonomy must be a strict boolean")
         k = self.key.order
         if n < k: return self.key.initial_conditions[n] % self.modulus
 
@@ -287,7 +302,7 @@ class GeneralBitDaemon:
         for j in range(k):
             raw = (raw + m_pow[0][j] * state_vec[j]) % self.modulus
 
-        if self.key.has_curvature:
+        if apply_heuristic_holonomy and self.key.has_curvature:
             holonomy = self.key.holonomy
             amplitude = abs(holonomy.spectral_radius - 1.0) * self.modulus * 0.01
             correction = int(round(amplitude * math.sin(holonomy.correction_angle * n)))
@@ -295,95 +310,230 @@ class GeneralBitDaemon:
 
         return raw
 
+@dataclass(frozen=True)
+class OrbitFitResult:
+    """A recurrence candidate plus its independent validation outcome."""
+
+    key: Optional[OrbitKey]
+    status: str
+    fit_count: int
+    validation_count: int
+    training_mismatches: int
+    validation_mismatches: int
+    coefficients: Tuple[int, ...]
+
+    @property
+    def verified(self) -> bool:
+        return self.key is not None and self.status == "holdout-verified-recurrence"
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "status": self.status,
+            "fit_count": self.fit_count,
+            "validation_count": self.validation_count,
+            "training_mismatches": self.training_mismatches,
+            "validation_mismatches": self.validation_mismatches,
+            "coefficients": list(self.coefficients),
+            "verified": self.verified,
+        }
+
+
+def fit_verified_orbit_key(
+    sequence: List[int],
+    modulus: int,
+    *,
+    validation_count: int = 2,
+) -> OrbitFitResult:
+    """Fit on a prefix and retain an OrbitKey only after exact suffix validation."""
+    estimator = GeneralOrbitEstimator(modulus)
+    if isinstance(sequence, (str, bytes, bytearray)):
+        raise ValueError("sequence must contain modular integer values")
+    values = list(sequence)
+    if type(validation_count) is not int or validation_count < 1:
+        raise ValueError("validation_count must be a positive integer")
+    fit_count = len(values) - validation_count
+    if fit_count < 4:
+        return OrbitFitResult(
+            None, "insufficient-observations", max(0, fit_count),
+            validation_count, 0, 0, (),
+        )
+    if any(type(value) is not int or not 0 <= value < modulus for value in values):
+        raise ValueError("sequence values must be integers within the configured modulus")
+
+    training = values[:fit_count]
+    validation = values[fit_count:]
+    coefficients = estimator.estimate_sequence(training)
+    if coefficients is None:
+        return OrbitFitResult(
+            None, "no-exact-training-recurrence", fit_count,
+            validation_count, 0, 0, (),
+        )
+
+    order = len(coefficients)
+    key = OrbitKey(
+        modulus=modulus,
+        coefficients=coefficients,
+        initial_conditions=training[:order],
+    )
+    daemon = GeneralBitDaemon(key)
+    training_mismatches = sum(
+        daemon.predict_state(index) != value
+        for index, value in enumerate(training)
+    )
+    validation_mismatches = sum(
+        daemon.predict_state(fit_count + offset) != value
+        for offset, value in enumerate(validation)
+    )
+    if training_mismatches:
+        status = "training-mismatch"
+        key = None
+    elif validation_mismatches:
+        status = "validation-mismatch"
+        key = None
+    else:
+        status = "holdout-verified-recurrence"
+    return OrbitFitResult(
+        key, status, fit_count, validation_count,
+        training_mismatches, validation_mismatches, tuple(coefficients),
+    )
+
+
 @dataclass
 class CompressedExecutionTrace:
-    """
-    A full execution state vector compressed into a matrix of Orbit Keys.
-    Permits analytical reconstruction of any state across time without sequential loops.
-    """
+    """Per-lane recurrence models plus explicit abstention/fallback status."""
+
     modulus: int
     vector_keys: List[Optional[OrbitKey]]
     fallback_values: List[int]
-    holonomy_results: List[Optional[HolonomyResult]] = None
+    holonomy_results: List[Optional[HolonomyResult]] = field(default_factory=list)
+    lane_statuses: List[str] = field(default_factory=list)
+    fit_count: int = 0
+    validation_count: int = 0
+
+    def __post_init__(self) -> None:
+        width = len(self.vector_keys)
+        if len(self.fallback_values) != width:
+            raise ValueError("fallback values must match vector width")
+        if self.holonomy_results and len(self.holonomy_results) != width:
+            raise ValueError("holonomy results must match vector width")
+        if not self.lane_statuses:
+            self.lane_statuses = [
+                "holdout-verified-recurrence" if key is not None
+                else "abstained-unsupported"
+                for key in self.vector_keys
+            ]
+        if len(self.lane_statuses) != width:
+            raise ValueError("lane statuses must match vector width")
 
     def reconstruct_at(self, target_cycle: int) -> List[int]:
-        """Analytical execution: reinstantiates the state vector at target_cycle."""
+        """Return recurrence predictions or last-observed fallbacks by lane."""
+        if type(target_cycle) is not int or target_cycle < 0:
+            raise ValueError("target_cycle must be a non-negative integer")
         reconstructed = []
         for idx, key in enumerate(self.vector_keys):
             if key is not None:
-                daemon = GeneralBitDaemon(key)
-                reconstructed.append(daemon.predict_state(target_cycle))
+                reconstructed.append(GeneralBitDaemon(key).predict_state(target_cycle))
             else:
-                # Entropy collision / Hard reset (requires RNS/CRT pipeline for depth-N resolution)
                 reconstructed.append(self.fallback_values[idx])
         return reconstructed
 
-class TraceCompressor:
-    """
-    Ingests continuous execution snapshots and outputs structural Orbit Keys.
+    def reconstruct_with_status(self, target_cycle: int) -> Dict[str, Any]:
+        """Return values with explicit evidence scope and fallback semantics."""
+        if type(target_cycle) is not int or target_cycle < 0:
+            raise ValueError("target_cycle must be a non-negative integer")
+        verified_through = self.fit_count + self.validation_count - 1
+        statuses = []
+        for key, status in zip(self.vector_keys, self.lane_statuses):
+            if key is None:
+                statuses.append(status)
+            elif target_cycle <= verified_through:
+                statuses.append("recurrence-verified-within-observed-window")
+            else:
+                statuses.append("recurrence-extrapolation-beyond-holdout")
+        return {
+            "target_cycle": target_cycle,
+            "values": self.reconstruct_at(target_cycle),
+            "lane_statuses": statuses,
+            "fallback_values_are_last_observations": True,
+            "fit_count": self.fit_count,
+            "validation_count": self.validation_count,
+            "verified_through_cycle": verified_through,
+            "future_extrapolation_is_not_independently_verified": True,
+        }
 
-    When a linear orbit key fails verification, the compressor engages
-    the HolonomyEngine to analyze the orbit key trajectory and attach
-    Berry phase corrections to the OrbitKey.
-    """
+
+class TraceCompressor:
+    """Fit per-lane recurrences on a prefix and verify on a disjoint suffix."""
+
     def __init__(self, modulus: int):
+        if type(modulus) is not int or modulus < 2:
+            raise ValueError("modulus must be an integer greater than one")
         self.modulus = modulus
         self.estimator = GeneralOrbitEstimator(modulus)
         self.holonomy_engine = HolonomyEngine(modulus)
 
-    def compress(self, snapshots: List[List[int]]) -> CompressedExecutionTrace:
-        if len(snapshots) < 4:
-            raise ValueError("Minimum 4 snapshots required to establish recurrence.")
+    def compress(
+        self,
+        snapshots: List[List[int]],
+        *,
+        validation_count: int = 2,
+    ) -> CompressedExecutionTrace:
+        if isinstance(snapshots, (str, bytes, bytearray)):
+            raise ValueError("snapshots must be a sequence of fixed-width state vectors")
+        frames = [list(frame) for frame in snapshots]
+        if type(validation_count) is not int or validation_count < 1:
+            raise ValueError("validation_count must be a positive integer")
+        vector_size = len(frames[0]) if frames else 0
+        if vector_size < 1 or any(len(frame) != vector_size for frame in frames):
+            raise ValueError("snapshots must have one common non-zero vector width")
+        if any(
+            type(value) is not int or not 0 <= value < self.modulus
+            for frame in frames for value in frame
+        ):
+            raise ValueError("snapshot values must be integers within the configured modulus")
+        if len(frames) - validation_count < 4:
+            raise ValueError("at least four fit snapshots and one validation snapshot are required")
 
-        vector_size = len(snapshots[0])
-        keys = []
-        fallbacks = []
-        holonomy_results = []
+        fit_count = len(frames) - validation_count
+        keys: List[Optional[OrbitKey]] = []
+        fallbacks: List[int] = []
+        holonomy_results: List[Optional[HolonomyResult]] = []
+        lane_statuses: List[str] = []
 
         for pos in range(vector_size):
-            values = [snapshots[t][pos] for t in range(len(snapshots))]
-            a0, a1, a2, a3 = values[0], values[1], values[2], values[3]
-            c_vals = self.estimator.estimate(a0, a1, a2, a3)
-            fallbacks.append(snapshots[-1][pos])
+            values = [frame[pos] for frame in frames]
+            fit = fit_verified_orbit_key(
+                values, self.modulus, validation_count=validation_count,
+            )
+            fallbacks.append(values[-1])
+            if fit.verified:
+                keys.append(fit.key)
+                lane_statuses.append("holdout-verified-recurrence")
+                holonomy_results.append(None)
+                continue
 
-            if c_vals is not None:
-                key = OrbitKey(c1=c_vals[0], c2=c_vals[1], a0=a0, a1=a1, modulus=self.modulus)
-
-                # Rigid verification against entire observation window
-                daemon = GeneralBitDaemon(key)
-                stable = all(daemon.predict_state(t) == snapshots[t][pos] for t in range(len(snapshots)))
-
-                if stable:
-                    keys.append(key)
-                    holonomy_results.append(None)
-                else:
-                    # Linear key failed — engage holonomy engine
-                    holonomy = self.holonomy_engine.analyze(values)
-                    holonomy_results.append(holonomy)
-
-                    if holonomy.is_chaotic:
-                        # Attach holonomic correction to the orbit key
-                        key.holonomy = holonomy
-                        keys.append(key)
-                    else:
-                        keys.append(None)
+            if fit.status == "validation-mismatch":
+                lane_statuses.append("abstained-validation-mismatch")
+            elif fit.status == "training-mismatch":
+                lane_statuses.append("abstained-training-mismatch")
             else:
-                # No linear key found — try holonomy on raw values
-                holonomy = self.holonomy_engine.analyze(values)
-                holonomy_results.append(holonomy)
-
-                if holonomy.is_chaotic and len(values) >= 4:
-                    # Create a best-effort key with holonomic correction
-                    # Use the first two values as initial conditions
-                    # and (1, 0) as a neutral recurrence base
-                    key = OrbitKey(c1=1, c2=0, a0=a0, a1=a1,
-                                   modulus=self.modulus, holonomy=holonomy)
-                    keys.append(key)
-                else:
-                    keys.append(None)
+                lane_statuses.append("abstained-no-exact-training-recurrence")
+            keys.append(None)
+            try:
+                holonomy_results.append(self.holonomy_engine.analyze(values))
+            except Exception:
+                # Exploratory spectral analysis must never invalidate the
+                # evidence-governed recurrence/fallback path.
+                holonomy_results.append(None)
 
         return CompressedExecutionTrace(
-            self.modulus, keys, fallbacks, holonomy_results
+            modulus=self.modulus,
+            vector_keys=keys,
+            fallback_values=fallbacks,
+            holonomy_results=holonomy_results,
+            lane_statuses=lane_statuses,
+            fit_count=fit_count,
+            validation_count=validation_count,
         )
 
 # --- 3. Operational Proof ---
@@ -424,7 +574,7 @@ if __name__ == "__main__":
         else:
             print(f"  Vector[{idx}] -> Entropy Collision. Awaiting RNS/CRT Tower Resolution.")
 
-    # O(1) Prediction Benchmark
+    # O(log N) Prediction Benchmark
     TARGET_CYCLE = 1_000_000_000 # 1 Billion Iterations in the future
     print(f"\nReconstructing state at Cycle {TARGET_CYCLE} via Matrix Exponentiation...")
 
