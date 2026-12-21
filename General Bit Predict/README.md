@@ -77,3 +77,15 @@ or a validation mismatch.
 Holographic Heap no longer fills missing temporal addresses with synthetic
 zero observations. Spatial and temporal predictions expose whether a value is
 within the observed validated region/window or is an extrapolation beyond it.
+
+
+## Geometric ISA and GPU adapters
+
+Geometric ISA blocks and Geometric GPU register lanes use the same
+`fit_verified_orbit_key` boundary. ISA blocks retain last-observed fallback
+values for unsupported registers and report when a query leaves the observed
+block. GPU training requires thread IDs to form a regular positive-step
+lattice; prediction maps a thread ID to its sequence index explicitly, rather
+than assuming arbitrary IDs are zero-based contiguous positions. GPU results
+distinguish observed training threads, extrapolated threads and abstained
+lanes. Batch cost still scales with requested threads and modeled lanes.
