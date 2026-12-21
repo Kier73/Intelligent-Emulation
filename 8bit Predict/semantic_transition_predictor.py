@@ -255,10 +255,10 @@ def predict_semantic_transition(
                 "read-modify-write address is outside observed zero page; provide full memory",
             )
         old_carry = 1 if status & (1 << FLAG_C) else 0
-        if opcode == 0xE6:
+        if opcode in (0xE6, 0xEE):
             value = (value + 1) & 0xFF
             set_nz(value)
-        elif opcode == 0xC6:
+        elif opcode in (0xC6, 0xCE):
             value = (value - 1) & 0xFF
             set_nz(value)
         elif opcode == 0x06:
