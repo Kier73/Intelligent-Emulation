@@ -332,27 +332,27 @@ class CPU6502:
 
         # --- Register inc/dec ---
         elif opcode == 0xE8:  # INX
-            self.x = (self.x + 1) & 0xFF; self._update_nz(self.x); base_cycles = 2
+            self.read(self.pc); self.x = (self.x + 1) & 0xFF; self._update_nz(self.x); base_cycles = 2
         elif opcode == 0xC8:  # INY
-            self.y = (self.y + 1) & 0xFF; self._update_nz(self.y); base_cycles = 2
+            self.read(self.pc); self.y = (self.y + 1) & 0xFF; self._update_nz(self.y); base_cycles = 2
         elif opcode == 0xCA:  # DEX
-            self.x = (self.x - 1) & 0xFF; self._update_nz(self.x); base_cycles = 2
+            self.read(self.pc); self.x = (self.x - 1) & 0xFF; self._update_nz(self.x); base_cycles = 2
         elif opcode == 0x88:  # DEY
-            self.y = (self.y - 1) & 0xFF; self._update_nz(self.y); base_cycles = 2
+            self.read(self.pc); self.y = (self.y - 1) & 0xFF; self._update_nz(self.y); base_cycles = 2
 
         # --- Transfer ---
         elif opcode == 0xAA:  # TAX
-            self.x = self.a; self._update_nz(self.x); base_cycles = 2
+            self.read(self.pc); self.x = self.a; self._update_nz(self.x); base_cycles = 2
         elif opcode == 0xA8:  # TAY
-            self.y = self.a; self._update_nz(self.y); base_cycles = 2
+            self.read(self.pc); self.y = self.a; self._update_nz(self.y); base_cycles = 2
         elif opcode == 0x8A:  # TXA
-            self.a = self.x; self._update_nz(self.a); base_cycles = 2
+            self.read(self.pc); self.a = self.x; self._update_nz(self.a); base_cycles = 2
         elif opcode == 0x98:  # TYA
-            self.a = self.y; self._update_nz(self.a); base_cycles = 2
+            self.read(self.pc); self.a = self.y; self._update_nz(self.a); base_cycles = 2
         elif opcode == 0x9A:  # TXS
-            self.sp = self.x; base_cycles = 2
+            self.read(self.pc); self.sp = self.x; base_cycles = 2
         elif opcode == 0xBA:  # TSX
-            self.x = self.sp; self._update_nz(self.x); base_cycles = 2
+            self.read(self.pc); self.x = self.sp; self._update_nz(self.x); base_cycles = 2
 
         # --- Compare ---
         elif opcode == 0xC9:  # CMP #imm
@@ -442,42 +442,68 @@ class CPU6502:
         elif opcode == 0x6C:  # JMP (ind)
             addr, _ = self._abs(); self.pc = self.read16_bug(addr); base_cycles = 5
         elif opcode == 0x20:  # JSR abs
-            addr, _ = self._abs()
-            self.push16((self.pc - 1) & 0xFFFF)
-            self.pc = addr; base_cycles = 6
+            low = self.read(self.pc)
+            self.pc = (self.pc + 1) & 0xFFFF
+            self.read(STACK_BASE + self.sp)  # discarded stack-page read
+            self.push16(self.pc)  # return address is the high-operand byte
+            high = self.read(self.pc)
+            self.pc = (self.pc + 1) & 0xFFFF
+            self.pc = (high << 8) | low
+            base_cycles = 6
         elif opcode == 0x60:  # RTS
-            self.pc = (self.pull16() + 1) & 0xFFFF; base_cycles = 6
+            self.read(self.pc)
+            self.read(STACK_BASE + self.sp)
+            return_address = self.pull16()
+            self.read(return_address)  # discarded read before incrementing PC
+            self.pc = (return_address + 1) & 0xFFFF
+            base_cycles = 6
+        elif opcode == 0x40:  # RTI
+            self.read(self.pc)
+            self.read(STACK_BASE + self.sp)
+            self.p = (self.pull() & ~(1 << FLAG_B)) | (1 << FLAG_U)
+            low = self.pull()
+            high = self.pull()
+            self.pc = (high << 8) | low
+            base_cycles = 6
 
         # --- Stack ---
         elif opcode == 0x48:  # PHA
+            self.read(self.pc)
             self.push(self.a); base_cycles = 3
         elif opcode == 0x68:  # PLA
+            self.read(self.pc)
+            self.read(STACK_BASE + self.sp)
             self.a = self.pull(); self._update_nz(self.a); base_cycles = 4
         elif opcode == 0x08:  # PHP
+            self.read(self.pc)
             self.push(self.p | (1 << FLAG_B) | (1 << FLAG_U)); base_cycles = 3
         elif opcode == 0x28:  # PLP
+            self.read(self.pc)
+            self.read(STACK_BASE + self.sp)
             self.p = (self.pull() & ~(1 << FLAG_B)) | (1 << FLAG_U); base_cycles = 4
 
         # --- Flags ---
         elif opcode == 0x18:  # CLC
-            self._set_flag(FLAG_C, False); base_cycles = 2
+            self.read(self.pc); self._set_flag(FLAG_C, False); base_cycles = 2
         elif opcode == 0x38:  # SEC
-            self._set_flag(FLAG_C, True); base_cycles = 2
+            self.read(self.pc); self._set_flag(FLAG_C, True); base_cycles = 2
         elif opcode == 0xB8:  # CLV
-            self._set_flag(FLAG_V, False); base_cycles = 2
+            self.read(self.pc); self._set_flag(FLAG_V, False); base_cycles = 2
         elif opcode == 0xD8:  # CLD
-            self._set_flag(FLAG_D, False); base_cycles = 2
+            self.read(self.pc); self._set_flag(FLAG_D, False); base_cycles = 2
         elif opcode == 0xF8:  # SED
-            self._set_flag(FLAG_D, True); base_cycles = 2
+            self.read(self.pc); self._set_flag(FLAG_D, True); base_cycles = 2
         elif opcode == 0x58:  # CLI
-            self._set_flag(FLAG_I, False); base_cycles = 2
+            self.read(self.pc); self._set_flag(FLAG_I, False); base_cycles = 2
         elif opcode == 0x78:  # SEI
-            self._set_flag(FLAG_I, True); base_cycles = 2
+            self.read(self.pc); self._set_flag(FLAG_I, True); base_cycles = 2
 
         # --- NOP / BRK ---
         elif opcode == 0xEA:  # NOP
+            self.read(self.pc)
             base_cycles = 2
         elif opcode == 0x00:  # BRK
+            self.read(self.pc)  # padding-byte fetch
             self.pc = (self.pc + 1) & 0xFFFF
             self.push16(self.pc)
             self.push(self.p | (1 << FLAG_B) | (1 << FLAG_U))
