@@ -1,28 +1,14 @@
-"""
-general_bit_predict.py — General Bit Predict System
+"""Generalized modular recurrence prediction with explicit evidence boundaries.
 
-Provides O(1) state prediction and extreme execution trace compression
-across arbitrary bit-width modular rings (Z/MZ).
-
-By mapping sequences to structural Orbit Keys, raw computational traces
-are algebraically compressed, transforming active sequential execution
-into static, searchable, and infinitely fast-forwardable data.
-
-When linear orbit keys fail (entropy collision), the HolonomyEngine
-computes the Berry phase curvature of the orbit key trajectory,
-enabling prediction of chaotic/nonlinear sequences by correcting
-for geometric curvature in parameter space.
-
-Core Mathematics:
-1. Extended Euclidean Algorithm (Modular Inverse)
-2. Gaussian Elimination for k-th order Diophantine Systems (Orbit Key Extraction)
-3. Generalized Matrix Exponentiation over Z/MZ (O(1) state prediction via O(log N) operations)
-4. Berry Phase Decomposition (Holonomic correction for chaotic sequences)
+Linear recurrence evaluation uses modular matrix exponentiation in O(log N)
+time for target cycle N. Spectral/holonomy analysis is exploratory metadata;
+it is not applied to default predictions unless explicitly requested.
 """
 
 from __future__ import annotations
 from dataclasses import dataclass, field
-from typing import List, Optional, Tuple
+from typing import List, Optional, Tuple, Dict, Any
+from math import gcd
 import time
 import math
 
@@ -497,9 +483,7 @@ class TraceCompressor:
         frames = [list(frame) for frame in snapshots]
         if type(validation_count) is not int or validation_count < 1:
             raise ValueError("validation_count must be a positive integer")
-        if len(frames) - validation_count < 4:
-            raise ValueError("at least four fit snapshots and one validation snapshot are required")
-        vector_size = len(frames[0])
+        vector_size = len(frames[0]) if frames else 0
         if vector_size < 1 or any(len(frame) != vector_size for frame in frames):
             raise ValueError("snapshots must have one common non-zero vector width")
         if any(
@@ -507,6 +491,8 @@ class TraceCompressor:
             for frame in frames for value in frame
         ):
             raise ValueError("snapshot values must be integers within the configured modulus")
+        if len(frames) - validation_count < 4:
+            raise ValueError("at least four fit snapshots and one validation snapshot are required")
 
         fit_count = len(frames) - validation_count
         keys: List[Optional[OrbitKey]] = []
