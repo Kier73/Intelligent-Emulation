@@ -7,6 +7,7 @@ from general_bit_predict import (
     CompressedExecutionTrace, GeneralBitDaemon, GeneralOrbitEstimator,
     HolonomyResult, OrbitKey, TraceCompressor, gauss_elim_mod,
 )
+from holographic_heap import HolographicHeap
 
 
 class GeneralBitPredictorEvidenceTests(unittest.TestCase):
@@ -114,6 +115,41 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
             trace.reconstruct_with_status(10**6)["lane_statuses"],
             ["abstained-validation-mismatch"],
         )
+
+    def test_holographic_heap_requires_holdout_for_spatial_regions(self):
+        data = bytes((5 + 7 * index) & 0xFF for index in range(32))
+        heap = HolographicHeap(256)
+        heap.ingest_spatial(data, base_addr=0x200)
+        self.assertEqual(len(heap.regions), 1)
+        region = heap.regions[0]
+        self.assertEqual(region.base_addr, 0x200)
+        self.assertEqual(region.length, 32)
+        self.assertEqual(region.match_rate, 1.0)
+        self.assertEqual(
+            region.predict_byte_with_status(5)["status"],
+            "recurrence-verified-within-observed-region",
+        )
+        self.assertEqual(
+            region.predict_byte_with_status(32)["status"],
+            "recurrence-extrapolation-beyond-observed-region",
+        )
+        self.assertIn("coefficients", region.to_dict()["orbit_key"])
+
+    def test_holographic_heap_temporal_regions_keep_observation_scope(self):
+        snapshots = []
+        for index in range(20):
+            first = (3 + 2 * index) & 0xFF
+            second = 9
+            snapshots.append(bytes((first, second)) if index < 19 else bytes((first,)))
+        heap = HolographicHeap(256)
+        heap.ingest_temporal(snapshots, (0, 3))
+        self.assertEqual(len(heap.temporal_regions), 1)
+        region = heap.temporal_regions[0]
+        within = region.predict_at_with_status(0, 19)
+        beyond = region.predict_at_with_status(0, 1000)
+        self.assertEqual(within["value"], snapshots[19][0])
+        self.assertEqual(within["status"], "recurrence-verified-within-observed-window")
+        self.assertEqual(beyond["status"], "recurrence-extrapolation-beyond-holdout")
 
     def test_compressor_rejects_ragged_or_out_of_modulus_snapshots(self):
         compressor = TraceCompressor(256)
