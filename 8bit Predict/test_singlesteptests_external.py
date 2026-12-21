@@ -24,6 +24,8 @@ BUS_TRACE_ONLY_OPCODES = (
     "48", "68", "08", "28", "20", "60", "40", "00", "ea",
     "e8", "c8", "ca", "88", "aa", "a8", "8a", "98", "ba", "9a",
     "18", "38", "b8", "d8", "f8", "58", "78",
+    "f6", "fe", "d6", "de", "0e", "16", "1e", "4e", "56", "5e",
+    "2e", "36", "3e", "6e", "76", "7e",
 )
 OPCODES = SEMANTIC_OPCODES + BUS_TRACE_ONLY_OPCODES
 BUS_TRACE_OPCODES = set(OPCODES)
