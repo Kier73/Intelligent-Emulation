@@ -78,3 +78,13 @@ Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL
 - The verifier explicitly marks context references as not authenticated by the cross-ISA parity check.
 - Added integration tests for supported parity, refuted parity, missing context references and malformed/duplicate digests.
 - Added this test to Cell-0 Pulse. Awaiting CI.
+
+
+## 2026-12-21 — Stage 5 compositional transition evidence
+
+- Added `ComposedTransitionBundle` and `compose_transition_bundles`.
+- Composition requires at least two observed steps, exact previous-output/next-input observation digest continuity, and a stable target identity and revision.
+- Each step retains its own claim, model, operation, event receipts, scope and verifier reference.
+- Added per-step evidence validation and an opt-in strict mode requiring every verification outcome to be SUPPORTED.
+- Added tests for continuity gaps, target/revision mismatches, missing outcomes, refuted steps and evidence-map completeness.
+- Added the test to Cell-0 Pulse. Awaiting CI.
