@@ -113,7 +113,10 @@ class MemoryRegion:
         return {
             "base_addr": f"0x{self.base_addr:04X}",
             "length": self.length,
-            "orbit_key": {
+            "orbit_key": (
+                (self.orbit_key.c1, self.orbit_key.c2) if self.orbit_key else None
+            ),
+            "orbit_key_full": {
                 "coefficients": list(self.orbit_key.coefficients),
                 "initial_conditions": list(self.orbit_key.initial_conditions),
                 "modulus": self.orbit_key.modulus,
