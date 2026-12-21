@@ -39,8 +39,9 @@ ten semantic files are `a9`, `a5`, `ad`, `69`, `e9`, `85`,
 For every selected case, the local emulator's ordered bus operations are
 compared exactly with the external `cycles` sequence, including address,
 value and read/write direction. The returned cycle count must also equal the
-external trace length. The fifteen added files are bus-trace-only: they are not
-included in semantic-predictor accuracy claims.
+external trace length. At 2,000 sampled cases per file, the campaign evaluates
+up to 50,000 bus traces. The fifteen added files are bus-trace-only: they are
+not included in semantic-predictor accuracy claims.
 
 The new micro-operations include zero-page indexed dummy reads, indexed
 indirect operand dummy reads, wrong-page reads for page-crossing indexed loads,
