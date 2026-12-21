@@ -1,7 +1,9 @@
 import unittest
 
 from emu6502 import CPU6502
-from semantic_transition_predictor import predict_semantic_transition
+from semantic_transition_predictor import (
+    compose_semantic_transition, predict_semantic_transition,
+)
 
 
 class SemanticTransitionPredictorTests(unittest.TestCase):
@@ -83,6 +85,60 @@ class SemanticTransitionPredictorTests(unittest.TestCase):
         result = predict_semantic_transition(cpu.snapshot(), program)
         self.assertFalse(result["supported"])
         self.assertIn("outside", result["reason"])
+
+    def test_composition_uses_semantic_value_when_recurrence_lane_is_inactive(self):
+        source = bytearray(263)
+        source[0] = 1
+        recurrence = bytearray(source)
+        recurrence[0] = 9
+        semantic = {
+            "supported": True,
+            "register_updates": {"A": 5},
+            "status": None,
+            "next_pc": 0x0601,
+            "memory_writes": {},
+        }
+        result = compose_semantic_transition(bytes(source), bytes(recurrence), semantic)
+        self.assertEqual(result["snapshot"][0], 5)
+        self.assertIn("A", result["semantic_only_fields"])
+        self.assertFalse(result["conflicts"])
+
+    def test_composition_preserves_active_model_conflict(self):
+        source = bytearray(263)
+        source[0] = 1
+        recurrence = bytearray(source)
+        recurrence[0] = 9
+        semantic = {
+            "supported": True,
+            "register_updates": {"A": 5},
+            "status": None,
+            "next_pc": 0x0601,
+            "memory_writes": {},
+        }
+        result = compose_semantic_transition(
+            bytes(source), bytes(recurrence), semantic, active_lanes={0}
+        )
+        self.assertEqual(result["snapshot"][0], 9)
+        self.assertEqual(result["conflicts"][0]["field"], "A")
+        self.assertEqual(result["conflicts"][0]["semantic_value"], 5)
+
+    def test_composition_records_agreement_and_unrepresented_writes(self):
+        source = bytearray(263)
+        recurrence = bytearray(source)
+        recurrence[0] = 5
+        semantic = {
+            "supported": True,
+            "register_updates": {"A": 5},
+            "status": None,
+            "next_pc": 0x0601,
+            "memory_writes": {0x20: 0x77, 0x1234: 0x88},
+        }
+        result = compose_semantic_transition(
+            bytes(source), bytes(recurrence), semantic, active_lanes={0}
+        )
+        self.assertIn("A", result["agreements"])
+        self.assertEqual(result["snapshot"][7 + 0x20], 0x77)
+        self.assertEqual(result["out_of_snapshot_writes"], {0x1234: 0x88})
 
     def test_snapshot_width_is_validated(self):
         with self.assertRaises(ValueError):
