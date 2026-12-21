@@ -82,3 +82,7 @@
   exercises the FF-to-00 zero-flag boundary.
 - Added a core adapter regression proving an absolute read at $1234 uses the
   full observed memory image. The corrected run is pending.
+
+- Corrected full-memory INC/DEC dispatch passed the next CI run: 54 8-bit
+  tests and 4 full-state core adapter tests passed. The added absolute-read
+  adapter case confirms that the 64 KiB memory view reaches the predictor.
