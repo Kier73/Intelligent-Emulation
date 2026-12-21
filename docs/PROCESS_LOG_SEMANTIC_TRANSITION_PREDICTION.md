@@ -93,3 +93,17 @@
   ranged from 65.1% to 100%. The benchmark records source-match rates and
   support-only evidence counts separately, so post-drift forecasts are not
   misreported as transition-law evidence.
+
+- Added a fourth benchmark family, `memory_transform`, which composes
+  zero-page INC/DEC/ASL/ROL with carry-dependent ADC and conditional control
+  flow. This exercises the newly added read-modify-write semantics in a
+  recursive rollout rather than only isolated instruction tests.
+- The first rollout test incorrectly demanded 100% write precision even after
+  the predicted source had diverged from the actual source. The observed
+  66.7% forecast precision correctly exposed that distinction; the test now
+  checks bounded forecast metrics separately and requires source-bound
+  evidence to remain free of refutation/conflict for exact source matches.
+- Updated full CI run #31 passed: 55 8-bit tests and 4 full-state core adapter
+  tests.
+- The expanded 12-variant held-out benchmark is running in BSD structural
+  evidence bridge workflow #131.
