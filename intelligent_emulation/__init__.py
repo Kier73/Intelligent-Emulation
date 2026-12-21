@@ -12,6 +12,10 @@ from .kernel import (
     run_program,
 )
 from .byte_language import ByteTraceModel, infer_byte_trace
+from .cross_lane import (
+    CrossLaneError, CrossLaneRelation, CrossLaneDiscoveryReport,
+    discover_cross_lane_relations,
+)
 from .adapters import compile_finite_ground
 from .correspondence import (
     CorrespondenceReport, CorrespondenceWitness, GroundCorrespondence,
@@ -125,6 +129,8 @@ __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
     "Operation", "StepResult", "SystemDefinition", "execute_step",
     "run_program", "ByteTraceModel", "infer_byte_trace",
+    "CrossLaneError", "CrossLaneRelation", "CrossLaneDiscoveryReport",
+    "discover_cross_lane_relations",
     "Evidence", "EvidenceStatus", "TransitionEvidence", "FiniteSystemGround",
     "CongruenceWitness", "CongruenceReport", "ModelError", "compile_finite_ground",
     "FiniteGroundRuntime", "GroundRuntimeState", "GroundStepReceipt", "GroundStepResult",
