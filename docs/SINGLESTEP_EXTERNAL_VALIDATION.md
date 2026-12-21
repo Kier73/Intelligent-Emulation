@@ -53,6 +53,11 @@ before final RMW writes, and the stack/subroutine/interrupt bus sequences for
 PHA/PHP/PLA/PLP, JSR/RTS/RTI and BRK. Implied operations now emit their
 discarded next-PC read.
 
+The measured PR #59 campaign completed with 102,000 exact bus-trace matches
+across all 51 selected files. The separate semantic comparison remains at
+17,972 supported matches; 2,028 decimal-mode ADC/SBC cases are excluded from
+the binary semantic predictor comparison only.
+
 This remains a bounded micro-operation campaign. Remaining RMW addressing
 modes, interrupt timing edge cases, decimal-mode arithmetic, undocumented
 opcodes and complete opcode coverage remain future targets.
