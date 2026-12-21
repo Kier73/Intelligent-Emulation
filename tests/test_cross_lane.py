@@ -3,8 +3,9 @@ from __future__ import annotations
 import pytest
 
 from intelligent_emulation.cross_lane import (
-    CrossLaneError, CrossLaneRelation, discover_cross_lane_relations,
-    plan_cross_lane_probe, discover_multi_lane_relations,
+    CrossLaneError, CrossLaneRelation, MultiLaneRelation,
+    discover_cross_lane_relations, plan_cross_lane_probe,
+    discover_multi_lane_relations, plan_multi_lane_probe,
 )
 
 
@@ -240,4 +241,70 @@ def test_multi_source_discovery_enforces_triple_budget_and_lane_selection():
     with pytest.raises(CrossLaneError, match="unique"):
         discover_multi_lane_relations(
             frames, source_lanes=(0, 0), target_lanes=(2,),
+        )
+
+
+
+def test_multi_lane_probe_plan_separates_addition_and_xor_candidates():
+    add = MultiLaneRelation(
+        source_lanes=(0, 1), target_lane=2, kind="add_pair_mod256",
+        parameters=(9,), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    xor = MultiLaneRelation(
+        source_lanes=(0, 1), target_lane=2, kind="xor_pair",
+        parameters=(0xA5,), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    plan = plan_multi_lane_probe(
+        (add, xor), source_lanes=(0, 1), target_lane=2,
+        source_value_pairs=((0, 0), (1, 2), (5, 7)),
+    )
+    predictions = dict(plan.candidate_predictions)
+    assert plan.status == "discriminating-input-found"
+    assert plan.distinguished_pairs == 1
+    assert predictions[add.relation_digest] != predictions[xor.relation_digest]
+    assert plan.to_dict()["execution_status"] == "not-executed"
+    assert plan.plan_digest == plan.to_dict()["plan_digest"]
+
+
+def test_multi_lane_probe_plan_reports_non_discriminating_domain():
+    add = MultiLaneRelation(
+        source_lanes=(0, 1), target_lane=2, kind="add_pair_mod256",
+        parameters=(0,), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    xor = MultiLaneRelation(
+        source_lanes=(0, 1), target_lane=2, kind="xor_pair",
+        parameters=(0,), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    plan = plan_multi_lane_probe(
+        (add, xor), source_lanes=(0, 1), target_lane=2,
+        source_value_pairs=((0, 0),),
+    )
+    assert plan.status == "no-discriminating-input-in-candidate-domain"
+    assert plan.distinguished_pairs == 0
+
+
+def test_multi_lane_probe_plan_enforces_pair_and_candidate_budgets():
+    add = MultiLaneRelation(
+        source_lanes=(0, 1), target_lane=2, kind="add_pair_mod256",
+        parameters=(0,), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    xor = MultiLaneRelation(
+        source_lanes=(0, 1), target_lane=2, kind="xor_pair",
+        parameters=(0xA5,), training_count=8, validation_count=2,
+        holdout_count=2, validation_mismatches=0, holdout_mismatches=0,
+    )
+    with pytest.raises(CrossLaneError, match="max_probes"):
+        plan_multi_lane_probe(
+            (add, xor), source_lanes=(0, 1), target_lane=2,
+            source_value_pairs=((0, 0), (1, 1)), max_probes=1,
+        )
+    with pytest.raises(CrossLaneError, match="ordered lane pair"):
+        plan_multi_lane_probe(
+            (add, xor), source_lanes=(1, 0), target_lane=2,
+            source_value_pairs=((0, 0),),
         )
