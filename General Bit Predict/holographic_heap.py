@@ -10,9 +10,9 @@ The Holographic Heap treats memory as a geometric field where:
     2. Pointers are geodesic links between S3 coordinates
     3. Read/Write operations are trajectory evaluations, not bus operations
 
-This means the entire 64KB address space of a 6502 (or 4GB of x86-64)
-can be compressed into a small set of orbit keys — one per contiguous
-region that follows a deterministic law.
+This can represent selected contiguous regions with recurrence keys when
+they pass an independent suffix check. Unmodelled regions remain uncompressed;
+a fitted recurrence is not assumed to describe an entire address space.
 
 Architecture:
     MemoryRegion:     A contiguous address range governed by one orbit key
@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
 from general_bit_predict import (
-    GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon, fit_verified_orbit_key,
+    OrbitKey, GeneralBitDaemon, fit_verified_orbit_key,
 )
 from living_atlas import AtlasQuaternion
 
@@ -51,8 +51,9 @@ class MemoryRegion:
     For example, a zero-page counter that increments by 3 each cycle
     becomes a MemoryRegion with orbit key (2, 255) over Z/256Z.
 
-    The region can predict the value at any address offset and any time
-    step via matrix exponentiation — O(log N) in both dimensions.
+    The region can reproduce observed offsets exactly and can extrapolate
+    beyond the observed range using O(log N) recurrence evaluation. Such
+    extrapolation is explicitly distinguished from observed validation.
 
     Fields:
         base_addr:    start address of this region
@@ -239,7 +240,6 @@ class HolographicHeap:
         if type(modulus) is not int or modulus < 2:
             raise ValueError("modulus must be an integer greater than one")
         self.modulus = modulus
-        self.estimator = GeneralOrbitEstimator(modulus)
         self.regions: List[MemoryRegion] = []
         self.temporal_regions: List[TemporalMemoryRegion] = []
         self.pointer_links: List[PointerLink] = []
