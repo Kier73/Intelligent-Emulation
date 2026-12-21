@@ -1,8 +1,9 @@
 """Independent differential checks against pinned SingleStepTests vectors.
 
 Set SINGLESTEP_TEST_DIR to a directory containing the selected opcode JSON
-files from SingleStepTests/65x02. Unsupported predictor cases and decimal-mode
-ADC/SBC cases are counted and excluded, never treated as successful matches.
+files from SingleStepTests/65x02. Unsupported predictor cases are counted and excluded, never treated as
+successful matches. Decimal-mode ADC/SBC are included in the semantic
+comparison against the pinned NMOS 6502 vectors.
 A broader selected instruction subset also checks exact ordered bus traces.
 """
 from __future__ import annotations
@@ -81,12 +82,6 @@ class SingleStepExternalDifferentialTests(unittest.TestCase):
                 # New instruction families are bus-only until their semantic
                 # predictor contract is independently implemented.
                 if opcode_hex not in SEMANTIC_OPCODES:
-                    continue
-
-                # Binary ADC/SBC are the current predictor contract. Do not
-                # conflate this with NMOS decimal-mode ALU/flag behavior.
-                if int(opcode_hex, 16) in (0x69, 0xE9) and initial["p"] & 0x08:
-                    decimal += 1
                     continue
 
                 program = bytes((
