@@ -574,7 +574,7 @@ if __name__ == "__main__":
         else:
             print(f"  Vector[{idx}] -> Entropy Collision. Awaiting RNS/CRT Tower Resolution.")
 
-    # O(1) Prediction Benchmark
+    # O(log N) Prediction Benchmark
     TARGET_CYCLE = 1_000_000_000 # 1 Billion Iterations in the future
     print(f"\nReconstructing state at Cycle {TARGET_CYCLE} via Matrix Exponentiation...")
 
