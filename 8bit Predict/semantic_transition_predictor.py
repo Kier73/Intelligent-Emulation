@@ -395,68 +395,79 @@ def compose_semantic_transition(
     semantic_prediction: dict,
     *,
     active_lanes: set[int] | frozenset[int] = frozenset(),
+    source_trusted: bool = True,
 ) -> dict:
-    """Compose compatible semantic fields with a recurrence prediction.
+    """Compose a complete supported semantic transition with recurrence.
 
-    A semantic field fills a lane only when the recurrence model did not
-    actively model that lane. Agreement is retained; disagreement with an
-    active recurrence model is surfaced as a conflict and not silently
-    overwritten. Writes outside the 263-byte snapshot are reported separately.
+    Semantic execution is authoritative only when its source state is trusted.
+    In that case, start from the source state (so known non-writes remain
+    unchanged), apply the complete supported transition, and retain every
+    disagreement with an active recurrence model. If source trust is absent,
+    fall back to recurrence rather than propagating ungrounded semantics.
     """
     if len(source_snapshot) != 263 or len(recurrence_snapshot) != 263:
         raise ValueError("semantic composition requires 263-byte snapshots")
-    if not semantic_prediction.get("supported", False):
+    if not semantic_prediction.get("supported", False) or not source_trusted:
         return {
             "snapshot": bytes(recurrence_snapshot),
+            "semantic_applied": False,
+            "blocked_by_untrusted_source": bool(
+                semantic_prediction.get("supported", False) and not source_trusted
+            ),
             "semantic_only_fields": [],
             "agreements": [],
             "conflicts": [],
-            "out_of_snapshot_writes": {},
+            "out_of_snapshot_writes": dict(semantic_prediction.get("memory_writes", {}))
+                if semantic_prediction.get("supported", False) else {},
         }
 
-    proposed: dict[int, tuple[str, int]] = {}
+    semantic_state = bytearray(source_snapshot)
     indices = {"A": 0, "X": 1, "Y": 2, "SP": 3}
     for name, index in indices.items():
-        value = semantic_prediction.get("register_updates", {}).get(name, source_snapshot[index])
-        proposed[index] = (name, value)
+        semantic_state[index] = semantic_prediction.get(
+            "register_updates", {}
+        ).get(name, source_snapshot[index]) & 0xFF
     status = semantic_prediction.get("status")
-    proposed[6] = ("P", source_snapshot[6] if status is None else status)
+    semantic_state[6] = (
+        source_snapshot[6] if status is None else status & 0xFF
+    )
     next_pc = semantic_prediction["next_pc"]
-    proposed[4] = ("PC.low", next_pc & 0xFF)
-    proposed[5] = ("PC.high", (next_pc >> 8) & 0xFF)
+    semantic_state[4] = next_pc & 0xFF
+    semantic_state[5] = (next_pc >> 8) & 0xFF
 
     outside: dict[int, int] = {}
     for address, value in semantic_prediction.get("memory_writes", {}).items():
         if 0 <= address < 256:
-            proposed[7 + address] = (f"ZP:{address:02X}", value)
+            semantic_state[7 + address] = value & 0xFF
         else:
-            outside[address] = value
+            outside[address] = value & 0xFF
 
-    composed = bytearray(recurrence_snapshot)
+    field_names = {
+        0: "A", 1: "X", 2: "Y", 3: "SP",
+        4: "PC.low", 5: "PC.high", 6: "P",
+    }
     semantic_only: list[str] = []
     agreements: list[str] = []
     conflicts: list[dict[str, int | str]] = []
-    for lane, (field_name, value) in proposed.items():
-        value &= 0xFF
+    for lane, semantic_value in enumerate(semantic_state):
+        field_name = field_names.get(lane, f"ZP:{lane - 7:02X}")
         recurrence_value = recurrence_snapshot[lane]
-        if lane in active_lanes:
-            if recurrence_value == value:
-                agreements.append(field_name)
-            else:
-                conflicts.append({
-                    "field": field_name,
-                    "lane": lane,
-                    "recurrence_value": recurrence_value,
-                    "semantic_value": value,
-                })
-        elif recurrence_value == value:
+        if recurrence_value == semantic_value:
             agreements.append(field_name)
+        elif lane in active_lanes:
+            conflicts.append({
+                "field": field_name,
+                "lane": lane,
+                "recurrence_value": recurrence_value,
+                "semantic_value": semantic_value,
+            })
         else:
-            composed[lane] = value
             semantic_only.append(field_name)
 
     return {
-        "snapshot": bytes(composed),
+        "snapshot": bytes(semantic_state),
+        "semantic_applied": True,
+        "blocked_by_untrusted_source": False,
         "semantic_only_fields": semantic_only,
         "agreements": agreements,
         "conflicts": conflicts,
