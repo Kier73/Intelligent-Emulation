@@ -14,5 +14,8 @@
 - Added a dedicated GitHub Actions test workflow. The first run found missing
   research dependencies (NumPy and the pinned Structural Evidence package);
   the workflow now installs those dependencies before discovery.
-- Pending: inspect the dependency-corrected CI run and use its result to decide
-  whether to widen the semantic subset or repair the test environment further.
+- Dependency-corrected GitHub Actions run #6 passed: all 43 tests in the
+  8-bit prediction/emulator suite completed successfully in 0.449 seconds.
+- The CI dependency issue was environmental, not a predictor failure; NumPy
+  and the pinned In-Formation-Space Structural Evidence package are now installed
+  explicitly before test discovery.
