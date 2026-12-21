@@ -104,3 +104,13 @@ Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL
 - Candidate triples are bounded before search, and the training/validation/holdout split remains strict.
 - Extended structural-memory retention to accept both pairwise and two-source discovery reports.
 - Added tests for directional source order, modular addition, XOR, holdout refutation, candidate budgets and hypothesis retention. Awaiting CI.
+
+
+## 2026-12-21 — Stage 1 and Stage 3 expansion merged
+
+- PR #59 merged stack, JSR/RTS/RTI, BRK and implied-operation bus micro-operations.
+- The pinned external campaign now reports **102,000 exact ordered bus-trace matches across 51 selected opcode files**.
+- The semantic predictor campaign remains **17,972 supported matches**; 2,028 decimal-mode ADC/SBC cases remain explicitly excluded from the binary predictor comparison. The 41 additional opcode files are bus-only.
+- PR #60 merged two-source modular addition, directional subtraction and XOR relation discovery. Candidate triples are bounded before search; training, validation and holdout remain separate.
+- The structural-memory adapter now accepts both pairwise and two-source discovery reports.
+- All required CI checks passed for both PRs.
