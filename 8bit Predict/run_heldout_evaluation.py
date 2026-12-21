@@ -8,6 +8,7 @@ not probabilities or claims of semantic independence.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -28,6 +29,7 @@ from contextual_byte_predictor import ContextualByteDaemonPredictor
 from semantic_store_predictor import predict_zero_page_store
 from semantic_transition_predictor import (
     compose_semantic_transition, predict_semantic_transition,
+    TransitionEvidenceLedger,
 )
 from structural_evidence import exact_rank, second_moment_report
 
@@ -695,6 +697,10 @@ def evaluate_open_loop_rollout(
     composition_semantic_only_fields = 0
     composition_agreements = 0
     composition_conflicts = 0
+    semantic_evidence_ledger = TransitionEvidenceLedger()
+    semantic_source_match_steps = 0
+    semantic_evidence_comparisons = 0
+    semantic_unverifiable_source_steps = 0
     for step in range(steps):
         predicted_source_context = context_from_snapshot(current, program)
         actual_source_context = contexts[train_count + step - 1]
@@ -738,6 +744,12 @@ def evaluate_open_loop_rollout(
         semantic_transition_register_accuracy = None
         semantic_transition_status_correct = None
         semantic_transition_pc_correct = None
+        semantic_transition_source_match = current == actual_source
+        semantic_transition_evidence_status = None
+        if semantic_transition_source_match:
+            semantic_source_match_steps += 1
+        else:
+            semantic_unverifiable_source_steps += 1
         if transition_prediction["supported"]:
             semantic_transition_steps += 1
             predicted_registers = {
@@ -774,6 +786,30 @@ def evaluate_open_loop_rollout(
                 address in actual_memory_writes and actual_memory_writes[address] == value
                 for address, value in predicted_writes.items()
             )
+            if semantic_transition_source_match:
+                semantic_only_projection = compose_semantic_transition(
+                    current, current, transition_prediction, active_lanes=set()
+                )["snapshot"]
+                projection_matches = semantic_only_projection == actual_target
+                has_write_trace = "accesses" in trace
+                evidence_scope = (
+                    "263-byte-snapshot-plus-memory-write-trace"
+                    if has_write_trace else "263-byte-snapshot-projection"
+                )
+                evidence_matches = (
+                    projection_matches and (
+                        transition_prediction["memory_writes"] == actual_memory_writes
+                        if has_write_trace else True
+                    )
+                )
+                evidence = semantic_evidence_ledger.record(
+                    hashlib.sha256(current).hexdigest(),
+                    hashlib.sha256(program).hexdigest(),
+                    evidence_scope,
+                    evidence_matches,
+                )
+                semantic_evidence_comparisons += 1
+                semantic_transition_evidence_status = evidence["status"]
         actual_zero_page_writes = {
             item["address"]: item["value"]
             for item in trace.get("accesses", [])
@@ -874,6 +910,8 @@ def evaluate_open_loop_rollout(
             ),
             "untracked_write_events": sum(address >= 256 for address in write_addresses),
             "semantic_transition_supported": transition_prediction["supported"],
+            "semantic_transition_source_match": semantic_transition_source_match,
+            "semantic_transition_evidence_status": semantic_transition_evidence_status,
             "semantic_transition_register_accuracy": semantic_transition_register_accuracy,
             "semantic_transition_status_correct": semantic_transition_status_correct,
             "semantic_transition_pc_correct": semantic_transition_pc_correct,
@@ -967,6 +1005,11 @@ def evaluate_open_loop_rollout(
         ),
         "untracked_write_events_outside_zero_page": untracked_write_events,
         "semantic_transition_supported_steps": semantic_transition_steps,
+        "semantic_transition_source_match_steps": semantic_source_match_steps,
+        "semantic_transition_source_match_rate": semantic_source_match_steps / steps if steps else 0.0,
+        "semantic_transition_evidence_comparisons": semantic_evidence_comparisons,
+        "semantic_transition_unverifiable_source_steps": semantic_unverifiable_source_steps,
+        "semantic_transition_evidence_ledger": semantic_evidence_ledger.summary(),
         "semantic_transition_register_accuracy": semantic_register_correct / semantic_register_observations if semantic_register_observations else None,
         "semantic_transition_status_accuracy": semantic_status_correct / semantic_status_observations if semantic_status_observations else None,
         "semantic_transition_pc_accuracy": semantic_pc_correct / semantic_pc_observations if semantic_pc_observations else None,
