@@ -59,6 +59,36 @@ class SemanticTransitionPredictorTests(unittest.TestCase):
         for opcode in (0x0A, 0x4A, 0x2A, 0x6A):
             self.predict_and_compare(bytes((opcode,)), a=0x81, p=0x25)
 
+    def test_conditional_branches_match_emulator_for_taken_and_untaken_cases(self):
+        cases = (
+            (0xF0, 0x26, True), (0xF0, 0x24, False),
+            (0xD0, 0x24, True), (0xD0, 0x26, False),
+            (0xB0, 0x25, True), (0xB0, 0x24, False),
+            (0x90, 0x24, True), (0x90, 0x25, False),
+            (0x10, 0x24, True), (0x10, 0xA4, False),
+            (0x30, 0xA4, True), (0x30, 0x24, False),
+            (0x70, 0x64, True), (0x70, 0x24, False),
+            (0x50, 0x24, True), (0x50, 0x64, False),
+        )
+        for opcode, status, _taken in cases:
+            predicted = self.predict_and_compare(bytes((opcode, 0xFE)), p=status)
+            self.assertEqual(predicted["next_pc"], 0x0600 if _taken else 0x0602)
+
+    def test_direct_and_zero_page_indirect_jumps(self):
+        self.predict_and_compare(bytes((0x4C, 0x34, 0x12)))
+        self.predict_and_compare(
+            bytes((0x6C, 0xFF, 0x00)),
+            zp={0xFF: 0x34, 0x00: 0x12},
+        )
+
+    def test_indirect_jump_outside_observed_zero_page_is_unsupported(self):
+        cpu = CPU6502()
+        program = bytes((0x6C, 0x00, 0x10))
+        cpu.load_program(program)
+        result = predict_semantic_transition(cpu.snapshot(), program)
+        self.assertFalse(result["supported"])
+        self.assertIn("outside observed zero page", result["reason"])
+
     def test_flag_operations_and_nop(self):
         for opcode in (0x18, 0x38, 0xB8, 0xD8, 0xF8, 0x58, 0x78, 0xEA):
             self.predict_and_compare(bytes((opcode,)), p=0xFF)
