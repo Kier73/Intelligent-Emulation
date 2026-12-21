@@ -18,8 +18,12 @@ the repository's local MOS 6502 emulator.
 - Memory: a randomized 64 KiB image per trial, with the static instruction
   image loaded afterward at `$0600`.
 - Decimal mode is cleared because the bounded predictor currently specifies
-  binary ADC/SBC behavior.
-- Unsupported instructions are intentionally outside this corpus.
+  binary ADC/SBC semantics.
+- Indirect JMP (`JMP ($addr)`) cases constrain the pointer operand to zero
+  page because that is the predictor's current supported subset; the target
+  address remains randomized through the memory image.
+- Unsupported instructions and unsupported addressing subdomains are
+  intentionally outside this corpus.
 
 ## Evidence boundary
 
@@ -30,7 +34,7 @@ independent 6502 conformance proof. Shared misunderstandings of the ISA may
 survive this comparison. The next external-validation stage should compare the
 same generated cases against a separately maintained 6502 core or validated
 hardware trace corpus, with variant-specific behavior (including NMOS indirect
-JMP wrapping and decimal arithmetic) declared explicitly.
+JMP page-boundary wrapping and decimal arithmetic) declared explicitly.
 
 A failure is a reproducible counterexample because the seed, opcode and trial
 order are fixed. Preserve the failing opcode/state/program as a minimized
