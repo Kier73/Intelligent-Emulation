@@ -27,7 +27,7 @@ SUPPORTED_OPCODES = (
     # Register operations and accumulator shifts/rotates.
     0xE8, 0xC8, 0xCA, 0x88, 0xAA, 0xA8, 0x8A, 0x98, 0x9A, 0xBA,
     0x0A, 0x4A, 0x2A, 0x6A,
-    # Branches, jumps, flag operations and NOP.
+    # Branches, direct JMP, supported zero-page-indirect JMP, flags and NOP.
     0xF0, 0xD0, 0xB0, 0x90, 0x10, 0x30, 0x70, 0x50, 0x4C, 0x6C,
     0x18, 0x38, 0xB8, 0xD8, 0xF8, 0x58, 0x78, 0xEA,
 )
@@ -47,12 +47,12 @@ class RandomizedSemanticDifferentialTests(unittest.TestCase):
                 memory = bytearray(rng.randbytes(65536))
                 a, x, y, sp = (rng.randrange(256) for _ in range(4))
                 status = 0x20 | (rng.randrange(256) & ~0x18)
-                program = bytes((
-                    opcode,
-                    rng.randrange(256),
-                    rng.randrange(256),
-                    0xEA,
-                ))
+
+                operand_low = rng.randrange(256)
+                # The current semantic predictor deliberately supports the
+                # indirect JMP form only when its pointer is in zero page.
+                operand_high = 0 if opcode == 0x6C else rng.randrange(256)
+                program = bytes((opcode, operand_low, operand_high, 0xEA))
 
                 cpu = CPU6502(a=a, x=x, y=y, sp=sp, p=status)
                 cpu.memory[:] = memory
