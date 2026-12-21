@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p /tmp/singlestep-6502
           base="https://raw.githubusercontent.com/SingleStepTests/65x02/2f6980a2d95757486c7bee24355c360e40e2a224/6502/v1"
-          for opcode in a9 a5 ad 69 e9 85 e6 f0 4c 0a; do
+          for opcode in a9 a5 ad 69 e9 85 e6 f0 4c 0a b5 bd 9d b1 a1 95 06 ee c6 b9 99 4a 2a 6a d0; do
             curl --fail --silent --show-error --location "$base/$opcode.json" \
               --output "/tmp/singlestep-6502/$opcode.json"
           done
