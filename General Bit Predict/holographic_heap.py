@@ -33,7 +33,9 @@ import struct
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
-from general_bit_predict import GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon
+from general_bit_predict import (
+    GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon, fit_verified_orbit_key,
+)
 from living_atlas import AtlasQuaternion
 
 
@@ -190,6 +192,8 @@ class HolographicHeap:
     """
 
     def __init__(self, modulus: int = 256):
+        if type(modulus) is not int or modulus < 2:
+            raise ValueError("modulus must be an integer greater than one")
         self.modulus = modulus
         self.estimator = GeneralOrbitEstimator(modulus)
         self.regions: List[MemoryRegion] = []
@@ -208,32 +212,34 @@ class HolographicHeap:
         self._addr_to_region = {}
         data = list(memory_snapshot)
         n = len(data)
-        if n < 4:
+        window_size = 8
+        if n < window_size:
             return
 
-        region_start = 0
         i = 0
-
-        while i <= n - 4:
-            a0, a1, a2, a3 = data[i], data[i+1], data[i+2], data[i+3]
-            key_vals = self.estimator.estimate(a0, a1, a2, a3)
-
-            if key_vals is not None:
-                c1, c2 = key_vals
-                key = OrbitKey(c1=c1, c2=c2, a0=a0, a1=a1, modulus=self.modulus)
+        while i <= n - window_size:
+            fit = fit_verified_orbit_key(
+                data[i:i + window_size], self.modulus, validation_count=2,
+            )
+            if fit.verified:
+                key = fit.key
                 daemon = GeneralBitDaemon(key)
 
-                # Extend region as far as the key holds
-                end = i + 4
+                # The first eight bytes include six fit observations and two
+                # independent validation observations. Extend only after the
+                # validation window has matched exactly.
+                end = i + window_size
                 while end < n and daemon.predict_state(end - i) == data[end]:
                     end += 1
 
                 region_len = end - i
-                if region_len >= 4:
-                    position = AtlasQuaternion.from_orbit_key(c1, c2, self.modulus)
+                if region_len >= window_size:
+                    position = AtlasQuaternion.from_orbit_key(
+                        key.c1, key.c2, self.modulus
+                    )
                     correct = sum(
-                        1 for j in range(region_len)
-                        if daemon.predict_state(j) == data[i + j]
+                        1 for offset in range(region_len)
+                        if daemon.predict_state(offset) == data[i + offset]
                     )
                     region = MemoryRegion(
                         base_addr=base_addr + i,
@@ -273,39 +279,31 @@ class HolographicHeap:
                 else:
                     values.append(0)
 
-            if len(values) < 4:
+            if len(values) < 5:
+                continue
+            # Missing addresses are not zero-valued observations.
+            if any(addr >= len(snapshot) for snapshot in memory_snapshots):
                 continue
 
             # Check if the address is static (constant across time)
             if len(set(values)) == 1:
                 continue  # Static — no temporal region needed
 
-            # Try to fit a temporal orbit key
-            key_vals = self.estimator.estimate(
-                values[0], values[1], values[2], values[3]
+            fit = fit_verified_orbit_key(
+                values, self.modulus, validation_count=2,
             )
-            if key_vals is not None:
-                c1, c2 = key_vals
-                temporal_key = OrbitKey(
-                    c1=c1, c2=c2, a0=values[0], a1=values[1],
-                    modulus=self.modulus,
+            if fit.verified:
+                temporal_key = fit.key
+                position = AtlasQuaternion.from_orbit_key(
+                    temporal_key.c1, temporal_key.c2, self.modulus
                 )
-                daemon = GeneralBitDaemon(temporal_key)
-                correct = sum(
-                    1 for t in range(len(values))
-                    if daemon.predict_state(t) == values[t]
-                )
-                if correct / len(values) >= 0.9:
-                    position = AtlasQuaternion.from_orbit_key(
-                        c1, c2, self.modulus
-                    )
-                    self.temporal_regions.append(TemporalMemoryRegion(
-                        base_addr=addr,
-                        length=1,
-                        spatial_key=None,
-                        temporal_key=temporal_key,
-                        position=position,
-                    ))
+                self.temporal_regions.append(TemporalMemoryRegion(
+                    base_addr=addr,
+                    length=1,
+                    spatial_key=None,
+                    temporal_key=temporal_key,
+                    position=position,
+                ))
 
     def detect_pointers(self, register_values: List[int]) -> None:
         """
