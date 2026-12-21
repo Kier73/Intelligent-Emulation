@@ -55,3 +55,12 @@
   including carry and N/Z flag effects. Emulator-backed cases cover boundary
   values and carry-in behavior.
 - Expanded CI run #17 passed: 50 8-bit tests and 3 full-state core adapter tests.
+
+- Added a four-valued transition evidence ledger (neither, support-only,
+  refutation-only, conflict), aligned with VL-Math OperationalLTS.
+- Evidence is recorded only when the predicted source snapshot exactly matches
+  the actual pre-instruction observation. Open-loop errors after source drift
+  remain forecast errors, not refutations of a transition at a different state.
+- Repeated projected source states preserve support/refutation conflicts,
+  making omitted hidden state observable rather than averaging disagreement.
+- Pending: run the updated 8-bit suite against the source-bound evidence path.
