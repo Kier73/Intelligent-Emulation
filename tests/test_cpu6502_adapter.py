@@ -81,3 +81,17 @@ def test_semantic_prediction_refuses_stale_static_program_image() -> None:
     report = predict_cpu6502_semantic_transition(state, program)
     assert report["prediction"]["supported"] is False
     assert "differs from the full observed memory state" in report["prediction"]["reason"]
+
+
+def test_full_state_semantic_prediction_reads_absolute_memory() -> None:
+    program = bytes([0xAD, 0x34, 0x12])  # LDA $1234
+    system = build_cpu6502_system(program)
+    state = dict(system.initial_state)
+    memory = bytearray.fromhex(state["memory_hex"])
+    memory[0x1234] = 0x9A
+    state["memory_hex"] = memory.hex()
+
+    report = predict_cpu6502_semantic_transition(state, program)
+    assert report["prediction"]["supported"] is True
+    assert report["prediction"]["register_updates"] == {"A": 0x9A}
+    assert report["prediction"]["next_pc"] == 0x0603
