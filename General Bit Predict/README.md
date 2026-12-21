@@ -63,3 +63,17 @@ python -m unittest discover -s "General Bit Predict" -p "test_general_bit_predic
 The tests cover unit-pivot solving, conservative abstention on non-unit
 systems, recurrence orders, long-horizon prediction, held-out lane validation,
 fallback semantics and explicit holonomy opt-in.
+
+
+## Shared orbit-fit contract
+
+`fit_verified_orbit_key` is the common fitting boundary used by the trace
+compressor, geometric ISA/GPU lane extraction and Holographic Heap spatial or
+temporal region extraction. It fits on a prefix and returns a key only when
+training and disjoint validation both match exactly. Callers receive explicit
+statuses when there are too few observations, no exact training recurrence,
+or a validation mismatch.
+
+Holographic Heap no longer fills missing temporal addresses with synthetic
+zero observations. Spatial and temporal predictions expose whether a value is
+within the observed validated region/window or is an extrapolation beyond it.
