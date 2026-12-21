@@ -30,24 +30,32 @@ excluded because the present predictor specifies binary arithmetic only.
 
 ## Bus-trace campaign
 
-The bus-trace campaign now covers all ten selected opcode files: `a9`,
-`a5`, `ad`, `69`, `e9`, `85`, `e6`, `f0`, `4c`, and `0a`.
-The local emulator's ordered bus operations are compared exactly with the
-external `cycles` sequence, including address, value and read/write
-direction. The returned cycle count must also equal the external trace length.
+The bus-trace campaign now covers 25 selected opcode files. The original
+ten semantic files are `a9`, `a5`, `ad`, `69`, `e9`, `85`,
+`e6`, `f0`, `4c`, and `0a`. Fifteen additional bus-only files are
+`b5`, `bd`, `9d`, `b1`, `a1`, `95`, `06`, `ee`, `c6`,
+`b9`, `99`, `4a`, `2a`, `6a`, and `d0`.
 
-To make the newly covered cases faithful, the emulator now emits the original
-value write followed by the modified value write for zero-page INC, the
-discarded next-PC read for accumulator ASL, and the taken-branch discarded
-reads (including the page-crossing read) for BEQ.
+For every selected case, the local emulator's ordered bus operations are
+compared exactly with the external `cycles` sequence, including address,
+value and read/write direction. The returned cycle count must also equal the
+external trace length. The fifteen added files are bus-trace-only: they are not
+included in semantic-predictor accuracy claims.
 
-This remains a bounded micro-operation campaign. Other RMW instructions,
-other implied/accumulator operations, indexed page-crossing accesses, and
-additional branch opcodes remain future expansion targets.
+The new micro-operations include zero-page indexed dummy reads, indexed
+indirect operand dummy reads, wrong-page reads for page-crossing indexed loads,
+unconditional dummy reads for absolute-indexed stores, and original-value
+writes before final writes for zero-page shifts and absolute INC / zero-page
+DEC. Accumulator LSR/ROL/ROR and BNE are also included in the expanded trace
+corpus.
+
+This remains a bounded micro-operation campaign. Stack/control-flow sequences,
+remaining RMW addressing modes, interrupt entry/exit, decimal-mode arithmetic,
+and complete opcode coverage remain future targets.
 
 ## Reproduction
 
-Set `SINGLESTEP_TEST_DIR` to a directory containing the ten selected JSON
+Set `SINGLESTEP_TEST_DIR` to a directory containing the 25 selected JSON
 files, then run:
 
 ```bash
