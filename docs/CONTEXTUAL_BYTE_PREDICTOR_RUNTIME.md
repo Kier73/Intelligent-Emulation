@@ -32,3 +32,27 @@ This is one-step teacher-forced prediction with source context supplied by an
 upstream interpreter. It does not yet infer instruction semantics from raw
 bytes at runtime, perform open-loop rollout, or dynamically retrain recurrence
 laws after every observation.
+
+
+## Selective prediction and abstention
+
+The runtime also exposes `predict_selective_next`. Unlike the full-width
+`predict_next` path, it returns a partial vector with a per-lane acceptance
+mask. A lane is emitted only when:
+
+- an admitted model exists for the selected source-context key;
+- the selected feature has at least four changed observations in the
+  chronological validation window (configurable);
+- the active model covers at least half of those changed observations
+  (configurable); and
+- the validation hybrid improves on context-local persistence.
+
+Other lanes are returned as `None` with an explicit abstention reason. The
+method does not replace abstention with a persistence guess and does not
+advance model state. Validation accuracy and coverage are finite-sample
+support diagnostics, not calibrated probabilities or guarantees about a
+future distribution.
+
+The original full-width predictor remains available for applications that
+explicitly want persistence fallback. Consumers can now choose between a
+complete heuristic output and a conservative partial prediction.
