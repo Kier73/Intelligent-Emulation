@@ -28,8 +28,18 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install numpy -r requirements-structural-evidence.txt
-      - name: Run 8-bit prediction and emulator tests
+      - name: Download pinned independent 6502 vectors
+        run: |
+          mkdir -p /tmp/singlestep-6502
+          base="https://raw.githubusercontent.com/SingleStepTests/65x02/2f6980a2d95757486c7bee24355c360e40e2a224/6502/v1"
+          for opcode in a9 a5 ad 69 e9 85 e6 f0 4c 0a; do
+            curl --fail --silent --show-error --location "$base/$opcode.json" \
+              --output "/tmp/singlestep-6502/$opcode.json"
+          done
+      - name: Run 8-bit prediction, emulator and independent-vector tests
         working-directory: 8bit Predict
+        env:
+          SINGLESTEP_TEST_DIR: /tmp/singlestep-6502
         run: python -m unittest discover -v
 
   core-6502-bridge-tests:
