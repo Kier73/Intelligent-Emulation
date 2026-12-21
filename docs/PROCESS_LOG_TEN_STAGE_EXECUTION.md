@@ -43,3 +43,29 @@ The ten stages are not ten empty work packages. Several already have meaningful 
 3. Expand Stage 1 indexed addressing and RMW bus operations using pinned independent vectors.
 4. Build Stage 3 cross-lane and operation-conditioned discovery experiments.
 5. Evaluate Stage 4 predictors on shared leakage-resistant splits.
+
+
+## 2026-12-21 — Ten-stage implementation progression
+
+### Merged increments
+- PR #50 — `TransitionEvidenceBundle` and ten-stage programme documentation merged. CI passed.
+- PR #52 — bounded cross-lane affine/XOR law discovery merged. Training, validation and holdout boundaries are explicit; CI passed.
+- PR #53 — indexed addressing and read-modify-write bus micro-operations merged. The pinned external campaign now reports 17,972 semantic matches and 50,000 exact ordered bus-trace matches across 25 selected opcode files. The fifteen added opcode files are bus-only. CI passed.
+- PR #54 — validation-gated selective contextual byte prediction merged. Unsupported lanes abstain rather than silently falling back to persistence. CI passed.
+- PR #55 — FileVisor/E-CPU recovery continuity gate merged. It evaluates live preconditions but does not restore, publish, execute or authorize either runtime. CI passed.
+
+### Cross-repository audit
+Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL-64, R-CPU, VL-K, vDNA-Lang and Virtual Layer Observer. Confirmed the existing Intelligent Emulation adapter layer already imports several of these representations; avoid duplicating their schemas. The next emphasis is explicit composition and evidence-preserving handoffs.
+
+### Current Stage 9/10 increment
+- Added `plan_cross_lane_probe` to choose a byte input that separates competing lane-law hypotheses. The plan contains predictions and partitions only; it explicitly records that no probe was executed.
+- Added `discovery_memory.py` to store discovered relations as hypotheses and promote only with low validation/holdout residual plus a subject-bound independent witness.
+- Added tests for no-witness retention, successful promotion, residual-blocked promotion, contradictory witnesses and probe discrimination.
+- Added these tests to Cell-0 Pulse. This increment is awaiting CI and review.
+
+### Next
+1. Validate and merge the active Stage 9/10 increment if all checks pass.
+2. Extend Stage 3 from pairwise to multi-source/carry-conditioned byte relations.
+3. Continue Stage 1 indexed-store, stack, JSR/RTS/RTI, interrupt and BRK bus sequences.
+4. Strengthen Stage 5 compositional operation contracts and Stage 7 cross-ISA correspondence.
+5. Integrate TransitionEvidenceBundle across the 6502, microVM and remote-observation adapters.
