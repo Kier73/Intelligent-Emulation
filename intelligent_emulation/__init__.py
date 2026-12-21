@@ -60,6 +60,8 @@ from .interchange import (
     InterchangeError, ModelEnvelope, ObservationEnvelope,
     VerificationOutcome, VerificationRecord,
 )
+from .transition_evidence import TransitionEvidenceBundle
+from .transition_evidence import TransitionEvidenceBundle
 from .external_ground_adapters import (
     ExternalGroundAdapterError, GroundImportResult,
     import_vgi_signal8_ground, import_vl64_affine_ground,
@@ -154,7 +156,7 @@ __all__ = [
     "GroundHypothesis", "HypothesisError", "ActiveGroundSession",
     "plan_distinguishing_probe",
     "ObservationEnvelope", "ModelEnvelope", "VerificationRecord",
-    "VerificationOutcome", "InterchangeError",
+    "VerificationOutcome", "InterchangeError", "TransitionEvidenceBundle",
     "GroundImportResult", "ExternalGroundAdapterError",
     "import_vgi_signal8_ground", "import_vl64_affine_ground",
     "StructuralVisionAdapterError", "import_structural_vision_report",
