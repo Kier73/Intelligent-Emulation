@@ -150,7 +150,7 @@ def test_active_probe_plan_enforces_candidate_and_input_budgets():
         plan_cross_lane_probe(
             (relation, other), source_lane=0, target_lane=1, max_relations=1,
         )
-    with pytest.raises(CrossLaneError, match="byte values"):
+    with pytest.raises(CrossLaneError, match="contain bytes"):
         plan_cross_lane_probe(
             (relation, other), source_lane=0, target_lane=1,
             candidate_values=(0, 256),
