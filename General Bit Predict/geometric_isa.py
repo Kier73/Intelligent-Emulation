@@ -379,6 +379,7 @@ class ProgramLifter:
                         position=position,
                         holonomy=holonomy,
                         isa_origin=isa_origin,
+                        fallback_values=list(block_values[-1]),
                     )
                     blocks.append(block)
 
@@ -400,11 +401,11 @@ class ProgramLifter:
         # Close the final block (with holonomy analysis)
         final_len = len(snapshots) - block_start
         if final_len > 0:
+            block_values = [
+                snapshots[s] for s in range(block_start, len(snapshots))
+            ]
             holonomy = None
             if final_len >= 8:
-                block_values = [
-                    snapshots[s] for s in range(block_start, len(snapshots))
-                ]
                 n_regs = len(block_values[0])
                 for reg_idx in range(n_regs):
                     reg_vals = [sv[reg_idx] for sv in block_values]
@@ -422,6 +423,7 @@ class ProgramLifter:
                 position=position,
                 holonomy=holonomy,
                 isa_origin=isa_origin,
+                fallback_values=list(block_values[-1]),
             )
             blocks.append(block)
 
