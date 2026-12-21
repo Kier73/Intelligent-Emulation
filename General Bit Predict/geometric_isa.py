@@ -356,14 +356,14 @@ class ProgramLifter:
                         snapshots[s] for s in range(block_start, t)
                     ]
                     if len(block_values) >= 8:
-                        # Analyze ALL register trajectories for chaotic behavior
+                        # Compute exploratory holonomy flags for register trajectories
                         n_regs = len(block_values[0])
                         for reg_idx in range(n_regs):
                             reg_vals = [sv[reg_idx] for sv in block_values]
                             reg_holonomy = self.holonomy_engine.analyze(reg_vals)
-                            if reg_holonomy.is_chaotic:
+                            if reg_holonomy.is_chaotic:  # heuristic flag, not a chaos proof
                                 holonomy = reg_holonomy
-                                break  # One chaotic register marks the block
+                                break  # One heuristic holonomy flag marks the block
 
                     position = self._block_position(current_keys)
                     block = InstructionBlock(
