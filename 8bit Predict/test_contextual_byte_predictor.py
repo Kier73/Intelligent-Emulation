@@ -65,6 +65,43 @@ class ContextualBytePredictorTests(unittest.TestCase):
         predictor.observe_transition(contexts[22], snapshots[23])
         self.assertEqual(predictor.diagnostics()["observed_post_fit_transitions"], 1)
 
+    def test_selective_prediction_accepts_supported_lanes_and_abstains_elsewhere(self):
+        snapshots, contexts = self._crossed_trace()
+        predictor = ContextualByteDaemonPredictor.fit(
+            snapshots,
+            contexts,
+            train_count=22,
+            validation_count=8,
+            features=("opcode", "operation_family", "pc"),
+        )
+        before = predictor.diagnostics()
+        result = predictor.predict_selective_next(contexts[22])
+        self.assertEqual(result.accepted_positions, (0, 1))
+        self.assertEqual(result.predicted_values[0], snapshots[23][0])
+        self.assertEqual(result.predicted_values[1], snapshots[23][1])
+        self.assertEqual(result.abstained_positions, (2, 3, 4, 5, 6))
+        self.assertTrue(all(value is None for value in result.predicted_values[2:]))
+        self.assertEqual(result.predicted_mask[:2], b"\\x01\\x01")
+        self.assertIn("insufficient-validation-changes", result.reasons_by_lane["2"])
+        self.assertIn("not a probability", result.validation_support_by_lane["0"]["interpretation"])
+        self.assertEqual(predictor.diagnostics(), before)
+
+    def test_selective_prediction_can_raise_the_evidence_threshold(self):
+        snapshots, contexts = self._crossed_trace()
+        predictor = ContextualByteDaemonPredictor.fit(
+            snapshots,
+            contexts,
+            train_count=22,
+            validation_count=8,
+            features=("opcode", "operation_family", "pc"),
+        )
+        result = predictor.predict_selective_next(
+            contexts[22], min_validation_changes=100,
+        )
+        self.assertEqual(result.accepted_positions, ())
+        self.assertEqual(result.abstained_positions, tuple(range(7)))
+        self.assertTrue(all(value is None for value in result.predicted_values))
+
     def test_existing_predictor_exposes_contextual_runtime(self):
         snapshots, contexts = self._crossed_trace()
         predictor = ByteDaemonPredictor()
