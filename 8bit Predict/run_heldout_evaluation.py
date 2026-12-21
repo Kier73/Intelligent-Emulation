@@ -708,6 +708,7 @@ def evaluate_open_loop_rollout(
     composition_agreements = 0
     composition_conflicts = 0
     semantic_evidence_ledger = TransitionEvidenceLedger()
+    semantic_source_trusted = True
     semantic_source_match_steps = 0
     semantic_evidence_comparisons = 0
     semantic_unverifiable_source_steps = 0
@@ -741,8 +742,10 @@ def evaluate_open_loop_rollout(
         composition = compose_semantic_transition(
             current, prediction.predicted_bytes, transition_prediction,
             active_lanes=active_lanes,
+            source_trusted=semantic_source_trusted,
         )
         composed_snapshot = composition["snapshot"]
+        semantic_source_trusted = composition["semantic_applied"]
         composition_semantic_only_fields += len(composition["semantic_only_fields"])
         composition_agreements += len(composition["agreements"])
         composition_conflicts += len(composition["conflicts"])
@@ -875,6 +878,8 @@ def evaluate_open_loop_rollout(
                 sum(composed_snapshot[lane] == actual_target[lane] for lane in changed_lanes)
                 / len(changed_lanes) if changed_lanes else None
             ),
+            "composition_semantic_applied": composition["semantic_applied"],
+            "composition_blocked_by_untrusted_source": composition["blocked_by_untrusted_source"],
             "composition_semantic_only_field_count": len(composition["semantic_only_fields"]),
             "composition_agreement_count": len(composition["agreements"]),
             "composition_conflict_count": len(composition["conflicts"]),
