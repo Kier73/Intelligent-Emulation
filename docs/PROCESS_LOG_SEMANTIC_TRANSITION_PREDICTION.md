@@ -86,3 +86,10 @@
 - Corrected full-memory INC/DEC dispatch passed the next CI run: 54 8-bit
   tests and 4 full-state core adapter tests passed. The added absolute-read
   adapter case confirms that the 64 KiB memory view reaches the predictor.
+
+- Captured the nine-variant held-out benchmark in
+  `docs/SEMANTIC_TRANSITION_BENCHMARK.md`. Composed changed-lane accuracy was
+  100% on all nine linear/Fibonacci/scatter variants; recurrence-only accuracy
+  ranged from 65.1% to 100%. The benchmark records source-match rates and
+  support-only evidence counts separately, so post-drift forecasts are not
+  misreported as transition-law evidence.
