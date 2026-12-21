@@ -68,3 +68,27 @@ partial transitions. A composition controller can compare each candidate's
 declared write set and state-field coverage with recurrence predictions,
 admit non-conflicting predictions, and preserve conflicts as unresolved
 evidence rather than silently choosing one model.
+
+## Conflict-aware composition
+
+`compose_semantic_transition` combines the partial semantic transition with
+the contextual recurrence snapshot:
+
+- If the recurrence predictor actively models a field and agrees, the agreement
+  is recorded.
+- If it actively models a field and disagrees, the recurrence value is left
+  intact and a model-disagreement record is emitted.
+- If the recurrence model does not actively model the field, the semantic
+  value may fill that lane.
+- Memory writes outside the 263-byte snapshot are retained as explicit
+  out-of-snapshot effects rather than discarded.
+
+The evaluator reports recurrence-only and composed accuracy separately. The
+composed snapshot, not the uncomposed recurrence snapshot, advances the next
+open-loop step. This makes composition recursive while keeping the baseline
+metrics independently visible.
+
+A model disagreement is not itself contradictory target evidence. Only an
+independent comparison with an acquired target observation can support or
+refute a transition claim; the repository's four-valued evidence and
+verification envelopes remain the appropriate place to retain that result.
