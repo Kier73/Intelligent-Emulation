@@ -3,7 +3,7 @@
 Set SINGLESTEP_TEST_DIR to a directory containing the selected opcode JSON
 files from SingleStepTests/65x02. Unsupported predictor cases and decimal-mode
 ADC/SBC cases are counted and excluded, never treated as successful matches.
-A deliberately small cycle-regular subset also checks exact bus traces.
+A broader selected instruction subset also checks exact ordered bus traces.
 """
 from __future__ import annotations
 
