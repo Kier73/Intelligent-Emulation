@@ -157,7 +157,9 @@ Its claim digest excludes later observations and verifier output, avoiding circu
 
 **Purpose:** Separate generic execution and evidence machinery from ISA-specific semantics.
 
-**Existing base:** 8-, 16-, 32-, 64-, 256- and 2048-bit research areas, CPU adapters, microVM and bounded microVM-to-6502 correspondence.
+**Existing base:** 8-, 16-, 32-, 64-, 256- and 2048-bit research areas, CPU adapters, microVM and bounded microVM-to-6502 correspondence. The observer quorum also checks bit-exact decision-witness parity across x86_64/SHA-NI, AArch64/QEMU, RISC-V/QEMU and WASM32/Wasmtime.
+
+**Programme addition:** Cross-ISA verification can now carry caller-supplied context evidence digests into its VerificationRecord. A TransitionEvidenceBundle can validate those links while the verifier explicitly marks that it did not authenticate or fetch the context artifacts.
 
 **Remaining work:**
 1. Define an architecture adapter protocol for state, instruction, events, memory and profile identity.
