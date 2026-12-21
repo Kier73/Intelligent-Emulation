@@ -28,3 +28,13 @@
 - Added composition tests for semantic-only fills, model disagreement,
   corroboration and writes outside the snapshot.
 - Pending: verify the new recursive composition path in the next CI run.
+
+- Expanded control-flow coverage to all eight conditional branch predicates,
+  direct absolute JMP, and indirect JMP when its pointer is inside observed
+  zero page. Emulator-backed tests cover taken/untaken flag combinations and
+  the NMOS 6502 indirect-JMP page-wrap case.
+- The first composition CI run exposed an aggregation-scope regression in the
+  existing lane-adaptive evaluator (a composed metric was accidentally read
+  there instead of only in open-loop rollout). The error was corrected and a
+  fresh full-suite run has been requested; do not treat the earlier failed run
+  as a predictor-semantic failure.
