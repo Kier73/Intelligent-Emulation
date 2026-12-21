@@ -212,6 +212,11 @@ class HeldoutByteLaneEvaluationTests(unittest.TestCase):
                 "pc_operation": f"{index:04X}:{opcode}",
                 "pc_operation_mode": f"{index:04X}:{opcode}:imm",
                 "family_destination": "data-move:A",
+                "effective_address": "none",
+                "effective_address_bucket": "none",
+                "memory_region": "none",
+                "memory_write_role": "none",
+                "memory_write_source": "none",
             })
         first = select_context_feature(frames, contexts, fit_count=14, validation_count=6)
         changed_test = list(frames)

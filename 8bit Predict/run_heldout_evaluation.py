@@ -444,6 +444,11 @@ _CONTEXT_FEATURE_BITS = {
     "pc_operation": 24,
     "pc_operation_mode": 28,
     "family_destination": 6,
+    "effective_address": 16,
+    "effective_address_bucket": 12,
+    "memory_region": 2,
+    "memory_write_role": 2,
+    "memory_write_source": 2,
 }
 
 
@@ -459,6 +464,8 @@ def select_context_feature(
         "operation", "operation_family", "addressing_mode", "memory_effect",
         "destination", "operation_mode", "operation_flags", "family_flags",
         "pc_operation", "pc_operation_mode", "family_destination",
+        "effective_address", "effective_address_bucket", "memory_region",
+        "memory_write_role", "memory_write_source",
     ),
 ) -> dict:
     """Select context complexity on a chronological validation window only."""
@@ -687,6 +694,8 @@ def evaluate_open_loop_rollout(
     zero_page_write_correct = 0
     zero_page_write_modeled = 0
     zero_page_write_model_correct = 0
+    zero_page_write_rule_modeled = 0
+    zero_page_write_rule_correct = 0
     untracked_write_events = 0
     semantic_actual_writes = 0
     semantic_predicted_writes = 0
@@ -855,10 +864,17 @@ def evaluate_open_loop_rollout(
             for lane in zero_page_lanes
         )
         active_zero_page_writes = [lane for lane in zero_page_lanes if lane in active_lanes]
+        rule_lanes = set(prediction.rule_predicted_lane_positions)
+        rule_zero_page_writes = [lane for lane in zero_page_lanes if lane in rule_lanes]
         zero_page_write_modeled += len(active_zero_page_writes)
         zero_page_write_model_correct += sum(
-            prediction.predicted_bytes[lane] == actual_target[lane]
+            prediction.recurrence_bytes[lane] == actual_target[lane]
             for lane in active_zero_page_writes
+        )
+        zero_page_write_rule_modeled += len(rule_zero_page_writes)
+        zero_page_write_rule_correct += sum(
+            prediction.predicted_bytes[lane] == actual_target[lane]
+            for lane in rule_zero_page_writes
         )
         active_correct = sum(
             prediction.predicted_bytes[lane] == actual_target[lane]
@@ -911,6 +927,26 @@ def evaluate_open_loop_rollout(
                 predicted_source_context["operation_family"]
                 == actual_source_context["operation_family"]
             ),
+            "source_accumulator_match": (
+                predicted_source_context["accumulator"] == actual_source_context["accumulator"]
+            ),
+            "source_x_register_match": (
+                predicted_source_context["x_register"] == actual_source_context["x_register"]
+            ),
+            "source_y_register_match": (
+                predicted_source_context["y_register"] == actual_source_context["y_register"]
+            ),
+            "source_effective_address_match": (
+                predicted_source_context["effective_address"] == actual_source_context["effective_address"]
+            ),
+            "memory_write_address_match": (
+                predicted_source_context["memory_write_address"] == actual_source_context["memory_write_address"]
+                if actual_source_context["memory_write_address"] != "none" else None
+            ),
+            "memory_write_value_match": (
+                predicted_source_context["memory_write_value"] == actual_source_context["memory_write_value"]
+                if actual_source_context["memory_write_value"] != "none" else None
+            ),
             "unique_memory_read_addresses": len(set(read_addresses)),
             "unique_memory_write_addresses": len(set(write_addresses)),
             "zero_page_write_count": len(zero_page_lanes),
@@ -922,8 +958,16 @@ def evaluate_open_loop_rollout(
                 len(active_zero_page_writes) / len(zero_page_lanes) if zero_page_lanes else 0.0
             ),
             "active_model_zero_page_write_accuracy": (
-                sum(prediction.predicted_bytes[lane] == actual_target[lane] for lane in active_zero_page_writes)
+                sum(prediction.recurrence_bytes[lane] == actual_target[lane] for lane in active_zero_page_writes)
                 / len(active_zero_page_writes) if active_zero_page_writes else None
+            ),
+            "semantic_rule_zero_page_write_count": len(rule_zero_page_writes),
+            "semantic_rule_zero_page_write_coverage": (
+                len(rule_zero_page_writes) / len(zero_page_lanes) if zero_page_lanes else 0.0
+            ),
+            "semantic_rule_zero_page_write_accuracy": (
+                sum(prediction.predicted_bytes[lane] == actual_target[lane] for lane in rule_zero_page_writes)
+                / len(rule_zero_page_writes) if rule_zero_page_writes else None
             ),
             "untracked_write_events": sum(address >= 256 for address in write_addresses),
             "semantic_transition_supported": transition_prediction["supported"],
@@ -1005,6 +1049,28 @@ def evaluate_open_loop_rollout(
             sum(row["source_operation_family_match"] for row in rows) / len(rows)
             if rows else 0.0
         ),
+        "source_accumulator_match_rate": (
+            sum(row["source_accumulator_match"] for row in rows) / len(rows) if rows else 0.0
+        ),
+        "source_x_register_match_rate": (
+            sum(row["source_x_register_match"] for row in rows) / len(rows) if rows else 0.0
+        ),
+        "source_y_register_match_rate": (
+            sum(row["source_y_register_match"] for row in rows) / len(rows) if rows else 0.0
+        ),
+        "source_effective_address_match_rate": (
+            sum(row["source_effective_address_match"] for row in rows) / len(rows) if rows else 0.0
+        ),
+        "memory_write_address_match_rate": (
+            sum(row["memory_write_address_match"] is True for row in rows)
+            / sum(row["memory_write_address_match"] is not None for row in rows)
+            if any(row["memory_write_address_match"] is not None for row in rows) else None
+        ),
+        "memory_write_value_match_rate": (
+            sum(row["memory_write_value_match"] is True for row in rows)
+            / sum(row["memory_write_value_match"] is not None for row in rows)
+            if any(row["memory_write_value_match"] is not None for row in rows) else None
+        ),
         "unique_memory_read_addresses": len(all_read_addresses),
         "unique_memory_write_addresses": len(all_write_addresses),
         "zero_page_write_observations": zero_page_write_observations,
@@ -1019,6 +1085,15 @@ def evaluate_open_loop_rollout(
         "active_model_zero_page_write_accuracy": (
             zero_page_write_model_correct / zero_page_write_modeled
             if zero_page_write_modeled else None
+        ),
+        "semantic_rule_zero_page_write_observations": zero_page_write_rule_modeled,
+        "semantic_rule_zero_page_write_coverage": (
+            zero_page_write_rule_modeled / zero_page_write_observations
+            if zero_page_write_observations else 0.0
+        ),
+        "semantic_rule_zero_page_write_accuracy": (
+            zero_page_write_rule_correct / zero_page_write_rule_modeled
+            if zero_page_write_rule_modeled else None
         ),
         "untracked_write_events_outside_zero_page": untracked_write_events,
         "semantic_transition_supported_steps": semantic_transition_steps,

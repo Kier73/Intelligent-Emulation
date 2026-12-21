@@ -21,6 +21,22 @@ class ExecutionContextTests(unittest.TestCase):
             self.assertEqual(restored, live)
             cpu.step()
 
+    def test_source_context_derives_scatter_store_address_and_value(self):
+        program, _ = memory_scatter(count=40, start_value=0x41, base_address=0x30)
+        cpu = CPU6502()
+        cpu.load_program(program)
+        for _ in range(32):
+            context = context_from_cpu(cpu)
+            if context["operation"] == "STA":
+                self.assertEqual(context["addressing_mode"], "zpx")
+                self.assertEqual(context["memory_write_address"], "0030")
+                self.assertEqual(context["memory_write_value"], "41")
+                self.assertEqual(context["memory_write_source"], "A")
+                self.assertEqual(context["memory_write_role"], "store")
+                return
+            cpu.step()
+        self.fail("did not reach first STA instruction")
+
     def test_memory_access_trace_captures_opcode_fetch_and_scatter_writes(self):
         program, _ = memory_scatter(count=40, start_value=0x41, base_address=0x30)
         traces = capture_memory_access_traces(program, 32)

@@ -144,6 +144,26 @@ class ContextualBytePredictorTests(unittest.TestCase):
         self.assertEqual(diagnostics["predicted_rollout_steps"], 4)
         self.assertEqual(diagnostics["observed_post_fit_transitions"], 0)
 
+    def test_semantic_store_rule_predicts_zero_page_write_directly(self):
+        snapshots = [bytes(263) for _ in range(10)]
+        contexts = [{"opcode": "NOP"} for _ in snapshots]
+        predictor = ContextualByteDaemonPredictor.fit(
+            snapshots,
+            contexts,
+            train_count=8,
+            validation_count=3,
+            features=("opcode",),
+        )
+        source_context = {
+            "opcode": "STA",
+            "memory_write_address": "0030",
+            "memory_write_value": "41",
+        }
+        prediction = predictor.predict_next(source_context)
+        self.assertEqual(prediction.predicted_bytes[7 + 0x30], 0x41)
+        self.assertEqual(prediction.rule_predicted_lane_positions, (7 + 0x30,))
+        self.assertEqual(prediction.recurrence_bytes[7 + 0x30], 0)
+
     def test_requires_source_features_and_matching_target_width(self):
         snapshots, contexts = self._crossed_trace()
         predictor = ContextualByteDaemonPredictor.fit(
