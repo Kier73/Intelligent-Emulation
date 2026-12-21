@@ -19,7 +19,7 @@ from intelligent_emulation.recovery_continuity import (
 
 
 def _fv_digest(domain, value):
-    return hashlib.sha256(domain.encode("ascii") + b"\\x00" + canonical_bytes(value)).hexdigest()
+    return hashlib.sha256(domain.encode("ascii") + bytes((0,)) + canonical_bytes(value)).hexdigest()
 
 
 def _artifact(value, byte_count):
