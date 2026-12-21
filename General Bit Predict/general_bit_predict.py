@@ -516,38 +516,22 @@ class TraceCompressor:
 
         for pos in range(vector_size):
             values = [frame[pos] for frame in frames]
-            training = values[:fit_count]
-            coefficients = self.estimator.estimate_sequence(training)
+            fit = fit_verified_orbit_key(
+                values, self.modulus, validation_count=validation_count,
+            )
             fallbacks.append(values[-1])
+            if fit.verified:
+                keys.append(fit.key)
+                lane_statuses.append("holdout-verified-recurrence")
+                holonomy_results.append(None)
+                continue
 
-            if coefficients is not None:
-                order = len(coefficients)
-                key = OrbitKey(
-                    modulus=self.modulus,
-                    coefficients=coefficients,
-                    initial_conditions=training[:order],
-                )
-                daemon = GeneralBitDaemon(key)
-                training_exact = all(
-                    daemon.predict_state(index) == training[index]
-                    for index in range(fit_count)
-                )
-                validation_exact = all(
-                    daemon.predict_state(index) == values[index]
-                    for index in range(fit_count, len(values))
-                )
-                if training_exact and validation_exact:
-                    keys.append(key)
-                    lane_statuses.append("holdout-verified-recurrence")
-                    holonomy_results.append(None)
-                    continue
-                lane_statuses.append(
-                    "abstained-validation-mismatch"
-                    if training_exact else "abstained-training-mismatch"
-                )
+            if fit.status == "validation-mismatch":
+                lane_statuses.append("abstained-validation-mismatch")
+            elif fit.status == "training-mismatch":
+                lane_statuses.append("abstained-training-mismatch")
             else:
                 lane_statuses.append("abstained-no-exact-training-recurrence")
-
             keys.append(None)
             try:
                 holonomy_results.append(self.holonomy_engine.analyze(values))
