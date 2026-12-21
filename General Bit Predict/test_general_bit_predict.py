@@ -153,7 +153,7 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
 
     def test_geometric_gpu_statistics_count_only_real_extrapolation(self):
         snapshots = {
-            index: [index * 2, 5, 0 if index < 8 else index - 7]
+            index: [index * 2, 5, 0 if index < 10 else index - 9]
             for index in range(12)
         }
         gpu = GeometricGPU(modulus=256, warp_size=2)
