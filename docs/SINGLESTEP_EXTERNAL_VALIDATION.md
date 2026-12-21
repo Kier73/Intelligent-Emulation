@@ -30,17 +30,20 @@ excluded because the present predictor specifies binary arithmetic only.
 
 ## Bus-trace campaign
 
-For the cycle-regular subset `a9`, `a5`, `ad`, `69`, `e9`, `85`,
-and `4c`, the local emulator's recorded ordered bus operations are compared
-exactly with the external `cycles` sequence, including address, value and
-read/write direction. The returned cycle count must also equal the external
-trace length.
+The bus-trace campaign now covers all ten selected opcode files: `a9`,
+`a5`, `ad`, `69`, `e9`, `85`, `e6`, `f0`, `4c`, and `0a`.
+The local emulator's ordered bus operations are compared exactly with the
+external `cycles` sequence, including address, value and read/write
+direction. The returned cycle count must also equal the external trace length.
 
-This intentionally excludes read-modify-write instructions, accumulator
-operations, taken branches, and page-crossing indexed accesses. Those require
-dummy reads/writes or other bus activity not currently represented by the
-emulator's access trace. They are future micro-operation fidelity targets,
-not silently accepted mismatches.
+To make the newly covered cases faithful, the emulator now emits the original
+value write followed by the modified value write for zero-page INC, the
+discarded next-PC read for accumulator ASL, and the taken-branch discarded
+reads (including the page-crossing read) for BEQ.
+
+This remains a bounded micro-operation campaign. Other RMW instructions,
+other implied/accumulator operations, indexed page-crossing accesses, and
+additional branch opcodes remain future expansion targets.
 
 ## Reproduction
 
