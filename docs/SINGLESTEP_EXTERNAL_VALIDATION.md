@@ -1,0 +1,53 @@
+# Independent semantic-transition validation with SingleStepTests
+
+## Dataset and pin
+
+The external comparison uses the `6502/v1` vectors from
+`SingleStepTests/65x02`, pinned to repository commit
+`2f6980a2d95757486c7bee24355c360e40e2a224`.
+
+Each opcode file contains 10,000 single-instruction scenarios with initial
+processor/RAM state, expected final state, and bus-cycle records. The upstream
+guide states that unlisted RAM addresses must not be accessed by a test.
+
+Upstream:
+- Repository: https://github.com/SingleStepTests/65x02
+- Dataset guide: https://github.com/SingleStepTests/65x02/blob/2f6980a2d95757486c7bee24355c360e40e2a224/6502/README.md
+
+## Current campaign
+
+The first bounded campaign samples up to 2,000 deterministic cases from each
+of these opcode files: `a9`, `a5`, `ad`, `69`, `e9`, `85`, `e6`,
+`f0`, `4c`, and `0a`.
+
+It compares the semantic predictor directly against the external final state:
+A, X, Y, SP, P, PC, and represented memory writes. It does not use the local
+emulator as the expected-result oracle.
+
+The predictor's currently unsupported cases are counted and excluded rather
+than being treated as passes. Decimal-mode ADC/SBC vectors are separately
+excluded because the present predictor specifies binary arithmetic only.
+Every opcode file must still contribute at least one supported matching case.
+
+## Reproduction
+
+Set `SINGLESTEP_TEST_DIR` to a directory containing the ten selected JSON
+files, then run:
+
+```bash
+cd "8bit Predict"
+SINGLESTEP_TEST_DIR=/path/to/6502/v1 python -m unittest test_singlesteptests_external -v
+```
+
+The repository workflow downloads the exact pinned files before running test
+discovery. The dataset is not vendored into this repository.
+
+## Evidence boundary
+
+A passing campaign is independent-vector differential evidence for the
+supported instruction cases sampled from these files. It is not a proof of
+complete 6502 conformance, does not validate bus-cycle timing, and does not
+cover decimal-mode arithmetic or unsupported addressing/operation domains.
+The next stages should expand opcode and addressing-mode coverage, compare
+cycle traces where the emulator exposes a faithful bus trace, and add
+variant-specific campaigns (NES 2A03, 65C02) separately.
