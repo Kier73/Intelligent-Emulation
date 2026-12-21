@@ -3,6 +3,7 @@ import unittest
 from emu6502 import CPU6502
 from semantic_transition_predictor import (
     compose_semantic_transition, predict_semantic_transition,
+    TransitionEvidenceLedger,
 )
 
 
@@ -177,6 +178,23 @@ class SemanticTransitionPredictorTests(unittest.TestCase):
         self.assertIn("A", result["agreements"])
         self.assertEqual(result["snapshot"][7 + 0x20], 0x77)
         self.assertEqual(result["out_of_snapshot_writes"], {0x1234: 0x88})
+
+    def test_transition_evidence_ledger_preserves_four_valued_conflict(self):
+        ledger = TransitionEvidenceLedger()
+        first = ledger.record("source", "program", "snapshot", True)
+        self.assertEqual(first["status"], "support_only")
+        second = ledger.record("source", "program", "snapshot", False)
+        self.assertEqual(second["status"], "conflict")
+        summary = ledger.summary()
+        self.assertEqual(summary["status_counts"]["conflict"], 1)
+        self.assertEqual(summary["comparison_count"], 2)
+
+    def test_transition_evidence_ledger_keeps_unknown_distinct(self):
+        ledger = TransitionEvidenceLedger()
+        result = ledger.record("source", "program", "snapshot", None)
+        self.assertEqual(result["status"], "neither")
+        self.assertEqual(result["unknown_observations"], 1)
+        self.assertEqual(ledger.summary()["status_counts"]["neither"], 1)
 
     def test_snapshot_width_is_validated(self):
         with self.assertRaises(ValueError):
