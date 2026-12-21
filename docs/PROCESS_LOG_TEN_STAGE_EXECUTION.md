@@ -123,3 +123,12 @@ Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL
 - The planner searches only caller-supplied byte pairs within an explicit probe budget and maximizes pairwise disagreement among candidate predictions.
 - Plans carry predicted partitions and an explicit `not-executed` status.
 - Added tests for discriminating and non-discriminating domains, lane-order mismatch and probe budgets. Awaiting CI.
+
+
+## 2026-12-21 — Stage 4 held-out risk/coverage audit
+
+- Added `selective_evaluation.py` with fixed-policy evaluation over the post-fit held-out suffix.
+- Reports accepted coverage, selective risk/accuracy, full-width accuracy, persistence accuracy and per-lane counts.
+- Each policy receives an independent predictor copy; only observed held-out targets advance the copy.
+- The held-out suffix is not used to tune thresholds or calibrate probabilities.
+- Added tests for coverage/risk accounting, zero-coverage abstention, baseline comparisons and predictor-state isolation. Awaiting CI.
