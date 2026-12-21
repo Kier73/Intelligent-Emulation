@@ -8,7 +8,7 @@ from general_bit_predict import (
     HolonomyResult, OrbitKey, TraceCompressor, gauss_elim_mod,
 )
 from holographic_heap import HolographicHeap
-from geometric_isa import InstructionBlock, GeometricProgram
+from geometric_isa import InstructionBlock, GeometricProgram, ProgramLifter
 from geometric_gpu import GeometricGPU, GeometricWarpEngine
 from living_atlas import AtlasQuaternion
 
@@ -118,6 +118,29 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
             trace.reconstruct_with_status(10**6)["lane_statuses"],
             ["abstained-validation-mismatch"],
         )
+
+    def test_program_lifter_retains_verified_block_and_fallback_scope(self):
+        snapshots = [
+            [(5 + 3 * index) % 256, 7]
+            for index in range(12)
+        ]
+        program = ProgramLifter(256).lift(snapshots, isa_origin="test-isa")
+        within = program.evaluate_with_status(11)
+        beyond = program.evaluate_with_status(20)
+        self.assertEqual(within["values"], snapshots[-1])
+        self.assertEqual(within["status"], "within-observed-program")
+        self.assertEqual(
+            within["lane_statuses"],
+            ["recurrence-verified-within-observed-block"] * 2,
+        )
+        self.assertEqual(
+            beyond["status"],
+            "program-extrapolation-beyond-observed-trace",
+        )
+        self.assertTrue(all(
+            status == "recurrence-extrapolation-beyond-observed-block"
+            for status in beyond["lane_statuses"]
+        ))
 
     def test_geometric_gpu_respects_thread_lattice_and_reports_extrapolation(self):
         engine = GeometricWarpEngine(256)
