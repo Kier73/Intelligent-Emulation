@@ -50,3 +50,8 @@
   source-state and program digests and refuses stale static program images.
 - Added core tests for source/program binding and stale-image refusal.
 - Expanded CI to run both the 8-bit suite and the core full-state adapter tests.
+
+- Added zero-page INC/DEC and ASL/LSR/ROL/ROR read-modify-write semantics,
+  including carry and N/Z flag effects. Emulator-backed cases cover boundary
+  values and carry-in behavior.
+- Expanded CI run #17 passed: 50 8-bit tests and 3 full-state core adapter tests.
