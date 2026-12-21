@@ -17,6 +17,13 @@ from .boolean_flow import (
     BooleanFlowRefused, BooleanObservableFlow, BooleanStatePrediction,
     BooleanStateFlow, infer_boolean_observable_flow, infer_boolean_state_flow,
 )
+from .cross_lane import (
+    CrossLaneError, CrossLaneRelation, CrossLaneDiscoveryReport,
+    CrossLaneProbePlan, MultiLaneRelation, MultiLaneDiscoveryReport, MultiLaneProbePlan,
+    discover_cross_lane_relations, plan_cross_lane_probe, discover_multi_lane_relations,
+    plan_multi_lane_probe,
+)
+from .discovery_memory import DiscoveryMemoryError, record_cross_lane_discoveries
 from .adapters import compile_finite_ground
 from .correspondence import (
     CorrespondenceReport, CorrespondenceWitness, GroundCorrespondence,
@@ -32,7 +39,10 @@ from .model import (
 from .genome import EmulationGenome, compile_genome
 from .trace_ground import ground_from_traces
 from .trace import TraceBundle, TraceComparison, compare_trace_bundles, load_trace_jsonl, trace_to_jsonl
-from .cpu6502_adapter import build_cpu6502_system, run_cpu6502_program
+from .cpu6502_adapter import (
+    build_cpu6502_system, predict_cpu6502_semantic_transition,
+    run_cpu6502_program,
+)
 from .microvm import (
     Instruction, VMRun, build_microvm_system, reference_run_microvm, run_microvm,
     encode_instruction, encode_program, decode_instruction,
@@ -58,6 +68,8 @@ from .interchange import (
     InterchangeError, ModelEnvelope, ObservationEnvelope,
     VerificationOutcome, VerificationRecord,
 )
+from .transition_evidence import TransitionEvidenceBundle
+from .composition import CompositionError, ComposedTransitionBundle, compose_transition_bundles
 from .external_ground_adapters import (
     ExternalGroundAdapterError, GroundImportResult,
     import_vgi_signal8_ground, import_vl64_affine_ground,
@@ -72,6 +84,9 @@ from .recovery_adapter import (
 from .ecpu_checkpoint_adapter import (
     ECPUCheckpointAdapterError, ECPUNavigableCheckpointEnvelope,
     import_ecpu_navigable_checkpoint,
+)
+from .recovery_continuity import (
+    RecoveryContinuityError, RecoveryContinuityAssessment, RecoveryContinuityGate,
 )
 from .vlk_k1_adapter import (
     VLKK1AdapterError, VLKK1Import, VLKK1Request, VLKK1Result,
@@ -129,6 +144,12 @@ __all__ = [
     "run_program", "ByteTraceModel", "infer_byte_trace", "BitTraceModel", "infer_bit_trace",
     "BooleanFlowRefused", "BooleanObservableFlow", "BooleanStatePrediction",
     "BooleanStateFlow", "infer_boolean_observable_flow", "infer_boolean_state_flow",
+    "run_program", "ByteTraceModel", "infer_byte_trace",
+    "CrossLaneError", "CrossLaneRelation", "CrossLaneDiscoveryReport",
+    "CrossLaneProbePlan", "MultiLaneRelation", "MultiLaneDiscoveryReport", "MultiLaneProbePlan",
+    "discover_cross_lane_relations", "plan_cross_lane_probe", "discover_multi_lane_relations",
+    "plan_multi_lane_probe",
+    "DiscoveryMemoryError", "record_cross_lane_discoveries",
     "Evidence", "EvidenceStatus", "TransitionEvidence", "FiniteSystemGround",
     "CongruenceWitness", "CongruenceReport", "ModelError", "compile_finite_ground",
     "FiniteGroundRuntime", "GroundRuntimeState", "GroundStepReceipt", "GroundStepResult",
@@ -138,7 +159,8 @@ __all__ = [
     "encode_instruction", "encode_program", "decode_instruction",
     "run_bytecode_microvm", "reference_run_bytecode_microvm", "run_genome_microvm",
     "EmulationGenome", "compile_genome", "TraceBundle", "TraceComparison", "compare_trace_bundles", "load_trace_jsonl", "trace_to_jsonl",
-    "build_cpu6502_system", "run_cpu6502_program", "ground_from_traces",
+    "build_cpu6502_system", "predict_cpu6502_semantic_transition",
+    "run_cpu6502_program", "ground_from_traces",
     "MicroVMRealizerComparison", "compare_microvm_realizers",
     "MicroVM6502Comparison", "compare_microvm_to_6502",
     "compile_microvm_subset_to_6502",
@@ -151,7 +173,8 @@ __all__ = [
     "GroundHypothesis", "HypothesisError", "ActiveGroundSession",
     "plan_distinguishing_probe",
     "ObservationEnvelope", "ModelEnvelope", "VerificationRecord",
-    "VerificationOutcome", "InterchangeError",
+    "VerificationOutcome", "InterchangeError", "TransitionEvidenceBundle",
+    "CompositionError", "ComposedTransitionBundle", "compose_transition_bundles",
     "GroundImportResult", "ExternalGroundAdapterError",
     "import_vgi_signal8_ground", "import_vl64_affine_ground",
     "StructuralVisionAdapterError", "import_structural_vision_report",
@@ -159,6 +182,7 @@ __all__ = [
     "import_filevisor_recovery_envelope",
     "ECPUCheckpointAdapterError", "ECPUNavigableCheckpointEnvelope",
     "import_ecpu_navigable_checkpoint",
+    "RecoveryContinuityError", "RecoveryContinuityAssessment", "RecoveryContinuityGate",
     "VLKK1AdapterError", "VLKK1ResourceLimit", "VLKK1Request",
     "VLKK1Result", "VLKK1Import", "import_vlk_k1_request",
     "affine_ground_cost", "evaluate_vlk_k1_reference",

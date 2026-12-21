@@ -1,0 +1,53 @@
+name: BSD structural evidence bridge
+on:
+  push:
+    branches: [main, bsd-structural-transfer-20261220]
+    paths:
+      - 'General Bit Predict/**'
+      - '8bit Predict/**'
+      - 'requirements-structural-evidence.txt'
+      - '.github/workflows/bsd-structural-evidence-bridge.yml'
+  pull_request:
+    paths:
+      - 'General Bit Predict/**'
+      - '8bit Predict/**'
+      - 'requirements-structural-evidence.txt'
+      - '.github/workflows/bsd-structural-evidence-bridge.yml'
+  workflow_dispatch:
+
+jobs:
+  lane-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned shared structural algebra and byte-model runtime
+        run: python -m pip install -r requirements-structural-evidence.txt numpy
+      - name: Test general bit-prediction structural bridge
+        working-directory: General Bit Predict
+        run: python -m unittest -v test_structural_evidence_bridge.py
+      - name: Test byte-daemon lane evidence adapter
+        working-directory: 8bit Predict
+        run: python -m unittest -v test_structural_lane_evidence.py
+      - name: Test semantic opcode context map
+        working-directory: 8bit Predict
+        run: python -m unittest -v test_opcode_semantics.py
+      - name: Test reusable execution context extraction
+        working-directory: 8bit Predict
+        run: python -m unittest -v test_execution_context.py
+      - name: Test runtime contextual byte predictor
+        working-directory: 8bit Predict
+        run: python -m unittest -v test_contextual_byte_predictor.py
+      - name: Test leakage-resistant held-out evaluation
+        working-directory: 8bit Predict
+        run: python -m unittest -v test_heldout_evaluation.py
+      - name: Run deterministic 6502 held-out benchmark
+        working-directory: 8bit Predict
+        run: python run_heldout_evaluation.py --program all --variants 3 --train 100 --max-offset 128 --output heldout_report.json
+      - name: Upload held-out benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: byte-lane-heldout-report
+          path: 8bit Predict/heldout_report.json

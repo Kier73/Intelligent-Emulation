@@ -1,15 +1,13 @@
 """
-geometric_isa.py — The Universal Intermediate Representation (UIR)
+geometric_isa.py — Experimental geometric intermediate representation
 
-Stage 1 of the Universality Pipeline.
+Translates observed register traces into candidate modular recurrence blocks
+and optional S3 coordinates. This is a structural analysis representation,
+not a replacement for executing the source ISA.
 
-Translates raw byte-level execution blocks into continuous S3 trajectory
-equations. A program is no longer a sequence of opcodes; it is a curve
-on the S3 manifold parameterized by orbit keys and Berry phase metadata.
-
-The UIR is architecture-agnostic: an x86 `add rax, 1` and an ARM
-`add x0, x0, #1` produce the same GeometricInstruction — a unit
-quaternion trajectory with identical orbit key signature.
+Two blocks with matching orbit keys are candidates for structural similarity;
+that match alone does not establish semantic equivalence across architectures.
+Cross-ISA equivalence requires independently verified transition evidence.
 
 Architecture:
     1. InstructionBlock: A contiguous run of register states that share
@@ -24,21 +22,23 @@ Architecture:
        produces a GeometricProgram. This is the compiler frontend.
 
 Key Equations:
-    Block trajectory:  q(t) = M^t * q(0)   where M = [[c1, c2], [1, 0]]
+    Block trajectory:  s(t+1) = C(c1,...,ck) * s(t) mod M
     Block boundary:    q_end(block_i) ~= q_start(block_{i+1})
     Program curve:     gamma(t) = concat(block_0(t), block_1(t), ...)
-    Cross-ISA equiv:   gamma_x86(t) ~= gamma_arm(t)  iff  orbit keys match
+    Cross-ISA claim:   matching orbit keys are a hypothesis, not proof of
+                       equivalent instruction semantics
 """
 from __future__ import annotations
 
 import math
 import hashlib
-import struct
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple, Any
 
 # Import from siblings
-from general_bit_predict import GeneralOrbitEstimator, OrbitKey, GeneralBitDaemon, mod_inv
+from general_bit_predict import (
+    OrbitKey, GeneralBitDaemon, fit_verified_orbit_key,
+)
 from holonomy_engine import HolonomyEngine, HolonomyResult
 from living_atlas import LivingAtlas, AtlasQuaternion, GroundCoordinate
 
@@ -74,35 +74,57 @@ class InstructionBlock:
     holonomy: Optional[HolonomyResult] = None
     isa_origin: str = ""
     match_rates: List[float] = field(default_factory=list)
+    fallback_values: List[int] = field(default_factory=list)
 
     @property
     def is_chaotic(self) -> bool:
+        """Legacy heuristic flag; holonomy classification is not a chaos proof."""
         return self.holonomy is not None and self.holonomy.is_chaotic
 
     @property
-    def signature_vector(self) -> List[Tuple[int, int]]:
-        """The orbit key signature vector — the block's algebraic identity."""
+    def signature_vector(self) -> List[Tuple[int, ...]]:
+        """Full recurrence signatures; initial conditions are state, not law."""
         sigs = []
         for key in self.orbit_keys:
             if key is not None:
-                sigs.append((key.c1, key.c2))
+                sigs.append((key.modulus, *key.coefficients))
             else:
-                sigs.append((0, 0))
+                sigs.append(())
         return sigs
 
     def predict_state_at(self, cycle: int) -> List[int]:
-        """Predict the full state vector at an absolute cycle index."""
+        """Return values; use predict_state_at_with_status for evidence scope."""
+        return self.predict_state_at_with_status(cycle)["values"]
+
+    def predict_state_at_with_status(self, cycle: int) -> Dict[str, Any]:
+        if type(cycle) is not int or cycle < self.start_cycle:
+            raise ValueError("cycle must be an integer at or after block start")
         relative = cycle - self.start_cycle
         predicted = []
-        for key in self.orbit_keys:
+        statuses = []
+        for index, key in enumerate(self.orbit_keys):
             if key is not None:
-                daemon = GeneralBitDaemon(key)
-                predicted.append(daemon.predict_state(relative))
+                predicted.append(GeneralBitDaemon(key).predict_state(relative))
+                statuses.append(
+                    "recurrence-verified-within-observed-block"
+                    if relative < self.length
+                    else "recurrence-extrapolation-beyond-observed-block"
+                )
             else:
-                # No orbit key — return the initial condition (a0) if available
-                # from a neighboring key, otherwise 0
-                predicted.append(0)
-        return predicted
+                fallback = (
+                    self.fallback_values[index]
+                    if index < len(self.fallback_values) else 0
+                )
+                predicted.append(fallback)
+                statuses.append("abstained-no-verified-orbit-key")
+        return {
+            "cycle": cycle,
+            "relative_cycle": relative,
+            "values": predicted,
+            "lane_statuses": statuses,
+            "block_id": self.block_id,
+            "observed_block_length": self.length,
+        }
 
     def to_dict(self) -> Dict:
         return {
@@ -112,6 +134,8 @@ class InstructionBlock:
             "signature": self.signature_vector,
             "position": self.position.to_list(),
             "is_chaotic": self.is_chaotic,
+            "holonomy_flagged": self.is_chaotic,
+            "fallback_values": list(self.fallback_values),
             "isa_origin": self.isa_origin,
         }
 
@@ -126,16 +150,13 @@ class GeometricProgram:
     A complete program represented as an ordered sequence of
     InstructionBlocks on the S3 manifold.
 
-    The program's execution is fully described by:
-        1. The block sequence (which algebraic laws govern each phase)
-        2. The transition points (where the law changes)
-        3. The holonomy at each transition (Berry phase curvature)
+    The representation summarizes observed blocks and candidate recurrence
+    laws. It does not establish that the source program can be replaced by
+    recurrence evaluation.
 
-    To "run" this program at any cycle N:
-        1. Binary-search for the block containing cycle N
-        2. Evaluate that block's orbit keys at the local offset
-        3. Apply holonomic correction if needed
-        => O(log B + log N) where B = number of blocks
+    Lookup is O(log B) over B blocks; a recurrence evaluation is O(log N)
+    matrix multiplications. Results carry an explicit observed/extrapolated
+    status, and holonomy remains metadata rather than a default correction.
     """
     blocks: List[InstructionBlock]
     modulus: int
@@ -157,19 +178,32 @@ class GeometricProgram:
         return None
 
     def evaluate(self, cycle: int) -> List[int]:
-        """
-        Evaluate the program state at any cycle — O(log B + log N).
+        """Return values; use evaluate_with_status to inspect evidence scope."""
+        return self.evaluate_with_status(cycle)["values"]
 
-        This replaces the traditional fetch-decode-execute loop.
-        """
+    def evaluate_with_status(self, cycle: int) -> Dict[str, Any]:
+        if type(cycle) is not int or cycle < 0:
+            raise ValueError("cycle must be a non-negative integer")
         block = self.block_at_cycle(cycle)
         if block is None:
-            # Cycle beyond known blocks — extrapolate from last block
-            if self.blocks:
-                block = self.blocks[-1]
-            else:
-                return []
-        return block.predict_state_at(cycle)
+            if not self.blocks:
+                return {
+                    "cycle": cycle, "values": [], "lane_statuses": [],
+                    "status": "no-observed-blocks",
+                }
+            if cycle < self.total_cycles:
+                return {
+                    "cycle": cycle, "values": [], "lane_statuses": [],
+                    "status": "no-block-for-observed-cycle",
+                }
+            block = self.blocks[-1]
+            program_status = "program-extrapolation-beyond-observed-trace"
+        else:
+            program_status = "within-observed-program"
+        result = block.predict_state_at_with_status(cycle)
+        result["status"] = program_status
+        result["total_observed_cycles"] = self.total_cycles
+        return result
 
     def trajectory_summary(self) -> Dict:
         """Summary statistics of the geometric program."""
@@ -212,12 +246,11 @@ class ProgramLifter:
     but delay block boundary detection.
     """
 
-    WINDOW_SIZE = 4       # Minimum snapshots for orbit key extraction
+    WINDOW_SIZE = 12      # Ten fit observations plus two independent validation observations (order <= 5)
     STABILITY_THRESHOLD = 0.9  # Match rate required to confirm a key
 
     def __init__(self, modulus: int, atlas: Optional[LivingAtlas] = None):
         self.modulus = modulus
-        self.estimator = GeneralOrbitEstimator(modulus)
         self.holonomy_engine = HolonomyEngine(modulus)
         self.atlas = atlas or LivingAtlas()
 
@@ -233,24 +266,10 @@ class ProgramLifter:
         keys = []
         for pos in range(n_regs):
             values = [window[t][pos] for t in range(len(window))]
-            a0, a1, a2, a3 = values[0], values[1], values[2], values[3]
-            c_vals = self.estimator.estimate(a0, a1, a2, a3)
-
-            if c_vals is not None:
-                key = OrbitKey(c1=c_vals[0], c2=c_vals[1],
-                               a0=a0, a1=a1, modulus=self.modulus)
-                # Verify against the window
-                daemon = GeneralBitDaemon(key)
-                correct = sum(
-                    1 for t in range(len(window))
-                    if daemon.predict_state(t) == values[t]
-                )
-                if correct / len(window) >= self.STABILITY_THRESHOLD:
-                    keys.append(key)
-                else:
-                    keys.append(None)
-            else:
-                keys.append(None)
+            fit = fit_verified_orbit_key(
+                values, self.modulus, validation_count=2,
+            )
+            keys.append(fit.key)
         return keys
 
     def _keys_match(
@@ -266,20 +285,17 @@ class ProgramLifter:
                 continue
             if a is None or b is None:
                 return False
-            if a.c1 != b.c1 or a.c2 != b.c2:
+            if a.modulus != b.modulus or a.coefficients != b.coefficients:
                 return False
         return True
 
     def _block_id(self, keys: List[Optional[OrbitKey]]) -> str:
         """Compute a deterministic block ID from orbit key signatures."""
-        sig_bytes = b""
-        for key in keys:
-            if key is not None:
-                sig_bytes += struct.pack("<QQ", key.c1 % (1 << 64),
-                                        key.c2 % (1 << 64))
-            else:
-                sig_bytes += b"\x00" * 16
-        return hashlib.sha256(sig_bytes).hexdigest()[:16]
+        signature = tuple(
+            None if key is None else (key.modulus, tuple(key.coefficients))
+            for key in keys
+        )
+        return hashlib.sha256(repr(signature).encode("utf-8")).hexdigest()[:16]
 
     def _block_position(self, keys: List[Optional[OrbitKey]]) -> AtlasQuaternion:
         """Compute the aggregate S3 position for a block from its orbit keys."""
@@ -336,14 +352,14 @@ class ProgramLifter:
                         snapshots[s] for s in range(block_start, t)
                     ]
                     if len(block_values) >= 8:
-                        # Analyze ALL register trajectories for chaotic behavior
+                        # Compute exploratory holonomy flags for register trajectories
                         n_regs = len(block_values[0])
                         for reg_idx in range(n_regs):
                             reg_vals = [sv[reg_idx] for sv in block_values]
                             reg_holonomy = self.holonomy_engine.analyze(reg_vals)
-                            if reg_holonomy.is_chaotic:
+                            if reg_holonomy.is_chaotic:  # heuristic flag, not a chaos proof
                                 holonomy = reg_holonomy
-                                break  # One chaotic register marks the block
+                                break  # One heuristic holonomy flag marks the block
 
                     position = self._block_position(current_keys)
                     block = InstructionBlock(
@@ -354,6 +370,7 @@ class ProgramLifter:
                         position=position,
                         holonomy=holonomy,
                         isa_origin=isa_origin,
+                        fallback_values=list(block_values[-1]),
                     )
                     blocks.append(block)
 
@@ -375,11 +392,11 @@ class ProgramLifter:
         # Close the final block (with holonomy analysis)
         final_len = len(snapshots) - block_start
         if final_len > 0:
+            block_values = [
+                snapshots[s] for s in range(block_start, len(snapshots))
+            ]
             holonomy = None
             if final_len >= 8:
-                block_values = [
-                    snapshots[s] for s in range(block_start, len(snapshots))
-                ]
                 n_regs = len(block_values[0])
                 for reg_idx in range(n_regs):
                     reg_vals = [sv[reg_idx] for sv in block_values]
@@ -397,6 +414,7 @@ class ProgramLifter:
                 position=position,
                 holonomy=holonomy,
                 isa_origin=isa_origin,
+                fallback_values=list(block_values[-1]),
             )
             blocks.append(block)
 

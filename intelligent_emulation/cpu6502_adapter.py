@@ -20,6 +20,7 @@ if str(_CPU_DIR) not in sys.path:
     sys.path.insert(0, str(_CPU_DIR))
 
 from emu6502 import CPU6502  # noqa: E402
+from semantic_transition_predictor import predict_semantic_transition  # noqa: E402
 
 
 MEMORY_BYTES = 65536
@@ -72,6 +73,62 @@ def pack_cpu6502_observation(state: Mapping[str, Any]) -> bytes:
     halted = bytes((int(bool(state["halted"])),))
     memory = bytes.fromhex(str(state["memory_hex"]))
     return registers + pc + cycles + instruction_count + halted + memory
+
+
+def predict_cpu6502_semantic_transition(
+    state: Mapping[str, Any],
+    program: bytes,
+    *,
+    load_address: int = 0x0600,
+) -> dict[str, Any]:
+    """Bind a bounded semantic prediction to a full 64 KiB adapter state.
+
+    The predictor's current semantic observation is the register/status/PC and
+    zero-page projection. The wrapper binds that partial view to the digest of
+    the complete 64 KiB source state and verifies that the static program image
+    still matches the corresponding bytes in that state.
+    """
+    if not _valid_state(state):
+        raise EmulationFault("state is not a valid full 6502 adapter state")
+    if not isinstance(program, bytes):
+        raise EmulationFault("program must be bytes")
+    if isinstance(load_address, bool) or not isinstance(load_address, int):
+        raise EmulationFault("load_address must be an integer")
+    if not 0 <= load_address <= 0xFFFF or load_address + len(program) > MEMORY_BYTES:
+        raise EmulationFault("program must fit in the 64 KiB address space")
+
+    memory = bytes.fromhex(str(state["memory_hex"]))
+    source_digest = hashlib.sha256(pack_cpu6502_observation(state)).hexdigest()
+    program_digest = hashlib.sha256(program).hexdigest()
+    if memory[load_address:load_address + len(program)] != program:
+        prediction = {
+            "schema": "intelligent_emulation.semantic_transition.v1",
+            "supported": False,
+            "opcode": None,
+            "source_pc": int(state["pc"]),
+            "next_pc": None,
+            "register_updates": {},
+            "status": None,
+            "memory_writes": {},
+            "reason": "static program image differs from the full observed memory state",
+        }
+    else:
+        snapshot = (
+            bytes(int(state[key]) for key in ("a", "x", "y", "sp"))
+            + int(state["pc"]).to_bytes(2, "little")
+            + bytes((int(state["p"]),))
+            + memory[:256]
+        )
+        prediction = predict_semantic_transition(
+            snapshot, program, load_address=load_address, memory=memory
+        )
+    return {
+        "schema": "intelligent_emulation.cpu6502_semantic_prediction.v1",
+        "source_state_digest": source_digest,
+        "program_digest": program_digest,
+        "load_address": load_address,
+        "prediction": prediction,
+    }
 
 
 def build_cpu6502_system(program: bytes, *, load_address: int = 0x0600) -> SystemDefinition:

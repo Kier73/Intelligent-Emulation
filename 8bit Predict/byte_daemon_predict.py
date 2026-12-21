@@ -106,6 +106,40 @@ class ByteDaemonPredictor:
         self.snapshots: List[bytes] = []
         self.position_daemons: List[BytePositionDaemon] = []
         self.estimator = ByteOrbitEstimator()
+        self.contextual_predictor = None
+
+    def fit_contextual(
+        self,
+        snapshots: List[bytes],
+        contexts: List[Dict[str, str]],
+        *,
+        train_count: int = 100,
+        validation_count: int = 24,
+        features=None,
+    ) -> Dict:
+        """Fit the validation-selected per-lane context predictor."""
+        from contextual_byte_predictor import ContextualByteDaemonPredictor
+        self.contextual_predictor = ContextualByteDaemonPredictor.fit(
+            snapshots, contexts,
+            train_count=train_count,
+            validation_count=validation_count,
+            features=features,
+        )
+        return self.contextual_predictor.diagnostics()
+
+    def predict_contextual_next(self, source_context: Dict[str, str]):
+        """Predict one next state from context observed before its transition."""
+        if self.contextual_predictor is None:
+            raise ValueError("fit_contextual before requesting contextual predictions")
+        return self.contextual_predictor.predict_next(source_context)
+
+    def observe_contextual_transition(
+        self, source_context: Dict[str, str], actual_target: bytes
+    ) -> None:
+        """Advance contextual persistence state after an actual target is observed."""
+        if self.contextual_predictor is None:
+            raise ValueError("fit_contextual before observing contextual transitions")
+        self.contextual_predictor.observe_transition(source_context, actual_target)
 
     def _ensure_daemon(self, initial: bytes) -> TemporalDaemon:
         if self._daemon is None:
@@ -276,6 +310,18 @@ class ByteDaemonPredictor:
             "distinct_signatures": len(sig_freq),
             "top_signatures": sorted(sig_freq.items(), key=lambda x: -x[1])[:5],
         }
+
+    def structural_lane_evidence(self) -> Dict:
+        """Return exact finite-window lane rank and a descriptive redundancy diagnostic.
+
+        This does not certify recurrence beyond the ingested snapshots. The
+        daemon's in-sample match rates and held-out prediction scores remain
+        separate evidence.
+        """
+        if not self.snapshots:
+            raise ValueError("ingest snapshots before structural analysis")
+        from structural_lane_evidence import analyze_snapshot_lanes
+        return analyze_snapshot_lanes(self.snapshots)
 
 
 def run_byte_daemon_experiment(

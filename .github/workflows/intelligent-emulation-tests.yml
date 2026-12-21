@@ -1,0 +1,61 @@
+name: Intelligent Emulation 8-bit and adapter tests
+
+on:
+  push:
+    paths:
+      - "8bit Predict/**"
+      - "General Bit Predict/**"
+      - "intelligent_emulation/**"
+      - "tests/**"
+      - "requirements-structural-evidence.txt"
+      - ".github/workflows/intelligent-emulation-tests.yml"
+  pull_request:
+    paths:
+      - "8bit Predict/**"
+      - "General Bit Predict/**"
+      - "intelligent_emulation/**"
+      - "tests/**"
+      - "requirements-structural-evidence.txt"
+      - ".github/workflows/intelligent-emulation-tests.yml"
+
+jobs:
+  eight-bit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install research dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy -r requirements-structural-evidence.txt
+      - name: Download pinned independent 6502 vectors
+        run: |
+          mkdir -p /tmp/singlestep-6502
+          base="https://raw.githubusercontent.com/SingleStepTests/65x02/2f6980a2d95757486c7bee24355c360e40e2a224/6502/v1"
+          for opcode in a9 a5 ad 69 e9 85 e6 f0 4c 0a b5 bd 9d b1 a1 95 06 ee c6 b9 99 4a 2a 6a d0 48 68 08 28 20 60 40 00 ea e8 c8 ca 88 aa a8 8a 98 ba 9a 18 38 b8 d8 f8 58 78 f6 fe d6 de 0e 16 1e 4e 56 5e 2e 36 3e 6e 76 7e; do
+            curl --fail --silent --show-error --location "$base/$opcode.json" \
+              --output "/tmp/singlestep-6502/$opcode.json"
+          done
+      - name: Run 8-bit prediction, emulator and independent-vector tests
+        working-directory: 8bit Predict
+        env:
+          SINGLESTEP_TEST_DIR: /tmp/singlestep-6502
+        run: python -m unittest discover -v
+      - name: Run general bit predictor verification tests
+        run: python -m unittest discover -s "General Bit Predict" -p "test_general_bit_predict.py" -v
+
+  core-6502-bridge-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest numpy -r requirements-structural-evidence.txt
+      - name: Test full-state 6502 semantic adapter
+        run: python -m pytest -q tests/test_cpu6502_adapter.py

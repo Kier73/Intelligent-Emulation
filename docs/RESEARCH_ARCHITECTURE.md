@@ -343,3 +343,67 @@ Task sufficiency is not transition congruence. assess_composed_observer returns 
 plan_observer_acquisition enumerates every subset of up to twelve offered observer projections. It chooses the lowest declared cost, then fewest added observers, then lexical observer IDs, subject to an optional total-cost budget. The planner reports the exact subset checks, fiber counts and counterexamples. It plans over already supplied finite projections; it does not itself read a sensor or acquire external evidence.
 
 This adapts the compositional measurement experiment in In-Formation-Space experiments/compositional-measurement-formation (DCP-002) at commit 2d16ac0dafa9612e61256dd8daa9a745e4d09f99. Its cost-aware exact subset search also draws on the verified adaptive policy direction in Navigable-Compute navigable_compute/adaptive_attention.py and adaptive_attention_verify.py at commit f217cf73daf0ad9b54d39002690d52cfce92195f. No runtime dependency on either repository is introduced.
+
+
+## 16. Instruction-semantic transitions and compositional prediction
+
+The 8-bit research layer now carries a bounded instruction-semantic predictor
+alongside its contextual byte-recurrence models. A semantic prediction is a
+partial transition proposal over registers, processor status, PC and memory
+writes; unsupported instructions return an explicit refusal. The base
+263-byte observation contains A/X/Y/SP, PC, P and zero-page RAM. The core
+MOS 6502 adapter can additionally supply the complete 64 KiB memory image,
+bound to the source-state and program digests.
+
+The composition rule is source-trust gated:
+
+- At an observed source state, a supported semantic instruction computes the
+  complete next 263-byte projection: declared writes are applied and all
+  non-written fields remain unchanged.
+- Recurrence agreement is recorded. Active recurrence disagreement is retained
+  as an explicit model conflict, but the tested deterministic semantic
+  transition takes precedence while its source remains trusted.
+- If an instruction is unsupported, the system falls back to recurrence and
+  invalidates semantic source trust for later open-loop steps. Semantic
+  overrides are not silently re-admitted without a new observation.
+- Effects outside the 263-byte projection remain represented as
+  out-of-snapshot writes.
+
+The composed state advances the next open-loop step, while recurrence-only
+and composed accuracy remain separately reported. This is a first executable
+example of a specialist-model ensemble with explicit source provenance,
+model coverage and model disagreement.
+
+Transition evidence has a stricter admission rule than sequence forecasting.
+A next-state forecast can be scored after the synthetic rollout has drifted
+from the actual execution. It cannot, however, refute a transition law at an
+actual source state it was not given. The four-valued evidence ledger therefore
+records support/refutation only when the predicted source snapshot exactly
+matches the acquired pre-instruction snapshot. Repeated claims retain
+support-only, refutation-only, neither or conflict states.
+
+This connects several existing ecosystem invariants:
+
+- In-Formation-Space's shared exact structural evidence engine supplies
+  finite-window rank and innovation witnesses for byte-lane dependencies.
+- Structural Vision's observer-relative future quotient motivates treating
+  repeated projected states with different outcomes as evidence of omitted
+  state, not noise to average away.
+- VL-Math OperationalLTS supplies the support/refutation distinction and
+  explicit conflict preservation.
+- E-CPU and FileVisor recovery principles require the source revision,
+  observation scope and execution frontier to remain bound to any resumed
+  prediction.
+
+The current semantic subset includes immediate and observed-memory loads,
+arithmetic/logic/compare, selected register operations, zero-page and bounded
+absolute memory updates, conditional branches, selected jumps, flags, NOP and
+STA/STX/STY forms. It is not a complete 6502 ISA model, cycle-accurate bus
+model, interrupt model or proof of equivalence. Decimal-mode arithmetic,
+stack-dependent operations, device mappings, self-modifying code and several
+addressing forms remain outside scope. The reference emulator tests establish
+agreement only for the declared supported subset.
+
+Promotion beyond this research layer still requires independent realizer
+comparison, held-out/adversarial evaluation, source-complete state contracts
+and durable verification receipts.

@@ -7,7 +7,6 @@ Validates that O(log N) matrix exponentiation remains accurate at every scale.
 import sys
 import time
 
-sys.path.insert(0, r"c:\Users\kross\Downloads\Intelligent Emulation\General Bit Predict")
 
 from atlas_compiler import UniversalEmulator
 
