@@ -12,7 +12,7 @@ The programme does **not** assume universal inferability, universal prediction, 
 
 ## Current implementation progress
 
-- **Stage 1:** PR #49 and PR #53 merged. The pinned external campaign now reports 17,972 supported semantic matches and 50,000 exact ordered bus-trace matches across 25 selected opcode files. Fifteen added files are bus-only and do not inflate semantic-predictor accuracy.
+- **Stage 1:** PRs #49, #53 and #59 merged. The pinned external campaign reports 17,972 supported semantic matches and 102,000 exact ordered bus-trace matches across 51 selected opcode files. Forty-one added files are bus-only and do not inflate semantic-predictor accuracy.
 - **Stage 2:** PR #50 merged. `TransitionEvidenceBundle` links observations, candidate model, prediction, optional outcome, event receipts and independent verification.
 - **Stage 3:** PR #52 merged. Pairwise affine-mod-256 and XOR cross-lane laws are fitted on a training prefix and scored on separate validation/holdout suffixes. This increment adds an active discriminating-probe planner.
 - **Stage 4:** PR #54 merged. Contextual prediction now has a validation-gated selective mode that abstains instead of substituting persistence for unsupported lanes.
@@ -39,7 +39,7 @@ The programme therefore prioritizes **gap closure, integration, and independent 
 
 **Purpose:** Establish a grounded, observable reference system at instruction and bus-operation granularity.
 
-**Current evidence:** PRs #47, #48 and #49 established the initial bounded semantic and bus-trace campaigns. PR #53 expanded the pinned SingleStepTests bus campaign to 25 opcode files and 50,000 exact ordered traces. The semantic campaign remains the original ten-file scope and reports 17,972 supported matches. Fifteen additional opcode files are bus-only. Decimal-mode ADC/SBC vectors are excluded only from the binary semantic predictor comparison; their bus traces remain checked.
+**Current evidence:** PRs #47, #48, #49, #53 and #59 established and expanded the pinned SingleStepTests campaigns. The semantic campaign remains the original ten-file scope and reports 17,972 supported matches. The bus campaign now covers 51 opcode files with 102,000 exact ordered trace matches; 41 files are bus-only. Decimal-mode ADC/SBC vectors are excluded only from the binary semantic predictor comparison; their bus traces remain checked.
 
 **Remaining work:**
 1. Expand indexed zero-page and indexed-indirect dummy reads.
@@ -85,7 +85,7 @@ Its claim digest excludes later observations and verifier output, avoiding circu
 
 **Existing base:** `byte_language.py` discovers constant, affine, periodic and second-order recurrence laws with exact held-out checks. `active_ground.py` chooses bounded probes that discriminate finite deterministic hypotheses.
 
-**Programme addition:** PR #52 added `cross_lane.py` with pairwise affine-mod-256 and XOR candidate laws. PR #56 added `plan_cross_lane_probe`, which selects a byte input that maximally separates competing candidate laws without executing the probe. The current increment adds two-source modular addition, subtraction and XOR laws with an explicit candidate-triple budget; the memory adapter retains these as hypotheses until independently supported.
+**Programme addition:** PR #52 added pairwise affine-mod-256 and XOR candidate laws. PR #56 added `plan_cross_lane_probe` for discriminating input selection. PR #60 added two-source modular addition, directional subtraction and XOR laws with an explicit candidate-triple budget; the memory adapter retains these as hypotheses until independently supported.
 
 **Remaining work:**
 1. Move from pairwise byte lanes toward multi-source relations, carry dependencies and shared latent control.
