@@ -317,93 +317,143 @@ class GeneralBitDaemon:
 
 @dataclass
 class CompressedExecutionTrace:
-    """
-    A full execution state vector compressed into a matrix of Orbit Keys.
-    Permits analytical reconstruction of any state across time without sequential loops.
-    """
+    """Per-lane recurrence models plus explicit abstention/fallback status."""
+
     modulus: int
     vector_keys: List[Optional[OrbitKey]]
     fallback_values: List[int]
-    holonomy_results: List[Optional[HolonomyResult]] = None
+    holonomy_results: List[Optional[HolonomyResult]] = field(default_factory=list)
+    lane_statuses: List[str] = field(default_factory=list)
+    fit_count: int = 0
+    validation_count: int = 0
+
+    def __post_init__(self) -> None:
+        width = len(self.vector_keys)
+        if len(self.fallback_values) != width:
+            raise ValueError("fallback values must match vector width")
+        if self.holonomy_results and len(self.holonomy_results) != width:
+            raise ValueError("holonomy results must match vector width")
+        if not self.lane_statuses:
+            self.lane_statuses = [
+                "holdout-verified-recurrence" if key is not None
+                else "abstained-unsupported"
+                for key in self.vector_keys
+            ]
+        if len(self.lane_statuses) != width:
+            raise ValueError("lane statuses must match vector width")
 
     def reconstruct_at(self, target_cycle: int) -> List[int]:
-        """Analytical execution: reinstantiates the state vector at target_cycle."""
+        """Return recurrence predictions or last-observed fallbacks by lane."""
+        if type(target_cycle) is not int or target_cycle < 0:
+            raise ValueError("target_cycle must be a non-negative integer")
         reconstructed = []
         for idx, key in enumerate(self.vector_keys):
             if key is not None:
-                daemon = GeneralBitDaemon(key)
-                reconstructed.append(daemon.predict_state(target_cycle))
+                reconstructed.append(GeneralBitDaemon(key).predict_state(target_cycle))
             else:
-                # Entropy collision / Hard reset (requires RNS/CRT pipeline for depth-N resolution)
                 reconstructed.append(self.fallback_values[idx])
         return reconstructed
 
-class TraceCompressor:
-    """
-    Ingests continuous execution snapshots and outputs structural Orbit Keys.
+    def reconstruct_with_status(self, target_cycle: int) -> Dict[str, Any]:
+        """Return values with explicit lane status and fallback semantics."""
+        return {
+            "target_cycle": target_cycle,
+            "values": self.reconstruct_at(target_cycle),
+            "lane_statuses": list(self.lane_statuses),
+            "fallback_values_are_last_observations": True,
+            "fit_count": self.fit_count,
+            "validation_count": self.validation_count,
+        }
 
-    When a linear orbit key fails verification, the compressor engages
-    the HolonomyEngine to analyze the orbit key trajectory and attach
-    Berry phase corrections to the OrbitKey.
-    """
+
+class TraceCompressor:
+    """Fit per-lane recurrences on a prefix and verify on a disjoint suffix."""
+
     def __init__(self, modulus: int):
+        if type(modulus) is not int or modulus < 2:
+            raise ValueError("modulus must be an integer greater than one")
         self.modulus = modulus
         self.estimator = GeneralOrbitEstimator(modulus)
         self.holonomy_engine = HolonomyEngine(modulus)
 
-    def compress(self, snapshots: List[List[int]]) -> CompressedExecutionTrace:
-        if len(snapshots) < 4:
-            raise ValueError("Minimum 4 snapshots required to establish recurrence.")
+    def compress(
+        self,
+        snapshots: List[List[int]],
+        *,
+        validation_count: int = 2,
+    ) -> CompressedExecutionTrace:
+        if isinstance(snapshots, (str, bytes, bytearray)):
+            raise ValueError("snapshots must be a sequence of fixed-width state vectors")
+        frames = [list(frame) for frame in snapshots]
+        if type(validation_count) is not int or validation_count < 1:
+            raise ValueError("validation_count must be a positive integer")
+        if len(frames) - validation_count < 4:
+            raise ValueError("at least four fit snapshots and one validation snapshot are required")
+        vector_size = len(frames[0])
+        if vector_size < 1 or any(len(frame) != vector_size for frame in frames):
+            raise ValueError("snapshots must have one common non-zero vector width")
+        if any(
+            type(value) is not int or not 0 <= value < self.modulus
+            for frame in frames for value in frame
+        ):
+            raise ValueError("snapshot values must be integers within the configured modulus")
 
-        vector_size = len(snapshots[0])
-        keys = []
-        fallbacks = []
-        holonomy_results = []
+        fit_count = len(frames) - validation_count
+        keys: List[Optional[OrbitKey]] = []
+        fallbacks: List[int] = []
+        holonomy_results: List[Optional[HolonomyResult]] = []
+        lane_statuses: List[str] = []
 
         for pos in range(vector_size):
-            values = [snapshots[t][pos] for t in range(len(snapshots))]
-            a0, a1, a2, a3 = values[0], values[1], values[2], values[3]
-            c_vals = self.estimator.estimate(a0, a1, a2, a3)
-            fallbacks.append(snapshots[-1][pos])
+            values = [frame[pos] for frame in frames]
+            training = values[:fit_count]
+            coefficients = self.estimator.estimate_sequence(training)
+            fallbacks.append(values[-1])
 
-            if c_vals is not None:
-                key = OrbitKey(c1=c_vals[0], c2=c_vals[1], a0=a0, a1=a1, modulus=self.modulus)
-
-                # Rigid verification against entire observation window
+            if coefficients is not None:
+                order = len(coefficients)
+                key = OrbitKey(
+                    modulus=self.modulus,
+                    coefficients=coefficients,
+                    initial_conditions=training[:order],
+                )
                 daemon = GeneralBitDaemon(key)
-                stable = all(daemon.predict_state(t) == snapshots[t][pos] for t in range(len(snapshots)))
-
-                if stable:
+                training_exact = all(
+                    daemon.predict_state(index) == training[index]
+                    for index in range(fit_count)
+                )
+                validation_exact = all(
+                    daemon.predict_state(index) == values[index]
+                    for index in range(fit_count, len(values))
+                )
+                if training_exact and validation_exact:
                     keys.append(key)
+                    lane_statuses.append("holdout-verified-recurrence")
                     holonomy_results.append(None)
-                else:
-                    # Linear key failed — engage holonomy engine
-                    holonomy = self.holonomy_engine.analyze(values)
-                    holonomy_results.append(holonomy)
-
-                    if holonomy.is_chaotic:
-                        # Attach holonomic correction to the orbit key
-                        key.holonomy = holonomy
-                        keys.append(key)
-                    else:
-                        keys.append(None)
+                    continue
+                lane_statuses.append(
+                    "abstained-validation-mismatch"
+                    if training_exact else "abstained-training-mismatch"
+                )
             else:
-                # No linear key found — try holonomy on raw values
-                holonomy = self.holonomy_engine.analyze(values)
-                holonomy_results.append(holonomy)
+                lane_statuses.append("abstained-no-exact-training-recurrence")
 
-                if holonomy.is_chaotic and len(values) >= 4:
-                    # Create a best-effort key with holonomic correction
-                    # Use the first two values as initial conditions
-                    # and (1, 0) as a neutral recurrence base
-                    key = OrbitKey(c1=1, c2=0, a0=a0, a1=a1,
-                                   modulus=self.modulus, holonomy=holonomy)
-                    keys.append(key)
-                else:
-                    keys.append(None)
+            keys.append(None)
+            try:
+                holonomy_results.append(self.holonomy_engine.analyze(values))
+            except Exception:
+                # Exploratory spectral analysis must never invalidate the
+                # evidence-governed recurrence/fallback path.
+                holonomy_results.append(None)
 
         return CompressedExecutionTrace(
-            self.modulus, keys, fallbacks, holonomy_results
+            modulus=self.modulus,
+            vector_keys=keys,
+            fallback_values=fallbacks,
+            holonomy_results=holonomy_results,
+            lane_statuses=lane_statuses,
+            fit_count=fit_count,
+            validation_count=validation_count,
         )
 
 # --- 3. Operational Proof ---
