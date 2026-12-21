@@ -30,6 +30,18 @@ class ContextualBytePrediction:
     selected_feature_by_lane: dict[str, str]
 
 
+@dataclass(frozen=True)
+class SelectiveContextualBytePrediction:
+    """Partial prediction with explicit abstention and validation support."""
+
+    predicted_values: tuple[int | None, ...]
+    predicted_mask: bytes
+    accepted_positions: tuple[int, ...]
+    abstained_positions: tuple[int, ...]
+    reasons_by_lane: dict[str, str]
+    validation_support_by_lane: dict[str, dict]
+
+
 class ContextualByteDaemonPredictor:
     """Sparse mixture of per-lane ByteDaemons selected by source context.
 
@@ -155,6 +167,103 @@ class ContextualByteDaemonPredictor:
             fallback_positions=self.width - len(modeled_lanes),
             modeled_lane_positions=tuple(modeled_lanes),
             selected_feature_by_lane=dict(self.selected_feature_by_lane),
+        )
+
+    def predict_selective_next(
+        self,
+        source_context: dict[str, str],
+        *,
+        min_validation_changes: int = 4,
+        min_model_coverage: float = 0.5,
+        min_validation_delta: float = 0.0,
+    ) -> SelectiveContextualBytePrediction:
+        """Predict only lanes with a validation-supported active context model.
+
+        This is a deterministic admission/abstention policy, not a calibrated
+        probability. It never substitutes persistence for an abstained value
+        and does not advance the predictor's state.
+        """
+        if self.width == 0:
+            raise ValueError("fit the predictor before requesting predictions")
+        if type(min_validation_changes) is not int or min_validation_changes < 1:
+            raise ValueError("min_validation_changes must be a positive integer")
+        if (
+            isinstance(min_model_coverage, bool)
+            or not isinstance(min_model_coverage, (int, float))
+            or not 0.0 <= min_model_coverage <= 1.0
+        ):
+            raise ValueError("min_model_coverage must be in [0, 1]")
+        if (
+            isinstance(min_validation_delta, bool)
+            or not isinstance(min_validation_delta, (int, float))
+        ):
+            raise ValueError("min_validation_delta must be numeric")
+
+        comparisons = self.selection.get("validation_candidate_comparison", {})
+        values: list[int | None] = []
+        mask = bytearray(self.width)
+        accepted: list[int] = []
+        abstained: list[int] = []
+        reasons: dict[str, str] = {}
+        support_by_lane: dict[str, dict] = {}
+
+        for lane in range(self.width):
+            lane_key = str(lane)
+            feature = self.selected_feature_by_lane[lane_key]
+            if feature not in source_context:
+                raise KeyError(f"source context is missing selected feature {feature!r}")
+            metrics = (
+                comparisons.get(feature, {}).get("per_lane", {}).get(lane_key, {})
+            )
+            validation_changes = int(metrics.get("changed_lane_observations", 0))
+            coverage = float(metrics.get("active_model_changed_lane_coverage", 0.0))
+            delta_value = metrics.get("hybrid_delta_vs_persistence")
+            delta = None if delta_value is None else float(delta_value)
+            accuracy_value = metrics.get("active_model_changed_lane_accuracy")
+            accuracy = None if accuracy_value is None else float(accuracy_value)
+            support_by_lane[lane_key] = {
+                "selected_feature": feature,
+                "validation_changed_observations": validation_changes,
+                "validation_model_coverage": coverage,
+                "validation_model_accuracy": accuracy,
+                "validation_delta_vs_persistence": delta,
+                "interpretation": "finite validation support; not a probability",
+            }
+
+            key = (lane, source_context[feature])
+            daemon = self._models.get(key)
+            reason = None
+            # Report the weakest evidence boundary first: a lane with no
+            # repeated validation changes has not earned model admission,
+            # regardless of whether a training-prefix fit happened to exist.
+            if validation_changes < min_validation_changes:
+                reason = "insufficient-validation-changes"
+            elif coverage < min_model_coverage:
+                reason = "insufficient-validation-model-coverage"
+            elif delta is None or delta <= min_validation_delta:
+                reason = "no-positive-validation-improvement"
+            elif daemon is None:
+                reason = "no-admitted-context-model"
+
+            if reason is not None:
+                values.append(None)
+                mask[lane] = 0
+                abstained.append(lane)
+                reasons[lane_key] = reason
+                continue
+
+            occurrence = self._occurrence_counts.get(key, 0)
+            values.append(daemon.eval(occurrence) & 0xFF)
+            mask[lane] = 1
+            accepted.append(lane)
+
+        return SelectiveContextualBytePrediction(
+            predicted_values=tuple(values),
+            predicted_mask=bytes(mask),
+            accepted_positions=tuple(accepted),
+            abstained_positions=tuple(abstained),
+            reasons_by_lane=reasons,
+            validation_support_by_lane=support_by_lane,
         )
 
     def _advance_transition(
