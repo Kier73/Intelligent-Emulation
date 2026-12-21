@@ -76,12 +76,6 @@ class SingleStepExternalDifferentialTests(unittest.TestCase):
                 # New instruction families are bus-only until their semantic
                 # predictor contract is independently implemented.
                 if opcode_hex not in SEMANTIC_OPCODES:
-                    per_opcode[opcode_hex] = {
-                        "matched": 0, "unsupported": 0,
-                        "decimal_skipped": 0, "bus_trace_matches": bus_matched,
-                        "semantic_scope": "not-in-current-predictor-contract",
-                    }
-                    bus_trace_matches += bus_matched
                     continue
 
                 # Binary ADC/SBC are the current predictor contract. Do not
@@ -135,6 +129,19 @@ class SingleStepExternalDifferentialTests(unittest.TestCase):
                     self.assertEqual(value, final_ram[address], (case["name"], "memory write", address))
 
                 matched += 1
+
+            if opcode_hex not in SEMANTIC_OPCODES:
+                self.assertEqual(
+                    bus_matched, len(selected),
+                    f"incomplete bus trace coverage for {opcode_hex}",
+                )
+                per_opcode[opcode_hex] = {
+                    "matched": 0, "unsupported": 0,
+                    "decimal_skipped": 0, "bus_trace_matches": bus_matched,
+                    "semantic_scope": "not-in-current-predictor-contract",
+                }
+                bus_trace_matches += bus_matched
+                continue
 
             self.assertGreater(
                 matched, 0,
