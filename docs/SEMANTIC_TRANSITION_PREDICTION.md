@@ -112,3 +112,25 @@ The core adapter retains the full memory image in its state and receipts; the
 semantic predictor's narrower snapshot is only a declared observation view.
 Writes outside zero page remain present in the prediction result, even though
 they cannot be written into the 263-byte rollout projection.
+
+## Four-valued transition evidence
+
+`TransitionEvidenceLedger` accumulates support and refutation independently
+for a claim keyed by source-state digest, program digest and observation
+scope. Its statuses are `neither`, `support_only`, `refutation_only` and
+`conflict`, matching the four-valued evidence distinction formalized in
+VL-Math's OperationalLTS work.
+
+The open-loop evaluator records transition evidence only when the synthetic
+predicted source snapshot exactly equals the actual observed pre-instruction
+snapshot. If the rollout has already diverged, comparing its next prediction
+with the actual target is still a valid sequence-forecast score, but it is not
+a counterexample to the transition rule at that actual source state. Those
+steps remain outside the transition-evidence ledger.
+
+Repeated observations of the same projected source state can accumulate both
+support and refutation. That conflict is retained rather than averaged away;
+it may indicate hidden state omitted from the 263-byte observer, an incomplete
+program/source binding, or a genuinely nondeterministic target. The ledger is
+scoped to the declared projection and does not promote model output into
+observation.
