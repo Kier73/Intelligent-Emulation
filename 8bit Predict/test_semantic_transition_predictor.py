@@ -51,6 +51,14 @@ class SemanticTransitionPredictorTests(unittest.TestCase):
         ):
             self.predict_and_compare(program, a=0x91, x=3, zp={0x20: 0x27, 0x23: 0x44})
 
+    def test_zero_page_read_modify_write_operations(self):
+        for opcode in (0xE6, 0xC6, 0x06, 0x46, 0x26, 0x66):
+            self.predict_and_compare(
+                bytes((opcode, 0x20)), a=0x55, p=0x25, zp={0x20: 0x81}
+            )
+        self.predict_and_compare(bytes((0xE6, 0x20)), p=0x24, zp={0x20: 0xFF})
+        self.predict_and_compare(bytes((0xC6, 0x20)), p=0x24, zp={0x20: 0x01})
+
     def test_register_arithmetic_and_transfers(self):
         for opcode in (0xE8, 0xC8, 0xCA, 0x88, 0xAA, 0xA8, 0x8A, 0x98, 0x9A, 0xBA):
             self.predict_and_compare(bytes((opcode,)), a=0xF0, x=0xFF, y=0x02)
