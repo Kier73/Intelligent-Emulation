@@ -91,10 +91,14 @@ the contextual recurrence snapshot:
 - Memory writes outside the 263-byte snapshot are retained as explicit
   out-of-snapshot effects rather than discarded.
 
-The evaluator reports recurrence-only and composed accuracy separately. The
-composed snapshot, not the uncomposed recurrence snapshot, advances the next
-open-loop step. This makes composition recursive while keeping the baseline
-metrics independently visible.
+The evaluator starts from an observed training-boundary snapshot, so its source
+is trusted. A supported semantic transition preserves that trust because it
+computes every represented state effect and carries non-written fields
+forward. An unsupported instruction falls back to recurrence and invalidates
+semantic source trust for subsequent open-loop steps; no semantic override is
+re-admitted without a new observation. The evaluator reports recurrence-only
+and composed accuracy separately. The composed snapshot advances the next
+open-loop step, keeping the baseline independently visible.
 
 A model disagreement is not itself contradictory target evidence. Only an
 independent comparison with an acquired target observation can support or
