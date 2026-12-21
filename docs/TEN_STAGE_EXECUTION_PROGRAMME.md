@@ -85,7 +85,7 @@ Its claim digest excludes later observations and verifier output, avoiding circu
 
 **Existing base:** `byte_language.py` discovers constant, affine, periodic and second-order recurrence laws with exact held-out checks. `active_ground.py` chooses bounded probes that discriminate finite deterministic hypotheses.
 
-**Programme addition:** PR #52 added `cross_lane.py` with pairwise affine-mod-256 and XOR candidate laws. This increment adds `plan_cross_lane_probe`, which selects a byte input that maximally separates competing candidate laws without executing the probe.
+**Programme addition:** PR #52 added `cross_lane.py` with pairwise affine-mod-256 and XOR candidate laws. PR #56 added `plan_cross_lane_probe`, which selects a byte input that maximally separates competing candidate laws without executing the probe. The current increment adds two-source modular addition, subtraction and XOR laws with an explicit candidate-triple budget; the memory adapter retains these as hypotheses until independently supported.
 
 **Remaining work:**
 1. Move from pairwise byte lanes toward multi-source relations, carry dependencies and shared latent control.

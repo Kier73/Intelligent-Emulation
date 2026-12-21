@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Mapping, Sequence
 
-from .cross_lane import CrossLaneDiscoveryReport
+from .cross_lane import CrossLaneDiscoveryReport, MultiLaneDiscoveryReport
 from .interchange import InterchangeError, VerificationRecord
 from .structural_memory import (
     StructuralMemoryDecision, StructuralMemoryStore,
@@ -34,8 +34,8 @@ def record_cross_lane_discoveries(
     """
     if not isinstance(store, StructuralMemoryStore):
         raise DiscoveryMemoryError("store must be a StructuralMemoryStore")
-    if not isinstance(report, CrossLaneDiscoveryReport):
-        raise DiscoveryMemoryError("report must be a CrossLaneDiscoveryReport")
+    if not isinstance(report, (CrossLaneDiscoveryReport, MultiLaneDiscoveryReport)):
+        raise DiscoveryMemoryError("report must be a cross-lane or multi-lane discovery report")
     if type(threshold_ppm) is not int or not 0 <= threshold_ppm <= 1_000_000:
         raise DiscoveryMemoryError("threshold_ppm must be an integer in [0, 1000000]")
 
