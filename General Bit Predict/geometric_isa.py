@@ -22,7 +22,7 @@ Architecture:
        produces a GeometricProgram. This is the compiler frontend.
 
 Key Equations:
-    Block trajectory:  q(t) = M^t * q(0)   where M = [[c1, c2], [1, 0]]
+    Block trajectory:  s(t+1) = C(c1,...,ck) * s(t) mod M
     Block boundary:    q_end(block_i) ~= q_start(block_{i+1})
     Program curve:     gamma(t) = concat(block_0(t), block_1(t), ...)
     Cross-ISA claim:   matching orbit keys are a hypothesis, not proof of
@@ -83,14 +83,14 @@ class InstructionBlock:
         return self.holonomy is not None and self.holonomy.is_chaotic
 
     @property
-    def signature_vector(self) -> List[Tuple[int, int]]:
-        """The orbit key signature vector — the block's algebraic identity."""
+    def signature_vector(self) -> List[Tuple[int, ...]]:
+        """Full recurrence signatures; initial conditions are state, not law."""
         sigs = []
         for key in self.orbit_keys:
             if key is not None:
-                sigs.append((key.c1, key.c2))
+                sigs.append((key.modulus, *key.coefficients))
             else:
-                sigs.append((0, 0))
+                sigs.append(())
         return sigs
 
     def predict_state_at(self, cycle: int) -> List[int]:
@@ -247,7 +247,7 @@ class ProgramLifter:
     but delay block boundary detection.
     """
 
-    WINDOW_SIZE = 6       # Four fit observations plus two independent validation observations
+    WINDOW_SIZE = 12      # Ten fit observations plus two independent validation observations (order <= 5)
     STABILITY_THRESHOLD = 0.9  # Match rate required to confirm a key
 
     def __init__(self, modulus: int, atlas: Optional[LivingAtlas] = None):
@@ -286,20 +286,17 @@ class ProgramLifter:
                 continue
             if a is None or b is None:
                 return False
-            if a.c1 != b.c1 or a.c2 != b.c2:
+            if a.modulus != b.modulus or a.coefficients != b.coefficients:
                 return False
         return True
 
     def _block_id(self, keys: List[Optional[OrbitKey]]) -> str:
         """Compute a deterministic block ID from orbit key signatures."""
-        sig_bytes = b""
-        for key in keys:
-            if key is not None:
-                sig_bytes += struct.pack("<QQ", key.c1 % (1 << 64),
-                                        key.c2 % (1 << 64))
-            else:
-                sig_bytes += b"\x00" * 16
-        return hashlib.sha256(sig_bytes).hexdigest()[:16]
+        signature = tuple(
+            None if key is None else (key.modulus, tuple(key.coefficients))
+            for key in keys
+        )
+        return hashlib.sha256(repr(signature).encode("utf-8")).hexdigest()[:16]
 
     def _block_position(self, keys: List[Optional[OrbitKey]]) -> AtlasQuaternion:
         """Compute the aggregate S3 position for a block from its orbit keys."""
