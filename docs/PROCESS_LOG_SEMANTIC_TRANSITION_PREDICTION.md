@@ -19,3 +19,12 @@
 - The CI dependency issue was environmental, not a predictor failure; NumPy
   and the pinned In-Formation-Space Structural Evidence package are now installed
   explicitly before test discovery.
+
+- Added conflict-aware composition between semantic transitions and the
+  contextual recurrence prediction. Semantic values fill lanes only where
+  recurrence has no active model; active-model disagreements remain explicit.
+- The composed state now advances the next open-loop step, while the
+  recurrence-only score remains separately reported.
+- Added composition tests for semantic-only fills, model disagreement,
+  corroboration and writes outside the snapshot.
+- Pending: verify the new recursive composition path in the next CI run.
