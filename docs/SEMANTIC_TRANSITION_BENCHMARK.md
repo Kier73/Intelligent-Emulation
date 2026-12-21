@@ -33,8 +33,11 @@ selected while its source remains trusted.
 | Memory transform, step 7 | 60.6% | 75.6% | 100.0% | +24.5 pp |
 
 The composed predictor matched every changed lane in all 12 variants in this
-run. The recurrence-only predictor ranged from 65.1% to 100.0%; persistence
-ranged from 46.5% to 80.0%.
+run. Across the 12 variants, mean changed-lane accuracy was 60.9% for
+persistence, 85.0% for recurrence alone, and 100.0% for the composed system
+(an average gain of 15.0 percentage points over recurrence). The recurrence-
+only predictor ranged from 65.1% to 100.0%; persistence ranged from 46.5% to
+80.0%.
 
 ## Source alignment and evidence
 
