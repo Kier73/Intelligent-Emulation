@@ -14,7 +14,8 @@ from .kernel import (
 from .byte_language import ByteTraceModel, infer_byte_trace
 from .cross_lane import (
     CrossLaneError, CrossLaneRelation, CrossLaneDiscoveryReport,
-    CrossLaneProbePlan, discover_cross_lane_relations, plan_cross_lane_probe,
+    CrossLaneProbePlan, MultiLaneRelation, MultiLaneDiscoveryReport,
+    discover_cross_lane_relations, plan_cross_lane_probe, discover_multi_lane_relations,
 )
 from .discovery_memory import DiscoveryMemoryError, record_cross_lane_discoveries
 from .adapters import compile_finite_ground
@@ -136,7 +137,8 @@ __all__ = [
     "Operation", "StepResult", "SystemDefinition", "execute_step",
     "run_program", "ByteTraceModel", "infer_byte_trace",
     "CrossLaneError", "CrossLaneRelation", "CrossLaneDiscoveryReport",
-    "CrossLaneProbePlan", "discover_cross_lane_relations", "plan_cross_lane_probe",
+    "CrossLaneProbePlan", "MultiLaneRelation", "MultiLaneDiscoveryReport",
+    "discover_cross_lane_relations", "plan_cross_lane_probe", "discover_multi_lane_relations",
     "DiscoveryMemoryError", "record_cross_lane_discoveries",
     "Evidence", "EvidenceStatus", "TransitionEvidence", "FiniteSystemGround",
     "CongruenceWitness", "CongruenceReport", "ModelError", "compile_finite_ground",
