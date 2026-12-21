@@ -119,6 +119,29 @@ class GeneralBitPredictorEvidenceTests(unittest.TestCase):
             ["abstained-validation-mismatch"],
         )
 
+    def test_geometric_isa_distinguishes_higher_order_laws(self):
+        lifter = ProgramLifter(256)
+        first = OrbitKey(
+            modulus=256, coefficients=[1, 2, 3],
+            initial_conditions=[0, 1, 2],
+        )
+        second = OrbitKey(
+            modulus=256, coefficients=[1, 2, 4],
+            initial_conditions=[0, 1, 2],
+        )
+        self.assertFalse(lifter._keys_match([first], [second]))
+        self.assertNotEqual(lifter._block_id([first]), lifter._block_id([second]))
+        self.assertNotEqual(
+            InstructionBlock(
+                block_id="a", start_cycle=0, length=4,
+                orbit_keys=[first], position=AtlasQuaternion(1, 0, 0, 0),
+            ).signature_vector,
+            InstructionBlock(
+                block_id="b", start_cycle=0, length=4,
+                orbit_keys=[second], position=AtlasQuaternion(1, 0, 0, 0),
+            ).signature_vector,
+        )
+
     def test_program_lifter_retains_verified_block_and_fallback_scope(self):
         snapshots = [
             [(5 + 3 * index) % 256, 7]
