@@ -135,13 +135,49 @@ def predict_semantic_transition(
     def adc(value: int) -> None:
         nonlocal a, status
         carry = 1 if status & (1 << FLAG_C) else 0
-        result = a + value + carry
-        status = _set_flag(status, FLAG_C, result > 0xFF)
+        binary_result = a + value + carry
         status = _set_flag(
-            status, FLAG_V, bool((~(a ^ value) & (a ^ result) & 0x80))
+            status, FLAG_V, bool((~(a ^ value) & (a ^ binary_result) & 0x80))
         )
-        a = result & 0xFF
+        if status & (1 << FLAG_D):
+            low = (a & 0x0F) + (value & 0x0F) + carry
+            high = (a >> 4) + (value >> 4)
+            if low >= 0x0A:
+                low += 0x06
+                high += 1
+            if high >= 0x0A:
+                high += 0x06
+            status = _set_flag(status, FLAG_C, high >= 0x10)
+            a = (((high << 4) & 0xF0) | (low & 0x0F)) & 0xFF
+            # NMOS 6502 N/Z flags reflect the unadjusted binary ALU result.
+            status = _set_flag(status, FLAG_N, bool(binary_result & 0x80))
+            status = _set_flag(status, FLAG_Z, (binary_result & 0xFF) == 0)
+            return
+        status = _set_flag(status, FLAG_C, binary_result > 0xFF)
+        a = binary_result & 0xFF
         set_nz(a)
+
+    def sbc(value: int) -> None:
+        nonlocal a, status
+        carry = 1 if status & (1 << FLAG_C) else 0
+        binary_result = a - value - (1 - carry)
+        status = _set_flag(status, FLAG_C, binary_result >= 0)
+        status = _set_flag(
+            status, FLAG_V, bool((a ^ value) & (a ^ binary_result) & 0x80)
+        )
+        status = _set_flag(status, FLAG_N, bool(binary_result & 0x80))
+        status = _set_flag(status, FLAG_Z, (binary_result & 0xFF) == 0)
+        if status & (1 << FLAG_D):
+            low = (a & 0x0F) - (value & 0x0F) - (1 - carry)
+            high = (a >> 4) - (value >> 4)
+            if low < 0:
+                low -= 0x06
+                high -= 1
+            if high < 0:
+                high -= 0x06
+            a = (((high << 4) & 0xF0) | (low & 0x0F)) & 0xFF
+            return
+        a = binary_result & 0xFF
 
     # Immediate operations whose source byte is present in the static image.
     immediate = operand()
@@ -158,7 +194,7 @@ def predict_semantic_transition(
         elif opcode == 0x69:
             adc(immediate)
         elif opcode == 0xE9:
-            adc(immediate ^ 0xFF)
+            sbc(immediate)
         elif opcode == 0x29:
             a &= immediate; set_nz(a)
         elif opcode == 0x09:
@@ -206,7 +242,7 @@ def predict_semantic_transition(
         elif opcode in (0x65, 0x6D):
             adc(value)
         elif opcode in (0xE5, 0xED):
-            adc(value ^ 0xFF)
+            sbc(value)
         elif opcode == 0x25:
             a &= value; set_nz(a)
         elif opcode == 0x05:
