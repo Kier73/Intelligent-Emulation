@@ -355,14 +355,27 @@ class CompressedExecutionTrace:
         return reconstructed
 
     def reconstruct_with_status(self, target_cycle: int) -> Dict[str, Any]:
-        """Return values with explicit lane status and fallback semantics."""
+        """Return values with explicit evidence scope and fallback semantics."""
+        if type(target_cycle) is not int or target_cycle < 0:
+            raise ValueError("target_cycle must be a non-negative integer")
+        verified_through = self.fit_count + self.validation_count - 1
+        statuses = []
+        for key, status in zip(self.vector_keys, self.lane_statuses):
+            if key is None:
+                statuses.append(status)
+            elif target_cycle <= verified_through:
+                statuses.append("recurrence-verified-within-observed-window")
+            else:
+                statuses.append("recurrence-extrapolation-beyond-holdout")
         return {
             "target_cycle": target_cycle,
             "values": self.reconstruct_at(target_cycle),
-            "lane_statuses": list(self.lane_statuses),
+            "lane_statuses": statuses,
             "fallback_values_are_last_observations": True,
             "fit_count": self.fit_count,
             "validation_count": self.validation_count,
+            "verified_through_cycle": verified_through,
+            "future_extrapolation_is_not_independently_verified": True,
         }
 
 
