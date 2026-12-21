@@ -23,7 +23,7 @@ if str(_VL_ROOT) not in sys.path:
 
 from BLM_D import ByteDaemon, ByteOrbitEstimator
 from emu6502 import CPU6502
-from programs_6502 import fibonacci, linear_counter, memory_scatter
+from programs_6502 import fibonacci, linear_counter, memory_scatter, memory_transform
 from execution_context import capture_execution_contexts, capture_memory_access_traces, context_from_snapshot
 from contextual_byte_predictor import ContextualByteDaemonPredictor
 from semantic_store_predictor import predict_zero_page_store
@@ -63,6 +63,16 @@ def _program(name: str, iterations: int, variant: int = 0) -> tuple[bytes, str]:
         start_value, base_address = layouts[variant]
         count = max(40, iterations // 2)
         return memory_scatter(count=count, start_value=start_value, base_address=base_address)[0], f"base-{base_address:02x}-value-{start_value:02x}"
+    if name == "memory_transform":
+        settings = (
+            (1, (0x7F, 0xFF, 0x00, 0x81, 0x01)),
+            (3, (0x10, 0x7F, 0x01, 0xFF, 0x80)),
+            (7, (0xF0, 0x00, 0xFF, 0x55, 0xAA)),
+        )
+        step, initial = settings[variant]
+        return memory_transform(
+            iterations=iterations, step_value=step, initial=initial
+        )[0], f"step-{step}-initial-" + "-".join(f"{value:02x}" for value in initial)
     raise ValueError(f"unknown program: {name}")
 
 
@@ -1081,13 +1091,13 @@ def run_program(name: str, *, train_count: int = 100, max_offset: int = 32, vari
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--program", choices=("linear", "fibonacci", "scatter", "all"), default="all")
+    parser.add_argument("--program", choices=("linear", "fibonacci", "scatter", "memory_transform", "all"), default="all")
     parser.add_argument("--train", type=int, default=100)
     parser.add_argument("--variants", type=int, choices=(1, 2, 3), default=1)
     parser.add_argument("--max-offset", type=int, default=32)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    names = ("linear", "fibonacci", "scatter") if args.program == "all" else (args.program,)
+    names = ("linear", "fibonacci", "scatter", "memory_transform") if args.program == "all" else (args.program,)
     reports = [
         run_program(name, train_count=args.train, max_offset=args.max_offset, variant=variant)
         for name in names
