@@ -88,3 +88,12 @@ Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL
 - Added per-step evidence validation and an opt-in strict mode requiring every verification outcome to be SUPPORTED.
 - Added tests for continuity gaps, target/revision mismatches, missing outcomes, refuted steps and evidence-map completeness.
 - Added the test to Cell-0 Pulse. Awaiting CI.
+
+
+## 2026-12-21 — Stage 3 multi-source law discovery
+
+- Added `MultiLaneRelation` and `discover_multi_lane_relations` for two-source modular addition, subtraction and XOR relations.
+- Candidate source pairs and target lanes are explicit; a candidate-triple budget is checked before search.
+- Parameters are fitted on the training prefix only, with validation and holdout suffixes independently scored.
+- Extended the structural-memory bridge to retain multi-lane candidates as hypotheses and promote only with exact-subject witnesses plus acceptable suffix residual.
+- Added tests for addition, XOR, holdout refutation, search budget and memory retention. Awaiting CI.
