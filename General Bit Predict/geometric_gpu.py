@@ -129,7 +129,7 @@ class GeometricWarpEngine:
     the training window; unsupported lanes return last-observed fallbacks.
     """
 
-    MIN_TRAINING_THREADS = 10  # Enough observations for up to order-5 recurrences
+    MIN_TRAINING_THREADS = 12  # Ten fit observations plus two held-out checks
 
     def __init__(self, modulus: int):
         if type(modulus) is not int or modulus < 2:
@@ -280,7 +280,7 @@ class GeometricGPU:
     Usage:
         gpu = GeometricGPU(modulus=2**256, warp_size=256)
         gpu.train_kernel("my_kernel", {
-            tid: [3 * tid, 100 + 3 * tid, 5] for tid in range(10)
+            tid: [3 * tid, 100 + 3 * tid, 5] for tid in range(12)
         })
         result = gpu.execute(thread_id=1000, kernel="my_kernel")
     """
@@ -313,7 +313,7 @@ class GeometricGPU:
         Train the geometric model for a specific kernel.
 
         The snapshots should map regularly spaced thread IDs to final
-        register values. At least ten training threads are required so a
+        register values. At least twelve training threads are required so a
         disjoint two-thread validation suffix remains after fitting.
         """
         engine = GeometricWarpEngine(self.modulus)
