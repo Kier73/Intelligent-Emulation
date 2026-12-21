@@ -41,71 +41,62 @@ def ext_euclid(a: int, m: int) -> Tuple[int, int, int]:
     return (gcd, x, y)
 
 def mod_inv(a: int, m: int) -> Optional[int]:
-    """Computes a^-1 mod m. Returns None if a and m are not coprime."""
-    gcd, x, _ = ext_euclid(a, m)
-    if gcd != 1:
+    """Return the modular inverse, or None when the value is not a unit."""
+    if type(m) is not int or m < 2:
+        raise ValueError("modulus must be an integer greater than one")
+    common, x, _ = ext_euclid(a % m, m)
+    if common != 1:
         return None
-    return (x % m + m) % m
+    return x % m
 
 def gauss_elim_mod(matrix: List[List[int]], modulus: int) -> Optional[List[int]]:
+    """Solve a square modular system using unit pivots only.
+
+    Z/modulus Z is not generally a field when the modulus is composite.
+    Elimination is therefore performed only when each pivot is invertible.
+    If a unit pivot is unavailable, this solver abstains rather than dividing
+    rows by a non-unit (which can silently change the original system).
     """
-    Solves A * x = B mod M using Gaussian Elimination.
-    Matrix should be augmented: [A | B]
-    """
+    if type(modulus) is not int or modulus < 2:
+        raise ValueError("modulus must be an integer greater than one")
+    if not matrix:
+        return []
     n = len(matrix)
-    M = [row[:] for row in matrix]
+    if any(len(row) != n + 1 for row in matrix):
+        raise ValueError("matrix must be square with one augmented column")
+    original = [[int(value) % modulus for value in row] for row in matrix]
+    mat = [row[:] for row in original]
 
     for i in range(n):
-        pivot_row = -1
+        pivot_row = next(
+            (row for row in range(i, n) if gcd(mat[row][i], modulus) == 1),
+            None,
+        )
+        if pivot_row is None:
+            return None
+        mat[i], mat[pivot_row] = mat[pivot_row], mat[i]
+        inverse = mod_inv(mat[i][i], modulus)
+        if inverse is None:
+            return None
+        for j in range(i, n + 1):
+            mat[i][j] = (mat[i][j] * inverse) % modulus
+        for k in range(n):
+            if k == i:
+                continue
+            factor = mat[k][i]
+            if factor:
+                for j in range(i, n + 1):
+                    mat[k][j] = (mat[k][j] - factor * mat[i][j]) % modulus
 
-        # Try to find a coprime pivot
-        for j in range(i, n):
-            if ext_euclid(M[j][i], modulus)[0] == 1:
-                pivot_row = j
-                break
+    solution = [mat[i][n] % modulus for i in range(n)]
+    if any(
+        sum(original[row][col] * solution[col] for col in range(n)) % modulus
+        != original[row][n]
+        for row in range(n)
+    ):
+        return None
+    return solution
 
-        if pivot_row == -1:
-            # Fallback: Can we factor out a common power of 2?
-            # Since modulus is 2^64, any even number fails the coprime test.
-            # Let's find the minimum trailing zeros in the column.
-            min_tz = 64
-            for j in range(i, n):
-                if M[j][i] != 0:
-                    tz = (M[j][i] & -M[j][i]).bit_length() - 1
-                    if tz < min_tz: min_tz = tz
-
-            if min_tz == 64 or min_tz == 0:
-                return None
-
-            # Divide the entire matrix by 2^min_tz
-            # Note: This technically changes the modulus to M / 2^min_tz for these rows,
-            # but since we are looking for integer coefficients that hold universally,
-            # this relaxation often perfectly discovers the true coefficients.
-            factor = 1 << min_tz
-            for r in range(n):
-                for c in range(len(M[0])):
-                    M[r][c] //= factor
-
-            # Try again
-            for j in range(i, n):
-                if ext_euclid(M[j][i], modulus)[0] == 1:
-                    pivot_row = j
-                    break
-
-        if pivot_row == -1: return None
-
-        M[i], M[pivot_row] = M[pivot_row], M[i]
-        inv = mod_inv(M[i][i], modulus)
-        for j in range(i, len(M[0])):
-            M[i][j] = (M[i][j] * inv) % modulus
-
-        for j in range(n):
-            if i != j:
-                factor = M[j][i]
-                for k in range(i, len(M[0])):
-                    M[j][k] = (M[j][k] - factor * M[i][k]) % modulus
-
-    return [row[-1] for row in M]
 
 @dataclass
 class OrbitKey:
