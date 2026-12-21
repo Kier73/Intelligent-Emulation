@@ -71,13 +71,26 @@ class MemoryRegion:
 
     def predict_byte(self, offset: int) -> int:
         """Predict the byte at base_addr + offset using the spatial orbit key."""
+        if type(offset) is not int or offset < 0:
+            raise ValueError("offset must be a non-negative integer")
         if self.orbit_key is None:
             return 0
-        daemon = GeneralBitDaemon(self.orbit_key)
-        return daemon.predict_state(offset)
+        return GeneralBitDaemon(self.orbit_key).predict_state(offset)
+
+    def predict_byte_with_status(self, offset: int) -> Dict[str, object]:
+        value = self.predict_byte(offset)
+        if self.orbit_key is None:
+            status = "abstained-no-orbit-key"
+        elif offset < self.length:
+            status = "recurrence-verified-within-observed-region"
+        else:
+            status = "recurrence-extrapolation-beyond-observed-region"
+        return {"offset": offset, "value": value, "status": status}
 
     def predict_range(self, start: int, end: int) -> bytes:
         """Predict bytes in [start, end) relative to base_addr."""
+        if type(start) is not int or type(end) is not int or start < 0 or end < start:
+            raise ValueError("range must satisfy 0 <= start <= end")
         if self.orbit_key is None:
             return bytes(end - start)
         daemon = GeneralBitDaemon(self.orbit_key)
@@ -85,20 +98,29 @@ class MemoryRegion:
 
     @property
     def compression_ratio(self) -> float:
-        """How much this region compresses the raw data."""
+        """Estimate raw-byte/key-payload ratio using the actual recurrence order."""
         if self.length == 0:
             return 1.0
-        # An orbit key is 4 integers (c1, c2, a0, a1) = 32 bytes
-        return self.length / 32.0
+        if self.orbit_key is None:
+            return 0.0
+        key_bytes = 8 * (
+            len(self.orbit_key.coefficients) + len(self.orbit_key.initial_conditions)
+        )
+        return self.length / max(1, key_bytes)
 
     def to_dict(self) -> Dict:
         return {
             "base_addr": f"0x{self.base_addr:04X}",
             "length": self.length,
-            "orbit_key": (self.orbit_key.c1, self.orbit_key.c2) if self.orbit_key else None,
+            "orbit_key": {
+                "coefficients": list(self.orbit_key.coefficients),
+                "initial_conditions": list(self.orbit_key.initial_conditions),
+                "modulus": self.orbit_key.modulus,
+            } if self.orbit_key else None,
             "match_rate": self.match_rate,
             "is_static": self.is_static,
             "compression_ratio": f"{self.compression_ratio:.1f}x",
+            "evidence_status": "exact-heldout-validated" if self.orbit_key else "no-orbit-key",
         }
 
 
@@ -124,21 +146,43 @@ class TemporalMemoryRegion:
     temporal_key: Optional[OrbitKey]  # Structure across time
     position: AtlasQuaternion
     snapshots: List[bytes] = field(default_factory=list)
+    verified_through: int = -1
 
     def predict_at(self, addr_offset: int, timestep: int) -> int:
         """Predict the byte at (base_addr + offset) at the given timestep."""
+        return int(self.predict_at_with_status(addr_offset, timestep)["value"])
+
+    def predict_at_with_status(self, addr_offset: int, timestep: int) -> Dict[str, object]:
+        if type(addr_offset) is not int or addr_offset < 0:
+            raise ValueError("addr_offset must be a non-negative integer")
+        if type(timestep) is not int or timestep < 0:
+            raise ValueError("timestep must be a non-negative integer")
         if self.temporal_key is not None:
-            # Temporal key governs evolution — evaluate at timestep
-            daemon = GeneralBitDaemon(self.temporal_key)
-            return daemon.predict_state(timestep) & 0xFF
+            value = GeneralBitDaemon(self.temporal_key).predict_state(timestep) & 0xFF
+            status = (
+                "recurrence-verified-within-observed-window"
+                if timestep <= self.verified_through
+                else "recurrence-extrapolation-beyond-holdout"
+            )
         elif self.spatial_key is not None:
-            daemon = GeneralBitDaemon(self.spatial_key)
-            return daemon.predict_state(addr_offset) & 0xFF
+            value = GeneralBitDaemon(self.spatial_key).predict_state(addr_offset) & 0xFF
+            status = (
+                "recurrence-verified-within-observed-region"
+                if addr_offset < self.length
+                else "recurrence-extrapolation-beyond-observed-region"
+            )
         elif self.snapshots and timestep < len(self.snapshots):
             data = self.snapshots[timestep]
             if addr_offset < len(data):
-                return data[addr_offset]
-        return 0
+                value = data[addr_offset]
+                status = "observed-fallback"
+            else:
+                value = 0
+                status = "missing-address-fallback"
+        else:
+            value = 0
+            status = "abstained-no-model-or-observation"
+        return {"addr_offset": addr_offset, "timestep": timestep, "value": value, "status": status}
 
 
 # ======================================================================
@@ -303,6 +347,8 @@ class HolographicHeap:
                     spatial_key=None,
                     temporal_key=temporal_key,
                     position=position,
+                    snapshots=list(memory_snapshots),
+                    verified_through=len(values) - 1,
                 ))
 
     def detect_pointers(self, register_values: List[int]) -> None:
