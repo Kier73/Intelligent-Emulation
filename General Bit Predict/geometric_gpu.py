@@ -369,8 +369,14 @@ class GeometricGPU:
         kernel_name: str,
         warp_start: int = 0,
     ) -> Dict[int, List[int]]:
-        """Execute a full warp starting at the given thread ID."""
-        thread_ids = list(range(warp_start, warp_start + self.warp_size))
+        """Execute a warp along the kernel's trained thread-index lattice."""
+        if kernel_name not in self._kernels:
+            raise KeyError(f"Unknown kernel: {kernel_name}")
+        _, geometry = self._kernels[kernel_name]
+        thread_ids = [
+            warp_start + index * geometry.training_thread_step
+            for index in range(self.warp_size)
+        ]
         return self.execute_batch(kernel_name, thread_ids)
 
     def execute_batch_with_status(
