@@ -10,6 +10,16 @@ Build a general, evidence-governed computational modelling environment. It shoul
 
 The programme does **not** assume universal inferability, universal prediction, or universal speedup. A model is never the target; a prediction is never an observation; a digest is not authentication; and finite agreement is never promoted beyond its declared domain.
 
+## Current implementation progress
+
+- **Stage 1:** PR #49 and PR #53 merged. The pinned external campaign now reports 17,972 supported semantic matches and 50,000 exact ordered bus-trace matches across 25 selected opcode files. Fifteen added files are bus-only and do not inflate semantic-predictor accuracy.
+- **Stage 2:** PR #50 merged. `TransitionEvidenceBundle` links observations, candidate model, prediction, optional outcome, event receipts and independent verification.
+- **Stage 3:** PR #52 merged. Pairwise affine-mod-256 and XOR cross-lane laws are fitted on a training prefix and scored on separate validation/holdout suffixes. This increment adds an active discriminating-probe planner.
+- **Stage 4:** PR #54 merged. Contextual prediction now has a validation-gated selective mode that abstains instead of substituting persistence for unsupported lanes.
+- **Stage 6:** PR #55 merged. FileVisor and E-CPU checkpoints can be composed into a live-precondition gate; the gate never restores or authorizes a runtime.
+- **Stages 5, 7 and 8:** substantial existing foundations are present in the compositional kernel/microVM correspondence, cross-ISA observer quorum, and typed ecosystem adapters/interchange contracts.
+- **Stages 9 and 10:** active finite-hypothesis discrimination and append-only structural memory already exist. This increment connects cross-lane candidate discovery to probe planning and promotion-gated structural memory.
+
 ## Existing foundation discovered during programme kickoff
 
 The repository already contains substantial parts of the intended architecture:
@@ -29,7 +39,7 @@ The programme therefore prioritizes **gap closure, integration, and independent 
 
 **Purpose:** Establish a grounded, observable reference system at instruction and bus-operation granularity.
 
-**Current evidence:** PRs #47 and #48 established bounded semantic and bus-trace campaigns. PR #49 was merged on 2026-12-21. The selected pinned SingleStepTests campaign reports 17,972 supported semantic matches and 20,000 exact bus-trace matches across ten selected opcode files. Decimal-mode ADC/SBC vectors are excluded only from the binary semantic predictor comparison; bus traces remain checked.
+**Current evidence:** PRs #47, #48 and #49 established the initial bounded semantic and bus-trace campaigns. PR #53 expanded the pinned SingleStepTests bus campaign to 25 opcode files and 50,000 exact ordered traces. The semantic campaign remains the original ten-file scope and reports 17,972 supported matches. Fifteen additional opcode files are bus-only. Decimal-mode ADC/SBC vectors are excluded only from the binary semantic predictor comparison; their bus traces remain checked.
 
 **Remaining work:**
 1. Expand indexed zero-page and indexed-indirect dummy reads.
@@ -48,7 +58,7 @@ The programme therefore prioritizes **gap closure, integration, and independent 
 
 **Existing base:** `interchange.py` separates ObservationEnvelope, ModelEnvelope and VerificationRecord; `trace.py` binds observations to execution receipts.
 
-**Programme addition:** `transition_evidence.py` introduces a TransitionEvidenceBundle. It binds:
+**Programme addition:** PR #50 added `transition_evidence.py` and the public `TransitionEvidenceBundle`. It binds:
 - target and revision;
 - operation and inputs;
 - initial observation digest;
@@ -75,8 +85,10 @@ Its claim digest excludes later observations and verifier output, avoiding circu
 
 **Existing base:** `byte_language.py` discovers constant, affine, periodic and second-order recurrence laws with exact held-out checks. `active_ground.py` chooses bounded probes that discriminate finite deterministic hypotheses.
 
+**Programme addition:** PR #52 added `cross_lane.py` with pairwise affine-mod-256 and XOR candidate laws. This increment adds `plan_cross_lane_probe`, which selects a byte input that maximally separates competing candidate laws without executing the probe.
+
 **Remaining work:**
-1. Move from independent byte lanes toward cross-lane relations, carry dependencies and shared latent control.
+1. Move from pairwise byte lanes toward multi-source relations, carry dependencies and shared latent control.
 2. Discover operation-conditioned laws, not only time-indexed trace recurrences.
 3. Generate symbolic candidate rules with explicit domains and preconditions.
 4. Use boundary-focused and adversarial test generation.
@@ -91,6 +103,8 @@ Its claim digest excludes later observations and verifier output, avoiding circu
 **Purpose:** Join bit-local prediction with structural, contextual and temporal evidence.
 
 **Existing base:** `8bit Predict/`, `General Bit Predict/`, contextual byte predictors, semantic transition predictors, held-out evaluation and the lane-evidence adapters.
+
+**Programme addition:** PR #54 added `predict_selective_next` to the contextual byte predictor. It admits lanes only when a context model exists, validation support is sufficient, model coverage clears a threshold and the validation hybrid improves on persistence. Unsupported lanes are explicit abstentions; validation support is not represented as a probability.
 
 **Remaining work:**
 1. Audit all bit-prediction mechanisms and separate reusable primitives from experiment-specific code.
@@ -125,6 +139,8 @@ Its claim digest excludes later observations and verifier output, avoiding circu
 **Purpose:** Resume from verified work without conflating operation replay with source re-reading or result delivery.
 
 **Existing base:** `recovery_adapter.py`, `ecpu_checkpoint_adapter.py`, trace receipts, and FileVisor/E-CPU checkpoint contracts.
+
+**Programme addition:** PR #55 added `RecoveryContinuityGate`, joining FileVisor and E-CPU checkpoint projections into a single list of live restore preconditions. It distinguishes incomplete, blocked and ready-for-native-restore states, while always leaving authority and actual restoration to the native runtimes.
 
 **Remaining work:**
 1. Normalize operation identity, idempotency keys and commit states.
@@ -181,6 +197,8 @@ This is an engineering schema proposal, not a mathematical theorem.
 
 **Existing base:** `active_ground.py`, `measurement.py`, observer quorum and Cell-0's orchestration environment.
 
+**Programme addition:** `plan_cross_lane_probe` now provides a bounded active-experiment primitive for competing byte-lane laws. It reports predicted partitions and explicitly marks the probe as not executed.
+
 **Remaining work:**
 1. Build a hypothesis registry with immutable revisions.
 2. Generate candidate experiments from unresolved model boundaries.
@@ -197,6 +215,8 @@ This is an engineering schema proposal, not a mathematical theorem.
 **Purpose:** Integrate acquisition, modeling, execution, verification, discovery and recovery into a continuously improving research environment.
 
 **Existing base:** the v2 kernel, Ground/evidence modules, adapters, active experiments, structural memory and repository automation.
+
+**Programme addition:** `discovery_memory.py` connects cross-lane discovery to `StructuralMemoryStore`. Candidate laws enter as hypotheses; promotion requires low validation/holdout residual and a subject-bound independent verification witness. Contradictory witnesses remain conflicts.
 
 **Remaining work:**
 1. Create a versioned registry of targets, Grounds, models, realizers, experiments and verification records.
