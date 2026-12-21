@@ -284,7 +284,7 @@ The next implementation should be a small **interoperability layer**, not a larg
 This gives the ecosystem a shared seam while leaving each repository free to develop its own mathematics and realizers.
 
 
-## 12. Current semantic-transition integration (2026-12-21)
+## 10. Current semantic-transition integration (2026-12-21)
 
 The latest 8-bit build turns several cross-repository ideas into one tested
 prediction lifecycle:
