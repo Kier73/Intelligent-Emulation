@@ -69,3 +69,12 @@ Inspected current integration anchors in FileVisor, E-CPU, Structural Vision, VL
 3. Continue Stage 1 indexed-store, stack, JSR/RTS/RTI, interrupt and BRK bus sequences.
 4. Strengthen Stage 5 compositional operation contracts and Stage 7 cross-ISA correspondence.
 5. Integrate TransitionEvidenceBundle across the 6502, microVM and remote-observation adapters.
+
+
+## 2026-12-21 — Stage 7 cross-ISA evidence bridge
+
+- Added optional caller-supplied context evidence references to `verify_cross_isa_quorum`.
+- The resulting VerificationRecord now links transition inputs, model, observed output and event receipts, allowing TransitionEvidenceBundle to validate the same claim context.
+- The verifier explicitly marks context references as not authenticated by the cross-ISA parity check.
+- Added integration tests for supported parity, refuted parity, missing context references and malformed/duplicate digests.
+- Added this test to Cell-0 Pulse. Awaiting CI.
