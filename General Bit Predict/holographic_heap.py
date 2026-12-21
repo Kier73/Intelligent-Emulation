@@ -259,7 +259,7 @@ class HolographicHeap:
         self._addr_to_region = {}
         data = list(memory_snapshot)
         n = len(data)
-        window_size = 8
+        window_size = 12
         if n < window_size:
             return
 
@@ -272,8 +272,8 @@ class HolographicHeap:
                 key = fit.key
                 daemon = GeneralBitDaemon(key)
 
-                # The first eight bytes include six fit observations and two
-                # independent validation observations. Extend only after the
+                # The first twelve bytes include ten fit observations and
+                # two independent validation observations. Extend only after the
                 # validation window has matched exactly.
                 end = i + window_size
                 while end < n and daemon.predict_state(end - i) == data[end]:
