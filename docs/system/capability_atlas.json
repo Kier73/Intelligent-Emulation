@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "555338856e24634caff9c35e78e7e3e0ad93ded3cfcf493f0c8880e2e879fd8c",
-  "generated_at": "2026-12-21T14:44:44+00:00",
+  "atlas_digest": "3ce2cce4e1ff4fb30d99c21936db1c5eb26afc636dfb0df293bc388510f6321d",
+  "generated_at": "2026-12-22T00:16:46+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1502,34 +1502,34 @@
       ".html": 1,
       ".json": 39,
       ".jsonl": 6,
-      ".md": 272,
-      ".py": 436,
+      ".md": 280,
+      ".py": 458,
       ".pyc": 2,
       ".toml": 5,
       ".txt": 2,
       ".yml": 4,
       "<none>": 3
     },
-    "byte_count": 15353342,
-    "file_count": 770,
+    "byte_count": 15532711,
+    "file_count": 800,
     "indexed_by_suffix": {
       ".json": 24,
       ".jsonl": 5,
-      ".md": 272,
-      ".py": 435,
+      ".md": 280,
+      ".py": 457,
       ".toml": 5,
       ".txt": 2
     },
-    "indexed_file_count": 743,
+    "indexed_file_count": 773,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
     "sensitive_name_file_count": 0,
     "suffix_count": 10,
-    "top_level_count": 30
+    "top_level_count": 28
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 743,
+  "source_surface_count": 773,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -6908,8 +6908,8 @@
       "top_level": "64bit Predict"
     },
     {
-      "bytes": 16660,
-      "file_digest": "acfed2aa920e121b4c3493b53c3a8cef",
+      "bytes": 17092,
+      "file_digest": "8f41390da2e42a4466f83ac6d6c4c114",
       "markdown_surface": {
         "heading_count": 16,
         "headings": [
@@ -6961,8 +6961,8 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 15377,
-      "file_digest": "db99a84fdf64fcdfdf99e4b903d61d3a",
+      "bytes": 17197,
+      "file_digest": "ad716aca7b9cfbcbfa7259d6586241c6",
       "python_surface": {
         "class_count": 3,
         "function_count": 11,
@@ -6976,19 +6976,19 @@
           },
           {
             "kind": "class",
-            "line": 68,
+            "line": 71,
             "method_count": 0,
             "name": "BytePrediction"
           },
           {
             "kind": "class",
-            "line": 82,
+            "line": 85,
             "method_count": 10,
             "name": "ByteDaemonPredictor"
           },
           {
             "kind": "method",
-            "line": 96,
+            "line": 103,
             "name": "__init__",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7002,7 +7002,7 @@
           },
           {
             "kind": "method",
-            "line": 104,
+            "line": 111,
             "name": "fit_contextual",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7016,7 +7016,7 @@
           },
           {
             "kind": "method",
-            "line": 123,
+            "line": 130,
             "name": "predict_contextual_next",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7030,7 +7030,7 @@
           },
           {
             "kind": "method",
-            "line": 129,
+            "line": 136,
             "name": "observe_contextual_transition",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7044,7 +7044,7 @@
           },
           {
             "kind": "method",
-            "line": 137,
+            "line": 144,
             "name": "_ensure_daemon",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7058,21 +7058,21 @@
           },
           {
             "kind": "method",
-            "line": 143,
+            "line": 150,
             "name": "ingest",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
               "async": false,
-              "default_count": 0,
+              "default_count": 1,
               "keyword_only_count": 0,
               "kwarg": false,
-              "positional_count": 2,
+              "positional_count": 3,
               "vararg": false
             }
           },
           {
             "kind": "method",
-            "line": 187,
+            "line": 210,
             "name": "predict_bytes",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7086,7 +7086,7 @@
           },
           {
             "kind": "method",
-            "line": 211,
+            "line": 234,
             "name": "predict_and_compare",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7100,7 +7100,7 @@
           },
           {
             "kind": "method",
-            "line": 260,
+            "line": 283,
             "name": "signature_profile",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7114,7 +7114,7 @@
           },
           {
             "kind": "method",
-            "line": 288,
+            "line": 314,
             "name": "structural_lane_evidence",
             "owner": "ByteDaemonPredictor",
             "signature_shape": {
@@ -7128,7 +7128,7 @@
           },
           {
             "kind": "function",
-            "line": 301,
+            "line": 327,
             "name": "run_byte_daemon_experiment",
             "owner": "",
             "signature_shape": {
@@ -7302,11 +7302,11 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 10601,
-      "file_digest": "cd0a93dc6b26d8651ff10b9c5c3097f4",
+      "bytes": 16151,
+      "file_digest": "9c5e973f7b56d82233194dc89a49691f",
       "python_surface": {
-        "class_count": 2,
-        "function_count": 8,
+        "class_count": 3,
+        "function_count": 9,
         "parse_status": "ok",
         "symbols": [
           {
@@ -7317,13 +7317,19 @@
           },
           {
             "kind": "class",
-            "line": 33,
-            "method_count": 8,
+            "line": 36,
+            "method_count": 0,
+            "name": "SelectiveContextualBytePrediction"
+          },
+          {
+            "kind": "class",
+            "line": 47,
+            "method_count": 9,
             "name": "ContextualByteDaemonPredictor"
           },
           {
             "kind": "method",
-            "line": 42,
+            "line": 56,
             "name": "__init__",
             "owner": "ContextualByteDaemonPredictor",
             "signature_shape": {
@@ -7337,7 +7343,7 @@
           },
           {
             "kind": "method",
-            "line": 57,
+            "line": 71,
             "name": "fit",
             "owner": "ContextualByteDaemonPredictor",
             "signature_shape": {
@@ -7351,7 +7357,7 @@
           },
           {
             "kind": "method",
-            "line": 130,
+            "line": 144,
             "name": "predict_next",
             "owner": "ContextualByteDaemonPredictor",
             "signature_shape": {
@@ -7365,7 +7371,21 @@
           },
           {
             "kind": "method",
-            "line": 160,
+            "line": 189,
+            "name": "predict_selective_next",
+            "owner": "ContextualByteDaemonPredictor",
+            "signature_shape": {
+              "async": false,
+              "default_count": 3,
+              "keyword_only_count": 3,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 286,
             "name": "_advance_transition",
             "owner": "ContextualByteDaemonPredictor",
             "signature_shape": {
@@ -7379,7 +7399,7 @@
           },
           {
             "kind": "method",
-            "line": 183,
+            "line": 309,
             "name": "observe_transition",
             "owner": "ContextualByteDaemonPredictor",
             "signature_shape": {
@@ -7393,7 +7413,7 @@
           },
           {
             "kind": "method",
-            "line": 191,
+            "line": 317,
             "name": "advance_predicted_transition",
             "owner": "ContextualByteDaemonPredictor",
             "signature_shape": {
@@ -7407,7 +7427,7 @@
           },
           {
             "kind": "method",
-            "line": 203,
+            "line": 329,
             "name": "rollout",
             "owner": "ContextualByteDaemonPredictor",
             "signature_shape": {
@@ -7421,7 +7441,7 @@
           },
           {
             "kind": "method",
-            "line": 234,
+            "line": 360,
             "name": "diagnostics",
             "owner": "ContextualByteDaemonPredictor",
             "signature_shape": {
@@ -7687,8 +7707,8 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 21266,
-      "file_digest": "3e5800702a84dedac4bb126180efd6c0",
+      "bytes": 30412,
+      "file_digest": "b58ff20262584af5413477aaa1d36cec",
       "python_surface": {
         "class_count": 1,
         "function_count": 30,
@@ -7898,7 +7918,7 @@
           },
           {
             "kind": "method",
-            "line": 114,
+            "line": 117,
             "name": "_zpy",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7912,7 +7932,7 @@
           },
           {
             "kind": "method",
-            "line": 117,
+            "line": 123,
             "name": "_abs",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7926,13 +7946,13 @@
           },
           {
             "kind": "method",
-            "line": 120,
+            "line": 126,
             "name": "_abx",
             "owner": "CPU6502",
             "signature_shape": {
               "async": false,
-              "default_count": 0,
-              "keyword_only_count": 0,
+              "default_count": 1,
+              "keyword_only_count": 1,
               "kwarg": false,
               "positional_count": 1,
               "vararg": false
@@ -7940,13 +7960,13 @@
           },
           {
             "kind": "method",
-            "line": 126,
+            "line": 135,
             "name": "_aby",
             "owner": "CPU6502",
             "signature_shape": {
               "async": false,
-              "default_count": 0,
-              "keyword_only_count": 0,
+              "default_count": 1,
+              "keyword_only_count": 1,
               "kwarg": false,
               "positional_count": 1,
               "vararg": false
@@ -7954,7 +7974,7 @@
           },
           {
             "kind": "method",
-            "line": 132,
+            "line": 144,
             "name": "_izx",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7968,7 +7988,7 @@
           },
           {
             "kind": "method",
-            "line": 137,
+            "line": 153,
             "name": "_izy",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7982,7 +8002,7 @@
           },
           {
             "kind": "method",
-            "line": 144,
+            "line": 165,
             "name": "_rel",
             "owner": "CPU6502",
             "signature_shape": {
@@ -7996,7 +8016,7 @@
           },
           {
             "kind": "method",
-            "line": 151,
+            "line": 172,
             "name": "_adc",
             "owner": "CPU6502",
             "signature_shape": {
@@ -8010,7 +8030,7 @@
           },
           {
             "kind": "method",
-            "line": 161,
+            "line": 205,
             "name": "_sbc",
             "owner": "CPU6502",
             "signature_shape": {
@@ -8024,7 +8044,7 @@
           },
           {
             "kind": "method",
-            "line": 165,
+            "line": 229,
             "name": "_cmp",
             "owner": "CPU6502",
             "signature_shape": {
@@ -8038,7 +8058,7 @@
           },
           {
             "kind": "method",
-            "line": 171,
+            "line": 235,
             "name": "_branch",
             "owner": "CPU6502",
             "signature_shape": {
@@ -8052,7 +8072,7 @@
           },
           {
             "kind": "method",
-            "line": 182,
+            "line": 252,
             "name": "snapshot",
             "owner": "CPU6502",
             "signature_shape": {
@@ -8066,7 +8086,7 @@
           },
           {
             "kind": "method",
-            "line": 201,
+            "line": 271,
             "name": "load_program",
             "owner": "CPU6502",
             "signature_shape": {
@@ -8080,7 +8100,7 @@
           },
           {
             "kind": "method",
-            "line": 207,
+            "line": 277,
             "name": "step",
             "owner": "CPU6502",
             "signature_shape": {
@@ -8094,7 +8114,7 @@
           },
           {
             "kind": "method",
-            "line": 462,
+            "line": 629,
             "name": "run_instructions",
             "owner": "CPU6502",
             "signature_shape": {
@@ -8108,7 +8128,7 @@
           },
           {
             "kind": "method",
-            "line": 472,
+            "line": 639,
             "name": "state_summary",
             "owner": "CPU6502",
             "signature_shape": {
@@ -8133,16 +8153,44 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 4272,
-      "file_digest": "c6dbd2c5046ee8e76263ebb6abc7c141",
+      "bytes": 7709,
+      "file_digest": "0988ac7fa7ec14956c15c2cbdb7873a8",
       "python_surface": {
         "class_count": 0,
-        "function_count": 4,
+        "function_count": 6,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "function",
             "line": 8,
+            "name": "_effective_address",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 40,
+            "name": "_memory_write_value",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 63,
             "name": "context_from_cpu",
             "owner": "",
             "signature_shape": {
@@ -8156,7 +8204,7 @@
           },
           {
             "kind": "function",
-            "line": 32,
+            "line": 111,
             "name": "context_from_snapshot",
             "owner": "",
             "signature_shape": {
@@ -8170,7 +8218,7 @@
           },
           {
             "kind": "function",
-            "line": 56,
+            "line": 135,
             "name": "capture_execution_contexts",
             "owner": "",
             "signature_shape": {
@@ -8184,7 +8232,7 @@
           },
           {
             "kind": "function",
-            "line": 76,
+            "line": 155,
             "name": "capture_memory_access_traces",
             "owner": "",
             "signature_shape": {
@@ -8332,8 +8380,8 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 6629,
-      "file_digest": "6f1f02d0aae2e0538f11abf82f2e287f",
+      "bytes": 7700,
+      "file_digest": "497614b3de5d087aa623598708f11545",
       "python_surface": {
         "class_count": 1,
         "function_count": 3,
@@ -8361,7 +8409,7 @@
           },
           {
             "kind": "function",
-            "line": 133,
+            "line": 150,
             "name": "describe_opcode",
             "owner": "",
             "signature_shape": {
@@ -8375,7 +8423,7 @@
           },
           {
             "kind": "function",
-            "line": 154,
+            "line": 171,
             "name": "implemented_opcodes",
             "owner": "",
             "signature_shape": {
@@ -8521,8 +8569,8 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 54872,
-      "file_digest": "3a0c784971bf03185eaa9f05f89cd05f",
+      "bytes": 58912,
+      "file_digest": "ff378891dad2e6ec6f8fbb9d9d7e1b1e",
       "python_surface": {
         "class_count": 0,
         "function_count": 14,
@@ -8642,7 +8690,7 @@
           },
           {
             "kind": "function",
-            "line": 450,
+            "line": 455,
             "name": "select_context_feature",
             "owner": "",
             "signature_shape": {
@@ -8656,7 +8704,7 @@
           },
           {
             "kind": "function",
-            "line": 495,
+            "line": 502,
             "name": "score",
             "owner": "",
             "signature_shape": {
@@ -8670,7 +8718,7 @@
           },
           {
             "kind": "function",
-            "line": 562,
+            "line": 569,
             "name": "evaluate_lane_adaptive_holdout",
             "owner": "",
             "signature_shape": {
@@ -8684,7 +8732,7 @@
           },
           {
             "kind": "function",
-            "line": 666,
+            "line": 673,
             "name": "evaluate_open_loop_rollout",
             "owner": "",
             "signature_shape": {
@@ -8698,7 +8746,7 @@
           },
           {
             "kind": "function",
-            "line": 1050,
+            "line": 1125,
             "name": "run_program",
             "owner": "",
             "signature_shape": {
@@ -8712,7 +8760,7 @@
           },
           {
             "kind": "function",
-            "line": 1099,
+            "line": 1174,
             "name": "main",
             "owner": "",
             "signature_shape": {
@@ -8728,6 +8776,119 @@
       },
       "role_hint": "6502 byte prediction and structural recurrence experiments",
       "source_ref": "8bit Predict/run_heldout_evaluation.py",
+      "suffix": ".py",
+      "tags": [
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 8950,
+      "file_digest": "4dad3f12eecce1a0731136c013f7d9c9",
+      "python_surface": {
+        "class_count": 4,
+        "function_count": 5,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 16,
+            "method_count": 0,
+            "name": "SelectiveEvaluationError"
+          },
+          {
+            "kind": "class",
+            "line": 21,
+            "method_count": 2,
+            "name": "SelectivePredictionPolicy"
+          },
+          {
+            "kind": "method",
+            "line": 26,
+            "name": "__post_init__",
+            "owner": "SelectivePredictionPolicy",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 41,
+            "name": "to_dict",
+            "owner": "SelectivePredictionPolicy",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 50,
+            "method_count": 1,
+            "name": "SelectiveRiskCoveragePoint"
+          },
+          {
+            "kind": "method",
+            "line": 64,
+            "name": "to_dict",
+            "owner": "SelectiveRiskCoveragePoint",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 82,
+            "method_count": 1,
+            "name": "SelectiveRiskCoverageReport"
+          },
+          {
+            "kind": "method",
+            "line": 89,
+            "name": "to_dict",
+            "owner": "SelectiveRiskCoverageReport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 105,
+            "name": "evaluate_selective_risk_coverage",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/selective_evaluation.py",
       "suffix": ".py",
       "tags": [
         "compression",
@@ -8769,11 +8930,11 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 20681,
-      "file_digest": "e17da7534b596c25aa8a2abce82bde38",
+      "bytes": 22551,
+      "file_digest": "406ff6aaee924aed8a94473ba3290ddb",
       "python_surface": {
         "class_count": 1,
-        "function_count": 14,
+        "function_count": 15,
         "parse_status": "ok",
         "symbols": [
           {
@@ -8918,7 +9079,21 @@
           },
           {
             "kind": "function",
-            "line": 392,
+            "line": 167,
+            "name": "sbc",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 435,
             "name": "compose_semantic_transition",
             "owner": "",
             "signature_shape": {
@@ -8932,13 +9107,13 @@
           },
           {
             "kind": "class",
-            "line": 479,
+            "line": 522,
             "method_count": 3,
             "name": "TransitionEvidenceLedger"
           },
           {
             "kind": "method",
-            "line": 487,
+            "line": 530,
             "name": "__init__",
             "owner": "TransitionEvidenceLedger",
             "signature_shape": {
@@ -8952,7 +9127,7 @@
           },
           {
             "kind": "method",
-            "line": 490,
+            "line": 533,
             "name": "record",
             "owner": "TransitionEvidenceLedger",
             "signature_shape": {
@@ -8966,7 +9141,7 @@
           },
           {
             "kind": "method",
-            "line": 531,
+            "line": 574,
             "name": "summary",
             "owner": "TransitionEvidenceLedger",
             "signature_shape": {
@@ -9176,17 +9351,17 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 5295,
-      "file_digest": "8138ffb7b79adc6aefe91eedd42e6849",
+      "bytes": 7931,
+      "file_digest": "a4aa559e9b30e4eb3c8aa56003592847",
       "python_surface": {
         "class_count": 1,
-        "function_count": 6,
+        "function_count": 9,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "class",
             "line": 10,
-            "method_count": 6,
+            "method_count": 9,
             "name": "ContextualBytePredictorTests"
           },
           {
@@ -9220,6 +9395,34 @@
           {
             "kind": "method",
             "line": 68,
+            "name": "test_selective_prediction_accepts_supported_lanes_and_abstains_elsewhere",
+            "owner": "ContextualBytePredictorTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 89,
+            "name": "test_selective_prediction_can_raise_the_evidence_threshold",
+            "owner": "ContextualBytePredictorTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 105,
             "name": "test_existing_predictor_exposes_contextual_runtime",
             "owner": "ContextualBytePredictorTests",
             "signature_shape": {
@@ -9233,7 +9436,7 @@
           },
           {
             "kind": "method",
-            "line": 80,
+            "line": 117,
             "name": "test_prediction_does_not_advance_without_observation",
             "owner": "ContextualBytePredictorTests",
             "signature_shape": {
@@ -9247,7 +9450,7 @@
           },
           {
             "kind": "method",
-            "line": 94,
+            "line": 131,
             "name": "test_open_loop_rollout_advances_predicted_state_separately",
             "owner": "ContextualBytePredictorTests",
             "signature_shape": {
@@ -9261,7 +9464,21 @@
           },
           {
             "kind": "method",
-            "line": 110,
+            "line": 147,
+            "name": "test_semantic_store_rule_predicts_zero_page_write_directly",
+            "owner": "ContextualBytePredictorTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 167,
             "name": "test_requires_source_features_and_matching_target_width",
             "owner": "ContextualBytePredictorTests",
             "signature_shape": {
@@ -9279,23 +9496,24 @@
       "source_ref": "8bit Predict/test_contextual_byte_predictor.py",
       "suffix": ".py",
       "tags": [
+        "agent",
         "compression",
         "reference"
       ],
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 1730,
-      "file_digest": "a7d16758bdc62ee1c57cc2e86ae6c51c",
+      "bytes": 2522,
+      "file_digest": "d31a5579aee54ec626b6f72fe8a7a3d0",
       "python_surface": {
         "class_count": 1,
-        "function_count": 3,
+        "function_count": 4,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "class",
             "line": 13,
-            "method_count": 3,
+            "method_count": 4,
             "name": "ExecutionContextTests"
           },
           {
@@ -9315,6 +9533,20 @@
           {
             "kind": "method",
             "line": 24,
+            "name": "test_source_context_derives_scatter_store_address_and_value",
+            "owner": "ExecutionContextTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 40,
             "name": "test_memory_access_trace_captures_opcode_fetch_and_scatter_writes",
             "owner": "ExecutionContextTests",
             "signature_shape": {
@@ -9328,7 +9560,7 @@
           },
           {
             "kind": "method",
-            "line": 36,
+            "line": 52,
             "name": "test_capture_contexts_are_pre_instruction",
             "owner": "ExecutionContextTests",
             "signature_shape": {
@@ -9353,8 +9585,8 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 14565,
-      "file_digest": "7b3ac1088971f07ca6445f0f837b95f9",
+      "bytes": 14795,
+      "file_digest": "6ccd08fff12f05aa53d52235ffa30193",
       "python_surface": {
         "class_count": 1,
         "function_count": 12,
@@ -9508,7 +9740,7 @@
           },
           {
             "kind": "method",
-            "line": 225,
+            "line": 230,
             "name": "test_different_byte_lanes_can_select_different_contexts",
             "owner": "HeldoutByteLaneEvaluationTests",
             "signature_shape": {
@@ -9522,7 +9754,7 @@
           },
           {
             "kind": "method",
-            "line": 277,
+            "line": 282,
             "name": "test_training_prefix_cannot_include_holdout_rows",
             "owner": "HeldoutByteLaneEvaluationTests",
             "signature_shape": {
@@ -9541,6 +9773,254 @@
       "suffix": ".py",
       "tags": [
         "agent",
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 3633,
+      "file_digest": "2b2b4761a32a1316781269c102a6242d",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 8,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 8,
+            "name": "_bus",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 12,
+            "method_count": 7,
+            "name": "IndexedBusMicroOperationTests"
+          },
+          {
+            "kind": "method",
+            "line": 13,
+            "name": "_cpu",
+            "owner": "IndexedBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": true,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 19,
+            "name": "test_zero_page_indexed_load_reads_unindexed_base_first",
+            "owner": "IndexedBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 32,
+            "name": "test_absolute_indexed_load_reads_wrong_page_only_on_crossing",
+            "owner": "IndexedBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 46,
+            "name": "test_absolute_indexed_store_always_performs_dummy_read",
+            "owner": "IndexedBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 59,
+            "name": "test_indexed_indirect_load_reads_original_zero_page_operand",
+            "owner": "IndexedBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 76,
+            "name": "test_indirect_indexed_load_reads_wrong_page_on_crossing",
+            "owner": "IndexedBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 93,
+            "name": "test_zero_page_shift_writes_old_then_new_value",
+            "owner": "IndexedBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/test_indexed_bus_microoperations.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 2864,
+      "file_digest": "a65470b65c81c4c53ff7cbf4afe38d80",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 6,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 8,
+            "name": "_bus",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 12,
+            "method_count": 5,
+            "name": "IndexedRMWBusMicroOperationTests"
+          },
+          {
+            "kind": "method",
+            "line": 13,
+            "name": "_cpu",
+            "owner": "IndexedRMWBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": true,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 19,
+            "name": "test_inc_zero_page_x_reads_base_then_writes_old_and_new",
+            "owner": "IndexedRMWBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 34,
+            "name": "test_asl_absolute_writes_original_value_before_shifted_value",
+            "owner": "IndexedRMWBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 49,
+            "name": "test_ror_absolute_x_reads_wrong_page_then_old_and_new_values",
+            "owner": "IndexedRMWBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 66,
+            "name": "test_dec_absolute_x_has_unconditional_indexed_dummy_read",
+            "owner": "IndexedRMWBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/test_indexed_rmw_bus_microoperations.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
         "compression",
         "reference"
       ],
@@ -9660,6 +10140,87 @@
       },
       "role_hint": "6502 byte prediction and structural recurrence experiments",
       "source_ref": "8bit Predict/test_randomized_semantic_differential.py",
+      "suffix": ".py",
+      "tags": [
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 4248,
+      "file_digest": "15cc154c4b15e3a81c70b961ee737581",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 4,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 12,
+            "method_count": 4,
+            "name": "SelectiveRiskCoverageTests"
+          },
+          {
+            "kind": "method",
+            "line": 13,
+            "name": "_crossed_trace",
+            "owner": "SelectiveRiskCoverageTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 49,
+            "name": "test_reports_heldout_risk_coverage_and_full_width_baselines",
+            "owner": "SelectiveRiskCoverageTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 79,
+            "name": "test_evaluation_rejects_a_predictor_already_advanced",
+            "owner": "SelectiveRiskCoverageTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 91,
+            "name": "test_policy_thresholds_are_validated",
+            "owner": "SelectiveRiskCoverageTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/test_selective_evaluation.py",
       "suffix": ".py",
       "tags": [
         "compression",
@@ -9806,17 +10367,17 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 11714,
-      "file_digest": "498ec3c903937abf0f84ecab98d13e2c",
+      "bytes": 12211,
+      "file_digest": "27e14899141bcc8ede11de21dfce14a3",
       "python_surface": {
         "class_count": 1,
-        "function_count": 22,
+        "function_count": 23,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "class",
             "line": 10,
-            "method_count": 22,
+            "method_count": 23,
             "name": "SemanticTransitionPredictorTests"
           },
           {
@@ -9850,6 +10411,20 @@
           {
             "kind": "method",
             "line": 41,
+            "name": "test_predictor_matches_nmos_decimal_adc_and_sbc",
+            "owner": "SemanticTransitionPredictorTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 49,
             "name": "test_adc_and_sbc_boundary_flags",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -9863,7 +10438,7 @@
           },
           {
             "kind": "method",
-            "line": 46,
+            "line": 54,
             "name": "test_full_memory_addressing_modes_and_absolute_rmw",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -9877,7 +10452,7 @@
           },
           {
             "kind": "method",
-            "line": 84,
+            "line": 92,
             "name": "test_absolute_read_without_full_memory_is_explicitly_unsupported",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -9891,7 +10466,7 @@
           },
           {
             "kind": "method",
-            "line": 92,
+            "line": 100,
             "name": "test_zero_page_load_arithmetic_and_logic",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -9905,7 +10480,7 @@
           },
           {
             "kind": "method",
-            "line": 101,
+            "line": 109,
             "name": "test_zero_page_read_modify_write_operations",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -9919,7 +10494,7 @@
           },
           {
             "kind": "method",
-            "line": 109,
+            "line": 117,
             "name": "test_register_arithmetic_and_transfers",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -9933,7 +10508,7 @@
           },
           {
             "kind": "method",
-            "line": 113,
+            "line": 121,
             "name": "test_accumulator_shifts_and_rotates",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -9947,7 +10522,7 @@
           },
           {
             "kind": "method",
-            "line": 117,
+            "line": 125,
             "name": "test_conditional_branches_match_emulator_for_taken_and_untaken_cases",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -9961,7 +10536,7 @@
           },
           {
             "kind": "method",
-            "line": 132,
+            "line": 140,
             "name": "test_direct_and_zero_page_indirect_jumps",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -9975,7 +10550,7 @@
           },
           {
             "kind": "method",
-            "line": 139,
+            "line": 147,
             "name": "test_indirect_jump_outside_observed_zero_page_is_unsupported",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -9989,7 +10564,7 @@
           },
           {
             "kind": "method",
-            "line": 147,
+            "line": 155,
             "name": "test_flag_operations_and_nop",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -10003,7 +10578,7 @@
           },
           {
             "kind": "method",
-            "line": 151,
+            "line": 159,
             "name": "test_all_supported_store_modes_match_emulator",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -10017,7 +10592,7 @@
           },
           {
             "kind": "method",
-            "line": 166,
+            "line": 174,
             "name": "test_unsupported_opcode_is_explicit",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -10031,7 +10606,7 @@
           },
           {
             "kind": "method",
-            "line": 174,
+            "line": 182,
             "name": "test_composition_uses_semantic_value_when_recurrence_lane_is_inactive",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -10045,7 +10620,7 @@
           },
           {
             "kind": "method",
-            "line": 191,
+            "line": 199,
             "name": "test_composition_preserves_active_model_conflict",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -10059,7 +10634,7 @@
           },
           {
             "kind": "method",
-            "line": 210,
+            "line": 218,
             "name": "test_composition_blocks_semantics_from_untrusted_source",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -10073,7 +10648,7 @@
           },
           {
             "kind": "method",
-            "line": 229,
+            "line": 237,
             "name": "test_composition_records_agreement_and_unrepresented_writes",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -10087,7 +10662,7 @@
           },
           {
             "kind": "method",
-            "line": 247,
+            "line": 255,
             "name": "test_transition_evidence_ledger_preserves_four_valued_conflict",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -10101,7 +10676,7 @@
           },
           {
             "kind": "method",
-            "line": 257,
+            "line": 265,
             "name": "test_transition_evidence_ledger_keeps_unknown_distinct",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -10115,7 +10690,7 @@
           },
           {
             "kind": "method",
-            "line": 264,
+            "line": 272,
             "name": "test_snapshot_width_is_validated",
             "owner": "SemanticTransitionPredictorTests",
             "signature_shape": {
@@ -10140,8 +10715,8 @@
       "top_level": "8bit Predict"
     },
     {
-      "bytes": 6657,
-      "file_digest": "7febb70395ba7d2c25ca68b3abc3ae39",
+      "bytes": 7656,
+      "file_digest": "ec3e0f53ff885e93835013b3c6112c43",
       "python_surface": {
         "class_count": 1,
         "function_count": 1,
@@ -10149,13 +10724,13 @@
         "symbols": [
           {
             "kind": "class",
-            "line": 26,
+            "line": 37,
             "method_count": 1,
             "name": "SingleStepExternalDifferentialTests"
           },
           {
             "kind": "method",
-            "line": 27,
+            "line": 38,
             "name": "test_semantic_predictions_and_selected_bus_traces_against_external_vectors",
             "owner": "SingleStepExternalDifferentialTests",
             "signature_shape": {
@@ -10173,6 +10748,158 @@
       "source_ref": "8bit Predict/test_singlesteptests_external.py",
       "suffix": ".py",
       "tags": [
+        "compression",
+        "reference"
+      ],
+      "top_level": "8bit Predict"
+    },
+    {
+      "bytes": 4783,
+      "file_digest": "e4199de7f10826127335fe10b2b0c2c1",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 9,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 8,
+            "name": "_bus",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 12,
+            "method_count": 8,
+            "name": "StackControlBusMicroOperationTests"
+          },
+          {
+            "kind": "method",
+            "line": 13,
+            "name": "_cpu",
+            "owner": "StackControlBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": true,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 19,
+            "name": "test_pha_reads_next_pc_before_stack_write",
+            "owner": "StackControlBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 31,
+            "name": "test_pla_reads_pc_and_current_stack_before_incremented_stack_read",
+            "owner": "StackControlBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 46,
+            "name": "test_jsr_fetches_low_operand_then_stack_writes_then_high_operand",
+            "owner": "StackControlBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 61,
+            "name": "test_rts_performs_stack_and_return_address_dummy_reads",
+            "owner": "StackControlBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 80,
+            "name": "test_rti_restores_status_and_program_counter_in_bus_order",
+            "owner": "StackControlBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 102,
+            "name": "test_brk_reads_padding_pushes_pc_and_status_then_reads_vector",
+            "owner": "StackControlBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 120,
+            "name": "test_implied_nop_and_register_operation_read_next_pc",
+            "owner": "StackControlBusMicroOperationTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "6502 byte prediction and structural recurrence experiments",
+      "source_ref": "8bit Predict/test_stack_control_bus_microoperations.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
         "compression",
         "reference"
       ],
@@ -40084,38 +40811,6 @@
       "top_level": "A_Infra"
     },
     {
-      "bytes": 63196,
-      "file_digest": "de2e35b8dd2bfe95c161edaf9015d6e5",
-      "markdown_surface": {
-        "heading_count": 16,
-        "headings": [
-          "**0\\. Starting diagnosis**",
-          "**1\\. The core**",
-          "**2\\. The cell model**",
-          "**Dust**",
-          "**Heat**",
-          "**Membrane**",
-          "**Metabolism**",
-          "**Genome**",
-          "**Selection**",
-          "**3\\. Target experiment**",
-          "**4\\. Multiphase plan**",
-          "**Phase 1 \u2014 Define the organism boundary**",
-          "**Phase 2 \u2014 Build the membrane first**",
-          "**Phase 3 \u2014 Build the cytoplasm**",
-          "**Phase 4 \u2014 Build the sensorium**",
-          "**Phase 5 \u2014 Toolsmith loop**"
-        ]
-      },
-      "role_hint": "",
-      "source_ref": "Autonomous Agent Economics and Stigmergy.md",
-      "suffix": ".md",
-      "tags": [
-        "agent"
-      ],
-      "top_level": "Autonomous Agent Economics and Stigmergy.md"
-    },
-    {
       "bytes": 19838,
       "file_digest": "0e6a6764c8d23676acc058a9b46d6747",
       "markdown_surface": {
@@ -42240,6 +42935,34 @@
       "top_level": "Chaotic CPU"
     },
     {
+      "bytes": 3908,
+      "file_digest": "b393e541bc491e042b39a80f4b9b92dc",
+      "markdown_surface": {
+        "heading_count": 8,
+        "headings": [
+          "General Bit Predict",
+          "Evidence-aware compression",
+          "Composite moduli",
+          "Holonomy",
+          "Benchmarks",
+          "Tests",
+          "Shared orbit-fit contract",
+          "Geometric ISA and GPU adapters"
+        ]
+      },
+      "role_hint": "general recurrence extraction, orbit prediction, and universal emulator direction",
+      "source_ref": "General Bit Predict/README.md",
+      "suffix": ".md",
+      "tags": [
+        "emulation",
+        "virtual_layer",
+        "proof",
+        "compression",
+        "reference"
+      ],
+      "top_level": "General Bit Predict"
+    },
+    {
       "bytes": 15952,
       "file_digest": "d4c43b289c7600d143266ad2261ae0c6",
       "python_surface": {
@@ -42391,8 +43114,8 @@
       "top_level": "General Bit Predict"
     },
     {
-      "bytes": 4068,
-      "file_digest": "c73f2cb614e927038e38ddb41b7edd93",
+      "bytes": 3978,
+      "file_digest": "16882dcf72ecc481045ae5eed9741d1e",
       "python_surface": {
         "class_count": 0,
         "function_count": 1,
@@ -42400,7 +43123,7 @@
         "symbols": [
           {
             "kind": "function",
-            "line": 20,
+            "line": 19,
             "name": "run_benchmark",
             "owner": "",
             "signature_shape": {
@@ -42426,8 +43149,8 @@
       "top_level": "General Bit Predict"
     },
     {
-      "bytes": 3336,
-      "file_digest": "a1babec4f7e24af0b3dee45b75b89379",
+      "bytes": 3246,
+      "file_digest": "00109cd1b9f503155b1650be8941e599",
       "python_surface": {
         "class_count": 0,
         "function_count": 0,
@@ -42666,16 +43389,16 @@
       "top_level": "General Bit Predict"
     },
     {
-      "bytes": 17539,
-      "file_digest": "7b7c436c20477f3a6de0c9ed2574ce11",
+      "bytes": 24591,
+      "file_digest": "79ceec2528efc24aa9233a133418853e",
       "python_surface": {
-        "class_count": 5,
-        "function_count": 20,
+        "class_count": 6,
+        "function_count": 25,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "function",
-            "line": 34,
+            "line": 20,
             "name": "ext_euclid",
             "owner": "",
             "signature_shape": {
@@ -42689,7 +43412,7 @@
           },
           {
             "kind": "function",
-            "line": 43,
+            "line": 29,
             "name": "mod_inv",
             "owner": "",
             "signature_shape": {
@@ -42703,7 +43426,7 @@
           },
           {
             "kind": "function",
-            "line": 50,
+            "line": 40,
             "name": "gauss_elim_mod",
             "owner": "",
             "signature_shape": {
@@ -42717,13 +43440,13 @@
           },
           {
             "kind": "class",
-            "line": 111,
+            "line": 92,
             "method_count": 7,
             "name": "OrbitKey"
           },
           {
             "kind": "method",
-            "line": 118,
+            "line": 99,
             "name": "__init__",
             "owner": "OrbitKey",
             "signature_shape": {
@@ -42737,7 +43460,7 @@
           },
           {
             "kind": "method",
-            "line": 130,
+            "line": 124,
             "name": "order",
             "owner": "OrbitKey",
             "signature_shape": {
@@ -42751,7 +43474,7 @@
           },
           {
             "kind": "method",
-            "line": 133,
+            "line": 127,
             "name": "has_curvature",
             "owner": "OrbitKey",
             "signature_shape": {
@@ -42765,7 +43488,7 @@
           },
           {
             "kind": "method",
-            "line": 138,
+            "line": 132,
             "name": "c1",
             "owner": "OrbitKey",
             "signature_shape": {
@@ -42779,7 +43502,7 @@
           },
           {
             "kind": "method",
-            "line": 140,
+            "line": 134,
             "name": "c2",
             "owner": "OrbitKey",
             "signature_shape": {
@@ -42793,7 +43516,7 @@
           },
           {
             "kind": "method",
-            "line": 142,
+            "line": 136,
             "name": "a0",
             "owner": "OrbitKey",
             "signature_shape": {
@@ -42807,7 +43530,7 @@
           },
           {
             "kind": "method",
-            "line": 144,
+            "line": 138,
             "name": "a1",
             "owner": "OrbitKey",
             "signature_shape": {
@@ -42821,13 +43544,13 @@
           },
           {
             "kind": "class",
-            "line": 148,
+            "line": 142,
             "method_count": 3,
             "name": "GeneralOrbitEstimator"
           },
           {
             "kind": "method",
-            "line": 150,
+            "line": 144,
             "name": "__init__",
             "owner": "GeneralOrbitEstimator",
             "signature_shape": {
@@ -42841,7 +43564,7 @@
           },
           {
             "kind": "method",
-            "line": 153,
+            "line": 149,
             "name": "estimate",
             "owner": "GeneralOrbitEstimator",
             "signature_shape": {
@@ -42855,7 +43578,7 @@
           },
           {
             "kind": "method",
-            "line": 162,
+            "line": 158,
             "name": "estimate_sequence",
             "owner": "GeneralOrbitEstimator",
             "signature_shape": {
@@ -42869,13 +43592,13 @@
           },
           {
             "kind": "class",
-            "line": 242,
+            "line": 244,
             "method_count": 4,
             "name": "GeneralBitDaemon"
           },
           {
             "kind": "method",
-            "line": 247,
+            "line": 249,
             "name": "__init__",
             "owner": "GeneralBitDaemon",
             "signature_shape": {
@@ -42889,7 +43612,7 @@
           },
           {
             "kind": "method",
-            "line": 251,
+            "line": 257,
             "name": "_mat_mul",
             "owner": "GeneralBitDaemon",
             "signature_shape": {
@@ -42903,7 +43626,7 @@
           },
           {
             "kind": "method",
-            "line": 261,
+            "line": 267,
             "name": "_mat_pow_mod",
             "owner": "GeneralBitDaemon",
             "signature_shape": {
@@ -42917,13 +43640,13 @@
           },
           {
             "kind": "method",
-            "line": 272,
+            "line": 278,
             "name": "predict_state",
             "owner": "GeneralBitDaemon",
             "signature_shape": {
               "async": false,
-              "default_count": 0,
-              "keyword_only_count": 0,
+              "default_count": 1,
+              "keyword_only_count": 1,
               "kwarg": false,
               "positional_count": 2,
               "vararg": false
@@ -42931,13 +43654,75 @@
           },
           {
             "kind": "class",
-            "line": 299,
-            "method_count": 1,
+            "line": 314,
+            "method_count": 2,
+            "name": "OrbitFitResult"
+          },
+          {
+            "kind": "method",
+            "line": 326,
+            "name": "verified",
+            "owner": "OrbitFitResult",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 329,
+            "name": "to_dict",
+            "owner": "OrbitFitResult",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 341,
+            "name": "fit_verified_orbit_key",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 402,
+            "method_count": 3,
             "name": "CompressedExecutionTrace"
           },
           {
             "kind": "method",
-            "line": 309,
+            "line": 413,
+            "name": "__post_init__",
+            "owner": "CompressedExecutionTrace",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 428,
             "name": "reconstruct_at",
             "owner": "CompressedExecutionTrace",
             "signature_shape": {
@@ -42950,14 +43735,28 @@
             }
           },
           {
+            "kind": "method",
+            "line": 440,
+            "name": "reconstruct_with_status",
+            "owner": "CompressedExecutionTrace",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
             "kind": "class",
-            "line": 321,
+            "line": 465,
             "method_count": 2,
             "name": "TraceCompressor"
           },
           {
             "kind": "method",
-            "line": 329,
+            "line": 468,
             "name": "__init__",
             "owner": "TraceCompressor",
             "signature_shape": {
@@ -42971,13 +43770,13 @@
           },
           {
             "kind": "method",
-            "line": 334,
+            "line": 475,
             "name": "compress",
             "owner": "TraceCompressor",
             "signature_shape": {
               "async": false,
-              "default_count": 0,
-              "keyword_only_count": 0,
+              "default_count": 1,
+              "keyword_only_count": 1,
               "kwarg": false,
               "positional_count": 2,
               "vararg": false
@@ -42996,22 +43795,22 @@
       "top_level": "General Bit Predict"
     },
     {
-      "bytes": 18598,
-      "file_digest": "2d54d8df6afc9befab3f27ceb85c28a5",
+      "bytes": 22923,
+      "file_digest": "059994ca4325683d57e5c1bc582a0f5a",
       "python_surface": {
         "class_count": 3,
-        "function_count": 15,
+        "function_count": 19,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "class",
-            "line": 51,
+            "line": 53,
             "method_count": 3,
             "name": "KernelGeometry"
           },
           {
             "kind": "method",
-            "line": 83,
+            "line": 89,
             "name": "spatial_coverage",
             "owner": "KernelGeometry",
             "signature_shape": {
@@ -43025,7 +43824,7 @@
           },
           {
             "kind": "method",
-            "line": 89,
+            "line": 95,
             "name": "temporal_coverage",
             "owner": "KernelGeometry",
             "signature_shape": {
@@ -43039,7 +43838,7 @@
           },
           {
             "kind": "method",
-            "line": 94,
+            "line": 100,
             "name": "to_dict",
             "owner": "KernelGeometry",
             "signature_shape": {
@@ -43053,13 +43852,13 @@
           },
           {
             "kind": "class",
-            "line": 110,
-            "method_count": 4,
+            "line": 119,
+            "method_count": 6,
             "name": "GeometricWarpEngine"
           },
           {
             "kind": "method",
-            "line": 126,
+            "line": 135,
             "name": "__init__",
             "owner": "GeometricWarpEngine",
             "signature_shape": {
@@ -43073,7 +43872,7 @@
           },
           {
             "kind": "method",
-            "line": 133,
+            "line": 147,
             "name": "train",
             "owner": "GeometricWarpEngine",
             "signature_shape": {
@@ -43087,7 +43886,21 @@
           },
           {
             "kind": "method",
-            "line": 202,
+            "line": 216,
+            "name": "predict_with_status",
+            "owner": "GeometricWarpEngine",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 248,
             "name": "predict",
             "owner": "GeometricWarpEngine",
             "signature_shape": {
@@ -43101,7 +43914,7 @@
           },
           {
             "kind": "method",
-            "line": 220,
+            "line": 252,
             "name": "predict_batch",
             "owner": "GeometricWarpEngine",
             "signature_shape": {
@@ -43114,14 +43927,28 @@
             }
           },
           {
+            "kind": "method",
+            "line": 256,
+            "name": "predict_batch_with_status",
+            "owner": "GeometricWarpEngine",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
             "kind": "class",
-            "line": 229,
-            "method_count": 8,
+            "line": 265,
+            "method_count": 10,
             "name": "GeometricGPU"
           },
           {
             "kind": "method",
-            "line": 256,
+            "line": 289,
             "name": "__init__",
             "owner": "GeometricGPU",
             "signature_shape": {
@@ -43135,7 +43962,7 @@
           },
           {
             "kind": "method",
-            "line": 274,
+            "line": 308,
             "name": "train_kernel",
             "owner": "GeometricGPU",
             "signature_shape": {
@@ -43149,7 +43976,21 @@
           },
           {
             "kind": "method",
-            "line": 303,
+            "line": 337,
+            "name": "execute_with_status",
+            "owner": "GeometricGPU",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 357,
             "name": "execute",
             "owner": "GeometricGPU",
             "signature_shape": {
@@ -43163,7 +44004,7 @@
           },
           {
             "kind": "method",
-            "line": 321,
+            "line": 365,
             "name": "execute_warp",
             "owner": "GeometricGPU",
             "signature_shape": {
@@ -43177,7 +44018,21 @@
           },
           {
             "kind": "method",
-            "line": 330,
+            "line": 382,
+            "name": "execute_batch_with_status",
+            "owner": "GeometricGPU",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 403,
             "name": "execute_batch",
             "owner": "GeometricGPU",
             "signature_shape": {
@@ -43191,7 +44046,7 @@
           },
           {
             "kind": "method",
-            "line": 344,
+            "line": 412,
             "name": "kernel_geometry",
             "owner": "GeometricGPU",
             "signature_shape": {
@@ -43205,7 +44060,7 @@
           },
           {
             "kind": "method",
-            "line": 350,
+            "line": 418,
             "name": "statistics",
             "owner": "GeometricGPU",
             "signature_shape": {
@@ -43219,7 +44074,7 @@
           },
           {
             "kind": "method",
-            "line": 360,
+            "line": 429,
             "name": "print_report",
             "owner": "GeometricGPU",
             "signature_shape": {
@@ -43245,22 +44100,22 @@
       "top_level": "General Bit Predict"
     },
     {
-      "bytes": 19106,
-      "file_digest": "f299f0286d7ba7149883b10d15456071",
+      "bytes": 20301,
+      "file_digest": "5e6737c4cf8db09b5e5628b2362ac13d",
       "python_surface": {
         "class_count": 3,
-        "function_count": 13,
+        "function_count": 15,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "class",
             "line": 51,
-            "method_count": 4,
+            "method_count": 5,
             "name": "InstructionBlock"
           },
           {
             "kind": "method",
-            "line": 79,
+            "line": 80,
             "name": "is_chaotic",
             "owner": "InstructionBlock",
             "signature_shape": {
@@ -43274,7 +44129,7 @@
           },
           {
             "kind": "method",
-            "line": 83,
+            "line": 85,
             "name": "signature_vector",
             "owner": "InstructionBlock",
             "signature_shape": {
@@ -43288,7 +44143,7 @@
           },
           {
             "kind": "method",
-            "line": 93,
+            "line": 95,
             "name": "predict_state_at",
             "owner": "InstructionBlock",
             "signature_shape": {
@@ -43302,7 +44157,21 @@
           },
           {
             "kind": "method",
-            "line": 107,
+            "line": 99,
+            "name": "predict_state_at_with_status",
+            "owner": "InstructionBlock",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 129,
             "name": "to_dict",
             "owner": "InstructionBlock",
             "signature_shape": {
@@ -43316,13 +44185,13 @@
           },
           {
             "kind": "class",
-            "line": 124,
-            "method_count": 3,
+            "line": 148,
+            "method_count": 4,
             "name": "GeometricProgram"
           },
           {
             "kind": "method",
-            "line": 145,
+            "line": 166,
             "name": "block_at_cycle",
             "owner": "GeometricProgram",
             "signature_shape": {
@@ -43336,7 +44205,7 @@
           },
           {
             "kind": "method",
-            "line": 159,
+            "line": 180,
             "name": "evaluate",
             "owner": "GeometricProgram",
             "signature_shape": {
@@ -43350,7 +44219,21 @@
           },
           {
             "kind": "method",
-            "line": 174,
+            "line": 184,
+            "name": "evaluate_with_status",
+            "owner": "GeometricProgram",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 208,
             "name": "trajectory_summary",
             "owner": "GeometricProgram",
             "signature_shape": {
@@ -43364,13 +44247,13 @@
           },
           {
             "kind": "class",
-            "line": 194,
+            "line": 228,
             "method_count": 6,
             "name": "ProgramLifter"
           },
           {
             "kind": "method",
-            "line": 218,
+            "line": 252,
             "name": "__init__",
             "owner": "ProgramLifter",
             "signature_shape": {
@@ -43384,7 +44267,7 @@
           },
           {
             "kind": "method",
-            "line": 224,
+            "line": 257,
             "name": "_extract_keys",
             "owner": "ProgramLifter",
             "signature_shape": {
@@ -43398,7 +44281,7 @@
           },
           {
             "kind": "method",
-            "line": 256,
+            "line": 275,
             "name": "_keys_match",
             "owner": "ProgramLifter",
             "signature_shape": {
@@ -43412,7 +44295,7 @@
           },
           {
             "kind": "method",
-            "line": 273,
+            "line": 292,
             "name": "_block_id",
             "owner": "ProgramLifter",
             "signature_shape": {
@@ -43426,7 +44309,7 @@
           },
           {
             "kind": "method",
-            "line": 284,
+            "line": 300,
             "name": "_block_position",
             "owner": "ProgramLifter",
             "signature_shape": {
@@ -43440,7 +44323,7 @@
           },
           {
             "kind": "method",
-            "line": 304,
+            "line": 320,
             "name": "lift",
             "owner": "ProgramLifter",
             "signature_shape": {
@@ -43465,22 +44348,22 @@
       "top_level": "General Bit Predict"
     },
     {
-      "bytes": 18798,
-      "file_digest": "44871f3359719a535c35b86425ccb481",
+      "bytes": 21290,
+      "file_digest": "23671e06249199e3adc69a2576dd27e2",
       "python_surface": {
         "class_count": 4,
-        "function_count": 14,
+        "function_count": 16,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "class",
-            "line": 45,
-            "method_count": 4,
+            "line": 47,
+            "method_count": 5,
             "name": "MemoryRegion"
           },
           {
             "kind": "method",
-            "line": 70,
+            "line": 73,
             "name": "predict_byte",
             "owner": "MemoryRegion",
             "signature_shape": {
@@ -43494,7 +44377,21 @@
           },
           {
             "kind": "method",
-            "line": 77,
+            "line": 81,
+            "name": "predict_byte_with_status",
+            "owner": "MemoryRegion",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 91,
             "name": "predict_range",
             "owner": "MemoryRegion",
             "signature_shape": {
@@ -43508,7 +44405,7 @@
           },
           {
             "kind": "method",
-            "line": 85,
+            "line": 101,
             "name": "compression_ratio",
             "owner": "MemoryRegion",
             "signature_shape": {
@@ -43522,7 +44419,7 @@
           },
           {
             "kind": "method",
-            "line": 92,
+            "line": 112,
             "name": "to_dict",
             "owner": "MemoryRegion",
             "signature_shape": {
@@ -43536,13 +44433,13 @@
           },
           {
             "kind": "class",
-            "line": 108,
-            "method_count": 1,
+            "line": 136,
+            "method_count": 2,
             "name": "TemporalMemoryRegion"
           },
           {
             "kind": "method",
-            "line": 126,
+            "line": 155,
             "name": "predict_at",
             "owner": "TemporalMemoryRegion",
             "signature_shape": {
@@ -43555,14 +44452,28 @@
             }
           },
           {
+            "kind": "method",
+            "line": 159,
+            "name": "predict_at_with_status",
+            "owner": "TemporalMemoryRegion",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
             "kind": "class",
-            "line": 147,
+            "line": 197,
             "method_count": 1,
             "name": "PointerLink"
           },
           {
             "kind": "method",
-            "line": 170,
+            "line": 220,
             "name": "is_near",
             "owner": "PointerLink",
             "signature_shape": {
@@ -43576,13 +44487,13 @@
           },
           {
             "kind": "class",
-            "line": 179,
+            "line": 229,
             "method_count": 8,
             "name": "HolographicHeap"
           },
           {
             "kind": "method",
-            "line": 192,
+            "line": 242,
             "name": "__init__",
             "owner": "HolographicHeap",
             "signature_shape": {
@@ -43596,7 +44507,7 @@
           },
           {
             "kind": "method",
-            "line": 200,
+            "line": 251,
             "name": "ingest_spatial",
             "owner": "HolographicHeap",
             "signature_shape": {
@@ -43610,7 +44521,7 @@
           },
           {
             "kind": "method",
-            "line": 254,
+            "line": 307,
             "name": "ingest_temporal",
             "owner": "HolographicHeap",
             "signature_shape": {
@@ -43624,7 +44535,7 @@
           },
           {
             "kind": "method",
-            "line": 310,
+            "line": 357,
             "name": "detect_pointers",
             "owner": "HolographicHeap",
             "signature_shape": {
@@ -43638,7 +44549,7 @@
           },
           {
             "kind": "method",
-            "line": 336,
+            "line": 383,
             "name": "read",
             "owner": "HolographicHeap",
             "signature_shape": {
@@ -43652,7 +44563,7 @@
           },
           {
             "kind": "method",
-            "line": 358,
+            "line": 405,
             "name": "read_range",
             "owner": "HolographicHeap",
             "signature_shape": {
@@ -43666,7 +44577,7 @@
           },
           {
             "kind": "method",
-            "line": 365,
+            "line": 412,
             "name": "statistics",
             "owner": "HolographicHeap",
             "signature_shape": {
@@ -43680,7 +44591,7 @@
           },
           {
             "kind": "method",
-            "line": 384,
+            "line": 431,
             "name": "print_report",
             "owner": "HolographicHeap",
             "signature_shape": {
@@ -44291,8 +45202,8 @@
       "top_level": "General Bit Predict"
     },
     {
-      "bytes": 16591,
-      "file_digest": "2f6034626d2214f443a8debd71b7d7fb",
+      "bytes": 16573,
+      "file_digest": "7b0555a11866ff1c64b7ea28b033b9b5",
       "python_surface": {
         "class_count": 3,
         "function_count": 18,
@@ -44300,13 +45211,13 @@
         "symbols": [
           {
             "kind": "class",
-            "line": 42,
+            "line": 40,
             "method_count": 6,
             "name": "AtlasQuaternion"
           },
           {
             "kind": "method",
-            "line": 49,
+            "line": 47,
             "name": "dot",
             "owner": "AtlasQuaternion",
             "signature_shape": {
@@ -44320,7 +45231,7 @@
           },
           {
             "kind": "method",
-            "line": 52,
+            "line": 50,
             "name": "geodesic_distance",
             "owner": "AtlasQuaternion",
             "signature_shape": {
@@ -44334,7 +45245,7 @@
           },
           {
             "kind": "method",
-            "line": 58,
+            "line": 56,
             "name": "normalized",
             "owner": "AtlasQuaternion",
             "signature_shape": {
@@ -44348,7 +45259,7 @@
           },
           {
             "kind": "method",
-            "line": 64,
+            "line": 62,
             "name": "to_list",
             "owner": "AtlasQuaternion",
             "signature_shape": {
@@ -44362,7 +45273,7 @@
           },
           {
             "kind": "method",
-            "line": 68,
+            "line": 66,
             "name": "from_list",
             "owner": "AtlasQuaternion",
             "signature_shape": {
@@ -44376,7 +45287,7 @@
           },
           {
             "kind": "method",
-            "line": 72,
+            "line": 70,
             "name": "from_orbit_key",
             "owner": "AtlasQuaternion",
             "signature_shape": {
@@ -44390,13 +45301,13 @@
           },
           {
             "kind": "class",
-            "line": 93,
+            "line": 91,
             "method_count": 2,
             "name": "GroundCoordinate"
           },
           {
             "kind": "method",
-            "line": 118,
+            "line": 116,
             "name": "to_dict",
             "owner": "GroundCoordinate",
             "signature_shape": {
@@ -44410,7 +45321,7 @@
           },
           {
             "kind": "method",
-            "line": 133,
+            "line": 131,
             "name": "from_dict",
             "owner": "GroundCoordinate",
             "signature_shape": {
@@ -44424,13 +45335,13 @@
           },
           {
             "kind": "class",
-            "line": 152,
+            "line": 150,
             "method_count": 10,
             "name": "LivingAtlas"
           },
           {
             "kind": "method",
-            "line": 168,
+            "line": 166,
             "name": "__init__",
             "owner": "LivingAtlas",
             "signature_shape": {
@@ -44444,7 +45355,7 @@
           },
           {
             "kind": "method",
-            "line": 174,
+            "line": 172,
             "name": "_load",
             "owner": "LivingAtlas",
             "signature_shape": {
@@ -44458,7 +45369,7 @@
           },
           {
             "kind": "method",
-            "line": 185,
+            "line": 183,
             "name": "_save",
             "owner": "LivingAtlas",
             "signature_shape": {
@@ -44472,7 +45383,7 @@
           },
           {
             "kind": "method",
-            "line": 193,
+            "line": 191,
             "name": "confirm_ground",
             "owner": "LivingAtlas",
             "signature_shape": {
@@ -44486,7 +45397,7 @@
           },
           {
             "kind": "method",
-            "line": 241,
+            "line": 239,
             "name": "query_nearest",
             "owner": "LivingAtlas",
             "signature_shape": {
@@ -44500,7 +45411,7 @@
           },
           {
             "kind": "method",
-            "line": 266,
+            "line": 264,
             "name": "query_by_signature",
             "owner": "LivingAtlas",
             "signature_shape": {
@@ -44514,7 +45425,7 @@
           },
           {
             "kind": "method",
-            "line": 275,
+            "line": 273,
             "name": "query_by_isa",
             "owner": "LivingAtlas",
             "signature_shape": {
@@ -44528,7 +45439,7 @@
           },
           {
             "kind": "method",
-            "line": 279,
+            "line": 277,
             "name": "cross_architecture_matches",
             "owner": "LivingAtlas",
             "signature_shape": {
@@ -44542,7 +45453,7 @@
           },
           {
             "kind": "method",
-            "line": 302,
+            "line": 300,
             "name": "statistics",
             "owner": "LivingAtlas",
             "signature_shape": {
@@ -44556,7 +45467,7 @@
           },
           {
             "kind": "method",
-            "line": 334,
+            "line": 332,
             "name": "print_report",
             "owner": "LivingAtlas",
             "signature_shape": {
@@ -44884,6 +45795,272 @@
       "suffix": ".py",
       "tags": [
         "emulation",
+        "compression",
+        "reference"
+      ],
+      "top_level": "General Bit Predict"
+    },
+    {
+      "bytes": 13069,
+      "file_digest": "c5cdd199e0b5f95e02e6c3a7e026a3dc",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 17,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 16,
+            "method_count": 17,
+            "name": "GeneralBitPredictorEvidenceTests"
+          },
+          {
+            "kind": "method",
+            "line": 17,
+            "name": "test_unit_pivot_solver_returns_verified_modular_solution",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 21,
+            "name": "test_nonunit_pivot_solver_abstains_instead_of_dividing_rows",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 29,
+            "name": "test_solver_rejects_invalid_modulus_and_matrix_shape",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 35,
+            "name": "test_estimator_recovers_multiple_recurrence_orders",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 48,
+            "name": "test_daemon_matches_iterative_recurrence_and_rejects_negative_cycles",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 61,
+            "name": "test_holonomy_correction_is_opt_in_not_part_of_default_prediction",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 78,
+            "name": "test_trace_compressor_uses_full_order_and_disjoint_holdout",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 110,
+            "name": "test_trace_compressor_abstains_when_holdout_breaks_training_law",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 122,
+            "name": "test_geometric_isa_distinguishes_higher_order_laws",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 145,
+            "name": "test_program_lifter_retains_verified_block_and_fallback_scope",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 168,
+            "name": "test_geometric_gpu_respects_thread_lattice_and_reports_extrapolation",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 200,
+            "name": "test_geometric_gpu_statistics_count_only_real_extrapolation",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 214,
+            "name": "test_geometric_gpu_rejects_irregular_training_thread_ids",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 221,
+            "name": "test_geometric_isa_marks_within_block_and_program_extrapolation",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 248,
+            "name": "test_holographic_heap_requires_holdout_for_spatial_regions",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 267,
+            "name": "test_holographic_heap_temporal_regions_keep_observation_scope",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 283,
+            "name": "test_compressor_rejects_ragged_or_out_of_modulus_snapshots",
+            "owner": "GeneralBitPredictorEvidenceTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "general recurrence extraction, orbit prediction, and universal emulator direction",
+      "source_ref": "General Bit Predict/test_general_bit_predict.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "virtual_layer",
+        "agent",
         "compression",
         "reference"
       ],
@@ -60903,14 +62080,15 @@
       "top_level": "RAI"
     },
     {
-      "bytes": 10229,
-      "file_digest": "6c27028a6b2ad91ac8ced68cc57a670b",
+      "bytes": 11789,
+      "file_digest": "38cd2f924f68b2541baf85199284fda6",
       "markdown_surface": {
-        "heading_count": 6,
+        "heading_count": 7,
         "headings": [
           "Intelligent Emulation",
           "Current direction",
           "Quick start",
+          "Bit-prediction research",
           "Byte-language research",
           "Repository map",
           "Development"
@@ -61311,21 +62489,6 @@
         "agent"
       ],
       "top_level": "Use Case"
-    },
-    {
-      "bytes": 42011,
-      "file_digest": "ef74c6db43728f2ce668949ebf490b13",
-      "markdown_surface": {
-        "heading_count": 0,
-        "headings": []
-      },
-      "role_hint": "",
-      "source_ref": "VL compressed theory.md",
-      "suffix": ".md",
-      "tags": [
-        "compression"
-      ],
-      "top_level": "VL compressed theory.md"
     },
     {
       "bytes": 31117,
@@ -82169,7 +83332,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "5929462f17ae8ebfa515f09870a30149",
+      "file_digest": "f289a5fb597e3e2dae2738d6fd14e62e",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -82200,7 +83363,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "234b3b18250f0ab8c67b100b1bccc920",
+      "file_digest": "e65bdda7c2344979d132fcd762c0a15a",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -82222,6 +83385,26 @@
       "tags": [
         "agent"
       ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 3437,
+      "file_digest": "74440e30548282b1789eb3ff2335c538",
+      "markdown_surface": {
+        "heading_count": 6,
+        "headings": [
+          "Active cross-lane experiments and structural memory",
+          "Stage 9: choose a discriminating probe",
+          "Stage 10: retain discoveries without premature promotion",
+          "Limits",
+          "Two-source law discovery",
+          "Active probes for two-source laws"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/ACTIVE_CROSS_LANE_EXPERIMENTS_AND_MEMORY.md",
+      "suffix": ".md",
+      "tags": [],
       "top_level": "docs"
     },
     {
@@ -82288,6 +83471,40 @@
       "top_level": "docs"
     },
     {
+      "bytes": 8484,
+      "file_digest": "4486c1884076687f774f0f53cf3e9bc1",
+      "markdown_surface": {
+        "heading_count": 15,
+        "headings": [
+          "Bit prediction: from lane extrapolation to witnessed transition laws",
+          "Why this layer exists",
+          "Cross-repository synthesis",
+          "E-CPU: exact orbit navigation",
+          "In-Formation-Space: prediction is not observation",
+          "Structural Vision and observer algebra",
+          "E-CPU execution and recovery",
+          "First implementation",
+          "Second layer: coupled nonlinear Boolean observable flow",
+          "Important boundary from E-CPU PFG-001",
+          "Observer-specific state reconstruction",
+          "Legacy byte-daemon correction",
+          "Required next composition",
+          "Evaluation contract",
+          "Promotion boundary"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/BIT_PREDICTION_GROUND.md",
+      "suffix": ".md",
+      "tags": [
+        "emulation",
+        "proof",
+        "compression",
+        "reference"
+      ],
+      "top_level": "docs"
+    },
+    {
       "bytes": 2991,
       "file_digest": "601ffe2a397a9f43a5f64083b4f603d0",
       "markdown_surface": {
@@ -82337,18 +83554,76 @@
       "top_level": "docs"
     },
     {
-      "bytes": 1639,
-      "file_digest": "38b7a2b3d6f2870669fc60221e32b4ab",
+      "bytes": 1481,
+      "file_digest": "ba234d15d5849ed1185a47781d8ba026",
       "markdown_surface": {
-        "heading_count": 3,
+        "heading_count": 4,
+        "headings": [
+          "Composed transition evidence",
+          "Purpose",
+          "Evidence validation",
+          "Why this matters"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/COMPOSED_TRANSITION_EVIDENCE.md",
+      "suffix": ".md",
+      "tags": [],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 2731,
+      "file_digest": "d353141a3d18819b80c7727408bdefe2",
+      "markdown_surface": {
+        "heading_count": 4,
         "headings": [
           "Runtime contextual byte predictor",
           "Integration",
-          "Scope"
+          "Scope",
+          "Selective prediction and abstention"
         ]
       },
       "role_hint": "",
       "source_ref": "docs/CONTEXTUAL_BYTE_PREDICTOR_RUNTIME.md",
+      "suffix": ".md",
+      "tags": [
+        "compression"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 1341,
+      "file_digest": "7f3b2e76e39eb5edfa842289d04f538a",
+      "markdown_surface": {
+        "heading_count": 3,
+        "headings": [
+          "Cross-ISA verification of transition evidence",
+          "Integration",
+          "Result semantics"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/CROSS_ISA_TRANSITION_EVIDENCE.md",
+      "suffix": ".md",
+      "tags": [],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 2572,
+      "file_digest": "20f1930bf35c3b52aa0a5001636954f3",
+      "markdown_surface": {
+        "heading_count": 6,
+        "headings": [
+          "Cross-lane byte-law discovery",
+          "Purpose",
+          "Candidate families",
+          "Leakage-resistant protocol",
+          "Resource boundaries",
+          "Interpretation"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/CROSS_LANE_LAW_DISCOVERY.md",
       "suffix": ".md",
       "tags": [
         "compression"
@@ -82792,11 +84067,13 @@
       "top_level": "docs"
     },
     {
-      "bytes": 1379,
-      "file_digest": "d38b1bb0fde242b534fa6e2784754cd8",
+      "bytes": 2405,
+      "file_digest": "833b42ed6e0b11a7802527d77c3e5d7c",
       "markdown_surface": {
-        "heading_count": 2,
+        "heading_count": 4,
         "headings": [
+          "Semantic store prediction process log",
+          "2026-12-20",
           "Process log: deterministic semantic store prediction",
           "2026-12-20"
         ]
@@ -82824,6 +84101,38 @@
       "suffix": ".md",
       "tags": [
         "compression"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 12229,
+      "file_digest": "b34652b744cf08d997a1e78d65d3cff1",
+      "markdown_surface": {
+        "heading_count": 16,
+        "headings": [
+          "Ten-stage programme \u2014 process log",
+          "2026-12-21 \u2014 Programme kickoff",
+          "Repository and branch state",
+          "PR #49 measured scope",
+          "Architecture audit",
+          "Programme adjustment",
+          "Work initiated",
+          "Next",
+          "2026-12-21 \u2014 Ten-stage implementation progression",
+          "Merged increments",
+          "Cross-repository audit",
+          "Current Stage 9/10 increment",
+          "Next",
+          "2026-12-21 \u2014 Stage 7 cross-ISA evidence bridge",
+          "2026-12-21 \u2014 Stage 5 compositional transition evidence",
+          "2026-12-21 \u2014 Stage 3 multi-source law discovery"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/PROCESS_LOG_TEN_STAGE_EXECUTION.md",
+      "suffix": ".md",
+      "tags": [
+        "reference"
       ],
       "top_level": "docs"
     },
@@ -82896,6 +84205,27 @@
       "source_ref": "docs/RANGE_FIRST_SENSING.md",
       "suffix": ".md",
       "tags": [],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 2060,
+      "file_digest": "e94f18fa5773b032a4d76338556d1866",
+      "markdown_surface": {
+        "heading_count": 5,
+        "headings": [
+          "FileVisor / E-CPU recovery continuity gate",
+          "Purpose",
+          "Required live checks",
+          "Evaluation states",
+          "Replay versus re-execution"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/RECOVERY_CONTINUITY_GATE.md",
+      "suffix": ".md",
+      "tags": [
+        "emulation"
+      ],
       "top_level": "docs"
     },
     {
@@ -82995,6 +84325,23 @@
       "top_level": "docs"
     },
     {
+      "bytes": 1434,
+      "file_digest": "cb8d5aa6e71a382f3ef4c5c977cdfd91",
+      "markdown_surface": {
+        "heading_count": 1,
+        "headings": [
+          "Selective contextual prediction: held-out risk and coverage"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/SELECTIVE_RISK_COVERAGE.md",
+      "suffix": ".md",
+      "tags": [
+        "compression"
+      ],
+      "top_level": "docs"
+    },
+    {
       "bytes": 2780,
       "file_digest": "aaa34258d5e8f638a0e203ebacb57709",
       "markdown_surface": {
@@ -83014,11 +84361,15 @@
       "top_level": "docs"
     },
     {
-      "bytes": 1871,
-      "file_digest": "33c0d33bcb19c7217fe5f673221be909",
+      "bytes": 3177,
+      "file_digest": "fa1ea4639f5b81574e0d210be543f9bc",
       "markdown_surface": {
-        "heading_count": 5,
+        "heading_count": 9,
         "headings": [
+          "Semantic store prediction",
+          "Problem exposed by memory-footprint evaluation",
+          "Deterministic source-side rule",
+          "Evaluation boundary",
           "Deterministic semantic store prediction",
           "Motivation",
           "First supported slice",
@@ -83082,8 +84433,8 @@
       "top_level": "docs"
     },
     {
-      "bytes": 2891,
-      "file_digest": "e6f33ebd1ea770882e819b559272f7b5",
+      "bytes": 4076,
+      "file_digest": "2f36eab0060698811d8808911181c956",
       "markdown_surface": {
         "heading_count": 6,
         "headings": [
@@ -83140,6 +84491,42 @@
       "source_ref": "docs/STRUCTURAL_VISION_ADAPTER.md",
       "suffix": ".md",
       "tags": [],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 20343,
+      "file_digest": "6236d84dcac68d4ea27a5c1503816ffe",
+      "markdown_surface": {
+        "heading_count": 16,
+        "headings": [
+          "Ten-stage execution programme",
+          "Governing objective",
+          "Current implementation progress",
+          "Existing foundation discovered during programme kickoff",
+          "Stage 1 \u2014 Cycle-faithful emulation",
+          "Stage 2 \u2014 Universal transition evidence",
+          "Stage 3 \u2014 Automatic transition-law discovery",
+          "Stage 4 \u2014 Transition-aware bit prediction",
+          "Stage 5 \u2014 Compositional execution",
+          "Stage 6 \u2014 Recovery-aware execution",
+          "Stage 7 \u2014 Cross-architecture emulation",
+          "Stage 8 \u2014 Virtual Layer representation and interoperability",
+          "Stage 9 \u2014 Autonomous experimental discovery",
+          "Stage 10 \u2014 Evidence-governed computational laboratory",
+          "Programme-wide scorecard",
+          "Promotion vocabulary"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/TEN_STAGE_EXECUTION_PROGRAMME.md",
+      "suffix": ".md",
+      "tags": [
+        "emulation",
+        "virtual_layer",
+        "agent",
+        "compression",
+        "reference"
+      ],
       "top_level": "docs"
     },
     {
@@ -83300,7 +84687,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "a542d175c9aa281b2884c681c37421f3",
+      "file_digest": "bfea221a5b1e514c73d75761c480b518",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -83323,7 +84710,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "82aa4e6902a886c30a29c2c69885d2d8",
+      "file_digest": "dfdb0300c8ae24b01c286ee48230af3d",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -83355,7 +84742,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "812f6c52855e3caa00540bd4b728d2a2",
+      "file_digest": "5ef3a792df6b414bfd4f0c8c2817c6d8",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -83376,7 +84763,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "61d1af5f6609db4930ee59c49c051f60",
+      "file_digest": "fcb3f64f49f7eaef5ef4f43f947c1242",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -83408,8 +84795,8 @@
       "top_level": "docs"
     },
     {
-      "bytes": 1391,
-      "file_digest": "789e4791c3a08c591821d32fd38c206c",
+      "bytes": 1389,
+      "file_digest": "444a40ddb924fe3f9cad034cb80ebeb0",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -83434,7 +84821,7 @@
     },
     {
       "bytes": 14945,
-      "file_digest": "6f95cd9b1f2fe9025d99626c9d221693",
+      "file_digest": "5b367e96ddbb353bdcf9c2796ace89a2",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -83501,8 +84888,8 @@
       "top_level": "examples"
     },
     {
-      "bytes": 8596,
-      "file_digest": "397b898e1514cade0c0782cff5b4e3e9",
+      "bytes": 10296,
+      "file_digest": "dbb52941b2e8d3efbb631536e29363b6",
       "python_surface": {
         "class_count": 0,
         "function_count": 0,
@@ -83771,6 +85158,439 @@
       "top_level": "intelligent_emulation"
     },
     {
+      "bytes": 6830,
+      "file_digest": "b31c624998041248191f21fb04d8b2a9",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 10,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 13,
+            "name": "_parity",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 17,
+            "name": "_solve_gf2",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 54,
+            "name": "_matrix_apply",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 61,
+            "name": "_matrix_multiply",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 76,
+            "name": "_matrix_power",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 89,
+            "method_count": 2,
+            "name": "BitTraceModel"
+          },
+          {
+            "kind": "method",
+            "line": 100,
+            "name": "order",
+            "owner": "BitTraceModel",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 103,
+            "name": "evaluate",
+            "owner": "BitTraceModel",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 128,
+            "name": "_recurrence_rows",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 138,
+            "name": "infer_bit_trace",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 3,
+              "keyword_only_count": 3,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 165,
+            "name": "admit",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/bit_prediction.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "compression",
+        "reference"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 11879,
+      "file_digest": "57f71d7659a4f4dfba0a9bc8f5b267e5",
+      "python_surface": {
+        "class_count": 4,
+        "function_count": 16,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 14,
+            "method_count": 0,
+            "name": "BooleanFlowRefused"
+          },
+          {
+            "kind": "function",
+            "line": 21,
+            "name": "_anf",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 34,
+            "name": "_anf_add",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 38,
+            "name": "_anf_multiply",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 53,
+            "name": "_pullback",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 5,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 70,
+            "name": "_eval_anf",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 78,
+            "name": "_apply_transition",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 85,
+            "name": "_poly_remainder",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 92,
+            "name": "_poly_multiply_mod",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 105,
+            "name": "_poly_power_mod",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 118,
+            "method_count": 2,
+            "name": "BooleanObservableFlow"
+          },
+          {
+            "kind": "method",
+            "line": 131,
+            "name": "rank",
+            "owner": "BooleanObservableFlow",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 134,
+            "name": "observe",
+            "owner": "BooleanObservableFlow",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 147,
+            "name": "infer_boolean_observable_flow",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 4,
+              "keyword_only_count": 4,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 248,
+            "method_count": 1,
+            "name": "BooleanStatePrediction"
+          },
+          {
+            "kind": "method",
+            "line": 256,
+            "name": "complete",
+            "owner": "BooleanStatePrediction",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 261,
+            "method_count": 2,
+            "name": "BooleanStateFlow"
+          },
+          {
+            "kind": "method",
+            "line": 269,
+            "name": "output_width",
+            "owner": "BooleanStateFlow",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 272,
+            "name": "predict",
+            "owner": "BooleanStateFlow",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 287,
+            "name": "infer_boolean_state_flow",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 4,
+              "keyword_only_count": 4,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/boolean_flow.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "compression"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
       "bytes": 7544,
       "file_digest": "f012b5659c0d02a23691cf50eadab34e",
       "python_surface": {
@@ -83952,6 +85772,234 @@
       "tags": [
         "emulation",
         "compression",
+        "reference"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 6586,
+      "file_digest": "b854fb86330f06f5f719b40949bd2bff",
+      "python_surface": {
+        "class_count": 2,
+        "function_count": 14,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 20,
+            "method_count": 0,
+            "name": "CompositionError"
+          },
+          {
+            "kind": "class",
+            "line": 25,
+            "method_count": 13,
+            "name": "ComposedTransitionBundle"
+          },
+          {
+            "kind": "method",
+            "line": 29,
+            "name": "__post_init__",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 53,
+            "name": "target_id",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 57,
+            "name": "target_revision",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 61,
+            "name": "initial_observation_digest",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 65,
+            "name": "final_observation_digest",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 69,
+            "name": "transition_bundle_digests",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 73,
+            "name": "claim_digests",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 77,
+            "name": "operation_ids",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 81,
+            "name": "event_digests",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 88,
+            "name": "_body",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 104,
+            "name": "composition_digest",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 107,
+            "name": "to_dict",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 110,
+            "name": "validate_evidence",
+            "owner": "ComposedTransitionBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 148,
+            "name": "compose_transition_bundles",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/composition.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "proof",
         "reference"
       ],
       "top_level": "intelligent_emulation"
@@ -84318,6 +86366,542 @@
       "tags": [
         "emulation",
         "compression"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 34269,
+      "file_digest": "5eab518a15d6a028057c445f939deaa9",
+      "python_surface": {
+        "class_count": 7,
+        "function_count": 31,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 22,
+            "method_count": 0,
+            "name": "CrossLaneError"
+          },
+          {
+            "kind": "class",
+            "line": 27,
+            "method_count": 7,
+            "name": "CrossLaneRelation"
+          },
+          {
+            "kind": "method",
+            "line": 40,
+            "name": "__post_init__",
+            "owner": "CrossLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 70,
+            "name": "predict_value",
+            "owner": "CrossLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 78,
+            "name": "evaluate",
+            "owner": "CrossLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 85,
+            "name": "validation_exact",
+            "owner": "CrossLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 89,
+            "name": "holdout_exact",
+            "owner": "CrossLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 93,
+            "name": "relation_digest",
+            "owner": "CrossLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 96,
+            "name": "to_dict",
+            "owner": "CrossLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 124,
+            "method_count": 3,
+            "name": "CrossLaneDiscoveryReport"
+          },
+          {
+            "kind": "method",
+            "line": 137,
+            "name": "validated_relations",
+            "owner": "CrossLaneDiscoveryReport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 142,
+            "name": "holdout_exact_relations",
+            "owner": "CrossLaneDiscoveryReport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 145,
+            "name": "to_dict",
+            "owner": "CrossLaneDiscoveryReport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 161,
+            "name": "_lane_selection",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 178,
+            "name": "_best_affine",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 202,
+            "name": "discover_cross_lane_relations",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 5,
+              "keyword_only_count": 5,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 276,
+            "name": "predict",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 320,
+            "method_count": 2,
+            "name": "CrossLaneProbePlan"
+          },
+          {
+            "kind": "method",
+            "line": 334,
+            "name": "plan_digest",
+            "owner": "CrossLaneProbePlan",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 337,
+            "name": "to_dict",
+            "owner": "CrossLaneProbePlan",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 362,
+            "name": "plan_cross_lane_probe",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 4,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 441,
+            "method_count": 7,
+            "name": "MultiLaneRelation"
+          },
+          {
+            "kind": "method",
+            "line": 454,
+            "name": "__post_init__",
+            "owner": "MultiLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 480,
+            "name": "predict_values",
+            "owner": "MultiLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 492,
+            "name": "evaluate",
+            "owner": "MultiLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 499,
+            "name": "validation_exact",
+            "owner": "MultiLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 503,
+            "name": "holdout_exact",
+            "owner": "MultiLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 506,
+            "name": "to_dict",
+            "owner": "MultiLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 523,
+            "name": "relation_digest",
+            "owner": "MultiLaneRelation",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 528,
+            "method_count": 3,
+            "name": "MultiLaneDiscoveryReport"
+          },
+          {
+            "kind": "method",
+            "line": 539,
+            "name": "validated_relations",
+            "owner": "MultiLaneDiscoveryReport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 543,
+            "name": "holdout_exact_relations",
+            "owner": "MultiLaneDiscoveryReport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 546,
+            "name": "to_dict",
+            "owner": "MultiLaneDiscoveryReport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 562,
+            "name": "discover_multi_lane_relations",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 3,
+              "keyword_only_count": 5,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 673,
+            "method_count": 2,
+            "name": "MultiLaneProbePlan"
+          },
+          {
+            "kind": "method",
+            "line": 686,
+            "name": "to_dict",
+            "owner": "MultiLaneProbePlan",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 711,
+            "name": "plan_digest",
+            "owner": "MultiLaneProbePlan",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 715,
+            "name": "plan_multi_lane_probe",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 5,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/cross_lane.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "proof",
+        "compression",
+        "reference"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 3869,
+      "file_digest": "1c61528a2e16caf7d2c44a51f0169a9e",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 1,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 18,
+            "method_count": 0,
+            "name": "DiscoveryMemoryError"
+          },
+          {
+            "kind": "function",
+            "line": 22,
+            "name": "record_cross_lane_discoveries",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/discovery_memory.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "reference"
       ],
       "top_level": "intelligent_emulation"
     },
@@ -87284,8 +89868,8 @@
       "top_level": "intelligent_emulation"
     },
     {
-      "bytes": 28654,
-      "file_digest": "04d218af28b65c24f4ec6775f5e69aeb",
+      "bytes": 29683,
+      "file_digest": "a9b19583a1fc85563eae114ffd695fc7",
       "python_surface": {
         "class_count": 8,
         "function_count": 15,
@@ -87542,8 +90126,8 @@
             "owner": "",
             "signature_shape": {
               "async": false,
-              "default_count": 1,
-              "keyword_only_count": 1,
+              "default_count": 2,
+              "keyword_only_count": 2,
               "kwarg": false,
               "positional_count": 2,
               "vararg": false
@@ -88429,6 +91013,142 @@
       "top_level": "intelligent_emulation"
     },
     {
+      "bytes": 9603,
+      "file_digest": "53a7d791628716fbf6422e37282f6304",
+      "python_surface": {
+        "class_count": 3,
+        "function_count": 7,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 21,
+            "method_count": 0,
+            "name": "RecoveryContinuityError"
+          },
+          {
+            "kind": "class",
+            "line": 26,
+            "method_count": 1,
+            "name": "RecoveryContinuityAssessment"
+          },
+          {
+            "kind": "method",
+            "line": 40,
+            "name": "to_dict",
+            "owner": "RecoveryContinuityAssessment",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 58,
+            "method_count": 6,
+            "name": "RecoveryContinuityGate"
+          },
+          {
+            "kind": "method",
+            "line": 70,
+            "name": "from_checkpoints",
+            "owner": "RecoveryContinuityGate",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 129,
+            "name": "__post_init__",
+            "owner": "RecoveryContinuityGate",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 160,
+            "name": "_body",
+            "owner": "RecoveryContinuityGate",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 174,
+            "name": "gate_digest",
+            "owner": "RecoveryContinuityGate",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 177,
+            "name": "to_dict",
+            "owner": "RecoveryContinuityGate",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 180,
+            "name": "evaluate",
+            "owner": "RecoveryContinuityGate",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/recovery_continuity.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "proof",
+        "reference"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
       "bytes": 6555,
       "file_digest": "9c88cbf8d6395a2c770894e73b598c01",
       "python_surface": {
@@ -89193,6 +91913,214 @@
       "tags": [
         "emulation",
         "proof"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 10988,
+      "file_digest": "82d6ba00660b5f80eb8611234cadfb6e",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 13,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 26,
+            "name": "_text",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 32,
+            "name": "_sha256",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 44,
+            "name": "_freeze",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 62,
+            "name": "_thaw",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 70,
+            "name": "_digest_tuple",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 80,
+            "method_count": 8,
+            "name": "TransitionEvidenceBundle"
+          },
+          {
+            "kind": "method",
+            "line": 103,
+            "name": "__post_init__",
+            "owner": "TransitionEvidenceBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 142,
+            "name": "predicted_output_digest",
+            "owner": "TransitionEvidenceBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 145,
+            "name": "claim_payload",
+            "owner": "TransitionEvidenceBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 161,
+            "name": "claim_digest",
+            "owner": "TransitionEvidenceBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 164,
+            "name": "to_dict",
+            "owner": "TransitionEvidenceBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 174,
+            "name": "from_dict",
+            "owner": "TransitionEvidenceBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 194,
+            "name": "bundle_digest",
+            "owner": "TransitionEvidenceBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 197,
+            "name": "validate_links",
+            "owner": "TransitionEvidenceBundle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/transition_evidence.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "proof",
+        "compression"
       ],
       "top_level": "intelligent_emulation"
     },
@@ -90310,6 +93238,381 @@
       "top_level": "tests"
     },
     {
+      "bytes": 2099,
+      "file_digest": "6b7d4ba7afdeb8b9c5182e3c8212dcc9",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 6,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 8,
+            "name": "_sequence",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 18,
+            "name": "test_gf2_recurrence_is_identified_and_predicts_heldout",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 28,
+            "name": "test_gf2_recurrence_supports_random_access",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 39,
+            "name": "test_constant_and_periodic_laws_are_preferred",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 46,
+            "name": "test_unpredictable_holdout_is_not_promoted",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 51,
+            "name": "test_invalid_inputs_fail_closed",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_bit_prediction.py",
+      "suffix": ".py",
+      "tags": [
+        "compression",
+        "reference"
+      ],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 4781,
+      "file_digest": "5c3abece045a775a0bb563912e5c7175",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 11,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 11,
+            "name": "_step",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 22,
+            "name": "_observe",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 30,
+            "name": "test_nonlinear_coupled_boolean_flow_matches_direct_execution",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 44,
+            "name": "test_carry_coupled_bit_machine_is_a_boolean_flow",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 61,
+            "name": "_state_at",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 76,
+            "name": "test_random_access_is_consistent_at_huge_coordinates",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 85,
+            "name": "test_rank_budget_refuses_exponential_increment_closure",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 96,
+            "name": "test_invalid_state_and_coordinate_are_rejected",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 104,
+            "name": "test_zero_observer_and_width_budget_refuse",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 115,
+            "name": "test_observer_bundle_reconstructs_coupled_machine_state",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 131,
+            "name": "test_state_flow_preserves_unknown_lanes_instead_of_guessing",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_boolean_flow.py",
+      "suffix": ".py",
+      "tags": [
+        "reference"
+      ],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 5837,
+      "file_digest": "a403819a1e5d509d334321b7f5f7a5de",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 6,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 17,
+            "name": "_chain",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 81,
+            "name": "test_composes_contiguous_transition_evidence_and_preserves_order",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 93,
+            "name": "test_composition_rejects_gaps_and_target_revision_changes",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 106,
+            "name": "test_composition_requires_observed_outcomes_and_two_steps",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 115,
+            "name": "test_composed_evidence_requires_supported_verification_only_when_requested",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 123,
+            "name": "test_composed_evidence_rejects_missing_and_unrelated_evidence_entries",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_composition.py",
+      "suffix": ".py",
+      "tags": [],
+      "top_level": "tests"
+    },
+    {
       "bytes": 7837,
       "file_digest": "65735f299e24b28c48bcb74b4d392ac0",
       "python_surface": {
@@ -90526,6 +93829,436 @@
         "emulation",
         "proof",
         "compression"
+      ],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 12042,
+      "file_digest": "d0401db53b5289b2b0af004432fee059",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 19,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 12,
+            "name": "_affine_frames",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 19,
+            "name": "test_discovers_affine_cross_lane_law_on_disjoint_suffixes",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 35,
+            "name": "test_holdout_is_evaluation_only_and_can_refute_training_law",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 51,
+            "name": "test_discovers_xor_relation_without_confusing_it_with_affine_fit",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 67,
+            "name": "test_wide_trace_requires_explicit_bounded_lane_selection",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 77,
+            "name": "test_pair_budget_is_enforced_before_search",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 86,
+            "name": "test_rejects_invalid_splits_and_inconsistent_frames",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 98,
+            "name": "test_active_probe_plan_selects_a_byte_that_separates_candidate_laws",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 120,
+            "name": "test_active_probe_plan_reports_when_candidate_domain_cannot_discriminate",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 139,
+            "name": "test_active_probe_plan_enforces_candidate_and_input_budgets",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 162,
+            "name": "_multi_source_frames",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 175,
+            "name": "test_discovers_two_source_modular_addition_law",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 189,
+            "name": "test_discovers_directional_two_source_subtraction_without_reordering_lanes",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 208,
+            "name": "test_discovers_two_source_xor_law",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 220,
+            "name": "test_multi_source_holdout_can_refute_training_law",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 234,
+            "name": "test_multi_source_discovery_enforces_triple_budget_and_lane_selection",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 248,
+            "name": "test_multi_lane_probe_plan_separates_addition_and_xor_candidates",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 271,
+            "name": "test_multi_lane_probe_plan_reports_non_discriminating_domain",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 290,
+            "name": "test_multi_lane_probe_plan_enforces_pair_and_candidate_budgets",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_cross_lane.py",
+      "suffix": ".py",
+      "tags": [
+        "agent",
+        "compression"
+      ],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 5087,
+      "file_digest": "dcfc074249d73a6d97de531772f85fb8",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 9,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 19,
+            "name": "_report",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 33,
+            "name": "_witness",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 46,
+            "name": "test_discoveries_enter_memory_as_hypotheses_without_witnesses",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 57,
+            "name": "test_subject_bound_independent_witness_promotes_exact_relation",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 72,
+            "name": "test_holdout_residual_blocks_promotion_even_with_support_witness",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 88,
+            "name": "test_conflicting_subject_bound_witnesses_remain_conflict",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 104,
+            "name": "test_memory_adapter_rejects_witness_borrowing_and_unknown_relation",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 119,
+            "name": "test_memory_adapter_rejects_invalid_residual_threshold",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 125,
+            "name": "test_multi_lane_discovery_enters_structural_memory_as_hypothesis",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_discovery_memory.py",
+      "suffix": ".py",
+      "tags": [
+        "proof",
+        "reference"
       ],
       "top_level": "tests"
     },
@@ -91936,6 +95669,81 @@
       "source_ref": "tests/test_istar8_adapter.py",
       "suffix": ".py",
       "tags": [],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 1567,
+      "file_digest": "02adf89fb88c71a6876ba886d521cdda",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 4,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 13,
+            "name": "_fibonacci_bytes",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 20,
+            "name": "test_byte_daemon_confidence_uses_disjoint_holdout",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 31,
+            "name": "test_training_fit_does_not_hide_a_holdout_escape",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 42,
+            "name": "test_short_trace_is_not_promoted_without_a_holdout",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_legacy_byte_daemon_holdout.py",
+      "suffix": ".py",
+      "tags": [
+        "agent",
+        "compression"
+      ],
       "top_level": "tests"
     },
     {
@@ -93501,6 +97309,165 @@
       "top_level": "tests"
     },
     {
+      "bytes": 6628,
+      "file_digest": "16a3c7ecedb9de652fed1fa2a1adfe34",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 10,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 21,
+            "name": "_fv_digest",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 25,
+            "name": "_artifact",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 29,
+            "name": "_filevisor_checkpoint",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 75,
+            "name": "_ecpu_checkpoint",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 102,
+            "name": "test_gate_binds_both_checkpoints_and_preserves_pending_publication",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 113,
+            "name": "test_missing_live_checks_leave_gate_incomplete",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 125,
+            "name": "test_any_failed_live_check_blocks_native_restore",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 137,
+            "name": "test_all_live_checks_only_make_native_restore_eligible_not_authorized",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 149,
+            "name": "test_checkpoint_without_dag_does_not_require_dag_frontier_check",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 156,
+            "name": "test_gate_rejects_unknown_or_non_boolean_live_results",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_recovery_continuity.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "proof"
+      ],
+      "top_level": "tests"
+    },
+    {
       "bytes": 4076,
       "file_digest": "460ef8e2dc909f00b26ea0217f177222",
       "python_surface": {
@@ -94315,6 +98282,210 @@
       "source_ref": "tests/test_trace_ground.py",
       "suffix": ".py",
       "tags": [],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 5628,
+      "file_digest": "363e489f677f63d8657d2649b863ce79",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 5,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 19,
+            "name": "_transition",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 84,
+            "name": "test_cross_isa_verification_binds_transition_context_for_bundle_validation",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 97,
+            "name": "test_cross_isa_parity_without_context_cannot_satisfy_transition_bundle_links",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 107,
+            "name": "test_cross_isa_context_digests_are_validated_and_unique",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 120,
+            "name": "test_cross_isa_refutation_remains_refutation_when_context_is_linked",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_transition_cross_isa.py",
+      "suffix": ".py",
+      "tags": [
+        "proof"
+      ],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 5087,
+      "file_digest": "3aea1d1e36258aa20b8899134945c435",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 7,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 14,
+            "name": "_fixtures",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 65,
+            "name": "test_transition_bundle_round_trip_and_digest_stability",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 74,
+            "name": "test_transition_bundle_keeps_claim_digest_separate_from_later_evidence",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 81,
+            "name": "test_transition_bundle_rejects_missing_observation_and_wrong_model",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 90,
+            "name": "test_transition_bundle_requires_verifier_to_bind_all_evidence",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 100,
+            "name": "test_transition_bundle_rejects_wrong_verification_subject",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 108,
+            "name": "test_transition_bundle_data_is_immutable",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_transition_evidence.py",
+      "suffix": ".py",
+      "tags": [
+        "proof"
+      ],
       "top_level": "tests"
     },
     {
@@ -96152,13 +100323,13 @@
         "virtual_layer",
         "proof"
       ],
-      "file_count": 36,
-      "indexed_file_count": 36,
-      "python_class_count": 28,
-      "python_function_count": 196,
+      "file_count": 41,
+      "indexed_file_count": 41,
+      "python_class_count": 37,
+      "python_function_count": 237,
       "role_hint": "6502 byte prediction and structural recurrence experiments",
       "subsystem": "8bit Predict",
-      "subsystem_digest": "e3a4469804f8dc94631243c7",
+      "subsystem_digest": "7406cd257578962a2a99c769",
       "visibility": "public_safe"
     },
     {
@@ -96194,19 +100365,6 @@
       "role_hint": "agent-facing service, receipts, proof benchmarks, funding packets, and Cell-0 distribution",
       "subsystem": "A_Infra",
       "subsystem_digest": "9e975a605bb7cf0e9193d98e",
-      "visibility": "public_safe"
-    },
-    {
-      "dominant_tags": [
-        "agent"
-      ],
-      "file_count": 1,
-      "indexed_file_count": 1,
-      "python_class_count": 0,
-      "python_function_count": 0,
-      "role_hint": "",
-      "subsystem": "Autonomous Agent Economics and Stigmergy.md",
-      "subsystem_digest": "9c896c67b0bac312538a6d14",
       "visibility": "public_safe"
     },
     {
@@ -96250,17 +100408,17 @@
         "emulation",
         "compression",
         "reference",
+        "virtual_layer",
         "agent",
-        "proof",
-        "virtual_layer"
+        "proof"
       ],
-      "file_count": 15,
-      "indexed_file_count": 15,
-      "python_class_count": 39,
-      "python_function_count": 158,
+      "file_count": 17,
+      "indexed_file_count": 17,
+      "python_class_count": 41,
+      "python_function_count": 188,
       "role_hint": "general recurrence extraction, orbit prediction, and universal emulator direction",
       "subsystem": "General Bit Predict",
-      "subsystem_digest": "860f68d862916005ed658262",
+      "subsystem_digest": "4b77be2f2285ad1d328a3730",
       "visibility": "public_safe"
     },
     {
@@ -96379,19 +100537,6 @@
     },
     {
       "dominant_tags": [
-        "compression"
-      ],
-      "file_count": 1,
-      "indexed_file_count": 1,
-      "python_class_count": 0,
-      "python_function_count": 0,
-      "role_hint": "",
-      "subsystem": "VL compressed theory.md",
-      "subsystem_digest": "7c22b0deb60dbcf98ed76c71",
-      "visibility": "public_safe"
-    },
-    {
-      "dominant_tags": [
         "virtual_layer",
         "compression",
         "agent",
@@ -96435,13 +100580,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 62,
-      "indexed_file_count": 57,
+      "file_count": 71,
+      "indexed_file_count": 66,
       "python_class_count": 0,
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": "docs",
-      "subsystem_digest": "36c5178819d239732938181a",
+      "subsystem_digest": "17ceb6173117b9aedb4c7a4f",
       "visibility": "public_safe"
     },
     {
@@ -96465,13 +100610,13 @@
         "compression",
         "virtual_layer"
       ],
-      "file_count": 33,
-      "indexed_file_count": 33,
-      "python_class_count": 103,
-      "python_function_count": 384,
+      "file_count": 40,
+      "indexed_file_count": 40,
+      "python_class_count": 122,
+      "python_function_count": 476,
       "role_hint": "",
       "subsystem": "intelligent_emulation",
-      "subsystem_digest": "585755a37b2f15558762fd43",
+      "subsystem_digest": "0567700b23f906fa73a18778",
       "visibility": "public_safe"
     },
     {
@@ -96494,13 +100639,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 30,
-      "indexed_file_count": 30,
+      "file_count": 39,
+      "indexed_file_count": 39,
       "python_class_count": 1,
-      "python_function_count": 327,
+      "python_function_count": 404,
       "role_hint": "",
       "subsystem": "tests",
-      "subsystem_digest": "5e6d264816e010d8892b0e68",
+      "subsystem_digest": "2e1fea2169b35bad8fe8b905",
       "visibility": "public_safe"
     },
     {

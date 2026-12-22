@@ -1,5 +1,5 @@
 {
-  "architecture_digest": "8d32ecbf5d722f40585c34bae8ff0bd3ced8c18c5e8ba2da549c960e55914f39",
+  "architecture_digest": "cbdd48a77ade240b06c7e4b182f8ba2a475ffae4b946195913179bd8678c4af8",
   "architecture_kind": "continuous_agent_and_agent_production_graph",
   "edge_count": 8,
   "edges": [
@@ -76,7 +76,7 @@
       "to": "economics.stigmergic_selection"
     }
   ],
-  "generated_at": "2026-12-21T14:44:46+00:00",
+  "generated_at": "2026-12-22T00:16:48+00:00",
   "limitations": [
     "This descriptor is an architecture bridge, not proof that external economic closure has occurred.",
     "Procedural blueprints are receipt-first architecture coordinates, not trained dense checkpoints.",
@@ -169,14 +169,14 @@
       "claim_class": "architecture_coordinate",
       "governing_math": "d(q1,q2)=acos(abs(q1 dot q2)); match iff d < epsilon",
       "layer": "law_memory",
-      "node_digest": "5e46f4fcaf4c0bff67eeb4b3f851b028",
+      "node_digest": "7754656fafbe466485f7761edbfc34b5",
       "node_id": "gbp.living_atlas",
       "proof_gate": "confirmed grounds require source trace evidence and near-duplicate updates instead of duplicated claims",
       "role": "Index confirmed structural laws by S3 geodesic coordinates for cross-architecture reuse.",
       "source_refs": [
         {
-          "byte_length": 16591,
-          "file_digest": "2f6034626d2214f443a8debd71b7d7fb",
+          "byte_length": 16573,
+          "file_digest": "7b0555a11866ff1c64b7ea28b033b9b5",
           "present": true,
           "role": "S3 geodesic index of confirmed laws",
           "source_ref": "General Bit Predict/living_atlas.py"
@@ -290,15 +290,15 @@
       "claim_class": "not_yet_economic_closure",
       "governing_math": "a*=argmax_a E(value|a)+proof_gain+reuse_gain-risk-compute_cost-proof_debt",
       "layer": "funding",
-      "node_digest": "4cad1be7a5eb8d9c34ede6e06cf65fa8",
+      "node_digest": "93144338a9731b7b264f48578edcdae7",
       "node_id": "economics.stigmergic_selection",
       "proof_gate": "Level 5 metabolism only after external value receipt changes future policy",
       "role": "Select blocked intents, publish proof-bearing artifacts, and mutate future target choice from external signals.",
       "source_refs": [
         {
-          "byte_length": 63196,
-          "file_digest": "de2e35b8dd2bfe95c161edaf9015d6e5",
-          "present": true,
+          "byte_length": 0,
+          "file_digest": "",
+          "present": false,
           "role": "observe-transform-prove-expose-exchange-memory loop",
           "source_ref": "Autonomous Agent Economics and Stigmergy.md"
         },
@@ -329,8 +329,8 @@
   "public_safe": true,
   "schema": "intelligent_emulation.agent_continuity_architecture.v1",
   "source_summary": {
-    "missing_source_count": 0,
-    "present_source_count": 21
+    "missing_source_count": 1,
+    "present_source_count": 20
   },
   "success_ladder": {
     "current_floor": "Level 0/1 public proof-bearing descriptors and route pulses",
