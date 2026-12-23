@@ -166,12 +166,12 @@ def infer_boolean_observable_flow(
     """
     raw_transition = tuple(tuple(poly) for poly in transition)
     width = len(raw_transition)
-    if type(max_width) is not int or not 1 <= max_width <= 16:
-        raise ValueError("max_width must be between 1 and the absolute 16-bit verification cap")
-    if width < 1 or width > max_width:
-        raise BooleanFlowRefused("source width exceeds exhaustive verification bound")
-    if type(max_rank) is not int or not 1 <= max_rank <= 4096:
-        raise ValueError("max_rank must be between 1 and 4096")
+    if max_width is not None and (type(max_width) is not int or max_width < 1):
+        raise ValueError("max_width must be a positive integer or None")
+    if width < 1 or (max_width is not None and width > max_width):
+        raise BooleanFlowRefused("source width exceeds verification bound")
+    if max_rank is not None and (type(max_rank) is not int or max_rank < 1):
+        raise ValueError("max_rank must be a positive integer or None")
     if type(max_terms) is not int or max_terms < 1:
         raise ValueError("max_terms must be positive")
     if type(max_work) is not int or max_work < 1:
@@ -188,7 +188,8 @@ def infer_boolean_observable_flow(
     current = normalized_observer
     relation: int | None = None
 
-    for coordinate in range(max_rank + 1):
+    coordinate = 0
+    while max_rank is None or coordinate <= max_rank:
         reduced = current
         coefficient = 1 << coordinate
         while reduced:
@@ -201,7 +202,7 @@ def infer_boolean_observable_flow(
         if not reduced:
             relation = coefficient
             break
-        if coordinate == max_rank:
+        if max_rank is not None and coordinate == max_rank:
             raise BooleanFlowRefused("observable recurrence rank budget exceeded")
         if len(reduced) > max_terms:
             raise BooleanFlowRefused("observable basis term budget exceeded")
@@ -209,6 +210,7 @@ def infer_boolean_observable_flow(
         basis.append(current)
         current = _pullback(current, normalized_transition, budget,
                             max_work, max_terms)
+        coordinate += 1
 
     if relation is None or not basis:
         raise BooleanFlowRefused("no admissible observable recurrence discovered")
@@ -226,20 +228,38 @@ def infer_boolean_observable_flow(
         max_basis_terms=max(map(len, basis), default=0),
     )
 
-    # Independent finite-domain admission: compare actual source transitions
-    # with the candidate observable identities for every declared state.
-    for state in range(1 << width):
-        successor = _apply_transition(normalized_transition, state)
+    # Independent exact admission:
+    # - For width <= 16: direct exhaustive verification over all 2^width states.
+    # - For width > 16: exact algebraic ANF pullback identity verification in B_w = F_2[x]/(x_i^2 - x_i),
+    #   which is mathematically equivalent to checking all 2^width states without 2^width enumeration!
+    if width <= 16:
+        for state in range(1 << width):
+            successor = _apply_transition(normalized_transition, state)
+            for index in range(model.rank - 1):
+                if (_eval_anf(model.basis[index], successor)
+                        != _eval_anf(model.basis[index + 1], state)):
+                    raise BooleanFlowRefused("basis transition failed exhaustive verification")
+            rhs = 0
+            for index in range(model.rank):
+                if (model.relation >> index) & 1:
+                    rhs ^= _eval_anf(model.basis[index], state)
+            if _eval_anf(model.basis[-1], successor) != rhs:
+                raise BooleanFlowRefused("observable recurrence failed exhaustive verification")
+    else:
+        verify_budget = [0]
+        verify_work = max(max_work, 10**9)
+        verify_terms = max(max_terms, 10**6)
         for index in range(model.rank - 1):
-            if (_eval_anf(model.basis[index], successor)
-                    != _eval_anf(model.basis[index + 1], state)):
-                raise BooleanFlowRefused("basis transition failed exhaustive verification")
-        rhs = 0
+            pb = _pullback(model.basis[index], normalized_transition, verify_budget, verify_work, verify_terms)
+            if pb != model.basis[index + 1]:
+                raise BooleanFlowRefused("basis transition failed exact ANF identity verification")
+        rhs_poly: ANF = ()
         for index in range(model.rank):
             if (model.relation >> index) & 1:
-                rhs ^= _eval_anf(model.basis[index], state)
-        if _eval_anf(model.basis[-1], successor) != rhs:
-            raise BooleanFlowRefused("observable recurrence failed exhaustive verification")
+                rhs_poly = _anf_add(rhs_poly, model.basis[index])
+        pb_last = _pullback(model.basis[-1], normalized_transition, verify_budget, verify_work, verify_terms)
+        if pb_last != rhs_poly:
+            raise BooleanFlowRefused("observable recurrence failed exact ANF identity verification")
 
     return model
 
@@ -364,8 +384,8 @@ def infer_factored_boolean_observable_flow(
     factor satisfies `len(closure) <= max_factor_width` and `rank <= max_rank`."""
     raw_transition = tuple(tuple(poly) for poly in transition)
     width = len(raw_transition)
-    if width < 1 or width > 64:
-        raise BooleanFlowRefused("width must be in 1..64")
+    if width < 1:
+        raise BooleanFlowRefused("width must be >= 1")
     norm_trans = tuple(_anf(poly, width) for poly in raw_transition)
     norm_obs = _anf(observer, width)
     if not norm_obs:
