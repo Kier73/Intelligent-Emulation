@@ -143,3 +143,22 @@ def test_state_flow_preserves_unknown_lanes_instead_of_guessing() -> None:
     assert not (prediction.known_mask & 2)
     assert not prediction.complete
     assert model.lane_refusals[1] is not None
+
+
+def test_factored_boolean_observable_flow_product_exact() -> None:
+    from intelligent_emulation.boolean_flow import infer_factored_boolean_observable_flow
+
+    # Two independent 4-bit nonlinear shifts whose product observable x_0 * x_4 factors cleanly
+    transition = (
+        (1, 6, 8), (1,), (2,), (4,),
+        (16, 96, 128), (16,), (32,), (64,),
+    )
+    observer = (1 | 16,)
+    flow = infer_factored_boolean_observable_flow(transition, observer, max_factor_width=4, max_rank=32)
+    assert len(flow.factor_flows) == 2
+    state = 0b1101_0110
+    cur = state
+    for t in range(50):
+        assert flow.observe(state, t) == ((cur & 1) & ((cur >> 4) & 1))
+        cur = _step(transition, cur)
+

@@ -324,3 +324,152 @@ def infer_boolean_state_flow(
         models=tuple(models),
         lane_refusals=tuple(refusals),
     )
+
+
+@dataclass(frozen=True)
+class FactoredBooleanObservableFlow:
+    """Factored observable flow decomposing a coupled Boolean machine into invariant closure factors."""
+
+    width: int
+    factor_var_indices: tuple[tuple[int, ...], ...]
+    factor_flows: tuple[BooleanObservableFlow, ...]
+    combinator_anf: ANF
+
+    def observe(self, state: int, coordinate: int) -> int:
+        if type(state) is not int or not 0 <= state < (1 << self.width):
+            raise ValueError("state must be an in-range packed Boolean state")
+        if type(coordinate) is not int or coordinate < 0:
+            raise ValueError("coordinate must be a non-negative integer")
+        packed = 0
+        for idx, (v_idxs, flow) in enumerate(zip(self.factor_var_indices, self.factor_flows)):
+            local_s = 0
+            for l_pos, amb_v in enumerate(v_idxs):
+                if (state >> amb_v) & 1:
+                    local_s |= 1 << l_pos
+            if flow.observe(local_s, coordinate):
+                packed |= 1 << idx
+        return _eval_anf(self.combinator_anf, packed)
+
+
+def infer_factored_boolean_observable_flow(
+    transition: Iterable[Iterable[int]],
+    observer: Iterable[int],
+    *,
+    max_factor_width: int = 10,
+    max_rank: int = 128,
+    max_terms: int = 20_000,
+    max_work: int = 2_000_000,
+) -> FactoredBooleanObservableFlow:
+    """Decompose a coupled Boolean ANF system by invariant causal dependency closures so each
+    factor satisfies `len(closure) <= max_factor_width` and `rank <= max_rank`."""
+    raw_transition = tuple(tuple(poly) for poly in transition)
+    width = len(raw_transition)
+    if width < 1 or width > 64:
+        raise BooleanFlowRefused("width must be in 1..64")
+    norm_trans = tuple(_anf(poly, width) for poly in raw_transition)
+    norm_obs = _anf(observer, width)
+    if not norm_obs:
+        raise BooleanFlowRefused("zero observer has no non-trivial observable flow")
+
+    direct: list[set[int]] = []
+    for poly in norm_trans:
+        vs: set[int] = set()
+        for m in poly:
+            b = m
+            while b:
+                lsb = b & -b
+                vs.add(lsb.bit_length() - 1)
+                b ^= lsb
+        direct.append(vs)
+
+    closures: list[frozenset[int]] = []
+    for v in range(width):
+        seen = {v}
+        stack = [v]
+        while stack:
+            cur = stack.pop()
+            for dep in direct[cur]:
+                if dep not in seen:
+                    seen.add(dep)
+                    stack.append(dep)
+        closures.append(frozenset(seen))
+
+    obs_vars: set[int] = set()
+    for m in norm_obs:
+        b = m
+        while b:
+            lsb = b & -b
+            obs_vars.add(lsb.bit_length() - 1)
+            b ^= lsb
+    groups: dict[frozenset[int], list[int]] = {}
+    for v in sorted(obs_vars):
+        groups.setdefault(closures[v], []).append(v)
+    ordered = sorted(groups.keys(), key=lambda s: (len(s), sorted(s)))
+    var_to_grp = {v: gi for gi, cs in enumerate(ordered) for v in groups[cs]}
+
+    def _remap(poly: Iterable[int], sub: tuple[int, ...]) -> tuple[int, ...]:
+        pos = {v: i for i, v in enumerate(sub)}
+        out: set[int] = set()
+        for m in poly:
+            b = m
+            nm = 0
+            while b:
+                lsb = b & -b
+                nm |= 1 << pos[lsb.bit_length() - 1]
+                b ^= lsb
+            if nm in out:
+                out.remove(nm)
+            else:
+                out.add(nm)
+        return tuple(sorted(out))
+
+    factor_specs: list[tuple[tuple[int, ...], tuple[int, ...]]] = []
+    spec_to_bit: dict[tuple[int, tuple[int, ...]], int] = {}
+    comb_set: set[int] = set()
+    for m in norm_obs:
+        if m == 0:
+            comb_set ^= {0}
+            continue
+        per_g: dict[int, int] = {}
+        b = m
+        while b:
+            lsb = b & -b
+            v = lsb.bit_length() - 1
+            gi = var_to_grp[v]
+            per_g[gi] = per_g.get(gi, 0) | lsb
+            b ^= lsb
+        cm = 0
+        for gi in sorted(per_g):
+            sub_s = tuple(sorted(ordered[gi]))
+            local_m = _remap((per_g[gi],), sub_s)
+            key = (gi, local_m)
+            if key not in spec_to_bit:
+                spec_to_bit[key] = len(factor_specs)
+                factor_specs.append((sub_s, local_m))
+            cm |= 1 << spec_to_bit[key]
+        if cm in comb_set:
+            comb_set.remove(cm)
+        else:
+            comb_set.add(cm)
+
+    flows: list[BooleanObservableFlow] = []
+    var_lists: list[tuple[int, ...]] = []
+    for sub_s, local_m in factor_specs:
+        sub_trans = tuple(_remap(norm_trans[v], sub_s) for v in sub_s)
+        flow = infer_boolean_observable_flow(
+            sub_trans,
+            local_m,
+            max_width=max_factor_width,
+            max_rank=max_rank,
+            max_terms=max_terms,
+            max_work=max_work,
+        )
+        flows.append(flow)
+        var_lists.append(sub_s)
+    return FactoredBooleanObservableFlow(
+        width=width,
+        factor_var_indices=tuple(var_lists),
+        factor_flows=tuple(flows),
+        combinator_anf=frozenset(comb_set),
+    )
+
