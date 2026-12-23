@@ -162,3 +162,27 @@ def test_factored_boolean_observable_flow_product_exact() -> None:
         assert flow.observe(state, t) == ((cur & 1) & ((cur >> 4) & 1))
         cur = _step(transition, cur)
 
+
+def test_unwalled_width_20_symbolic_anf_verification_exact() -> None:
+    # 20-bit (> 16-bit former exhaustive wall) triangular nonlinear shift register:
+    # x_0' = x_0 ^ 1, x_1' = x_1 ^ x_0, x_i' = x_i ^ x_{i-1}, ..., x_19' = x_19 ^ x_0 * x_1
+    transition = tuple(
+        [(0, 1)]
+        + [(1 << i, 1 << (i - 1)) for i in range(1, 19)]
+        + [(1 << 19, (1 << 0) | (1 << 1))]
+    )
+    flow = infer_boolean_observable_flow(
+        transition,
+        (1 << 19,),
+        max_width=None,
+        max_rank=None,
+    )
+    assert flow.width == 20
+    assert flow.rank >= 2
+    state = 0b10110_01011_11001_00111
+    cur = state
+    for t in range(128):
+        assert flow.observe(state, t) == ((cur >> 19) & 1)
+        cur = _step(transition, cur)
+
+

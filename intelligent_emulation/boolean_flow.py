@@ -148,8 +148,8 @@ def infer_boolean_observable_flow(
     transition: Iterable[Iterable[int]],
     observer: Iterable[int],
     *,
-    max_width: int = 10,
-    max_rank: int = 128,
+    max_width: int | None = 10,
+    max_rank: int | None = 128,
     max_terms: int = 20_000,
     max_work: int = 2_000_000,
 ) -> BooleanObservableFlow:
@@ -253,7 +253,7 @@ def infer_boolean_observable_flow(
             pb = _pullback(model.basis[index], normalized_transition, verify_budget, verify_work, verify_terms)
             if pb != model.basis[index + 1]:
                 raise BooleanFlowRefused("basis transition failed exact ANF identity verification")
-        rhs_poly: ANF = ()
+        rhs_poly: ANF = frozenset()
         for index in range(model.rank):
             if (model.relation >> index) & 1:
                 rhs_poly = _anf_add(rhs_poly, model.basis[index])
@@ -308,8 +308,8 @@ def infer_boolean_state_flow(
     transition: Iterable[Iterable[int]],
     observers: Iterable[Iterable[int]],
     *,
-    max_width: int = 10,
-    max_rank: int = 128,
+    max_width: int | None = 10,
+    max_rank: int | None = 128,
     max_terms: int = 20_000,
     max_work: int = 2_000_000,
 ) -> BooleanStateFlow:
@@ -375,8 +375,8 @@ def infer_factored_boolean_observable_flow(
     transition: Iterable[Iterable[int]],
     observer: Iterable[int],
     *,
-    max_factor_width: int = 10,
-    max_rank: int = 128,
+    max_factor_width: int | None = 10,
+    max_rank: int | None = 128,
     max_terms: int = 20_000,
     max_work: int = 2_000_000,
 ) -> FactoredBooleanObservableFlow:
