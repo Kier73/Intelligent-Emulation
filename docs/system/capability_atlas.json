@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "b7a7505218d18a9c3943669d75ad418599bc24dcd3c4322fcb68ea1a3ad65d03",
-  "generated_at": "2026-12-22T22:52:43+00:00",
+  "atlas_digest": "129a6fc5e2e77b8f044a8952427e908b3690b3162c7f54dd0990d9c6ca92cc64",
+  "generated_at": "2026-12-23T05:34:33+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1500,6 +1500,7 @@
     "binary_file_count": 2,
     "by_suffix": {
       ".html": 1,
+      ".ini": 2,
       ".json": 39,
       ".jsonl": 6,
       ".md": 280,
@@ -1510,8 +1511,8 @@
       ".yml": 4,
       "<none>": 3
     },
-    "byte_count": 15776097,
-    "file_count": 800,
+    "byte_count": 15782134,
+    "file_count": 802,
     "indexed_by_suffix": {
       ".json": 24,
       ".jsonl": 5,
@@ -1525,8 +1526,8 @@
     "private_file_count": 0,
     "python_parse_error_count": 0,
     "sensitive_name_file_count": 0,
-    "suffix_count": 10,
-    "top_level_count": 28
+    "suffix_count": 11,
+    "top_level_count": 29
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
   "source_surface_count": 773,
@@ -61432,7 +61433,7 @@
     },
     {
       "bytes": 3081,
-      "file_digest": "1124c069e2a867fe2d553cf5d6452ed5",
+      "file_digest": "1916aa2100509da0126454b3b1137de5",
       "python_surface": {
         "class_count": 0,
         "function_count": 3,
@@ -83332,7 +83333,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "41f49973387f95f63339267bf0e3e551",
+      "file_digest": "ea2cb513a2734b10f991f47208aa2c6d",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -83363,7 +83364,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "0c2af5170ed1971d53fc27184336c3e7",
+      "file_digest": "a9d3ec4afcb5cc52e5b7a0379270f361",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -84687,7 +84688,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "aeb4a61342fde09139e06d2dc5c87cc5",
+      "file_digest": "458b992d50d05b9afd84d6b32662275e",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -84710,7 +84711,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "1f397088df382fd83bb700b643ba21ad",
+      "file_digest": "c256a6425ccdc6f290e286d85794696a",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -84742,7 +84743,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "5748b57c0154c80362c29bbdd945bd5d",
+      "file_digest": "622e3c1822fb4dfe42551eb74b36d803",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -84763,7 +84764,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "bcb461d7408e552f23e82754c13c09ee",
+      "file_digest": "18ad06abdf6a8743dd2250ecbe15f943",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -84796,7 +84797,7 @@
     },
     {
       "bytes": 1391,
-      "file_digest": "c2f3e06d818158bc4342f9dccdf7fa25",
+      "file_digest": "aa0d72726b970c6ee6a398a7ed09418c",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -84821,7 +84822,7 @@
     },
     {
       "bytes": 14910,
-      "file_digest": "8e0e86e93bf4c1105840cc16b50d0781",
+      "file_digest": "47c34c57122c7d4462b3bbb78b05f2a7",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -85324,11 +85325,11 @@
       "top_level": "intelligent_emulation"
     },
     {
-      "bytes": 11879,
-      "file_digest": "57f71d7659a4f4dfba0a9bc8f5b267e5",
+      "bytes": 16991,
+      "file_digest": "6baff1f0bd8731c402f3ee58de70a074",
       "python_surface": {
-        "class_count": 4,
-        "function_count": 16,
+        "class_count": 5,
+        "function_count": 19,
         "parse_status": "ok",
         "symbols": [
           {
@@ -85574,6 +85575,54 @@
               "async": false,
               "default_count": 4,
               "keyword_only_count": 4,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 330,
+            "method_count": 1,
+            "name": "FactoredBooleanObservableFlow"
+          },
+          {
+            "kind": "method",
+            "line": 338,
+            "name": "observe",
+            "owner": "FactoredBooleanObservableFlow",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 354,
+            "name": "infer_factored_boolean_observable_flow",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 4,
+              "keyword_only_count": 4,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 410,
+            "name": "_remap",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
               "kwarg": false,
               "positional_count": 2,
               "vararg": false
@@ -93341,11 +93390,11 @@
       "top_level": "tests"
     },
     {
-      "bytes": 4781,
-      "file_digest": "5c3abece045a775a0bb563912e5c7175",
+      "bytes": 5486,
+      "file_digest": "72c688853431accab3eb228f777ade2a",
       "python_surface": {
         "class_count": 0,
-        "function_count": 11,
+        "function_count": 12,
         "parse_status": "ok",
         "symbols": [
           {
@@ -93501,6 +93550,20 @@
               "positional_count": 0,
               "vararg": false
             }
+          },
+          {
+            "kind": "function",
+            "line": 148,
+            "name": "test_factored_boolean_observable_flow_product_exact",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
           }
         ]
       },
@@ -93508,6 +93571,7 @@
       "source_ref": "tests/test_boolean_flow.py",
       "suffix": ".py",
       "tags": [
+        "proof",
         "reference"
       ],
       "top_level": "tests"
@@ -100498,13 +100562,13 @@
         "reference",
         "virtual_layer"
       ],
-      "file_count": 86,
+      "file_count": 87,
       "indexed_file_count": 85,
       "python_class_count": 19,
       "python_function_count": 496,
       "role_hint": "recursive AI evolution kernel, byte-row certification, VL ground operations, and autonomy loop",
       "subsystem": "RAI",
-      "subsystem_digest": "fc9e3bae10be2ce1eba837bd",
+      "subsystem_digest": "101ee73d7a201b824fbd501d",
       "visibility": "public_safe"
     },
     {
@@ -100612,11 +100676,22 @@
       ],
       "file_count": 40,
       "indexed_file_count": 40,
-      "python_class_count": 122,
-      "python_function_count": 476,
+      "python_class_count": 123,
+      "python_function_count": 479,
       "role_hint": "",
       "subsystem": "intelligent_emulation",
-      "subsystem_digest": "0567700b23f906fa73a18778",
+      "subsystem_digest": "1a878ef5af7f2ddd02b7444b",
+      "visibility": "public_safe"
+    },
+    {
+      "dominant_tags": [],
+      "file_count": 1,
+      "indexed_file_count": 0,
+      "python_class_count": 0,
+      "python_function_count": 0,
+      "role_hint": "",
+      "subsystem": "pytest.ini",
+      "subsystem_digest": "79c5e7a2cc903150a404b639",
       "visibility": "public_safe"
     },
     {
@@ -100642,10 +100717,10 @@
       "file_count": 39,
       "indexed_file_count": 39,
       "python_class_count": 1,
-      "python_function_count": 404,
+      "python_function_count": 405,
       "role_hint": "",
       "subsystem": "tests",
-      "subsystem_digest": "2e1fea2169b35bad8fe8b905",
+      "subsystem_digest": "a827696f22fc249540625554",
       "visibility": "public_safe"
     },
     {
