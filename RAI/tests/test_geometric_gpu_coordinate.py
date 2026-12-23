@@ -28,7 +28,7 @@ def _load_geometric_gpu_fixture():
     modulus = 2**64
     kernel = ThermalLatticeKernel(modulus=modulus)
     gpu = GeometricGPU(modulus=modulus, warp_size=256)
-    geometry = gpu.train_kernel(kernel.name, kernel.execute_batch(list(range(10))))
+    geometry = gpu.train_kernel(kernel.name, kernel.execute_batch(list(range(12))))
     return kernel, geometry
 
 
