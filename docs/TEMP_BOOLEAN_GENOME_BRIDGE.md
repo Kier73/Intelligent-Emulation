@@ -41,3 +41,14 @@ challenge proves agreement for the declared input width only. It does not
 establish generalization to larger widths, causal identity, or equivalence to
 an arbitrary external system. The bounded grammar and search budget remain
 part of the model's epistemic scope.
+
+
+## Learning and memory admission
+
+The cross-repository interoperability test sends the imported model fingerprint
+to `StructuralMemoryStore` as a zero-residual observation **without** an
+independent verifier. It must remain a `HYPOTHESIS`, produce no authoritative
+mutation, and append a valid WAL record. This is deliberate: the source-ground
+envelope's own held-out claims cannot serve as their own independent witness.
+A separate subject-bound verifier must support the exact model digest before
+structural memory can promote it.
