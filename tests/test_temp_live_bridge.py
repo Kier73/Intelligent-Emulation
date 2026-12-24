@@ -113,7 +113,7 @@ class DeterministicFileVisorTransport:
             return HTTPResponse(
                 200, {**common, "content-length": str(len(self.payload))}, b"",
             )
-        match = re.fullmatch(r"bytes=(\\d+)-(\\d+)", headers["Range"])
+        match = re.fullmatch(r"bytes=(\d+)-(\d+)", headers["Range"])
         assert match is not None
         start, end = map(int, match.groups())
         end = min(end, len(self.payload) - 1)
