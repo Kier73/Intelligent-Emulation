@@ -153,8 +153,8 @@ def test_filevisor_range_source_adaptive_learning_to_verified_genome():
     verified = validate_boolean_evidence(envelope)
     assert verified["domain_size"] == 4
     assert verified["training_count"] + verified["heldout_count"] == 4
-    assert envelope["search"]["grammar_ladder"][0]["outcome"] == "refuted"
-    assert envelope["search"]["grammar_ladder"][1]["outcome"] == "identified"
+    assert envelope["search"]["grammar_ladder"][0]["outcome"] == "refuted_by_observation"
+    assert envelope["search"]["grammar_ladder"][1]["outcome"] == "identified_and_heldout_passed"
 
     memory = StructuralMemoryStore()
     decision = memory.record_observation(
