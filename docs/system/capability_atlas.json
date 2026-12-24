@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "ed6b470f0cb9fdec5ebd25447b9d8852311bc564f943d8f8685b424783c06853",
-  "generated_at": "2026-12-23T22:44:31+00:00",
+  "atlas_digest": "7580e103510fdf94da8beadf101232dfc1356b401ad4c7ded9432b5a6eb4c5fd",
+  "generated_at": "2026-12-24T05:38:43+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1504,24 +1504,24 @@
       ".json": 39,
       ".jsonl": 6,
       ".md": 280,
-      ".py": 458,
+      ".py": 460,
       ".pyc": 2,
       ".toml": 5,
       ".txt": 2,
       ".yml": 4,
       "<none>": 3
     },
-    "byte_count": 15788410,
-    "file_count": 802,
+    "byte_count": 15808407,
+    "file_count": 804,
     "indexed_by_suffix": {
       ".json": 24,
       ".jsonl": 5,
       ".md": 280,
-      ".py": 457,
+      ".py": 459,
       ".toml": 5,
       ".txt": 2
     },
-    "indexed_file_count": 773,
+    "indexed_file_count": 775,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
@@ -1530,7 +1530,7 @@
     "top_level_count": 29
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 773,
+  "source_surface_count": 775,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -62081,10 +62081,10 @@
       "top_level": "RAI"
     },
     {
-      "bytes": 11789,
-      "file_digest": "38cd2f924f68b2541baf85199284fda6",
+      "bytes": 12762,
+      "file_digest": "137dd38be0138518b91f4c5ff4cb5f3c",
       "markdown_surface": {
-        "heading_count": 7,
+        "heading_count": 8,
         "headings": [
           "Intelligent Emulation",
           "Current direction",
@@ -62092,7 +62092,8 @@
           "Bit-prediction research",
           "Byte-language research",
           "Repository map",
-          "Development"
+          "Development",
+          "Verified polynomial model import"
         ]
       },
       "role_hint": "",
@@ -83333,7 +83334,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "3b12e50cdd904e02d7133362d6707b04",
+      "file_digest": "9532bda30567dc144143c5f80d6a8b88",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -83364,7 +83365,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "d7578e7b898478785e019e94501edccb",
+      "file_digest": "7dfaa2335a80f982bf4a0f0ba5d3a38d",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -84688,7 +84689,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "6f881a10d5ade8479ac7abeac0f84482",
+      "file_digest": "342a2653c961405fb33c7eb323f1c420",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -84711,7 +84712,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "29108acc305320700c84e964872c49c8",
+      "file_digest": "b36a9c290d82b277604b8e193eb907ad",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -84743,7 +84744,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "62d1b6358fc908c30b1e05f53e547360",
+      "file_digest": "903ee1cb77d7d54430d7aa7c964fa4e1",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -84764,7 +84765,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "aeacc6b0d3341d2cccf3a103236d33a6",
+      "file_digest": "af85192464720a5c3d88ac5dd7865df9",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -84797,7 +84798,7 @@
     },
     {
       "bytes": 1391,
-      "file_digest": "036b955151408637d8370528e4863a4d",
+      "file_digest": "d1173a66d71a27b65d33b4e6999d880a",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -84822,7 +84823,7 @@
     },
     {
       "bytes": 14910,
-      "file_digest": "58276c8c5ae4851ff75cb80745f3aec6",
+      "file_digest": "80c31c75aa6b18c030f15c53f85fd656",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -84889,8 +84890,8 @@
       "top_level": "examples"
     },
     {
-      "bytes": 10296,
-      "file_digest": "dbb52941b2e8d3efbb631536e29363b6",
+      "bytes": 10544,
+      "file_digest": "f4b79dff2f9345c702dac3c4af468596",
       "python_surface": {
         "class_count": 0,
         "function_count": 0,
@@ -90348,6 +90349,107 @@
       "tags": [
         "emulation",
         "proof"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 12149,
+      "file_digest": "9f5f9df84ea0da8fa873fca8e5af9593",
+      "python_surface": {
+        "class_count": 2,
+        "function_count": 5,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 20,
+            "method_count": 0,
+            "name": "PolynomialModelAdapterError"
+          },
+          {
+            "kind": "function",
+            "line": 24,
+            "name": "_text",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 30,
+            "name": "_integer",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 36,
+            "name": "_sha256",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 47,
+            "method_count": 1,
+            "name": "VerifiedPolynomialModelImport"
+          },
+          {
+            "kind": "method",
+            "line": 55,
+            "name": "to_dict",
+            "owner": "VerifiedPolynomialModelImport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 69,
+            "name": "import_verified_polynomial_model",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/polynomial_model_adapter.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "reference"
       ],
       "top_level": "intelligent_emulation"
     },
@@ -97055,6 +97157,199 @@
       "top_level": "tests"
     },
     {
+      "bytes": 5763,
+      "file_digest": "e6d5a06f66e792543c54246a95726306",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 12,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 10,
+            "name": "_seal",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 19,
+            "name": "_envelope",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 65,
+            "method_count": 10,
+            "name": "VerifiedPolynomialModelAdapterTests"
+          },
+          {
+            "kind": "method",
+            "line": 66,
+            "name": "test_imports_verified_affine_model_as_data_only_genome",
+            "owner": "VerifiedPolynomialModelAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 72,
+            "name": "test_compiled_genome_matches_affine_transition_for_all_states",
+            "owner": "VerifiedPolynomialModelAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 89,
+            "name": "test_model_fingerprint_detects_tampering",
+            "owner": "VerifiedPolynomialModelAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 95,
+            "name": "test_unverified_claim_is_rejected",
+            "owner": "VerifiedPolynomialModelAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 102,
+            "name": "test_verification_receipt_fingerprint_is_checked",
+            "owner": "VerifiedPolynomialModelAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 109,
+            "name": "test_only_gf2_affine_models_are_admitted",
+            "owner": "VerifiedPolynomialModelAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 116,
+            "name": "test_higher_degree_terms_are_rejected",
+            "owner": "VerifiedPolynomialModelAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 125,
+            "name": "test_invalid_coefficients_are_rejected",
+            "owner": "VerifiedPolynomialModelAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 132,
+            "name": "test_duplicate_monomials_are_rejected",
+            "owner": "VerifiedPolynomialModelAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 141,
+            "name": "test_source_identity_and_training_evidence_are_required",
+            "owner": "VerifiedPolynomialModelAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_polynomial_model_adapter.py",
+      "suffix": ".py",
+      "tags": [
+        "agent",
+        "proof"
+      ],
+      "top_level": "tests"
+    },
+    {
       "bytes": 5815,
       "file_digest": "f1e6545a6b8f00b873ff54cda87a1d5c",
       "python_surface": {
@@ -100688,13 +100983,13 @@
         "compression",
         "virtual_layer"
       ],
-      "file_count": 40,
-      "indexed_file_count": 40,
-      "python_class_count": 123,
-      "python_function_count": 479,
+      "file_count": 41,
+      "indexed_file_count": 41,
+      "python_class_count": 125,
+      "python_function_count": 484,
       "role_hint": "",
       "subsystem": "intelligent_emulation",
-      "subsystem_digest": "1a878ef5af7f2ddd02b7444b",
+      "subsystem_digest": "241a58ac0e9a4167c326d2b6",
       "visibility": "public_safe"
     },
     {
@@ -100728,13 +101023,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 39,
-      "indexed_file_count": 39,
-      "python_class_count": 1,
-      "python_function_count": 406,
+      "file_count": 40,
+      "indexed_file_count": 40,
+      "python_class_count": 2,
+      "python_function_count": 418,
       "role_hint": "",
       "subsystem": "tests",
-      "subsystem_digest": "35f0c55c63b71c2fdfc9725e",
+      "subsystem_digest": "e0193791cb77ba6add3a78b7",
       "visibility": "public_safe"
     },
     {
