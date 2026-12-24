@@ -37,6 +37,10 @@ from .model import (
     FiniteSystemGround, ModelError, TransitionEvidence,
 )
 from .genome import EmulationGenome, compile_genome
+from .polynomial_model_adapter import (
+    PolynomialModelAdapterError, VerifiedPolynomialModelImport,
+    import_verified_polynomial_model,
+)
 from .trace_ground import ground_from_traces
 from .trace import TraceBundle, TraceComparison, compare_trace_bundles, load_trace_jsonl, trace_to_jsonl
 from .cpu6502_adapter import (
@@ -158,7 +162,8 @@ __all__ = [
     "build_microvm_system", "reference_run_microvm", "run_microvm",
     "encode_instruction", "encode_program", "decode_instruction",
     "run_bytecode_microvm", "reference_run_bytecode_microvm", "run_genome_microvm",
-    "EmulationGenome", "compile_genome", "TraceBundle", "TraceComparison", "compare_trace_bundles", "load_trace_jsonl", "trace_to_jsonl",
+    "EmulationGenome", "compile_genome", "PolynomialModelAdapterError",
+    "VerifiedPolynomialModelImport", "import_verified_polynomial_model", "TraceBundle", "TraceComparison", "compare_trace_bundles", "load_trace_jsonl", "trace_to_jsonl",
     "build_cpu6502_system", "predict_cpu6502_semantic_transition",
     "run_cpu6502_program", "ground_from_traces",
     "MicroVMRealizerComparison", "compare_microvm_realizers",
