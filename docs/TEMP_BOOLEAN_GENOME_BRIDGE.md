@@ -52,3 +52,21 @@ mutation, and append a valid WAL record. This is deliberate: the source-ground
 envelope's own held-out claims cannot serve as their own independent witness.
 A separate subject-bound verifier must support the exact model digest before
 structural memory can promote it.
+
+
+## Adaptive grammar history
+
+TEMP's adaptive source-ground envelope can include a bounded grammar ladder.
+A stage that becomes uniquely identifying is still challenged against the next
+unobserved source state. A mismatch is retained as a counterexample and
+promoted into the fitting set; the current grammar is refit or the next
+declared grammar budget is tried. The final stage is accepted only after the
+remaining finite-domain observations agree.
+
+The complete ladder and its counterexample receipt are covered by the outer
+envelope fingerprint and retained as provenance. Intelligent Emulation does
+not treat the ladder's self-reported outcomes as independent proof: its
+importer rechecks the final model fingerprint, source/range identities, every
+retained transition, and complete finite-domain coverage before compilation.
+The learning trace explains how TEMP arrived at the candidate; the importer
+decides whether the resulting artifact satisfies its own execution contract.
