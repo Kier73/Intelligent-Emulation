@@ -61,7 +61,7 @@ jobs:
         run: |
           git init /tmp/temp
           git -C /tmp/temp remote add origin https://github.com/Kier73/temp.git
-          git -C /tmp/temp fetch --depth 1 origin 1e259054f17b251dbdd3a6e79702dd1b5b8bee0b
+          git -C /tmp/temp fetch --depth 1 origin 98fda608f3dcf1b5ffc200162746e5fcf3dbf280
           git -C /tmp/temp checkout --detach FETCH_HEAD
       - name: Checkout pinned FileVisor range source
         run: |
