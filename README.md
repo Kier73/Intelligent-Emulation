@@ -103,3 +103,24 @@ python -m compileall -q intelligent_emulation
 ```
 
 The legacy research areas have their own dependencies and should be tested in isolated environments before they are promoted into the core.
+
+
+### Verified polynomial model import
+
+`polynomial_model_adapter.py` imports TEMP's
+`tempsynth.verified-polynomial-model.v1` data envelope as a portable
+`EmulationGenome`. The initial admitted subset is deliberately narrow:
+affine polynomial transitions over `GF(2)), with an explicit source-address
+fingerprint, training-observation digests, and a challenge-bound held-out
+verification receipt.
+
+The adapter verifies the model and receipt fingerprints, requires the claim to
+be adjudicated `verified`, and compiles each coordinate into the trusted
+`set_literal` / `xor` primitive set with state-domain and dimension
+invariants. It never executes source-supplied code. Higher-degree and other
+finite-field models are refused until their operation semantics and invariants
+have independent tests.
+
+This creates a first typed handoff from Structural Vision's algebraic model
+construction, through TEMP's evidence gate, into Intelligent Emulation's
+portable execution model.
