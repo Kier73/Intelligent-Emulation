@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "4b667a265d44f8527cb775b4c67c46c2faf61e2dd74202a4e8b3c5d2634e6c68",
-  "generated_at": "2026-12-24T13:35:01+00:00",
+  "atlas_digest": "1e7d656670c2307b2a3c47560c9fdbcf3855921e676bdd30e3fe582e5b358366",
+  "generated_at": "2026-12-24T22:38:22+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1503,25 +1503,25 @@
       ".ini": 2,
       ".json": 39,
       ".jsonl": 6,
-      ".md": 280,
-      ".py": 460,
+      ".md": 281,
+      ".py": 463,
       ".pyc": 2,
       ".toml": 5,
       ".txt": 2,
       ".yml": 4,
       "<none>": 3
     },
-    "byte_count": 15825861,
-    "file_count": 804,
+    "byte_count": 15860686,
+    "file_count": 808,
     "indexed_by_suffix": {
       ".json": 24,
       ".jsonl": 5,
-      ".md": 280,
-      ".py": 459,
+      ".md": 281,
+      ".py": 462,
       ".toml": 5,
       ".txt": 2
     },
-    "indexed_file_count": 775,
+    "indexed_file_count": 779,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
@@ -1530,7 +1530,7 @@
     "top_level_count": 29
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 775,
+  "source_surface_count": 779,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -83334,7 +83334,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "ff89ba7f75ace2acb95cf170da5f132a",
+      "file_digest": "449e8e68cac5526a7789e85209c46dff",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -83365,7 +83365,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "ee547e584c46b5aa9a52e88be6a7a357",
+      "file_digest": "b5b17daf01004e65b31882620477cd0b",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -84496,6 +84496,28 @@
       "top_level": "docs"
     },
     {
+      "bytes": 3506,
+      "file_digest": "c6eb0a050c7cd0054411c96c0c009d12",
+      "markdown_surface": {
+        "heading_count": 6,
+        "headings": [
+          "TEMP Boolean evidence \u2192 Intelligent Emulation Genome",
+          "Import gates",
+          "Execution",
+          "Scope",
+          "Learning and memory admission",
+          "Adaptive grammar history"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/TEMP_BOOLEAN_GENOME_BRIDGE.md",
+      "suffix": ".md",
+      "tags": [
+        "emulation"
+      ],
+      "top_level": "docs"
+    },
+    {
       "bytes": 20343,
       "file_digest": "6236d84dcac68d4ea27a5c1503816ffe",
       "markdown_surface": {
@@ -84689,7 +84711,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "388032f30b65768673687c1a2de2318d",
+      "file_digest": "a9522bfe11565cfdfb25450f8db2b243",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -84712,7 +84734,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "2ec11b21629db6392ec632f3781e7305",
+      "file_digest": "e66ff6652e1f6c4d962d8f26f34e822d",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -84744,7 +84766,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "335d253f192ab48c68d378d879f5ac20",
+      "file_digest": "0de0ab649bcf8a74e60faa3bf352ceb7",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -84765,7 +84787,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "c9debd60bc82bc007e87d7b3f44508ee",
+      "file_digest": "1dccbb6d2e047e4354d0a853b2cab132",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -84798,7 +84820,7 @@
     },
     {
       "bytes": 1391,
-      "file_digest": "9ffdfab40c4f75147c1c6f84433ea08d",
+      "file_digest": "f52522f072baf3a6203cfdd91a33192d",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -84823,7 +84845,7 @@
     },
     {
       "bytes": 14910,
-      "file_digest": "d5757b3d2754e91a26dddbe55e190356",
+      "file_digest": "49c0654cd805a5c6403e9df8b39722c7",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -85637,6 +85659,122 @@
       "tags": [
         "emulation",
         "compression"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 14937,
+      "file_digest": "4eb3b273aa8c3daa7708e1d351aa2077",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 7,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 21,
+            "name": "_require",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 26,
+            "name": "_bit_vector",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 34,
+            "name": "_source_ref_fingerprints",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 8,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 62,
+            "name": "_evaluate",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 94,
+            "name": "validate_boolean_evidence",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 251,
+            "name": "boolean_evidence_to_genome",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 259,
+            "name": "emit",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/boolean_model_adapter.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation"
       ],
       "top_level": "intelligent_emulation"
     },
@@ -87425,8 +87563,8 @@
       "top_level": "intelligent_emulation"
     },
     {
-      "bytes": 17224,
-      "file_digest": "8258b897b49a548f6907b0e89608fb47",
+      "bytes": 18286,
+      "file_digest": "b8b30a6cac6d8c18f9de83d86d11f64f",
       "python_surface": {
         "class_count": 1,
         "function_count": 15,
@@ -87608,7 +87746,7 @@
           },
           {
             "kind": "function",
-            "line": 310,
+            "line": 326,
             "name": "_evaluate_invariant",
             "owner": "",
             "signature_shape": {
@@ -87622,7 +87760,7 @@
           },
           {
             "kind": "function",
-            "line": 343,
+            "line": 359,
             "name": "compile_genome",
             "owner": "",
             "signature_shape": {
@@ -87636,7 +87774,7 @@
           },
           {
             "kind": "function",
-            "line": 351,
+            "line": 367,
             "name": "handler",
             "owner": "",
             "signature_shape": {
@@ -93693,6 +93831,150 @@
       "top_level": "tests"
     },
     {
+      "bytes": 8100,
+      "file_digest": "61783f15f16e995eb90eb38bb9c70847",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 9,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 16,
+            "name": "_ref_fingerprints",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 8,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 33,
+            "name": "_envelope",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 124,
+            "name": "test_verified_temp_envelope_compiles_and_executes_as_genome",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 142,
+            "name": "test_import_rejects_envelope_digest_tampering",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 149,
+            "name": "test_import_rejects_model_digest_tampering_even_with_outer_digest_repaired",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 159,
+            "name": "test_import_rejects_unsupported_ast_even_when_model_digest_is_recomputed",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 172,
+            "name": "test_import_rejects_missing_finite_domain_state",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 183,
+            "name": "test_import_rejects_source_row_digest_substitution",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 193,
+            "name": "test_boolean_genome_primitives_reject_non_bits",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_boolean_model_adapter.py",
+      "suffix": ".py",
+      "tags": [
+        "proof"
+      ],
+      "top_level": "tests"
+    },
+    {
       "bytes": 5837,
       "file_digest": "a403819a1e5d509d334321b7f5f7a5de",
       "python_surface": {
@@ -98314,6 +98596,162 @@
       "top_level": "tests"
     },
     {
+      "bytes": 6378,
+      "file_digest": "3782357e03dfb57b119a6095de63ad6c",
+      "python_surface": {
+        "class_count": 2,
+        "function_count": 9,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 21,
+            "method_count": 3,
+            "name": "InMemoryRevisionPinnedSource"
+          },
+          {
+            "kind": "method",
+            "line": 24,
+            "name": "__init__",
+            "owner": "InMemoryRevisionPinnedSource",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 29,
+            "name": "describe",
+            "owner": "InMemoryRevisionPinnedSource",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 37,
+            "name": "read_range",
+            "owner": "InMemoryRevisionPinnedSource",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 49,
+            "name": "_source_payload",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 59,
+            "name": "test_temp_active_synthesis_to_intelligent_emulation_execution",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 98,
+            "method_count": 2,
+            "name": "DeterministicFileVisorTransport"
+          },
+          {
+            "kind": "method",
+            "line": 101,
+            "name": "__init__",
+            "owner": "DeterministicFileVisorTransport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 105,
+            "name": "request",
+            "owner": "DeterministicFileVisorTransport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 6,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 132,
+            "name": "test_filevisor_range_source_adaptive_learning_to_verified_genome",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 135,
+            "name": "public_resolver",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_temp_live_bridge.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation"
+      ],
+      "top_level": "tests"
+    },
+    {
       "bytes": 7504,
       "file_digest": "819f08a51fba733f435e5ada680eacf4",
       "python_surface": {
@@ -100953,13 +101391,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 71,
-      "indexed_file_count": 66,
+      "file_count": 72,
+      "indexed_file_count": 67,
       "python_class_count": 0,
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": "docs",
-      "subsystem_digest": "17ceb6173117b9aedb4c7a4f",
+      "subsystem_digest": "a874c81f7d7475513ac5b8e5",
       "visibility": "public_safe"
     },
     {
@@ -100983,13 +101421,13 @@
         "compression",
         "virtual_layer"
       ],
-      "file_count": 41,
-      "indexed_file_count": 41,
+      "file_count": 42,
+      "indexed_file_count": 42,
       "python_class_count": 125,
-      "python_function_count": 484,
+      "python_function_count": 491,
       "role_hint": "",
       "subsystem": "intelligent_emulation",
-      "subsystem_digest": "241a58ac0e9a4167c326d2b6",
+      "subsystem_digest": "3a78a43f8c3a1810238935bb",
       "visibility": "public_safe"
     },
     {
@@ -101023,13 +101461,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 40,
-      "indexed_file_count": 40,
-      "python_class_count": 2,
-      "python_function_count": 418,
+      "file_count": 42,
+      "indexed_file_count": 42,
+      "python_class_count": 4,
+      "python_function_count": 436,
       "role_hint": "",
       "subsystem": "tests",
-      "subsystem_digest": "e0193791cb77ba6add3a78b7",
+      "subsystem_digest": "47d3f39560e5ee6e31938fe0",
       "visibility": "public_safe"
     },
     {
