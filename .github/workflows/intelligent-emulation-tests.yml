@@ -58,4 +58,4 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install pytest numpy -r requirements-structural-evidence.txt
       - name: Test full-state 6502 semantic adapter
-        run: python -m pytest -q tests/test_cpu6502_adapter.py
+        run: python -m pytest -q tests/test_cpu6502_adapter.py tests/test_boolean_model_adapter.py
