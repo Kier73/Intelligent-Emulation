@@ -8,6 +8,7 @@ Intelligent Emulation allow-listed primitive interpreter.
 from __future__ import annotations
 
 from itertools import product
+import re
 from typing import Any, Mapping
 
 from .genome import EmulationGenome
@@ -134,7 +135,8 @@ def validate_boolean_evidence(envelope: Mapping[str, Any]) -> dict[str, Any]:
              and header.get("scope") == f"bytes:0-7/{object_size}",
              "source header range coordinates are invalid")
     header_sha = header.get("sha256")
-    _require(isinstance(header_sha, str) and len(header_sha) == 64,
+    _require(isinstance(header_sha, str)
+             and re.fullmatch(r"[0-9a-f]{64}", header_sha) is not None,
              "source header SHA-256 is invalid")
     address_fp, header_ref_fp = _source_ref_fingerprints(
         locator=locator, revision=revision, revision_strength=strength,
@@ -190,6 +192,7 @@ def validate_boolean_evidence(envelope: Mapping[str, Any]) -> dict[str, Any]:
             _require(state not in seen, "duplicate source state receipt")
             seen.add(state)
             _require(receipt.get("source_revision") == revision
+                     and receipt.get("revision_strength") == strength
                      and receipt.get("source_address_fingerprint") == address_fp,
                      "receipt is not bound to the declared source revision")
             region = receipt.get("range")
@@ -199,7 +202,8 @@ def validate_boolean_evidence(envelope: Mapping[str, Any]) -> dict[str, Any]:
                      and region.get("total_length") == object_size,
                      "receipt row range does not match its input state")
             row_sha = region.get("sha256")
-            _require(isinstance(row_sha, str) and len(row_sha) == 64,
+            _require(isinstance(row_sha, str)
+                     and re.fullmatch(r"[0-9a-f]{64}", row_sha) is not None,
                      "receipt row SHA-256 is invalid")
             expected_address, expected_ref = _source_ref_fingerprints(
                 locator=locator, revision=revision, revision_strength=strength,
