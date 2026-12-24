@@ -9,6 +9,7 @@ from intelligent_emulation.boolean_model_adapter import (
 )
 from intelligent_emulation.genome import compile_genome
 from intelligent_emulation.kernel import EmulatedState, execute_step
+from intelligent_emulation.structural_memory import MemoryStatus, StructuralMemoryStore
 from tempsynth.boolean_source import synthesize_boolean_source
 
 
@@ -62,6 +63,17 @@ def test_temp_active_synthesis_to_intelligent_emulation_execution():
     verified = validate_boolean_evidence(envelope)
     assert verified["domain_size"] == 4
     assert verified["training_count"] + verified["heldout_count"] == 4
+
+    # TEMP's self-contained evidence is a hypothesis, not an independent witness.
+    memory = StructuralMemoryStore()
+    decision = memory.record_observation(
+        subject_digest=verified["model_fingerprint"],
+        residual_ppm=0,
+        threshold_ppm=0,
+    )
+    assert decision.status is MemoryStatus.HYPOTHESIS
+    assert decision.authoritative_mutation is False
+    assert len(memory.verify_wal()) == 1
 
     genome = boolean_evidence_to_genome(envelope)
     system = compile_genome(genome)
