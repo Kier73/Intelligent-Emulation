@@ -19,7 +19,7 @@ SCHEMA = "intelligent_emulation.genome.v1"
 PRIMITIVES = {
     "set_input", "set_literal", "add", "xor", "increment",
     "write_indexed", "read_indexed", "read_memory_mapped", "write_memory_mapped",
-    "branch_if_zero", "set_true",
+    "branch_if_zero", "set_true", "copy", "bit_and", "bit_or", "bit_xor", "bit_not",
 }
 INVARIANTS = {
     "mapping_keys_exact", "all_int_range", "list_length", "int_range",
@@ -301,6 +301,22 @@ def _apply_primitive(state: dict[str, Any], inputs: Mapping[str, Any],
             )
             increment = _integer(increment_value, "branch increment")
             _set_path(state, target_path, current + increment)
+    elif op == "copy":
+        value = _read_source(step.get("value"), state, inputs)
+        _set_path(state, _resolve_path(step.get("target"), inputs), value)
+    elif op in {"bit_and", "bit_or", "bit_xor"}:
+        left = _integer(_read_source(step.get("left"), state, inputs), "left bit")
+        right = _integer(_read_source(step.get("right"), state, inputs), "right bit")
+        if left not in (0, 1) or right not in (0, 1):
+            raise EmulationFault("Boolean operands must be integer bits")
+        value = (left & right if op == "bit_and" else
+                 left | right if op == "bit_or" else left ^ right)
+        _set_path(state, _resolve_path(step.get("target"), inputs), value)
+    elif op == "bit_not":
+        value = _integer(_read_source(step.get("value"), state, inputs), "Boolean operand")
+        if value not in (0, 1):
+            raise EmulationFault("Boolean operand must be integer bit 0 or 1")
+        _set_path(state, _resolve_path(step.get("target"), inputs), 1 - value)
     elif op == "set_true":
         _set_path(state, _resolve_path(step.get("target"), inputs), True)
     else:
