@@ -1,21 +1,23 @@
 from __future__ import annotations
 
+import re
 from hashlib import sha256
 from itertools import product
-import re
-
-from filevisor.http_range import HTTPResponse, RemoteHTTPSource
 from types import SimpleNamespace
 
+from filevisor.http_range import HTTPResponse, RemoteHTTPSource
+from tempsynth.boolean_source import (
+    synthesize_boolean_source,
+    synthesize_boolean_source_adaptive,
+)
+
 from intelligent_emulation.boolean_model_adapter import (
-    boolean_evidence_to_genome, validate_boolean_evidence,
+    boolean_evidence_to_genome,
+    validate_boolean_evidence,
 )
 from intelligent_emulation.genome import compile_genome
 from intelligent_emulation.kernel import EmulatedState, execute_step
 from intelligent_emulation.structural_memory import MemoryStatus, StructuralMemoryStore
-from tempsynth.boolean_source import (
-    synthesize_boolean_source, synthesize_boolean_source_adaptive,
-)
 
 
 class InMemoryRevisionPinnedSource:
@@ -187,7 +189,10 @@ def test_filevisor_range_source_adaptive_learning_to_verified_genome():
 
 def test_filevisor_tbool2_12bit_anf_active_synthesis_to_verified_genome():
     from filevisor.contracts import ResourceBudget
-    from tempsynth.anf_synthesis import encode_tbool2, synthesize_boolean_anf_source_adaptive
+    from tempsynth.anf_synthesis import (
+        encode_tbool2,
+        synthesize_boolean_anf_source_adaptive,
+    )
 
     def _nl12(state: tuple[int, ...]) -> tuple[int, ...]:
         fb = state[11] ^ state[7] ^ (state[0] & state[3]) ^ (state[2] & state[9]) ^ 1

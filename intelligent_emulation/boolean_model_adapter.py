@@ -7,10 +7,11 @@ Intelligent Emulation allow-listed primitive interpreter.
 """
 from __future__ import annotations
 
-from itertools import combinations, product
 import math
 import re
-from typing import Any, Mapping
+from collections.abc import Mapping
+from itertools import combinations, product
+from typing import Any
 
 from .genome import EmulationGenome
 from .kernel import EmulationFault, digest

@@ -1,16 +1,21 @@
 from __future__ import annotations
 
-from copy import deepcopy
 from hashlib import sha256
 from itertools import product
 
 import pytest
 
 from intelligent_emulation.boolean_model_adapter import (
-    boolean_evidence_to_genome, validate_boolean_evidence,
+    boolean_evidence_to_genome,
+    validate_boolean_evidence,
 )
 from intelligent_emulation.genome import EmulationGenome, compile_genome
-from intelligent_emulation.kernel import EmulatedState, EmulationFault, digest, execute_step
+from intelligent_emulation.kernel import (
+    EmulatedState,
+    EmulationFault,
+    digest,
+    execute_step,
+)
 
 
 def _ref_fingerprints(locator, revision, strength, media, size, start, end, sha):
@@ -462,7 +467,7 @@ def test_tbool2_v2_rejects_underdetermined_rank_deficient_and_degree_exceeding_f
 
 def test_tbool2_v2_accepts_exhaustive_full_degree_envelope_with_empty_heldout():
     import hashlib
-    dim, row_bytes, header_bytes = 1, 1, 12
+    row_bytes, header_bytes = 1, 12
     object_size = header_bytes + 2 * row_bytes
     locator = "https://example.invalid/fixtures/inv1.tbool2"
     revision = '"etag-tbool2-inv1"'
