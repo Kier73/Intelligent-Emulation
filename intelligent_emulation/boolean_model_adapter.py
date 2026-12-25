@@ -7,7 +7,8 @@ Intelligent Emulation allow-listed primitive interpreter.
 """
 from __future__ import annotations
 
-from itertools import product
+from itertools import combinations, product
+import math
 import re
 from typing import Any, Mapping
 
@@ -17,6 +18,7 @@ from .kernel import EmulationFault, digest
 SCHEMA = "tempsynth.boolean-source-ground.v1"
 SCHEMA_V2 = "tempsynth.boolean-anf-source-ground.v2"
 MODEL_SCHEMA = "tempsynth.boolean-transition-model.v1"
+MAX_ANF_BASIS_SIZE = 4096
 
 
 def _require(condition: bool, message: str) -> None:
@@ -90,6 +92,61 @@ def _evaluate(ast: Mapping[str, Any], state: tuple[int, ...], depth: int = 32) -
             return left | right
         return left ^ right
     raise EmulationFault(f"unsupported Boolean AST operator: {op!r}")
+
+
+def _ast_degree_upper_bound(ast: Mapping[str, Any], depth: int = 64) -> int:
+    """Compute a sound structural upper bound on the GF(2) algebraic degree of a Boolean AST."""
+    _require(isinstance(ast, Mapping) and isinstance(ast.get("op"), str),
+             "model expression must be a data-only AST")
+    _require(depth >= 0, "model expression exceeds maximum depth")
+    op = ast["op"]
+    if op == "const":
+        return 0
+    if op == "var":
+        return 1
+    if op == "not":
+        return _ast_degree_upper_bound(ast["arg"], depth - 1)
+    if op == "xor":
+        return max(
+            _ast_degree_upper_bound(ast["left"], depth - 1),
+            _ast_degree_upper_bound(ast["right"], depth - 1),
+        )
+    if op in ("and", "or"):
+        return (
+            _ast_degree_upper_bound(ast["left"], depth - 1)
+            + _ast_degree_upper_bound(ast["right"], depth - 1)
+        )
+    raise EmulationFault(f"unsupported Boolean AST operator: {op!r}")
+
+
+def _verify_gf2_anf_full_rank(
+    dimension: int,
+    max_degree: int,
+    training_states: list[tuple[int, ...]],
+    basis_size: int,
+) -> None:
+    """Independently verify that training states span the full degree-<=max_degree GF(2) monomial basis."""
+    basis: list[tuple[int, ...]] = []
+    for deg in range(max_degree + 1):
+        basis.extend(combinations(range(dimension), deg))
+    _require(len(basis) == basis_size, "ANF basis size mismatch")
+    pivots: dict[int, int] = {}
+    for st in training_states:
+        if len(pivots) == basis_size:
+            break
+        row = 0
+        for idx, subset in enumerate(basis):
+            if all(st[pos] == 1 for pos in subset):
+                row |= 1 << idx
+        while row:
+            pivot = row.bit_length() - 1
+            entry = pivots.get(pivot)
+            if entry is None:
+                pivots[pivot] = row
+                break
+            row ^= entry
+    _require(len(pivots) == basis_size,
+             "training receipts are rank-deficient for claimed ANF degree")
 
 
 def validate_boolean_evidence(envelope: Mapping[str, Any]) -> dict[str, Any]:
@@ -323,26 +380,73 @@ def _validate_boolean_anf_v2(envelope: Mapping[str, Any]) -> dict[str, Any]:
                   if key != "model_fingerprint"}
     _require(model.get("model_fingerprint") == digest(model_body),
              "Boolean model fingerprint mismatch")
-    _require(model.get("library_fingerprint") == search.get("library_fingerprint"),
-             "model and search grammar fingerprints disagree")
+    max_degree = search.get("max_degree")
+    _require(type(max_degree) is int and 0 <= max_degree <= dimension,
+             "TBOOL2 max_degree must be an integer in [0, dimension]")
+    basis_size = 0
+    for deg in range(max_degree + 1):
+        basis_size += math.comb(dimension, deg)
+        _require(basis_size <= MAX_ANF_BASIS_SIZE,
+                 "TBOOL2 ANF basis size exceeds bounded verifier limit")
+    _require(search.get("basis_size") == basis_size,
+             "TBOOL2 basis_size disagrees with dimension and max_degree")
+    expected_lib_fp = digest({
+        "schema": "tempsynth.anf-basis.v1",
+        "dimension": dimension,
+        "max_degree": max_degree,
+        "basis_size": basis_size,
+    })
+    _require(search.get("library_fingerprint") == expected_lib_fp
+             and model.get("library_fingerprint") == expected_lib_fp,
+             "model and search ANF basis fingerprints disagree with declared degree")
     expressions = model.get("expressions")
     _require(isinstance(expressions, list) and len(expressions) == dimension,
              "model must define one expression per output bit")
     for expression in expressions:
         _evaluate(expression, tuple(0 for _ in range(dimension)), depth=64)
+        _require(_ast_degree_upper_bound(expression, depth=64) <= max_degree,
+                 "model expression algebraic degree exceeds claimed ANF max_degree")
+
+    anf_monomials = envelope.get("anf_monomials")
+    parsed_monomials: list[tuple[tuple[int, ...], ...]] | None = None
+    if anf_monomials is not None:
+        _require(isinstance(anf_monomials, list) and len(anf_monomials) == dimension,
+                 "anf_monomials must define one monomial list per output bit")
+        parsed_monomials = []
+        for out_terms in anf_monomials:
+            _require(isinstance(out_terms, list), "anf_monomials entry must be a list")
+            seen_terms: set[tuple[int, ...]] = set()
+            clean_terms: list[tuple[int, ...]] = []
+            for term in out_terms:
+                _require(isinstance(term, list) and len(term) <= max_degree,
+                         "ANF monomial exceeds claimed max_degree")
+                _require(all(type(idx) is int and 0 <= idx < dimension for idx in term),
+                         "ANF monomial variable index is out of range")
+                _require(all(term[i] < term[i + 1] for i in range(len(term) - 1)),
+                         "ANF monomial variable indices must be strictly increasing")
+                t_tuple = tuple(term)
+                _require(t_tuple not in seen_terms, "duplicate ANF monomial in output coordinate")
+                seen_terms.add(t_tuple)
+                clean_terms.append(t_tuple)
+            parsed_monomials.append(tuple(clean_terms))
 
     training = envelope.get("training_receipts")
     heldout = envelope.get("heldout_receipts")
     _require(isinstance(training, list) and isinstance(heldout, list),
              "training and held-out receipts must be lists")
     _require(bool(training), "at least one training receipt is required")
-    _require(bool(heldout), "at least one held-out challenge receipt is required")
+    _require(len(training) >= basis_size,
+             "training receipts do not meet required ANF basis size")
     _require(search.get("training_observations") == len(training),
              "training observation count mismatch")
+    all_observed = (len(training) + len(heldout) == row_count)
+    _require(bool(heldout) or all_observed,
+             "at least one held-out challenge receipt is required")
     _require(envelope.get("retention", {}).get("raw_source_bytes_retained") == 0,
              "source retention claim is not compatible with this importer")
 
     seen = set()
+    training_states: list[tuple[int, ...]] = []
     for collection_name, collection in (("training", training), ("heldout", heldout)):
         for receipt in collection:
             _require(isinstance(receipt, Mapping),
@@ -351,6 +455,8 @@ def _validate_boolean_anf_v2(envelope: Mapping[str, Any]) -> dict[str, Any]:
             output = _bit_vector(receipt.get("output"), dimension, "receipt output")
             _require(state not in seen, "duplicate source state receipt")
             seen.add(state)
+            if collection_name == "training":
+                training_states.append(state)
             _require(receipt.get("source_revision") == revision
                      and receipt.get("revision_strength") == strength
                      and receipt.get("source_address_fingerprint") == address_fp,
@@ -385,15 +491,25 @@ def _validate_boolean_anf_v2(envelope: Mapping[str, Any]) -> dict[str, Any]:
             predicted = tuple(_evaluate(item, state, depth=64) for item in expressions)
             _require(predicted == output,
                      f"model disagrees with source observation at {state}")
+            if parsed_monomials is not None:
+                anf_pred = tuple(
+                    sum(1 for term in out_terms if all(state[pos] == 1 for pos in term)) & 1
+                    for out_terms in parsed_monomials
+                )
+                _require(anf_pred == output,
+                         f"anf_monomials disagrees with source observation at {state}")
             if collection_name == "heldout":
                 _require(receipt.get("matches_model") is True
                          and receipt.get("predicted_output") == list(predicted),
                          "held-out prediction receipt is invalid")
 
+    _verify_gf2_anf_full_rank(dimension, max_degree, training_states, basis_size)
+
     verification = envelope.get("verification")
     _require(isinstance(verification, Mapping)
              and verification.get("heldout_count") == len(heldout)
-             and verification.get("heldout_passed") is True,
+             and verification.get("heldout_passed") is True
+             and verification.get("all_domain_states_observed") is all_observed,
              "TBOOL2 held-out verification claim is incomplete")
     return {
         "dimension": dimension,

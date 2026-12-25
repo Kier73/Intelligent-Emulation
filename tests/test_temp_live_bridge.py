@@ -183,3 +183,57 @@ def test_filevisor_range_source_adaptive_learning_to_verified_genome():
     assert all("Range" in item[1] for item in transport.requests[1:])
     assert all(item[1].get("If-Match") == '"fixture-strong-revision-1"'
                for item in transport.requests[1:])
+
+
+def test_filevisor_tbool2_12bit_anf_active_synthesis_to_verified_genome():
+    from filevisor.contracts import ResourceBudget
+    from tempsynth.anf_synthesis import encode_tbool2, synthesize_boolean_anf_source_adaptive
+
+    def _nl12(state: tuple[int, ...]) -> tuple[int, ...]:
+        fb = state[11] ^ state[7] ^ (state[0] & state[3]) ^ (state[2] & state[9]) ^ 1
+        return (fb,) + state[:11]
+
+    payload = encode_tbool2(12, _nl12)
+    transport = DeterministicFileVisorTransport(payload)
+
+    def public_resolver(host, port, type):
+        return [(None, None, None, None, ("93.184.216.34", port))]
+
+    remote = RemoteHTTPSource(
+        "https://example.test/nonlinear-12bit.tbool2",
+        allowed_hosts={"example.test"},
+        transport=transport,
+        resolver=public_resolver,
+        budget=ResourceBudget(max_requests=256),
+    )
+    envelope = synthesize_boolean_anf_source_adaptive(
+        remote,
+        "fixture://filevisor-to-intelligent-emulation/nonlinear-12bit.tbool2",
+        degree_ladder=(1, 2),
+        heldout_challenges=16,
+    )
+
+    verified = validate_boolean_evidence(envelope)
+    assert verified["dimension"] == 12
+    assert verified["domain_size"] == 4096
+    assert envelope["search"]["max_degree"] == 2
+    assert envelope["search"]["bytes_transferred"] < 250  # < 3% of 8,204-byte table
+
+    genome = boolean_evidence_to_genome(envelope)
+    system = compile_genome(genome)
+    for sample in (
+        (0,) * 12,
+        (1,) * 12,
+        (1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1),
+        (0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0),
+    ):
+        result = execute_step(
+            system, EmulatedState.initial(system), "evaluate",
+            {f"x{i}": sample[i] for i in range(12)},
+        )
+        assert result.receipt.committed
+        assert tuple(result.state.data["outputs"]) == _nl12(sample)
+
+    assert all("Range" in item[1] for item in transport.requests[1:])
+    assert all(item[1].get("If-Match") == '"fixture-strong-revision-1"'
+               for item in transport.requests[1:])

@@ -61,13 +61,13 @@ jobs:
         run: |
           git init /tmp/temp
           git -C /tmp/temp remote add origin https://github.com/Kier73/temp.git
-          git -C /tmp/temp fetch --depth 1 origin e74fab7acf5a2b71cd8c3815d277ecfa28495784
+          git -C /tmp/temp fetch --depth 1 origin d5f97cfd093be33d2b3985b32045e01559f3c4fb
           git -C /tmp/temp checkout --detach FETCH_HEAD
       - name: Checkout pinned FileVisor range source
         run: |
           git init /tmp/filevisor
           git -C /tmp/filevisor remote add origin https://github.com/Kier73/FileVisor.git
-          git -C /tmp/filevisor fetch --depth 1 origin 080eb1fd1a0ef4359a8e4c94d68c5b474bbdc2c9
+          git -C /tmp/filevisor fetch --depth 1 origin ab2db1b4920de1f5af6451602e89bc27529e7c43
           git -C /tmp/filevisor checkout --detach FETCH_HEAD
       - name: Test 6502 and FileVisor-to-TEMP-to-Genome adapters
         env:

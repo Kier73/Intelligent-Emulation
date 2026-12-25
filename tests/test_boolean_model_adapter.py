@@ -294,7 +294,14 @@ def _envelope_tbool2_12bit() -> dict:
             rec["matches_model"] = True
         return rec
 
-    train_states = [tuple(0 for _ in range(dim)), tuple(1 if i == 0 else 0 for i in range(dim))]
+    from itertools import combinations
+    train_states = []
+    for deg in range(3):
+        for subset in combinations(range(dim), deg):
+            vec = [0] * dim
+            for pos in subset:
+                vec[pos] = 1
+            train_states.append(tuple(vec))
     held_states = [tuple(1 for _ in range(dim)), tuple(1 if i in (0, 3, 5, 9, 11) else 0 for i in range(dim))]
     training = [_make_receipt(s) for s in train_states]
     heldout = [_make_receipt(s, heldout=True) for s in held_states]
@@ -372,3 +379,168 @@ def test_tbool2_v2_rejects_empty_heldout_and_tampered_range():
     env2["envelope_fingerprint"] = digest({k: v for k, v in env2.items() if k != "envelope_fingerprint"})
     with pytest.raises(EmulationFault, match="does not match its input state"):
         validate_boolean_evidence(env2)
+
+
+def test_tbool2_v2_rejects_underdetermined_rank_deficient_and_degree_exceeding_forgeries():
+    # 1. Underdetermined forgery (only 2 training receipts for basis_size=79)
+    env_under = _envelope_tbool2_12bit()
+    env_under["training_receipts"] = env_under["training_receipts"][:2]
+    env_under["search"]["training_observations"] = 2
+    env_under["envelope_fingerprint"] = digest({k: v for k, v in env_under.items() if k != "envelope_fingerprint"})
+    with pytest.raises(EmulationFault, match="required ANF basis size"):
+        validate_boolean_evidence(env_under)
+
+    # 2. Rank-deficient forgery: 79 distinct states all having x_11 == 0 (never spans x_11)
+    env_rank = _envelope_tbool2_12bit()
+    import hashlib
+    from itertools import combinations
+    dim = 12
+    row_bytes = 2
+    header_bytes = 12
+    object_size = header_bytes + (1 << dim) * row_bytes
+    src = env_rank["source"]
+    def _fn(s):
+        return (s[11] ^ (s[0] & s[3]) ^ (s[5] & s[9]),) + s[:11]
+    rank_def_states = []
+    for deg in range(4):
+        for subset in combinations(range(11), deg):
+            vec = [0] * dim
+            for pos in subset:
+                vec[pos] = 1
+            rank_def_states.append(tuple(vec))
+            if len(rank_def_states) == 79:
+                break
+        if len(rank_def_states) == 79:
+            break
+    bad_training = []
+    for st in rank_def_states:
+        out = _fn(st)
+        raw = sum(b << i for i, b in enumerate(out)).to_bytes(row_bytes, "little")
+        idx = 0
+        for b in st:
+            idx = (idx << 1) | b
+        start = header_bytes + idx * row_bytes
+        end = start + row_bytes - 1
+        sha = hashlib.sha256(raw).hexdigest()
+        cfp = digest({
+            "schema": "tempsynth.source-content.v1", "sha256": sha,
+            "byte_length": row_bytes, "media_type": src["media_type"],
+            "scope": f"bytes:{start}-{end}/{object_size}",
+        })
+        rfp = digest({
+            "schema": "tempsynth.source-ref.v3",
+            "address_fingerprint": src["address_fingerprint"],
+            "content_fingerprint": cfp,
+        })
+        bad_training.append({
+            "state": list(st), "output": list(out),
+            "source_address_fingerprint": src["address_fingerprint"],
+            "source_revision": src["revision"], "revision_strength": src["revision_strength"],
+            "range": {
+                "start": start, "end": end, "total_length": object_size,
+                "sha256": sha, "source_ref_fingerprint": rfp, "content_fingerprint": cfp,
+            },
+        })
+    env_rank["training_receipts"] = bad_training
+    env_rank["search"]["training_observations"] = len(bad_training)
+    env_rank["envelope_fingerprint"] = digest({k: v for k, v in env_rank.items() if k != "envelope_fingerprint"})
+    with pytest.raises(EmulationFault, match="rank-deficient"):
+        validate_boolean_evidence(env_rank)
+
+    # 3. Smuggled degree-3 AST under claimed max_degree=2
+    env_deg = _envelope_tbool2_12bit()
+    env_deg["model"]["expressions"][0] = {
+        "op": "and",
+        "left": {"op": "and", "left": {"op": "var", "index": 0}, "right": {"op": "var", "index": 1}},
+        "right": {"op": "var", "index": 2},
+    }
+    env_deg["model"]["model_fingerprint"] = digest({k: v for k, v in env_deg["model"].items() if k != "model_fingerprint"})
+    env_deg["envelope_fingerprint"] = digest({k: v for k, v in env_deg.items() if k != "envelope_fingerprint"})
+    with pytest.raises(EmulationFault, match="algebraic degree exceeds"):
+        validate_boolean_evidence(env_deg)
+
+
+def test_tbool2_v2_accepts_exhaustive_full_degree_envelope_with_empty_heldout():
+    import hashlib
+    dim, row_bytes, header_bytes = 1, 1, 12
+    object_size = header_bytes + 2 * row_bytes
+    locator = "https://example.invalid/fixtures/inv1.tbool2"
+    revision = '"etag-tbool2-inv1"'
+    media_type = "application/octet-stream"
+    strength = "strong"
+    hdr_sha = hashlib.sha256(b"TBOOL2\x00\x00\x01\x00\x01\x00").hexdigest()
+    addr_fp = digest({
+        "schema": "tempsynth.source-address.v1",
+        "locator": locator, "revision": revision,
+        "media_type": media_type, "revision_strength": strength,
+    })
+
+    def _mk_range(start: int, end: int, sha: str) -> dict:
+        scope = f"bytes:{start}-{end}/{object_size}"
+        cfp = digest({
+            "schema": "tempsynth.source-content.v1", "sha256": sha,
+            "byte_length": end - start + 1, "media_type": media_type, "scope": scope,
+        })
+        rfp = digest({
+            "schema": "tempsynth.source-ref.v3",
+            "address_fingerprint": addr_fp, "content_fingerprint": cfp,
+        })
+        return {
+            "start": start, "end": end, "total_length": object_size,
+            "sha256": sha, "source_ref_fingerprint": rfp, "content_fingerprint": cfp,
+        }
+
+    lib_fp = digest({"schema": "tempsynth.anf-basis.v1", "dimension": 1, "max_degree": 1, "basis_size": 2})
+    expressions = [{"op": "xor", "left": {"op": "const", "value": 1}, "right": {"op": "var", "index": 0}}]
+    model_body = {
+        "schema": "tempsynth.boolean-transition-model.v1",
+        "dimension": 1, "expressions": expressions, "node_counts": [3],
+        "library_fingerprint": lib_fp, "library_truncated": False,
+        "epistemic_scope": "unique_within_gf2_anf_degree_le_1",
+    }
+    training = []
+    for x in (0, 1):
+        out = 1 - x
+        sha = hashlib.sha256(bytes([out])).hexdigest()
+        training.append({
+            "state": [x], "output": [out],
+            "source_address_fingerprint": addr_fp,
+            "source_revision": revision, "revision_strength": strength,
+            "range": _mk_range(header_bytes + x, header_bytes + x, sha),
+        })
+    hdr_range = {**_mk_range(0, header_bytes - 1, hdr_sha), "scope": f"bytes:0-{header_bytes - 1}/{object_size}"}
+    body = {
+        "schema": "tempsynth.boolean-anf-source-ground.v2",
+        "source": {
+            "locator": locator, "revision": revision, "revision_strength": strength,
+            "media_type": media_type, "object_size": object_size,
+            "address_fingerprint": addr_fp, "header_range": hdr_range,
+        },
+        "wire_format": {
+            "name": "TBOOL2", "dimension": 1, "header_bytes": header_bytes,
+            "row_count": 2, "row_bytes": 1,
+            "state_order": "lexicographic_binary",
+            "output_bit_order": "least_significant_bit_first",
+        },
+        "search": {
+            "strategy": "counterexample_guided_gf2_anf_ladder.v1",
+            "library_fingerprint": lib_fp, "max_degree": 1, "basis_size": 2,
+            "training_observations": 2,
+        },
+        "anf_monomials": [[[], [0]]],
+        "model": {**model_body, "model_fingerprint": digest(model_body)},
+        "training_receipts": training,
+        "heldout_receipts": [],
+        "verification": {
+            "heldout_count": 0, "heldout_passed": True,
+            "all_domain_states_observed": True,
+        },
+        "retention": {"raw_source_bytes_retained": 0},
+    }
+    env = {**body, "envelope_fingerprint": digest(body)}
+    verified = validate_boolean_evidence(env)
+    assert verified["dimension"] == 1 and verified["training_count"] == 2 and verified["heldout_count"] == 0
+    sys1 = compile_genome(boolean_evidence_to_genome(env))
+    for x in (0, 1):
+        res = execute_step(sys1, EmulatedState.initial(sys1), "evaluate", {"x0": x})
+        assert res.receipt.committed and res.state.data["outputs"] == [1 - x]
