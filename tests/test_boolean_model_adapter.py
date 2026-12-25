@@ -198,3 +198,177 @@ def test_boolean_genome_primitives_reject_non_bits():
             system, EmulatedState.initial(system), "evaluate",
             {"x0": 2, "x1": 0},
         )
+
+
+def _envelope_tbool2_12bit() -> dict:
+    """Build a valid 12-bit TBOOL2 (2-byte rows, 4,096 states) ANF evidence envelope."""
+    import hashlib
+    dim = 12
+    row_bytes = 2
+    header_bytes = 12
+    object_size = header_bytes + (1 << dim) * row_bytes
+    locator = "https://example.invalid/fixtures/nonlinear-12bit.tbool2"
+    revision = '"etag-tbool2-12bit"'
+    media_type = "application/octet-stream"
+    strength = "strong"
+    header_bytes_raw = b"TBOOL2\x00\x00" + dim.to_bytes(2, "little") + row_bytes.to_bytes(2, "little")
+    header_sha = hashlib.sha256(header_bytes_raw).hexdigest()
+
+    def _ref(start: int, end: int, sha: str) -> tuple[str, str, str]:
+        scope = f"bytes:{start}-{end}/{object_size}"
+        content = digest({
+            "schema": "tempsynth.source-content.v1",
+            "sha256": sha,
+            "byte_length": end - start + 1,
+            "media_type": media_type,
+            "scope": scope,
+        })
+        addr = digest({
+            "schema": "tempsynth.source-address.v1",
+            "locator": locator,
+            "revision": revision,
+            "media_type": media_type,
+            "revision_strength": strength,
+        })
+        ref = digest({
+            "schema": "tempsynth.source-ref.v3",
+            "address_fingerprint": addr,
+            "content_fingerprint": content,
+        })
+        return addr, content, ref
+
+    addr_fp, header_cfp, header_rfp = _ref(0, header_bytes - 1, header_sha)
+
+    def _fn(s: tuple[int, ...]) -> tuple[int, ...]:
+        fb = s[11] ^ (s[0] & s[3]) ^ (s[5] & s[9])
+        return (fb,) + s[:11]
+
+    expressions = [
+        {
+            "op": "xor",
+            "left": {"op": "var", "index": 11},
+            "right": {
+                "op": "xor",
+                "left": {"op": "and", "left": {"op": "var", "index": 0}, "right": {"op": "var", "index": 3}},
+                "right": {"op": "and", "left": {"op": "var", "index": 5}, "right": {"op": "var", "index": 9}},
+            },
+        },
+        *[{"op": "var", "index": i} for i in range(11)],
+    ]
+    lib_fp = digest({"schema": "tempsynth.anf-basis.v1", "dimension": dim, "max_degree": 2, "basis_size": 79})
+    model_body = {
+        "schema": "tempsynth.boolean-transition-model.v1",
+        "dimension": dim,
+        "expressions": expressions,
+        "node_counts": [9] + [1] * 11,
+        "library_fingerprint": lib_fp,
+        "library_truncated": False,
+        "epistemic_scope": "unique_within_gf2_anf_degree_le_2",
+    }
+    model = {**model_body, "model_fingerprint": digest(model_body)}
+
+    def _make_receipt(state: tuple[int, ...], heldout: bool = False) -> dict:
+        out = _fn(state)
+        mask = sum((b << i) for i, b in enumerate(out))
+        raw = mask.to_bytes(row_bytes, "little")
+        idx = 0
+        for b in state:
+            idx = (idx << 1) | b
+        start = header_bytes + idx * row_bytes
+        end = start + row_bytes - 1
+        sha = hashlib.sha256(raw).hexdigest()
+        _, cfp, rfp = _ref(start, end, sha)
+        rec = {
+            "state": list(state),
+            "output": list(out),
+            "source_address_fingerprint": addr_fp,
+            "source_revision": revision,
+            "revision_strength": strength,
+            "range": {
+                "start": start, "end": end, "total_length": object_size,
+                "sha256": sha, "source_ref_fingerprint": rfp, "content_fingerprint": cfp,
+            },
+        }
+        if heldout:
+            rec["predicted_output"] = list(out)
+            rec["matches_model"] = True
+        return rec
+
+    train_states = [tuple(0 for _ in range(dim)), tuple(1 if i == 0 else 0 for i in range(dim))]
+    held_states = [tuple(1 for _ in range(dim)), tuple(1 if i in (0, 3, 5, 9, 11) else 0 for i in range(dim))]
+    training = [_make_receipt(s) for s in train_states]
+    heldout = [_make_receipt(s, heldout=True) for s in held_states]
+    body = {
+        "schema": "tempsynth.boolean-anf-source-ground.v2",
+        "source": {
+            "locator": locator, "revision": revision, "revision_strength": strength,
+            "media_type": media_type, "object_size": object_size,
+            "address_fingerprint": addr_fp,
+            "header_range": {
+                "start": 0, "end": header_bytes - 1, "total_length": object_size,
+                "scope": f"bytes:0-{header_bytes - 1}/{object_size}",
+                "sha256": header_sha, "source_ref_fingerprint": header_rfp,
+                "content_fingerprint": header_cfp,
+            },
+        },
+        "wire_format": {
+            "name": "TBOOL2", "dimension": dim, "header_bytes": header_bytes,
+            "row_count": 1 << dim, "row_bytes": row_bytes,
+            "state_order": "lexicographic_binary",
+            "output_bit_order": "least_significant_bit_first",
+        },
+        "search": {
+            "strategy": "counterexample_guided_gf2_anf_ladder.v1",
+            "library_fingerprint": lib_fp,
+            "max_degree": 2,
+            "basis_size": 79,
+            "training_observations": len(training),
+        },
+        "model": model,
+        "training_receipts": training,
+        "heldout_receipts": heldout,
+        "verification": {
+            "heldout_count": len(heldout),
+            "heldout_passed": True,
+            "all_domain_states_observed": False,
+        },
+        "retention": {"raw_source_bytes_retained": 0},
+    }
+    return {**body, "envelope_fingerprint": digest(body)}
+
+
+def test_tbool2_12bit_anf_evidence_compiles_and_executes_safely():
+    env = _envelope_tbool2_12bit()
+    verified = validate_boolean_evidence(env)
+    assert verified["dimension"] == 12
+    assert verified["domain_size"] == 4096
+    genome = boolean_evidence_to_genome(env)
+    system = compile_genome(genome)
+    for sample in (
+        (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+        (1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1),
+        (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+        (1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1),
+    ):
+        result = execute_step(
+            system, EmulatedState.initial(system), "evaluate",
+            {f"x{i}": sample[i] for i in range(12)},
+        )
+        assert result.receipt.committed
+        fb = sample[11] ^ (sample[0] & sample[3]) ^ (sample[5] & sample[9])
+        assert tuple(result.state.data["outputs"]) == (fb,) + sample[:11]
+
+
+def test_tbool2_v2_rejects_empty_heldout_and_tampered_range():
+    env = _envelope_tbool2_12bit()
+    env["heldout_receipts"] = []
+    env["verification"]["heldout_count"] = 0
+    env["envelope_fingerprint"] = digest({k: v for k, v in env.items() if k != "envelope_fingerprint"})
+    with pytest.raises(EmulationFault, match="held-out challenge receipt is required"):
+        validate_boolean_evidence(env)
+
+    env2 = _envelope_tbool2_12bit()
+    env2["heldout_receipts"][0]["range"]["start"] += 2
+    env2["envelope_fingerprint"] = digest({k: v for k, v in env2.items() if k != "envelope_fingerprint"})
+    with pytest.raises(EmulationFault, match="does not match its input state"):
+        validate_boolean_evidence(env2)
