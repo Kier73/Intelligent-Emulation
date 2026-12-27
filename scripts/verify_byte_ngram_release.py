@@ -45,6 +45,7 @@ def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
     _require(set(registry.get("accepted_corpora", [])) == {"readme", "exchange"},
              "accepted corpus set mismatch")
     source = registry.get("source_exchange_run", {})
+    _require(source.get("repository") == "Kier73/In-Formation-Space", "source exchange repository mismatch")
     _require(str(source.get("run_id")) == EXPECTED_SOURCE_RUN, "source exchange run mismatch")
     _require(str(registry.get("input_artifact_digest")) == EXPECTED_INPUT_DIGEST,
              "source input artifact digest mismatch")
@@ -64,9 +65,12 @@ def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
     _require(all(documents.values()), "held-out evaluation document is empty")
 
     models_report = {}
+    expected_orders = {"readme": 2, "exchange": 3}
     for name in ("readme", "exchange"):
         item = registry["models"][name]
-        payload = (release_dir / item["file"]).read_bytes()
+        filename = item["file"]
+        _require(Path(filename).name == filename, f"{name} model filename is not a basename")
+        payload = (release_dir / filename).read_bytes()
         file_digest = _sha256(payload)
         _require(file_digest == item["file_sha256"], f"{name} model file SHA-256 mismatch")
         model = ByteNGramPrior.from_json_bytes(payload)
@@ -78,6 +82,7 @@ def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
         _require(model.manifest() == reference.manifest(),
                  f"{name} independent manifest mismatch")
         _require(model.order == item["promoted_order"], f"{name} promoted order mismatch")
+        _require(model.order == expected_orders[name], f"{name} expected order mismatch")
         _require(item["promotion"] == "ACCEPTED", f"{name} corpus was not accepted")
         _require(item["candidate_fingerprint"] == item["promoted_fingerprint"],
                  f"{name} candidate/promoted fingerprint mismatch")
