@@ -110,6 +110,8 @@ jobs:
       - name: Run independent adapter unit tests
         run: python -m unittest tests.test_byte_ngram_adapter -v
       - name: Verify release provenance, hashes and independent implementation parity
+        env:
+          PYTHONPATH: .
         run: |
           python scripts/verify_byte_ngram_release.py \
             --release-dir "$RUNNER_TEMP/byte-ngram-release" \
