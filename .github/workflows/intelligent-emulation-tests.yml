@@ -2,6 +2,7 @@ name: Intelligent Emulation 8-bit and adapter tests
 
 on:
   push:
+    branches: [main]
     paths:
       - "8bit Predict/**"
       - "General Bit Predict/**"
