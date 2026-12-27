@@ -8,6 +8,8 @@ on:
       - "intelligent_emulation/**"
       - "tests/**"
       - "requirements-structural-evidence.txt"
+      - "scripts/verify_byte_ngram_release.py"
+      - "docs/BYTE_NGRAM_MODEL_BRIDGE.md"
       - ".github/workflows/intelligent-emulation-tests.yml"
   pull_request:
     paths:
@@ -16,6 +18,8 @@ on:
       - "intelligent_emulation/**"
       - "tests/**"
       - "requirements-structural-evidence.txt"
+      - "scripts/verify_byte_ngram_release.py"
+      - "docs/BYTE_NGRAM_MODEL_BRIDGE.md"
       - ".github/workflows/intelligent-emulation-tests.yml"
 
 jobs:
@@ -73,3 +77,47 @@ jobs:
         env:
           PYTHONPATH: /tmp/temp:/tmp/filevisor/src
         run: python -m pytest -q tests/test_cpu6502_adapter.py tests/test_boolean_model_adapter.py tests/test_temp_live_bridge.py
+
+  byte-ngram-model-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download canonical 25-peer CPU byte-model release
+        env:
+          MODEL_RELEASE_TAG: byte-lm-03fe1e78-06303dbe2fe6f3eb-69e0cf2dda4b5c89
+        run: |
+          set -euo pipefail
+          release="https://github.com/Kier73/In-Formation-Space/releases/download/${MODEL_RELEASE_TAG}"
+          mkdir -p "$RUNNER_TEMP/byte-ngram-release"
+          for asset in model-registry-manifest.json readme-byte-ngram-model.json exchange-byte-ngram-model.json; do
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 1 \
+              "$release/$asset" --output "$RUNNER_TEMP/byte-ngram-release/$asset"
+          done
+      - name: Checkout pinned TEMP reference implementation
+        env:
+          TEMP_TRAINER_COMMIT: 03fe1e78ee8fae56014969e7d053e3d510d4e6b5
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/temp-reference"
+          git -C "$RUNNER_TEMP/temp-reference" remote add origin https://github.com/Kier73/temp.git
+          git -C "$RUNNER_TEMP/temp-reference" fetch --depth 1 origin "$TEMP_TRAINER_COMMIT"
+          git -C "$RUNNER_TEMP/temp-reference" checkout --detach FETCH_HEAD
+      - name: Run independent adapter unit tests
+        run: python -m unittest tests.test_byte_ngram_adapter -v
+      - name: Verify release provenance, hashes and independent implementation parity
+        run: |
+          python scripts/verify_byte_ngram_release.py \
+            --release-dir "$RUNNER_TEMP/byte-ngram-release" \
+            --temp-root "$RUNNER_TEMP/temp-reference" \
+            --output "$RUNNER_TEMP/byte-ngram-bridge.json"
+      - name: Preserve cross-repository model bridge receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: 25-peer-byte-ngram-bridge-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/byte-ngram-bridge.json
+          if-no-files-found: error
+          retention-days: 90
