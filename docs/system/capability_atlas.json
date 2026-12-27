@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "415f3f3ff724c98752d9e8ee5bd08d2926e44c1e352946afb911bc7be0b26058",
-  "generated_at": "2026-12-27T12:55:28+00:00",
+  "atlas_digest": "ba3fbea1cafee9be6e3bdcf8815fe7c042d216129d3501a8b20b42b280acaa72",
+  "generated_at": "2026-12-27T21:59:58+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1503,34 +1503,34 @@
       ".ini": 2,
       ".json": 39,
       ".jsonl": 6,
-      ".md": 281,
-      ".py": 463,
+      ".md": 282,
+      ".py": 466,
       ".pyc": 2,
       ".toml": 6,
       ".txt": 2,
       ".yml": 4,
       "<none>": 3
     },
-    "byte_count": 15930539,
-    "file_count": 809,
+    "byte_count": 15956666,
+    "file_count": 813,
     "indexed_by_suffix": {
       ".json": 24,
       ".jsonl": 5,
-      ".md": 281,
-      ".py": 462,
+      ".md": 282,
+      ".py": 465,
       ".toml": 6,
       ".txt": 2
     },
-    "indexed_file_count": 780,
+    "indexed_file_count": 784,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
     "sensitive_name_file_count": 0,
     "suffix_count": 11,
-    "top_level_count": 30
+    "top_level_count": 31
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 780,
+  "source_surface_count": 784,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -62081,10 +62081,10 @@
       "top_level": "RAI"
     },
     {
-      "bytes": 12762,
-      "file_digest": "137dd38be0138518b91f4c5ff4cb5f3c",
+      "bytes": 13481,
+      "file_digest": "5f0854cf6eeb58795e0f31f95288ec70",
       "markdown_surface": {
-        "heading_count": 8,
+        "heading_count": 9,
         "headings": [
           "Intelligent Emulation",
           "Current direction",
@@ -62093,7 +62093,8 @@
           "Byte-language research",
           "Repository map",
           "Development",
-          "Verified polynomial model import"
+          "Verified polynomial model import",
+          "25-peer byte n-gram prior bridge"
         ]
       },
       "role_hint": "",
@@ -83334,7 +83335,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "c5f66ed67c20fccc5b5a09f25aa7ba0c",
+      "file_digest": "2ec3844c8361d00d8b931d42080d016d",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -83365,7 +83366,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "4e100a8c079b814fe726d8fdf6584f05",
+      "file_digest": "b4ca7a10b85de93e0f330a9f4e895b7e",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -83549,6 +83550,28 @@
       },
       "role_hint": "",
       "source_ref": "docs/BYTE_LANGUAGE_RESEARCH.md",
+      "suffix": ".md",
+      "tags": [
+        "compression"
+      ],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 2729,
+      "file_digest": "207ef1ec17c7161dc8b327d178f95dd2",
+      "markdown_surface": {
+        "heading_count": 6,
+        "headings": [
+          "25-peer byte n-gram model bridge",
+          "Purpose",
+          "Pinned source",
+          "Independent adapter contract",
+          "Held-out evaluation",
+          "Claim boundary"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/BYTE_NGRAM_MODEL_BRIDGE.md",
       "suffix": ".md",
       "tags": [
         "compression"
@@ -84711,7 +84734,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "9f990a84945bf69ce2a0f1a4afe41f67",
+      "file_digest": "15a387cda177af9bc02a2e08d6cee7f4",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -84734,7 +84757,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "d5db0d21f1d6810612fb1be700ccc950",
+      "file_digest": "7db6805b873dae91d5ad992b8116750a",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -84766,7 +84789,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "b82b23a98bddb789fa5b4ded43538f96",
+      "file_digest": "2ec4e7a438bd896256ce147eb0f8a05d",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -84787,7 +84810,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "bbce0392be9d2d26ffa506ca072b9a8e",
+      "file_digest": "22a502908ca00514f82299530fda7fbb",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -84820,7 +84843,7 @@
     },
     {
       "bytes": 1391,
-      "file_digest": "b055ee65124ec3b22f951de351d8d535",
+      "file_digest": "48a602315988be1181e87a67419baf54",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -84845,7 +84868,7 @@
     },
     {
       "bytes": 14910,
-      "file_digest": "3bc130358d67d3bf2820defe938c8bf2",
+      "file_digest": "7d8aefccb544aef5c57807605421b39b",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -86003,6 +86026,199 @@
         "emulation",
         "compression",
         "reference"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 9150,
+      "file_digest": "231b3b5749a7dcbffdbfda2b132564aa",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 12,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 24,
+            "method_count": 12,
+            "name": "ByteNGramPrior"
+          },
+          {
+            "kind": "method",
+            "line": 37,
+            "name": "__post_init__",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 71,
+            "name": "from_manifest",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 101,
+            "name": "from_json_bytes",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 107,
+            "name": "manifest",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 122,
+            "name": "to_json_bytes",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 128,
+            "name": "fingerprint",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 132,
+            "name": "claim_boundary",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 135,
+            "name": "probability",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 151,
+            "name": "predict_next",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 157,
+            "name": "redacted_symbol_9fea8b974e44fd8a",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 171,
+            "name": "evaluate",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 192,
+            "name": "generate",
+            "owner": "ByteNGramPrior",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/byte_ngram_adapter.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "compression"
       ],
       "top_level": "intelligent_emulation"
     },
@@ -93414,6 +93630,80 @@
       "top_level": "ruff.toml"
     },
     {
+      "bytes": 7478,
+      "file_digest": "e124d2660e835b79deaad5cbb7447562",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 4,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 22,
+            "name": "_sha256",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 26,
+            "name": "_require",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 31,
+            "name": "verify_release",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 140,
+            "name": "main",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "scripts/verify_byte_ngram_release.py",
+      "suffix": ".py",
+      "tags": [
+        "compression"
+      ],
+      "top_level": "scripts"
+    },
+    {
       "bytes": 3381,
       "file_digest": "8f74820e67f1ed9351ebf5c929d3c048",
       "python_surface": {
@@ -94162,6 +94452,129 @@
       "suffix": ".py",
       "tags": [
         "proof"
+      ],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 3651,
+      "file_digest": "fce7382efc1e56ffce6ddab652fd9029",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 7,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 11,
+            "name": "_manifest",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 32,
+            "method_count": 6,
+            "name": "ByteNGramAdapterTests"
+          },
+          {
+            "kind": "method",
+            "line": 33,
+            "name": "test_manifest_round_trip_and_content_fingerprint",
+            "owner": "ByteNGramAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 43,
+            "name": "test_probability_uses_longest_context_and_rational_smoothing",
+            "owner": "ByteNGramAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 51,
+            "name": "test_predictor_and_generation_are_bounded",
+            "owner": "ByteNGramAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 59,
+            "name": "test_rejects_wrong_schema_vocabulary_and_training_claim",
+            "owner": "ByteNGramAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 73,
+            "name": "test_rejects_duplicate_unsorted_and_out_of_range_counts",
+            "owner": "ByteNGramAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 87,
+            "name": "test_rejects_empty_or_invalid_evaluation_inputs",
+            "owner": "ByteNGramAdapterTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_byte_ngram_adapter.py",
+      "suffix": ".py",
+      "tags": [
+        "agent",
+        "compression"
       ],
       "top_level": "tests"
     },
@@ -101624,13 +102037,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 72,
-      "indexed_file_count": 67,
+      "file_count": 73,
+      "indexed_file_count": 68,
       "python_class_count": 0,
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": "docs",
-      "subsystem_digest": "a874c81f7d7475513ac5b8e5",
+      "subsystem_digest": "55617ade376f83a0e34aa05a",
       "visibility": "public_safe"
     },
     {
@@ -101654,13 +102067,13 @@
         "compression",
         "virtual_layer"
       ],
-      "file_count": 42,
-      "indexed_file_count": 42,
-      "python_class_count": 125,
-      "python_function_count": 494,
+      "file_count": 43,
+      "indexed_file_count": 43,
+      "python_class_count": 126,
+      "python_function_count": 506,
       "role_hint": "",
       "subsystem": "intelligent_emulation",
-      "subsystem_digest": "9deadf77a5959e6cf442b06c",
+      "subsystem_digest": "f8a05b1b189a0ebdd08da54b",
       "visibility": "public_safe"
     },
     {
@@ -101698,20 +102111,33 @@
     },
     {
       "dominant_tags": [
+        "compression"
+      ],
+      "file_count": 1,
+      "indexed_file_count": 1,
+      "python_class_count": 0,
+      "python_function_count": 4,
+      "role_hint": "",
+      "subsystem": "scripts",
+      "subsystem_digest": "0b06c00e411b8282574cb9d8",
+      "visibility": "public_safe"
+    },
+    {
+      "dominant_tags": [
         "proof",
-        "reference",
         "compression",
+        "reference",
         "emulation",
         "agent",
         "virtual_layer"
       ],
-      "file_count": 42,
-      "indexed_file_count": 42,
-      "python_class_count": 4,
-      "python_function_count": 449,
+      "file_count": 43,
+      "indexed_file_count": 43,
+      "python_class_count": 5,
+      "python_function_count": 456,
       "role_hint": "",
       "subsystem": "tests",
-      "subsystem_digest": "8b71e192f8b361e8eefb37b6",
+      "subsystem_digest": "db767defb0a8e044d1cd1ff0",
       "visibility": "public_safe"
     },
     {
