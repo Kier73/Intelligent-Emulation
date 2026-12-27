@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Verify the pinned cross-repository byte n-gram release independently."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+
+from intelligent_emulation.byte_ngram_adapter import (
+    BOS, EOS, ByteNGramPrior,
+)
+
+EXPECTED_TAG = "byte-lm-03fe1e78-06303dbe2fe6f3eb-69e0cf2dda4b5c89"
+EXPECTED_TRAINER_COMMIT = "03fe1e78ee8fae56014969e7d053e3d510d4e6b5"
+EXPECTED_SOURCE_RUN = "52037675736"
+EXPECTED_INPUT_DIGEST = "8896d02b037e7d42ec7525687e3ebb1f529ec51922c9f0dc781d067f2b07910c"
+
+
+def _sha256(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
+    sys.path.insert(0, str(temp_root))
+    from tempsynth.byte_ngram import ByteNGramModel
+
+    registry_path = release_dir / "model-registry-manifest.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    _require(registry.get("schema") == "kier73.content-addressed-model-registry.v1",
+             "unsupported model-registry schema")
+    _require(registry.get("tag") == EXPECTED_TAG, "release tag mismatch")
+    trainer = registry.get("trainer", {})
+    _require(trainer.get("repository") == "Kier73/temp", "trainer repository mismatch")
+    _require(trainer.get("commit") == EXPECTED_TRAINER_COMMIT, "trainer commit mismatch")
+    _require(registry.get("training_state") == "integer_counts_only",
+             "training state is not integer-count-only")
+    _require(set(registry.get("accepted_corpora", [])) == {"readme", "exchange"},
+             "accepted corpus set mismatch")
+    source = registry.get("source_exchange_run", {})
+    _require(str(source.get("run_id")) == EXPECTED_SOURCE_RUN, "source exchange run mismatch")
+    _require(str(registry.get("input_artifact_digest")) == EXPECTED_INPUT_DIGEST,
+             "source input artifact digest mismatch")
+
+    histories = [
+        [], [BOS], [BOS, 82], [BOS, 82, 69], [0, 1, 2, 3],
+        [BOS, EOS], [BOS, 82, 69, 80],
+    ]
+    symbols = [0, 1, 10, 32, 65, 97, 255, BOS, EOS]
+    documents = {
+        "repository_readme": (repo_root / "README.md").read_bytes(),
+        "byte_language_implementation": (
+            repo_root / "intelligent_emulation" / "byte_language.py"
+        ).read_bytes(),
+        "emulation_tests": (repo_root / "tests" / "test_emulation_v2.py").read_bytes(),
+    }
+    _require(all(documents.values()), "held-out evaluation document is empty")
+
+    models_report = {}
+    for name in ("readme", "exchange"):
+        item = registry["models"][name]
+        payload = (release_dir / item["file"]).read_bytes()
+        file_digest = _sha256(payload)
+        _require(file_digest == item["file_sha256"], f"{name} model file SHA-256 mismatch")
+        model = ByteNGramPrior.from_json_bytes(payload)
+        reference = ByteNGramModel.from_json_bytes(payload)
+        _require(model.fingerprint == item["promoted_fingerprint"],
+                 f"{name} promoted fingerprint mismatch")
+        _require(model.fingerprint == reference.fingerprint,
+                 f"{name} independent fingerprint mismatch")
+        _require(model.manifest() == reference.manifest(),
+                 f"{name} independent manifest mismatch")
+        _require(model.order == item["promoted_order"], f"{name} promoted order mismatch")
+        _require(item["promotion"] == "ACCEPTED", f"{name} corpus was not accepted")
+        _require(item["candidate_fingerprint"] == item["promoted_fingerprint"],
+                 f"{name} candidate/promoted fingerprint mismatch")
+
+        probability_checks = 0
+        for history in histories:
+            for symbol in symbols:
+                actual = model.probability(history, symbol)
+                expected = reference.probability(history, symbol)
+                _require(math.isclose(actual, expected, rel_tol=0.0, abs_tol=1e-15),
+                         f"{name} probability parity failure")
+                probability_checks += 1
+            _require(model.predict_next(history) == reference.predict_next(history),
+                     f"{name} greedy prediction parity failure")
+
+        held_out = {}
+        for label, document in documents.items():
+            actual = model.bits_per_token(document)
+            expected = reference.bits_per_token(document)
+            _require(math.isclose(actual, expected, rel_tol=0.0, abs_tol=1e-15),
+                     f"{name} held-out scoring parity failure for {label}")
+            held_out[label] = {
+                "byte_count": len(document),
+                "bits_per_token": actual,
+                "perplexity": 2.0 ** actual,
+            }
+
+        models_report[name] = {
+            "order": model.order,
+            "fingerprint": model.fingerprint,
+            "file_sha256": file_digest,
+            "probability_parity_checks": probability_checks,
+            "held_out_file_evaluation": held_out,
+            "validation_gain_fraction": item["validation_gain_fraction"],
+            "challenge_guard_ratio": item["challenge_guard_ratio"],
+            "claim_boundary": model.claim_boundary,
+        }
+
+    return {
+        "schema": "intelligent_emulation.byte_ngram_release_audit.v1",
+        "status": "verified",
+        "release_tag": registry["tag"],
+        "trainer_commit": trainer["commit"],
+        "source_exchange_run": EXPECTED_SOURCE_RUN,
+        "input_artifact_digest": registry["input_artifact_digest"],
+        "independent_reference": "Kier73/temp:tempsynth.byte_ngram.ByteNGramModel",
+        "held_out_repository": "Kier73/Intelligent-Emulation",
+        "held_out_documents": list(documents),
+        "models": models_report,
+        "semantic_verification": False,
+        "all_checks_passed": True,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--release-dir", type=Path, required=True)
+    parser.add_argument("--temp-root", type=Path, required=True)
+    parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    report = verify_release(args.release_dir, args.temp_root, args.repo_root)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
+        json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps({
+        "status": report["status"],
+        "release_tag": report["release_tag"],
+        "models": {
+            name: {
+                "order": item["order"],
+                "fingerprint": item["fingerprint"],
+                "probability_parity_checks": item["probability_parity_checks"],
+            }
+            for name, item in report["models"].items()
+        },
+        "all_checks_passed": report["all_checks_passed"],
+    }, sort_keys=True, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
