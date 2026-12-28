@@ -64,6 +64,12 @@ The envelope layer does not globally require zero floating-point values. A model
 These remain adapter-specific obligations rather than hidden assumptions in the interchange core.
 
 
+## REA Evidence adapter
+
+`intelligent_emulation.rea_evidence_adapter` imports a portable REA Evidence record as a data-only observation. It verifies the target file SHA-256 when the caller supplies the original bytes; otherwise it marks the target identity unverified. It preserves REA's confidence and authority as source assertions, omits caller-local path fields, and never grants execution authority.
+
+See [REA Evidence adapter](REA_EVIDENCE_ADAPTER.md). The first version accepts file-backed Evidence format 2 only; directory and session subjects need separate identity and coverage contracts.
+
 ## First external Ground adapters
 
 `intelligent_emulation.external_ground_adapters` currently includes two intentionally narrow importers:

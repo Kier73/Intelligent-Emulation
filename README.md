@@ -69,6 +69,7 @@ The legacy `8bit Predict/byte_daemon_predict.py` now reserves a disjoint suffix 
 - `intelligent_emulation/interchange.py` — immutable, provenance-bound observation, candidate-model and scope-limited verification envelopes; predictions cannot be represented as acquired observations.
 - `intelligent_emulation/external_ground_adapters.py` — dependency-free import of VGI Signal8 Ground declarations and independently replayed VL-64 affine byte Grounds.
 - `intelligent_emulation/structural_vision_adapter.py` — source-byte-bound import of Structural Vision's read-only observation graph, retaining feature/latent provenance and heuristic boundaries.
+- `intelligent_emulation/rea_evidence_adapter.py` — data-only import of REA format-2 Evidence records, binding the record digest and optional caller-supplied target bytes while preserving source confidence, authority, limitations and unresolved Evidence links.
 - `intelligent_emulation/recovery_adapter.py` — verifies and normalizes FileVisor v2 recovery envelopes, preserving operation commit/publication separation and explicit restore prerequisites.
 - `intelligent_emulation/ecpu_checkpoint_adapter.py` — imports E-CPU's route-aware navigable computation checkpoints while preserving non-authoritative route results, retry identity and DAG restore prerequisites.
 - `intelligent_emulation/vlk_k1_adapter.py` — imports the VL-K K1 four-register u32 model, evaluates affine blocks independently, and verifies externally supplied native results.
