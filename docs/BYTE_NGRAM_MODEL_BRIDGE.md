@@ -14,14 +14,14 @@ The adapter does not replace exact byte-lane recurrence discovery. It provides a
 - The README model remains order 2; validation gain 35.19%; challenge guard ratio 0.7663.
 - Trainer repository: `Kier73/temp`
 - Trainer commit: `e5edbb3b9771eb393a3d9e97d0cb1ba943094644`
-- Source exchange run: `52366522862`
-- Input artifact digest: `859ad928c1bed568846e210d79c027edb99d15698b07ff4543097973d1c5b400`
+- Source exchange run: `52371697566`
+- Input artifact digest: `8ed6dd0118bcb6c9091d1130bf2455105e5724c166e3973e906c198f74155a93`
 - Exchange size: 28 peers and 756 directed exchanges.
 
 | Corpus | Selected order | Validation gain over unigram | Challenge guard |
 |---|---:|---:|---|
 | README | 2 | 35.19% | Passed |
-| Directed exchange | 3 | 56.29% | Passed |
+| Directed exchange | 3 | 56.37% | Passed |
 
 Both candidates were accepted under their training-domain promotion policy. The training state uses integer counts; floating-point arithmetic is used for evaluation only.
 
@@ -36,7 +36,7 @@ Both candidates were accepted under their training-domain promotion policy. The 
 
 The CI verifier checks release asset SHA-256 values, promoted fingerprints, selected orders, accepted status, trainer commit, source exchange run and source artifact digest. It compares the independent adapter against TEMP's pinned `ByteNGramModel` implementation over deterministic histories, symbols and held-out files.
 
-## Cross-repository held-out evaluation
+## Historical cross-repository held-out evaluation (previous exchange-model fingerprint `9bf6f87a9b36f3cb`)
 
 The independent I.E. evaluation scores three files not used to train or adapt either model:
 
@@ -44,7 +44,7 @@ The independent I.E. evaluation scores three files not used to train or adapt ei
 - `intelligent_emulation/byte_language.py`
 - `tests/test_emulation_v2.py`
 
-The verifier reports weighted bits per token against a uniform 258-symbol baseline (`log2(258) ≈ 8.0112`). The first evaluation produced:
+The verifier reports weighted bits per token against a uniform 258-symbol baseline (`log2(258) ≈ 8.0112`). The previous release evaluation produced the following results. These figures are historical and must not be attributed to the new exchange fingerprint `72da0f13973718e8`. The updated bridge workflow is rerunning the same held-out evaluation against the new release.
 
 | Model | Weighted held-out bits/token | Uniform baseline | Relative result |
 |---|---:|---:|---|
