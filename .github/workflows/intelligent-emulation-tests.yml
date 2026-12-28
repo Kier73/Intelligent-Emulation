@@ -10,6 +10,8 @@ on:
       - "tests/**"
       - "requirements-structural-evidence.txt"
       - "scripts/verify_byte_ngram_release.py"
+      - "scripts/publish_temp_anf_capability.py"
+      - "tests/test_publish_temp_anf_capability.py"
       - "docs/BYTE_NGRAM_MODEL_BRIDGE.md"
       - ".github/workflows/intelligent-emulation-tests.yml"
   pull_request:
@@ -82,7 +84,7 @@ jobs:
           PYTHONPATH: /tmp/temp:/tmp/filevisor/src
           TEMP_SYNTHESIS_COMMIT: d5f97cfd093be33d2b3985b32045e01559f3c4fb
           TEMP_ANF_BRIDGE_RECEIPT: ${{ runner.temp }}/temp-anf-bridge/capability-receipt.json
-        run: python -m pytest -q tests/test_cpu6502_adapter.py tests/test_boolean_model_adapter.py tests/test_temp_live_bridge.py
+        run: python -m pytest -q tests/test_cpu6502_adapter.py tests/test_boolean_model_adapter.py tests/test_temp_live_bridge.py tests/test_publish_temp_anf_capability.py
       - name: Preserve verified TEMP-to-Intelligent-Emulation capability receipt
         uses: actions/upload-artifact@v4
         with:
@@ -90,6 +92,32 @@ jobs:
           path: ${{ runner.temp }}/temp-anf-bridge/capability-receipt.json
           if-no-files-found: error
           retention-days: 90
+
+  publish-temp-anf-capability:
+    needs: core-6502-bridge-tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download this run's verified TEMP ANF capability receipt
+        uses: actions/download-artifact@v4
+        with:
+          name: temp-anf-intelligent-emulation-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/temp-anf-bridge
+      - name: Validate and publish immutable capability receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEMP_SYNTHESIS_COMMIT: d5f97cfd093be33d2b3985b32045e01559f3c4fb
+        run: |
+          python scripts/publish_temp_anf_capability.py \\
+            --receipt "$RUNNER_TEMP/temp-anf-bridge/capability-receipt.json" \\
+            --output-dir "$RUNNER_TEMP/temp-anf-publication"
 
   rea-evidence-adapter-tests:
     runs-on: ubuntu-latest
