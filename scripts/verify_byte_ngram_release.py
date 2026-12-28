@@ -28,6 +28,33 @@ def _require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
+def summarize_held_out(held_out: dict[str, dict]) -> dict:
+    """Compare cross-repository held-out loss with a uniform byte baseline."""
+    if not held_out:
+        raise ValueError("held-out evaluation requires at least one document")
+    token_count = sum(int(item["byte_count"]) + 1 for item in held_out.values())
+    weighted_bits = sum(
+        float(item["bits_per_token"]) * (int(item["byte_count"]) + 1)
+        for item in held_out.values()
+    ) / token_count
+    uniform_bits = math.log2(258)
+    better = sorted(name for name, item in held_out.items()
+                    if float(item["bits_per_token"]) < uniform_bits)
+    worse = sorted(name for name, item in held_out.items()
+                   if float(item["bits_per_token"]) > uniform_bits)
+    return {
+        "document_count": len(held_out),
+        "token_count_including_eos": token_count,
+        "weighted_bits_per_token": weighted_bits,
+        "uniform_bits_per_token": uniform_bits,
+        "delta_bits_per_token_vs_uniform": weighted_bits - uniform_bits,
+        "better_than_uniform_documents": better,
+        "worse_than_uniform_documents": worse,
+        "aggregate_better_than_uniform": weighted_bits < uniform_bits,
+        "interpretation_status": "cross_repository_generalization_diagnostic_only",
+    }
+
+
 def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
     sys.path.insert(0, str(temp_root))
     from tempsynth.byte_ngram import ByteNGramModel
@@ -116,6 +143,7 @@ def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
             "file_sha256": file_digest,
             "probability_parity_checks": probability_checks,
             "held_out_file_evaluation": held_out,
+            "cross_repository_generalization": summarize_held_out(held_out),
             "validation_gain_fraction": item["validation_gain_fraction"],
             "challenge_guard_ratio": item["challenge_guard_ratio"],
             "claim_boundary": model.claim_boundary,
@@ -135,7 +163,12 @@ def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
         "held_out_documents": list(documents),
         "models": models_report,
         "semantic_verification": False,
+        "all_integrity_checks_passed": True,
         "all_checks_passed": True,
+        "quality_claim_boundary": (
+            "all_checks_passed denotes provenance, digest, parity and held-out scoring integrity; "
+            "cross_repository_generalization is a descriptive diagnostic, not a semantic correctness claim."
+        ),
     }
 
 
@@ -160,6 +193,7 @@ def main() -> int:
                 "order": item["order"],
                 "fingerprint": item["fingerprint"],
                 "probability_parity_checks": item["probability_parity_checks"],
+                "cross_repository_generalization": item["cross_repository_generalization"],
             }
             for name, item in report["models"].items()
         },
