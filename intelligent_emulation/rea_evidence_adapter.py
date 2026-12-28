@@ -11,7 +11,7 @@ import hashlib
 import re
 from typing import Any, Mapping, Sequence
 
-from .interchange import InterchangeError, ObservationEnvelope
+from .interchange import ObservationEnvelope
 from .kernel import canonical_bytes, digest
 
 
@@ -50,13 +50,13 @@ def _sha256(value: Any, label: str) -> str:
     return value
 
 
-def _string_list(value: Any, label: str) -> tuple[str, ...]:
+def _string_list(value: Any, label: str, *, unique: bool = False) -> tuple[str, ...]:
     if not isinstance(value, (list, tuple)):
         raise REAEvidenceAdapterError(f"{label} must be an array")
     items = tuple(value)
     if any(type(item) is not str or not item.strip() for item in items):
         raise REAEvidenceAdapterError(f"{label} must contain non-empty text entries")
-    if len(items) != len(set(items)):
+    if unique and len(items) != len(set(items)):
         raise REAEvidenceAdapterError(f"{label} entries must be unique")
     return items
 
@@ -139,7 +139,7 @@ def import_rea_evidence_record(
         canonical_bytes(normalized_result)
         canonical_bytes(raw_result)
         canonical_bytes(dict(parameters))
-    except (TypeError, ValueError, InterchangeError) as exc:
+    except (TypeError, ValueError) as exc:
         raise REAEvidenceAdapterError(f"REA result is not canonical JSON: {exc}") from exc
 
     limitations = _string_list(record.get("limitations"), "limitations")
@@ -162,9 +162,18 @@ def import_rea_evidence_record(
     if environment is not None:
         environment = _mapping(environment, "environment")
 
-    # The digest identifies the REA record, not the underlying target artifact.
+    # Remove known caller-local path fields before carrying the record forward.
+    # The portable digest is reproducible from the embedded portable_record.
+    portable_record = dict(record)
+    portable_subject = dict(subject)
+    portable_subject.pop("local_path", None)
+    portable_record["subject"] = portable_subject
+    portable_record.pop("caller_input_path", None)
+    portable_record.pop("caller_input_paths", None)
+
+    # This digest identifies the portable REA record, not the target artifact.
     # REA's ev_ identifier is preserved but not independently recomputed here.
-    record_digest = digest(dict(record))
+    record_digest = digest(portable_record)
     return ObservationEnvelope(
         target_id=artifact_digest,
         source_revision=revision,
@@ -186,6 +195,7 @@ def import_rea_evidence_record(
             "predicate_type": predicate_type,
         },
         value={
+            "rea_record": portable_record,
             "rea_evidence_id": evidence_id,
             "rea_evidence_format": REA_EVIDENCE_FORMAT,
             "operation": operation,
