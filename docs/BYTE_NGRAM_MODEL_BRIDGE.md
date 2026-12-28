@@ -8,7 +8,10 @@ The adapter does not replace exact byte-lane recurrence discovery. It provides a
 
 ## Pinned source
 
-- Release: [28-peer CPU byte model](https://github.com/Kier73/In-Formation-Space/releases/tag/byte-lm-e5edbb3b-40d7184aae8a7537-9bf6f87a9b36f3cb)
+- Release: [28-peer CPU byte model](https://github.com/Kier73/In-Formation-Space/releases/tag/byte-lm-e5edbb3b-40d7184aae8a7537-72da0f13973718e8)
+- Current trainer: `Kier73/temp@e5edbb3b9771eb393a3d9e97d0cb1ba943094644`
+- Current exchange model: order 3; validation gain 56.37%; challenge guard ratio 0.5631.
+- The README model remains order 2; validation gain 35.19%; challenge guard ratio 0.7663.
 - Trainer repository: `Kier73/temp`
 - Trainer commit: `e5edbb3b9771eb393a3d9e97d0cb1ba943094644`
 - Source exchange run: `52366522862`
