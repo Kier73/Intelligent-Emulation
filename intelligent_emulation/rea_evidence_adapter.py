@@ -11,7 +11,7 @@ import hashlib
 import re
 from typing import Any, Mapping, Sequence
 
-from .interchange import ObservationEnvelope
+from .interchange import InterchangeError, ObservationEnvelope
 from .kernel import canonical_bytes, digest
 
 
@@ -77,6 +77,18 @@ def import_rea_evidence_record(
     deliberately omitted from the portable envelope.
     """
     record = _mapping(record, "REA Evidence record")
+    required_fields = (
+        "evidence_id", "evidence_format", "subject", "provider",
+        "analysis_profile", "predicate_type", "operation", "parameters",
+        "raw_result", "normalized_result", "confidence", "authority",
+        "environment", "limitations", "relationship_coverage", "locations",
+        "evidence_links",
+    )
+    missing_fields = [field for field in required_fields if field not in record]
+    if missing_fields:
+        raise REAEvidenceAdapterError(
+            f"REA Evidence record is missing required fields: {', '.join(missing_fields)}"
+        )
     if record.get("evidence_format") != REA_EVIDENCE_FORMAT:
         raise REAEvidenceAdapterError(
             f"unsupported REA evidence_format: expected {REA_EVIDENCE_FORMAT}"
@@ -88,6 +100,10 @@ def import_rea_evidence_record(
 
     subject = _mapping(record.get("subject"), "subject")
     identity = _mapping(subject.get("identity"), "subject.identity")
+    _text(subject.get("name"), "subject.name")
+    local_path = subject.get("local_path")
+    if type(local_path) is not str or "\\x00" in local_path:
+        raise REAEvidenceAdapterError("subject.local_path must be NUL-free text")
     if identity.get("kind") != "file":
         raise REAEvidenceAdapterError(
             "v1 REA adapter accepts file subjects only; directory and session subjects need dedicated identity adapters"
@@ -119,8 +135,8 @@ def import_rea_evidence_record(
     provider_id = _text(provider.get("id"), "provider.id")
     provider_name = _text(provider.get("name"), "provider.name")
     provider_version = provider.get("version")
-    if provider_version is not None and type(provider_version) is not str:
-        raise REAEvidenceAdapterError("provider.version must be text or null")
+    if provider_version is not None:
+        provider_version = _text(provider_version, "provider.version")
 
     analysis_profile = record.get("analysis_profile")
     if analysis_profile is not None:
