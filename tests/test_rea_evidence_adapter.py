@@ -240,3 +240,15 @@ def test_rea_import_rejects_missing_required_evidence_fields():
             source_revision="fixture-build-1",
             artifact_bytes=artifact,
         )
+
+
+
+def test_rea_import_rejects_path_like_target_labels():
+    record, artifact = evidence_fixture()
+    with pytest.raises(REAEvidenceAdapterError, match="non-path"):
+        import_rea_evidence_record(
+            record,
+            target_label="/private/workspace/sample-program",
+            source_revision="fixture-build-1",
+            artifact_bytes=artifact,
+        )
