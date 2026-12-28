@@ -118,6 +118,8 @@ def import_rea_evidence_record(
         raise REAEvidenceAdapterError("subject.identity.architecture must be text or null")
 
     label = _text(target_label, "target_label")
+    if "/" in label or "\\" in label or "\\x00" in label:
+        raise REAEvidenceAdapterError("target_label must be a non-path, NUL-free label")
     revision = _text(source_revision, "source_revision")
     if artifact_bytes is not None:
         if type(artifact_bytes) is not bytes:
@@ -186,6 +188,7 @@ def import_rea_evidence_record(
     portable_record = dict(record)
     portable_subject = dict(subject)
     portable_subject.pop("local_path", None)
+    portable_subject["name"] = label
     portable_record["subject"] = portable_subject
     portable_record.pop("caller_input_path", None)
     portable_record.pop("caller_input_paths", None)
