@@ -23,7 +23,7 @@ The adapter intentionally omits `subject.local_path` from the portable envelope.
 - Provider identity/version and analysis profile.
 - Parameters, normalized result and raw provider result as separate values.
 - Environment, locations, relationship coverage, limitations and linked Evidence IDs.
-- Target file digest, format, architecture and whether caller-supplied bytes verified it.
+- Target file digest, format, architecture, any selected file region and whether caller-supplied bytes verified it.
 
 The adapter does not collapse REA's `observed`, `derived` and `inferred` confidence classes. It does not convert REA authority into E-CPU authority, treat a static inference as observed behavior, or resolve linked Evidence IDs automatically.
 
