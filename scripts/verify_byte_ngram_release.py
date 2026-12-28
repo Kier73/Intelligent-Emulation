@@ -13,10 +13,10 @@ from intelligent_emulation.byte_ngram_adapter import (
     BOS, EOS, ByteNGramPrior,
 )
 
-EXPECTED_TAG = "byte-lm-03fe1e78-06303dbe2fe6f3eb-69e0cf2dda4b5c89"
-EXPECTED_TRAINER_COMMIT = "03fe1e78ee8fae56014969e7d053e3d510d4e6b5"
-EXPECTED_SOURCE_RUN = "52037675736"
-EXPECTED_INPUT_DIGEST = "8896d02b037e7d42ec7525687e3ebb1f529ec51922c9f0dc781d067f2b07910c"
+EXPECTED_TAG = "byte-lm-e5edbb3b-40d7184aae8a7537-9bf6f87a9b36f3cb"
+EXPECTED_TRAINER_COMMIT = "e5edbb3b9771eb393a3d9e97d0cb1ba943094644"
+EXPECTED_SOURCE_RUN = "52366522862"
+EXPECTED_INPUT_DIGEST = "859ad928c1bed568846e210d79c027edb99d15698b07ff4543097973d1c5b400"
 
 
 def _sha256(raw: bytes) -> str:
@@ -127,6 +127,8 @@ def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
         "release_tag": registry["tag"],
         "trainer_commit": trainer["commit"],
         "source_exchange_run": EXPECTED_SOURCE_RUN,
+        "source_peer_count": 28,
+        "directed_exchange_count": 756,
         "input_artifact_digest": registry["input_artifact_digest"],
         "independent_reference": "Kier73/temp:tempsynth.byte_ngram.ByteNGramModel",
         "held_out_repository": "Kier73/Intelligent-Emulation",
