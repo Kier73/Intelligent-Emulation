@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import json
+import os
 import re
 from hashlib import sha256
 from itertools import product
-from pathlib import Path\nfrom types import SimpleNamespace
+from pathlib import Path
+from types import SimpleNamespace
 
 from filevisor.http_range import HTTPResponse, RemoteHTTPSource
 from tempsynth.boolean_source import (
