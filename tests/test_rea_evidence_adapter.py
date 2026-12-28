@@ -220,3 +220,17 @@ def test_rea_import_preserves_repeated_source_limitations():
         artifact_bytes=artifact,
     )
     assert envelope.value["limitations"] == changed["limitations"]
+
+
+
+def test_rea_import_rejects_missing_required_evidence_fields():
+    record, artifact = evidence_fixture()
+    changed = copy.deepcopy(record)
+    del changed["raw_result"]
+    with pytest.raises(REAEvidenceAdapterError, match="missing required fields"):
+        import_rea_evidence_record(
+            changed,
+            target_label="sample ELF",
+            source_revision="fixture-build-1",
+            artifact_bytes=artifact,
+        )
