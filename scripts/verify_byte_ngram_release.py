@@ -13,10 +13,10 @@ from intelligent_emulation.byte_ngram_adapter import (
     BOS, EOS, ByteNGramPrior,
 )
 
-EXPECTED_TAG = "byte-lm-03fe1e78-06303dbe2fe6f3eb-69e0cf2dda4b5c89"
-EXPECTED_TRAINER_COMMIT = "03fe1e78ee8fae56014969e7d053e3d510d4e6b5"
-EXPECTED_SOURCE_RUN = "52037675736"
-EXPECTED_INPUT_DIGEST = "8896d02b037e7d42ec7525687e3ebb1f529ec51922c9f0dc781d067f2b07910c"
+EXPECTED_TAG = "byte-lm-e5edbb3b-40d7184aae8a7537-9bf6f87a9b36f3cb"
+EXPECTED_TRAINER_COMMIT = "e5edbb3b9771eb393a3d9e97d0cb1ba943094644"
+EXPECTED_SOURCE_RUN = "52366522862"
+EXPECTED_INPUT_DIGEST = "859ad928c1bed568846e210d79c027edb99d15698b07ff4543097973d1c5b400"
 
 
 def _sha256(raw: bytes) -> str:
@@ -26,6 +26,33 @@ def _sha256(raw: bytes) -> str:
 def _require(condition: bool, message: str) -> None:
     if not condition:
         raise ValueError(message)
+
+
+def summarize_held_out(held_out: dict[str, dict]) -> dict:
+    """Compare cross-repository held-out loss with a uniform byte baseline."""
+    if not held_out:
+        raise ValueError("held-out evaluation requires at least one document")
+    token_count = sum(int(item["byte_count"]) + 1 for item in held_out.values())
+    weighted_bits = sum(
+        float(item["bits_per_token"]) * (int(item["byte_count"]) + 1)
+        for item in held_out.values()
+    ) / token_count
+    uniform_bits = math.log2(258)
+    better = sorted(name for name, item in held_out.items()
+                    if float(item["bits_per_token"]) < uniform_bits)
+    worse = sorted(name for name, item in held_out.items()
+                   if float(item["bits_per_token"]) > uniform_bits)
+    return {
+        "document_count": len(held_out),
+        "token_count_including_eos": token_count,
+        "weighted_bits_per_token": weighted_bits,
+        "uniform_bits_per_token": uniform_bits,
+        "delta_bits_per_token_vs_uniform": weighted_bits - uniform_bits,
+        "better_than_uniform_documents": better,
+        "worse_than_uniform_documents": worse,
+        "aggregate_better_than_uniform": weighted_bits < uniform_bits,
+        "interpretation_status": "cross_repository_generalization_diagnostic_only",
+    }
 
 
 def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
@@ -116,6 +143,7 @@ def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
             "file_sha256": file_digest,
             "probability_parity_checks": probability_checks,
             "held_out_file_evaluation": held_out,
+            "cross_repository_generalization": summarize_held_out(held_out),
             "validation_gain_fraction": item["validation_gain_fraction"],
             "challenge_guard_ratio": item["challenge_guard_ratio"],
             "claim_boundary": model.claim_boundary,
@@ -127,13 +155,20 @@ def verify_release(release_dir: Path, temp_root: Path, repo_root: Path) -> dict:
         "release_tag": registry["tag"],
         "trainer_commit": trainer["commit"],
         "source_exchange_run": EXPECTED_SOURCE_RUN,
+        "source_peer_count": 28,
+        "directed_exchange_count": 756,
         "input_artifact_digest": registry["input_artifact_digest"],
         "independent_reference": "Kier73/temp:tempsynth.byte_ngram.ByteNGramModel",
         "held_out_repository": "Kier73/Intelligent-Emulation",
         "held_out_documents": list(documents),
         "models": models_report,
         "semantic_verification": False,
+        "all_integrity_checks_passed": True,
         "all_checks_passed": True,
+        "quality_claim_boundary": (
+            "all_checks_passed denotes provenance, digest, parity and held-out scoring integrity; "
+            "cross_repository_generalization is a descriptive diagnostic, not a semantic correctness claim."
+        ),
     }
 
 
@@ -158,6 +193,7 @@ def main() -> int:
                 "order": item["order"],
                 "fingerprint": item["fingerprint"],
                 "probability_parity_checks": item["probability_parity_checks"],
+                "cross_repository_generalization": item["cross_repository_generalization"],
             }
             for name, item in report["models"].items()
         },

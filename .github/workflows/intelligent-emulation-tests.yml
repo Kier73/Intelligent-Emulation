@@ -39,18 +39,21 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install numpy -r requirements-structural-evidence.txt
-      - name: Download pinned independent 6502 vectors
-        run: |
-          mkdir -p /tmp/singlestep-6502
-          base="https://raw.githubusercontent.com/SingleStepTests/65x02/2f6980a2d95757486c7bee24355c360e40e2a224/6502/v1"
-          for opcode in a9 a5 ad 69 e9 85 e6 f0 4c 0a b5 bd 9d b1 a1 95 06 ee c6 b9 99 4a 2a 6a d0 48 68 08 28 20 60 40 00 ea e8 c8 ca 88 aa a8 8a 98 ba 9a 18 38 b8 d8 f8 58 78 f6 fe d6 de 0e 16 1e 4e 56 5e 2e 36 3e 6e 76 7e; do
-            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 1 "$base/$opcode.json" \
-              --output "/tmp/singlestep-6502/$opcode.json"
-          done
+      - name: Checkout pinned independent 6502 vector corpus (sparse)
+        uses: actions/checkout@v4
+        with:
+          repository: SingleStepTests/65x02
+          ref: 2f6980a2d95757486c7bee24355c360e40e2a224
+          path: external/65x02
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            6502/v1
+          sparse-checkout-cone-mode: true
       - name: Run 8-bit prediction, emulator and independent-vector tests
         working-directory: 8bit Predict
         env:
-          SINGLESTEP_TEST_DIR: /tmp/singlestep-6502
+          SINGLESTEP_TEST_DIR: ${{ github.workspace }}/external/65x02/6502/v1
         run: python -m unittest discover -v
       - name: Run general bit predictor verification tests
         run: python -m unittest discover -s "General Bit Predict" -p "test_general_bit_predict.py" -v
@@ -146,9 +149,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Download canonical 25-peer CPU byte-model release
+      - name: Download canonical 28-peer CPU byte-model release
         env:
-          MODEL_RELEASE_TAG: byte-lm-03fe1e78-06303dbe2fe6f3eb-69e0cf2dda4b5c89
+          MODEL_RELEASE_TAG: byte-lm-e5edbb3b-40d7184aae8a7537-9bf6f87a9b36f3cb
         run: |
           set -euo pipefail
           release="https://github.com/Kier73/In-Formation-Space/releases/download/${MODEL_RELEASE_TAG}"
@@ -159,15 +162,15 @@ jobs:
           done
       - name: Checkout pinned TEMP reference implementation
         env:
-          TEMP_TRAINER_COMMIT: 03fe1e78ee8fae56014969e7d053e3d510d4e6b5
+          TEMP_TRAINER_COMMIT: e5edbb3b9771eb393a3d9e97d0cb1ba943094644
         run: |
           set -euo pipefail
           git init "$RUNNER_TEMP/temp-reference"
           git -C "$RUNNER_TEMP/temp-reference" remote add origin https://github.com/Kier73/temp.git
           git -C "$RUNNER_TEMP/temp-reference" fetch --depth 1 origin "$TEMP_TRAINER_COMMIT"
           git -C "$RUNNER_TEMP/temp-reference" checkout --detach FETCH_HEAD
-      - name: Run independent adapter unit tests
-        run: python -m unittest tests.test_byte_ngram_adapter -v
+      - name: Run independent adapter and cross-domain evaluation tests
+        run: python -m unittest tests.test_byte_ngram_adapter tests.test_byte_ngram_release_verifier -v
       - name: Verify release provenance, hashes and independent implementation parity
         env:
           PYTHONPATH: .
@@ -179,7 +182,7 @@ jobs:
       - name: Preserve cross-repository model bridge receipt
         uses: actions/upload-artifact@v4
         with:
-          name: 25-peer-byte-ngram-bridge-${{ github.run_id }}-${{ github.run_attempt }}
+          name: 28-peer-byte-ngram-bridge-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/byte-ngram-bridge.json
           if-no-files-found: error
           retention-days: 90
