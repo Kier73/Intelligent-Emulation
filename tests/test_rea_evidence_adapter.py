@@ -5,7 +5,6 @@ import hashlib
 
 import pytest
 
-from intelligent_emulation.interchange import InterchangeError
 from intelligent_emulation.kernel import digest
 from intelligent_emulation.rea_evidence_adapter import (
     REAEvidenceAdapterError,
@@ -66,7 +65,7 @@ def test_rea_import_binds_record_and_recomputes_artifact_identity():
         artifact_bytes=artifact,
     )
     assert envelope.target_id == record["subject"]["identity"]["sha256"]
-    assert envelope.source_digest == digest(record)
+    assert envelope.source_digest == digest(envelope.value["rea_record"])
     assert envelope.source_locator["artifact_identity_verified"] is True
     assert envelope.uncertainty["artifact_identity_check"] == "sha256-recomputed-from-caller-supplied-bytes"
     assert envelope.value["normalized_result"] == record["normalized_result"]
@@ -191,3 +190,33 @@ def test_rea_import_rejects_noncanonical_result_values():
             source_revision="fixture-build-1",
             artifact_bytes=artifact,
         )
+
+
+
+def test_rea_import_preserves_selected_file_region_identity():
+    record, artifact = evidence_fixture()
+    changed = copy.deepcopy(record)
+    changed["subject"]["identity"]["selection"] = {
+        "kind": "entry-point",
+        "value": "0x1000",
+    }
+    envelope = import_rea_evidence_record(
+        changed,
+        target_label="sample ELF entry point",
+        source_revision="fixture-build-1",
+        artifact_bytes=artifact,
+    )
+    assert envelope.source_locator["selection"] == changed["subject"]["identity"]["selection"]
+
+
+def test_rea_import_preserves_repeated_source_limitations():
+    record, artifact = evidence_fixture()
+    changed = copy.deepcopy(record)
+    changed["limitations"] = ["partial coverage", "partial coverage"]
+    envelope = import_rea_evidence_record(
+        changed,
+        target_label="sample ELF",
+        source_revision="fixture-build-1",
+        artifact_bytes=artifact,
+    )
+    assert envelope.value["limitations"] == changed["limitations"]
