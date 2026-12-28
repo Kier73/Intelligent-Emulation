@@ -197,8 +197,11 @@ def test_rea_import_preserves_selected_file_region_identity():
     record, artifact = evidence_fixture()
     changed = copy.deepcopy(record)
     changed["subject"]["identity"]["selection"] = {
-        "kind": "entry-point",
-        "value": "0x1000",
+        "kind": "universal-slice",
+        "offset": 0,
+        "size": 16,
+        "cpu_type": None,
+        "cpu_subtype": None,
     }
     envelope = import_rea_evidence_record(
         changed,
