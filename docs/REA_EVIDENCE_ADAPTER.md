@@ -36,7 +36,7 @@ An ObservationEnvelope means that the host received a particular REA Evidence re
 ## First experiment
 
 1. Select a small redistributable program and record its exact file SHA-256.
-2. Run REA locally with an authorized provider and export a complete Evidence record or bundle.
+2. Run REA locally with an authorized provider and export a complete Evidence record or bundle; when using a bundle, select the exact record from its `records` array.
 3. Supply the exact original file bytes to `import_rea_evidence_record`.
 4. Import the resulting observation into Structural Vision / Intelligent Emulation.
 5. Build a minimal candidate model from a bounded function or call path.
