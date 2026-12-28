@@ -1,41 +1,56 @@
-# 25-peer byte n-gram model bridge
+# 28-peer byte n-gram model bridge
 
 ## Purpose
 
-Intelligent Emulation now has an independent adapter for the canonical CPU byte n-gram release produced by In-Formation-Space from the 25-repository exchange corpus.
+Intelligent Emulation consumes a content-addressed CPU byte n-gram model pair produced by In-Formation-Space from the complete 28-peer repository exchange. The README and directed-exchange corpora remain separate so their statistical roles can be evaluated independently.
 
-The adapter does not replace the repository's exact byte-lane recurrence discovery. It provides a separate statistical prior that can be measured alongside deterministic recurrence hypotheses.
+The adapter does not replace exact byte-lane recurrence discovery. It provides a statistical prior that can be measured alongside deterministic recurrence hypotheses.
 
 ## Pinned source
 
-- Release: [25-peer CPU byte model](https://github.com/Kier73/In-Formation-Space/releases/tag/byte-lm-03fe1e78-06303dbe2fe6f3eb-69e0cf2dda4b5c89)
-- Trainer: \`Kier73/temp\`
-- Trainer commit: \`03fe1e78ee8fae56014969e7d053e3d510d4e6b5\`
-- Source exchange run: \`52037675736\`
-- Release tag: \`byte-lm-03fe1e78-06303dbe2fe6f3eb-69e0cf2dda4b5c89\`
+- Release: [28-peer CPU byte model](https://github.com/Kier73/In-Formation-Space/releases/tag/byte-lm-e5edbb3b-40d7184aae8a7537-9bf6f87a9b36f3cb)
+- Trainer repository: `Kier73/temp`
+- Trainer commit: `e5edbb3b9771eb393a3d9e97d0cb1ba943094644`
+- Source exchange run: `52366522862`
+- Input artifact digest: `859ad928c1bed568846e210d79c027edb99d15698b07ff4543097973d1c5b400`
+- Exchange size: 28 peers and 756 directed exchanges.
 
-The release contains separate README and directed-exchange byte n-gram models plus a content-addressed registry manifest.
+| Corpus | Selected order | Validation gain over unigram | Challenge guard |
+|---|---:|---:|---|
+| README | 2 | 35.19% | Passed |
+| Directed exchange | 3 | 56.29% | Passed |
+
+Both candidates were accepted under their training-domain promotion policy. The training state uses integer counts; floating-point arithmetic is used for evaluation only.
 
 ## Independent adapter contract
 
-\`intelligent_emulation.byte_ngram_adapter.ByteNGramPrior\` validates:
+`intelligent_emulation.byte_ngram_adapter.ByteNGramPrior` validates:
 
-- The \`tempsynth.byte-ngram.v1\` schema, 258-token vocabulary and BOS/EOS identifiers.
+- The `tempsynth.byte-ngram.v1` schema, 258-token vocabulary and BOS/EOS identifiers.
 - Integer-count-only training state and rational additive smoothing.
 - Canonical context/symbol ordering, unique rows, positive counts and bounded contexts.
 - Model fingerprints and deterministic probability, next-token and bits-per-token behavior.
 
-The CI verifier additionally checks release asset SHA-256 values, promoted fingerprints, selected orders, accepted status, trainer commit, source exchange run and source artifact digest. It compares the independent adapter against TEMP's pinned \`ByteNGramModel\` implementation over deterministic histories, symbols and held-out files.
+The CI verifier checks release asset SHA-256 values, promoted fingerprints, selected orders, accepted status, trainer commit, source exchange run and source artifact digest. It compares the independent adapter against TEMP's pinned `ByteNGramModel` implementation over deterministic histories, symbols and held-out files.
 
-## Held-out evaluation
+## Cross-repository held-out evaluation
 
-The cold-start workflow scores:
+The independent I.E. evaluation scores three files not used to train or adapt either model:
 
-- The complete Intelligent-Emulation README.
-- \`intelligent_emulation/byte_language.py\`.
-- \`tests/test_emulation_v2.py\`.
+- `README.md`
+- `intelligent_emulation/byte_language.py`
+- `tests/test_emulation_v2.py`
 
-These files are evaluated without training or adapting the released model. The receipt records bits per token and perplexity per file. No improvement threshold is imposed on arbitrary source code: the release was trained on repository text and exchange messages, not general binary execution traces.
+The verifier reports weighted bits per token against a uniform 258-symbol baseline (`log2(258) ≈ 8.0112`). The first evaluation produced:
+
+| Model | Weighted held-out bits/token | Uniform baseline | Relative result |
+|---|---:|---:|---|
+| README | 5.9932 | 8.0112 | Better overall |
+| Exchange | 9.4308 | 8.0112 | Worse overall |
+
+The README model scored better than uniform on the README and test file, but worse on the implementation file. The exchange model scored better only on the README and worse on the implementation and test files.
+
+This is a useful domain-shift result: passing the training-domain challenge guard and exact implementation-parity checks does not establish generalization to source code. The cross-repository evaluation is diagnostic only; it is not a semantic correctness score or a training-time promotion criterion.
 
 ## Claim boundary
 
