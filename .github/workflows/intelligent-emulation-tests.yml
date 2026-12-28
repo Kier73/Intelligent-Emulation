@@ -118,7 +118,7 @@ jobs:
           TEMP_SYNTHESIS_COMMIT: d5f97cfd093be33d2b3985b32045e01559f3c4fb
         run: |
           python scripts/publish_temp_anf_capability.py \
-            --receipt "$RUNNER_TEMP/temp-anf-bridge/capability-receipt.json" \\
+            --receipt "$RUNNER_TEMP/temp-anf-bridge/capability-receipt.json" \
             --output-dir "$RUNNER_TEMP/temp-anf-publication"
 
   rea-evidence-adapter-tests:
