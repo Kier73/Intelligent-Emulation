@@ -15,7 +15,8 @@ The adapter does not replace exact byte-lane recurrence discovery. It provides a
 - Trainer repository: `Kier73/temp`
 - Trainer commit: `e5edbb3b9771eb393a3d9e97d0cb1ba943094644`
 - Source exchange run: `52371697566`
-- Input artifact digest: `8ed6dd0118bcb6c9091d1130bf2455105e5724c166e3973e906c198f74155a93`
+- Source exchange commit: `819271522a8ec2a7f24016f332b664c9977945f2`
+- Canonical release input artifact digest: `8ed6dd0118bcb6c9091d1130bf2455105e5724c166e3973e906c198f74155a93`
 - Exchange size: 28 peers and 756 directed exchanges.
 
 | Corpus | Selected order | Validation gain over unigram | Challenge guard |
