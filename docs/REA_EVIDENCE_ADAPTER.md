@@ -13,7 +13,7 @@ REA Evidence has two distinct identities:
 - `evidence_id` identifies the REA Evidence record.
 - `subject.identity.sha256` identifies the analyzed file artifact.
 
-The adapter preserves the `ev_` identifier but does not recompute REA's semantic digest. Its own `source_digest` is a canonical digest of the complete imported record. When the caller supplies the original artifact bytes, the adapter recomputes SHA-256 and checks it against the REA subject identity. Without those bytes, the target digest remains a source assertion and the envelope marks it unverified.
+The adapter preserves the `ev_` identifier but does not recompute REA's semantic digest. Its own `source_digest` is a canonical digest of the portable record embedded in the envelope; known caller-local path fields are omitted so receivers can recompute it. When the caller supplies the original artifact bytes, the adapter recomputes SHA-256 and checks it against the REA subject identity. Without those bytes, the target digest remains a source assertion and the envelope marks it unverified.
 
 The adapter intentionally omits `subject.local_path` from the portable envelope. A caller supplies a non-sensitive `target_label` and an explicit `source_revision`.
 
