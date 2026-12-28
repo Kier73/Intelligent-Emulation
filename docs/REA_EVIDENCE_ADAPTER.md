@@ -15,7 +15,7 @@ REA Evidence has two distinct identities:
 
 The adapter preserves the `ev_` identifier but does not recompute REA's semantic digest. Its own `source_digest` is a canonical digest of the portable record embedded in the envelope; known caller-local path fields are omitted so receivers can recompute it. When the caller supplies the original artifact bytes, the adapter recomputes SHA-256 and checks it against the REA subject identity. Without those bytes, the target digest remains a source assertion and the envelope marks it unverified.
 
-The adapter intentionally omits `subject.local_path` from the portable envelope. A caller supplies a non-sensitive `target_label` and an explicit `source_revision`.
+The adapter intentionally omits `subject.local_path` and replaces the source filename with the caller-supplied non-path `target_label`. An explicit `source_revision` is also required. The normalized/raw result payloads are preserved, so callers should inspect those result fields for any additional sensitive paths before sharing.
 
 ## What is preserved
 
