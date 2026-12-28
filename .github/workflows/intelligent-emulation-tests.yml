@@ -22,6 +22,8 @@ on:
       - "tests/**"
       - "requirements-structural-evidence.txt"
       - "scripts/verify_byte_ngram_release.py"
+      - "scripts/publish_temp_anf_capability.py"
+      - "tests/test_publish_temp_anf_capability.py"
       - "docs/BYTE_NGRAM_MODEL_BRIDGE.md"
       - ".github/workflows/intelligent-emulation-tests.yml"
 
@@ -115,7 +117,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TEMP_SYNTHESIS_COMMIT: d5f97cfd093be33d2b3985b32045e01559f3c4fb
         run: |
-          python scripts/publish_temp_anf_capability.py \\
+          python scripts/publish_temp_anf_capability.py \
             --receipt "$RUNNER_TEMP/temp-anf-bridge/capability-receipt.json" \\
             --output-dir "$RUNNER_TEMP/temp-anf-publication"
 
