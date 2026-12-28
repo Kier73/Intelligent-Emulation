@@ -37,6 +37,21 @@ Both candidates were accepted under their training-domain promotion policy. The 
 
 The CI verifier checks release asset SHA-256 values, promoted fingerprints, selected orders, accepted status, trainer commit, source exchange run and source artifact digest. It compares the independent adapter against TEMP's pinned `ByteNGramModel` implementation over deterministic histories, symbols and held-out files.
 
+## Current release cross-repository held-out evaluation
+
+The updated bridge audit for release `72da0f13973718e8` passed all provenance, asset-digest, independent implementation parity, and held-out scoring integrity checks. The three held-out files were not used for training or adaptation.
+
+| Model | Weighted held-out bits/token | Uniform baseline | Relative result |
+|---|---:|---:|---|
+| README | 5.9932 | 8.0112 | Better overall |
+| Exchange | 9.4128 | 8.0112 | Worse overall |
+
+The README model beat uniform on the README and test file, but not the implementation file. The new order-3 exchange model beat uniform only on the README; it underperformed uniform on both the byte-language implementation and the emulation tests.
+
+This is an important separation of claims: the exchange candidate passed its repository-disjoint training/validation/challenge promotion policy (56.37% validation gain; 0.5631 challenge guard ratio), but that did **not** translate into source-code generalization. Keep it as a communication-domain statistical prior, not a source-code predictor or semantic model. The result is diagnostic, not a correctness score.
+
+Audit artifact: `28-peer-byte-ngram-bridge-52374753995-1`.
+
 ## Historical cross-repository held-out evaluation (previous exchange-model fingerprint `9bf6f87a9b36f3cb`)
 
 The independent I.E. evaluation scores three files not used to train or adapt either model:
