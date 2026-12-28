@@ -94,6 +94,9 @@ def import_rea_evidence_record(
         )
     artifact_digest = _sha256(identity.get("sha256"), "subject.identity.sha256")
     artifact_format = _text(identity.get("format"), "subject.identity.format")
+    selection = identity.get("selection")
+    if selection is not None:
+        selection = _mapping(selection, "subject.identity.selection")
     architecture = identity.get("architecture")
     if architecture is not None and (type(architecture) is not str or not architecture.strip()):
         raise REAEvidenceAdapterError("subject.identity.architecture must be text or null")
@@ -173,7 +176,10 @@ def import_rea_evidence_record(
 
     # This digest identifies the portable REA record, not the target artifact.
     # REA's ev_ identifier is preserved but not independently recomputed here.
-    record_digest = digest(portable_record)
+    try:
+        record_digest = digest(portable_record)
+    except (TypeError, ValueError) as exc:
+        raise REAEvidenceAdapterError(f"portable REA record is not canonical JSON: {exc}") from exc
     return ObservationEnvelope(
         target_id=artifact_digest,
         source_revision=revision,
@@ -189,6 +195,7 @@ def import_rea_evidence_record(
             "artifact_sha256": artifact_digest,
             "artifact_format": artifact_format,
             "architecture": architecture,
+            "selection": selection,
             "artifact_identity_verified": artifact_identity_verified,
             "local_path_omitted": True,
             "operation": operation,
