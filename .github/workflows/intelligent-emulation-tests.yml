@@ -151,7 +151,7 @@ jobs:
           python-version: "3.12"
       - name: Download canonical 28-peer CPU byte-model release
         env:
-          MODEL_RELEASE_TAG: byte-lm-e5edbb3b-40d7184aae8a7537-9bf6f87a9b36f3cb
+          MODEL_RELEASE_TAG: byte-lm-e5edbb3b-40d7184aae8a7537-72da0f13973718e8
         run: |
           set -euo pipefail
           release="https://github.com/Kier73/In-Formation-Space/releases/download/${MODEL_RELEASE_TAG}"
