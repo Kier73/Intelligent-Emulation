@@ -39,29 +39,21 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install numpy -r requirements-structural-evidence.txt
-      - name: Checkout pinned independent 6502 vector corpus
-        env:
-          SINGLESTEP_COMMIT: 2f6980a2d95757486c7bee24355c360e40e2a224
-        run: |
-          set -euo pipefail
-          git init /tmp/singlestep-6502
-          git -C /tmp/singlestep-6502 remote add origin https://github.com/SingleStepTests/65x02.git
-          for attempt in 1 2 3 4 5; do
-            if git -C /tmp/singlestep-6502 fetch --depth 1 origin "$SINGLESTEP_COMMIT"; then
-              break
-            fi
-            if [ "$attempt" -eq 5 ]; then
-              echo "Unable to fetch pinned SingleStepTests corpus after five attempts" >&2
-              exit 1
-            fi
-            sleep "$attempt"
-          done
-          git -C /tmp/singlestep-6502 checkout --detach FETCH_HEAD
-          test -s /tmp/singlestep-6502/6502/v1/a9.json
+      - name: Checkout pinned independent 6502 vector corpus (sparse)
+        uses: actions/checkout@v4
+        with:
+          repository: SingleStepTests/65x02
+          ref: 2f6980a2d95757486c7bee24355c360e40e2a224
+          path: external/65x02
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            6502/v1
+          sparse-checkout-cone-mode: true
       - name: Run 8-bit prediction, emulator and independent-vector tests
         working-directory: 8bit Predict
         env:
-          SINGLESTEP_TEST_DIR: /tmp/singlestep-6502/6502/v1
+          SINGLESTEP_TEST_DIR: ${{ github.workspace }}/external/65x02/6502/v1
         run: python -m unittest discover -v
       - name: Run general bit predictor verification tests
         run: python -m unittest discover -s "General Bit Predict" -p "test_general_bit_predict.py" -v
