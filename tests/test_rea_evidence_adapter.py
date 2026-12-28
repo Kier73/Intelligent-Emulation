@@ -65,7 +65,7 @@ def test_rea_import_binds_record_and_recomputes_artifact_identity():
         artifact_bytes=artifact,
     )
     assert envelope.target_id == record["subject"]["identity"]["sha256"]
-    assert envelope.source_digest == digest(envelope.value["rea_record"])
+    assert envelope.source_digest == digest(envelope.to_dict()["value"]["rea_record"])
     assert envelope.source_locator["artifact_identity_verified"] is True
     assert envelope.uncertainty["artifact_identity_check"] == "sha256-recomputed-from-caller-supplied-bytes"
     assert envelope.value["normalized_result"] == record["normalized_result"]
