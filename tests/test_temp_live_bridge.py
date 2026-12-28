@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import json
+import os
 import re
 from hashlib import sha256
 from itertools import product
+from pathlib import Path
 from types import SimpleNamespace
 
 from filevisor.http_range import HTTPResponse, RemoteHTTPSource
@@ -226,12 +229,13 @@ def test_filevisor_tbool2_12bit_anf_active_synthesis_to_verified_genome():
 
     genome = boolean_evidence_to_genome(envelope)
     system = compile_genome(genome)
-    for sample in (
+    samples = (
         (0,) * 12,
         (1,) * 12,
         (1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1),
         (0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0),
-    ):
+    )
+    for sample in samples:
         result = execute_step(
             system, EmulatedState.initial(system), "evaluate",
             {f"x{i}": sample[i] for i in range(12)},
@@ -242,3 +246,61 @@ def test_filevisor_tbool2_12bit_anf_active_synthesis_to_verified_genome():
     assert all("Range" in item[1] for item in transport.requests[1:])
     assert all(item[1].get("If-Match") == '"fixture-strong-revision-1"'
                for item in transport.requests[1:])
+
+    # Emit a portable, source-pinned receipt only when the CI workflow requests it.
+    # The receipt records the exact producer/consumer evidence without treating
+    # the synthetic HTTP fixture as a live external-source attestation.
+    receipt_path = os.environ.get("TEMP_ANF_BRIDGE_RECEIPT")
+    if receipt_path:
+        receipt = {
+            "schema": "kier73.cross-repo-capability-receipt.v1",
+            "capability_id": "tempsynth.boolean_anf_to_intelligent_emulation_genome",
+            "source": {
+                "repository": "Kier73/temp",
+                "commit": os.environ.get("TEMP_SYNTHESIS_COMMIT"),
+                "schema": envelope["schema"],
+                "source_revision": envelope["source"]["revision"],
+                "revision_strength": envelope["source"]["revision_strength"],
+                "address_fingerprint": verified["source_address_fingerprint"],
+                "model_fingerprint": verified["model_fingerprint"],
+                "envelope_fingerprint": envelope["envelope_fingerprint"],
+                "payload_sha256": sha256(payload).hexdigest(),
+                "payload_bytes": len(payload),
+            },
+            "consumer": {
+                "repository": "Kier73/Intelligent-Emulation",
+                "operation": "boolean_evidence_to_genome",
+                "dimension": verified["dimension"],
+                "domain_size": verified["domain_size"],
+                "genome_system_id": genome.system_id,
+            },
+            "execution": {
+                "verified_samples": len(samples),
+                "committed": True,
+                "source_range_reads": remote.range_read_count,
+                "http_requests": len(transport.requests),
+                "if_match_on_every_range": all(
+                    item[1].get("If-Match") == '"fixture-strong-revision-1"'
+                    for item in transport.requests[1:]
+                ),
+            },
+            "verification": {
+                "heldout_passed": envelope["verification"]["heldout_passed"],
+                "heldout_count": verified["heldout_count"],
+                "max_degree": envelope["search"]["max_degree"],
+                "bytes_transferred": envelope["search"]["bytes_transferred"],
+                "transfer_compression_milli": envelope["search"]["transfer_compression_milli"],
+                "independent_genome_execution": True,
+            },
+            "limitations": [
+                "The source is a deterministic synthetic TBOOL2 fixture transported through FileVisor's real HTTP range parser.",
+                "Held-out checks are finite and do not prove behavior outside the declared ANF degree class.",
+                "The receipt is a CI artifact, not a cryptographic attestation of the GitHub runner."
+            ]
+        }
+        path = Path(receipt_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps(receipt, sort_keys=True, indent=2, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
