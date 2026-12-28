@@ -146,9 +146,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Download canonical 25-peer CPU byte-model release
+      - name: Download canonical 28-peer CPU byte-model release
         env:
-          MODEL_RELEASE_TAG: byte-lm-03fe1e78-06303dbe2fe6f3eb-69e0cf2dda4b5c89
+          MODEL_RELEASE_TAG: byte-lm-e5edbb3b-40d7184aae8a7537-9bf6f87a9b36f3cb
         run: |
           set -euo pipefail
           release="https://github.com/Kier73/In-Formation-Space/releases/download/${MODEL_RELEASE_TAG}"
@@ -159,7 +159,7 @@ jobs:
           done
       - name: Checkout pinned TEMP reference implementation
         env:
-          TEMP_TRAINER_COMMIT: 03fe1e78ee8fae56014969e7d053e3d510d4e6b5
+          TEMP_TRAINER_COMMIT: e5edbb3b9771eb393a3d9e97d0cb1ba943094644
         run: |
           set -euo pipefail
           git init "$RUNNER_TEMP/temp-reference"
@@ -179,7 +179,7 @@ jobs:
       - name: Preserve cross-repository model bridge receipt
         uses: actions/upload-artifact@v4
         with:
-          name: 25-peer-byte-ngram-bridge-${{ github.run_id }}-${{ github.run_attempt }}
+          name: 28-peer-byte-ngram-bridge-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/byte-ngram-bridge.json
           if-no-files-found: error
           retention-days: 90
