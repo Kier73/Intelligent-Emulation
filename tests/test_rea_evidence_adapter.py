@@ -64,12 +64,13 @@ def test_rea_import_binds_record_and_recomputes_artifact_identity():
         source_revision="fixture-build-1",
         artifact_bytes=artifact,
     )
+    document = envelope.to_dict()
     assert envelope.target_id == record["subject"]["identity"]["sha256"]
-    assert envelope.source_digest == digest(envelope.to_dict()["value"]["rea_record"])
-    assert envelope.source_locator["artifact_identity_verified"] is True
-    assert envelope.uncertainty["artifact_identity_check"] == "sha256-recomputed-from-caller-supplied-bytes"
-    assert envelope.value["normalized_result"] == record["normalized_result"]
-    assert envelope.value["raw_result"] == record["raw_result"]
+    assert envelope.source_digest == digest(document["value"]["rea_record"])
+    assert document["source_locator"]["artifact_identity_verified"] is True
+    assert document["uncertainty"]["artifact_identity_check"] == "sha256-recomputed-from-caller-supplied-bytes"
+    assert document["value"]["normalized_result"] == record["normalized_result"]
+    assert document["value"]["raw_result"] == record["raw_result"]
 
 
 def test_rea_import_without_artifact_bytes_keeps_identity_unverified():
@@ -145,10 +146,11 @@ def test_rea_inference_and_authority_are_not_promoted_to_verification():
         source_revision="fixture-build-1",
         artifact_bytes=artifact,
     )
-    assert envelope.value["rea_confidence"] == "inferred"
-    assert envelope.value["rea_authority"] == "analyst-inference"
-    assert envelope.uncertainty["rea_inferences_are_not_independent_verification"] is True
-    assert envelope.uncertainty["execution_authority_granted"] is False
+    document = envelope.to_dict()
+    assert document["value"]["rea_confidence"] == "inferred"
+    assert document["value"]["rea_authority"] == "analyst-inference"
+    assert document["uncertainty"]["rea_inferences_are_not_independent_verification"] is True
+    assert document["uncertainty"]["execution_authority_granted"] is False
 
 
 def test_rea_evidence_links_remain_unresolved_references():
@@ -161,9 +163,10 @@ def test_rea_evidence_links_remain_unresolved_references():
         source_revision="fixture-build-1",
         artifact_bytes=artifact,
     )
-    assert envelope.value["evidence_links"] == changed["evidence_links"]
-    assert envelope.uncertainty["evidence_link_closure_complete"] is False
-    assert envelope.uncertainty["unresolved_evidence_links"] == changed["evidence_links"]
+    document = envelope.to_dict()
+    assert document["value"]["evidence_links"] == changed["evidence_links"]
+    assert document["uncertainty"]["evidence_link_closure_complete"] is False
+    assert document["uncertainty"]["unresolved_evidence_links"] == changed["evidence_links"]
 
 
 def test_rea_import_rejects_malformed_evidence_id():
@@ -209,7 +212,7 @@ def test_rea_import_preserves_selected_file_region_identity():
         source_revision="fixture-build-1",
         artifact_bytes=artifact,
     )
-    assert envelope.source_locator["selection"] == changed["subject"]["identity"]["selection"]
+    assert envelope.to_dict()["source_locator"]["selection"] == changed["subject"]["identity"]["selection"]
 
 
 def test_rea_import_preserves_repeated_source_limitations():
@@ -222,7 +225,7 @@ def test_rea_import_preserves_repeated_source_limitations():
         source_revision="fixture-build-1",
         artifact_bytes=artifact,
     )
-    assert envelope.value["limitations"] == changed["limitations"]
+    assert envelope.to_dict()["value"]["limitations"] == changed["limitations"]
 
 
 
