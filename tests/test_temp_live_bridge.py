@@ -298,6 +298,6 @@ def test_filevisor_tbool2_12bit_anf_active_synthesis_to_verified_genome():
         path = Path(receipt_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(
-            json.dumps(receipt, sort_keys=True, indent=2, allow_nan=False) + "\\n",
+            json.dumps(receipt, sort_keys=True, indent=2, allow_nan=False) + "\n",
             encoding="utf-8",
         )
