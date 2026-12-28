@@ -166,8 +166,8 @@ jobs:
           git -C "$RUNNER_TEMP/temp-reference" remote add origin https://github.com/Kier73/temp.git
           git -C "$RUNNER_TEMP/temp-reference" fetch --depth 1 origin "$TEMP_TRAINER_COMMIT"
           git -C "$RUNNER_TEMP/temp-reference" checkout --detach FETCH_HEAD
-      - name: Run independent adapter unit tests
-        run: python -m unittest tests.test_byte_ngram_adapter -v
+      - name: Run independent adapter and cross-domain evaluation tests
+        run: python -m unittest tests.test_byte_ngram_adapter tests.test_byte_ngram_release_verifier -v
       - name: Verify release provenance, hashes and independent implementation parity
         env:
           PYTHONPATH: .
