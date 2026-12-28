@@ -102,7 +102,7 @@ def import_rea_evidence_record(
     identity = _mapping(subject.get("identity"), "subject.identity")
     _text(subject.get("name"), "subject.name")
     local_path = subject.get("local_path")
-    if type(local_path) is not str or "\\x00" in local_path:
+    if type(local_path) is not str or "\x00" in local_path:
         raise REAEvidenceAdapterError("subject.local_path must be NUL-free text")
     if identity.get("kind") != "file":
         raise REAEvidenceAdapterError(
