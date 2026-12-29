@@ -1,0 +1,65 @@
+{
+  "interface": {
+    "alphabet": [],
+    "byte_range": [
+      0,
+      255
+    ],
+    "flags": [],
+    "kind": "byte_stream",
+    "opcodes": [],
+    "output_format": "frame_checksum_record",
+    "registers": []
+  },
+  "interpreter_digest": "c604ae93d5c0aeb783169cc01614cd69c6356376070b5846f623161209d5a40e",
+  "invariants": [
+    "deterministic_stream_replay",
+    "discovered_modular_domain(modulus=251)",
+    "bounded_byte_inputs(range=0..255)",
+    "stateful_stream_accumulation",
+    "sliding_window_order(W=2)",
+    "periodic_phase_schedule(P=2)",
+    "discovered_sync_guards(bytes=[126])"
+  ],
+  "model_kind": "modular_stream",
+  "model_spec": {
+    "initial_acc": 17,
+    "modulus": 251,
+    "phase_laws": [
+      {
+        "acc_weight": 3,
+        "bias": 13,
+        "input_weight": 7,
+        "window_weights": [
+          11,
+          5
+        ]
+      },
+      {
+        "acc_weight": 5,
+        "bias": 29,
+        "input_weight": 19,
+        "window_weights": [
+          2,
+          17
+        ]
+      }
+    ],
+    "phase_period": 2,
+    "structured_output": true,
+    "sync_guards": {
+      "126": {
+        "frame_sync": true,
+        "out_acc_coeff": 1,
+        "out_bias": 0,
+        "reset_acc": 17,
+        "resets_state": true,
+        "trigger_byte": 126
+      }
+    },
+    "window_order": 2
+  },
+  "schema": "intelligent_emulation.synthesized-interpreter.v1",
+  "system_id": "unfamiliar.modular_stream_checksum",
+  "version": "1.0.0"
+}

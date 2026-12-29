@@ -1,0 +1,209 @@
+{
+  "interface": {
+    "alphabet": [
+      "PING",
+      "AUTH",
+      "DATA",
+      "COMMIT",
+      "RESET"
+    ],
+    "byte_range": [
+      0,
+      255
+    ],
+    "flags": [],
+    "kind": "discrete_alphabet",
+    "opcodes": [],
+    "output_format": "status_token",
+    "registers": []
+  },
+  "interpreter_digest": "b0f469fcf14e5ef30a43cc430643b8461f415e55014371ee1ddf24709ab315de",
+  "invariants": [
+    "deterministic_replay",
+    "finite_input_alphabet(size=5)",
+    "observed_output_domain(size=3)",
+    "history_dependent_transitions",
+    "minimal_quotient_states(count=7)",
+    "distinguishing_suffix_basis(size=7)",
+    "closed_output_alphabet(size=5)"
+  ],
+  "model_kind": "mealy_transducer",
+  "model_spec": {
+    "alphabet": [
+      "PING",
+      "AUTH",
+      "DATA",
+      "COMMIT",
+      "RESET"
+    ],
+    "initial_state": "q0",
+    "states": [
+      "q0",
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5",
+      "q6"
+    ],
+    "transitions": {
+      "q0": {
+        "AUTH": {
+          "next_state": "q1",
+          "output": "HOLD"
+        },
+        "COMMIT": {
+          "next_state": "q0",
+          "output": "DENY"
+        },
+        "DATA": {
+          "next_state": "q0",
+          "output": "DENY"
+        },
+        "PING": {
+          "next_state": "q0",
+          "output": "OK"
+        },
+        "RESET": {
+          "next_state": "q0",
+          "output": "OK"
+        }
+      },
+      "q1": {
+        "AUTH": {
+          "next_state": "q2",
+          "output": "HOLD"
+        },
+        "COMMIT": {
+          "next_state": "q0",
+          "output": "DENY"
+        },
+        "DATA": {
+          "next_state": "q0",
+          "output": "DENY"
+        },
+        "PING": {
+          "next_state": "q1",
+          "output": "OK"
+        },
+        "RESET": {
+          "next_state": "q0",
+          "output": "OK"
+        }
+      },
+      "q2": {
+        "AUTH": {
+          "next_state": "q3",
+          "output": "OK"
+        },
+        "COMMIT": {
+          "next_state": "q0",
+          "output": "DENY"
+        },
+        "DATA": {
+          "next_state": "q0",
+          "output": "DENY"
+        },
+        "PING": {
+          "next_state": "q2",
+          "output": "OK"
+        },
+        "RESET": {
+          "next_state": "q0",
+          "output": "OK"
+        }
+      },
+      "q3": {
+        "AUTH": {
+          "next_state": "q3",
+          "output": "OK"
+        },
+        "COMMIT": {
+          "next_state": "q3",
+          "output": "DENY"
+        },
+        "DATA": {
+          "next_state": "q4",
+          "output": "HOLD"
+        },
+        "PING": {
+          "next_state": "q3",
+          "output": "OK"
+        },
+        "RESET": {
+          "next_state": "q0",
+          "output": "OK"
+        }
+      },
+      "q4": {
+        "AUTH": {
+          "next_state": "q3",
+          "output": "OK"
+        },
+        "COMMIT": {
+          "next_state": "q3",
+          "output": "DENY"
+        },
+        "DATA": {
+          "next_state": "q5",
+          "output": "HOLD"
+        },
+        "PING": {
+          "next_state": "q4",
+          "output": "OK"
+        },
+        "RESET": {
+          "next_state": "q0",
+          "output": "OK"
+        }
+      },
+      "q5": {
+        "AUTH": {
+          "next_state": "q6",
+          "output": "ERR"
+        },
+        "COMMIT": {
+          "next_state": "q3",
+          "output": "DONE"
+        },
+        "DATA": {
+          "next_state": "q5",
+          "output": "HOLD"
+        },
+        "PING": {
+          "next_state": "q5",
+          "output": "OK"
+        },
+        "RESET": {
+          "next_state": "q0",
+          "output": "OK"
+        }
+      },
+      "q6": {
+        "AUTH": {
+          "next_state": "q6",
+          "output": "ERR"
+        },
+        "COMMIT": {
+          "next_state": "q6",
+          "output": "ERR"
+        },
+        "DATA": {
+          "next_state": "q6",
+          "output": "ERR"
+        },
+        "PING": {
+          "next_state": "q6",
+          "output": "ERR"
+        },
+        "RESET": {
+          "next_state": "q0",
+          "output": "OK"
+        }
+      }
+    }
+  },
+  "schema": "intelligent_emulation.synthesized-interpreter.v1",
+  "system_id": "unfamiliar.hidden_mode_protocol",
+  "version": "1.0.0"
+}

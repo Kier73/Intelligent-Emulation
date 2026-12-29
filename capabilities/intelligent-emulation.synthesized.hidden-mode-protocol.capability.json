@@ -1,0 +1,126 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "interpreter_schema": "intelligent_emulation.synthesized-interpreter.v1",
+    "platforms": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "python": ">=3.11"
+  },
+  "dependencies": [
+    {
+      "identity": "intelligent-emulation.adaptive-interpreter-generator",
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "intelligent_emulation.experiment_b:capability_run_hidden_mode_protocol",
+      "id": "hidden-mode-protocol-runner",
+      "kind": "python_callable",
+      "path": "intelligent_emulation/experiment_b.py",
+      "pythonpath": [
+        "."
+      ],
+      "sha256": "a3a2e471ff23df70c9f9a0446ae86ad842d909ee9f1dd6b07be3e4e769249ae5",
+      "size_bytes": 35236
+    },
+    {
+      "entrypoint": "intelligent_emulation.adaptive_interpreter:SynthesizedInterpreter.load_json",
+      "id": "hidden-mode-protocol-interpreter-spec",
+      "kind": "data_artifact",
+      "path": "capabilities/artifacts/hidden_mode_protocol.interpreter.json",
+      "sha256": "7659d0ffc3bfa987dfe7b47f930f1ba698fa0a117a29396828b7c79ce3c53817",
+      "size_bytes": 4268
+    }
+  ],
+  "identity": "intelligent-emulation.synthesized.hidden-mode-protocol",
+  "input_contract": {
+    "additional_properties": false,
+    "properties": {
+      "artifact_path": {
+        "type": "string"
+      },
+      "sequence": {
+        "items": {
+          "enum": [
+            "PING",
+            "AUTH",
+            "DATA",
+            "COMMIT",
+            "RESET"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "sequence"
+    ],
+    "type": "object"
+  },
+  "intention": "Execute the independently synthesized 7-state Mealy transducer interpreter for the unfamiliar hidden-mode framed protocol without the original black-box oracle.",
+  "invariants": [
+    "deterministic_replay",
+    "finite_input_alphabet(size=5)",
+    "observed_output_domain(size=3)",
+    "history_dependent_transitions",
+    "minimal_quotient_states(count=7)",
+    "distinguishing_suffix_basis(size=7)",
+    "closed_output_alphabet(size=5)"
+  ],
+  "output_contract": {
+    "required": [
+      "system_id",
+      "model_kind",
+      "interpreter_digest",
+      "outputs",
+      "final_state",
+      "receipts_committed",
+      "receipt_chain_digest"
+    ],
+    "type": "object"
+  },
+  "provenance": {
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "1766564ba151ca36abbf4dfc7c1c7646be155325f5504961297b71ee58e57bed",
+    "oracle_isolation": "strict_slots_callable_boundary",
+    "oracle_queries": 4714,
+    "oracle_resets": 557,
+    "producer": "intelligent-emulation.adaptive-interpreter-generator",
+    "source_repository": "Intelligent-Emulation-main",
+    "source_revision": "f28d00879782ea0ddf36135171397271262c616e",
+    "source_system_id": "unfamiliar.hidden_mode_protocol"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_memory_bytes": 33554432,
+    "max_wall_seconds": 15,
+    "network_policy": "none",
+    "requires_gpu": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Intelligent-Emulation-main",
+  "source_revision": "f28d00879782ea0ddf36135171397271262c616e",
+  "verification_evidence": {
+    "converged": true,
+    "evidence_sha256": "145f1fb3ad388b0818dcae7bd7e79a84c0aa8b8b9171d86f8f0ab466f27de326",
+    "failed_count": 0,
+    "final_holdout_accuracy": 1.0,
+    "independent_validation_accuracy": 1.0,
+    "independent_validation_sequences": 96,
+    "initial_holdout_accuracy": 0.9166666666666666,
+    "interpreter_digest": "b0f469fcf14e5ef30a43cc430643b8461f415e55014371ee1ddf24709ab315de",
+    "kernel_receipts_committed": true,
+    "passed": true,
+    "quotient_minimal": true,
+    "refinement_iterations": 3,
+    "standalone_reload_exact": true,
+    "standalone_reload_sequences": 36,
+    "status": "verified"
+  },
+  "version": "1.0.0"
+}

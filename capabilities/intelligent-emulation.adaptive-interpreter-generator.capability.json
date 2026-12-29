@@ -1,0 +1,122 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "interpreter_schema": "intelligent_emulation.synthesized-interpreter.v1",
+    "platforms": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "python": ">=3.11"
+  },
+  "dependencies": [],
+  "executable_artifacts": [
+    {
+      "entrypoint": "intelligent_emulation.experiment_b:capability_run_adaptive_synthesis",
+      "id": "experiment-b-runner",
+      "kind": "python_callable",
+      "path": "intelligent_emulation/experiment_b.py",
+      "pythonpath": [
+        "."
+      ],
+      "sha256": "a3a2e471ff23df70c9f9a0446ae86ad842d909ee9f1dd6b07be3e4e769249ae5",
+      "size_bytes": 35236
+    },
+    {
+      "entrypoint": "intelligent_emulation.adaptive_interpreter:AdaptiveInterpreterGenerator",
+      "id": "adaptive-interpreter-engine",
+      "kind": "python_module",
+      "path": "intelligent_emulation/adaptive_interpreter.py",
+      "pythonpath": [
+        "."
+      ],
+      "sha256": "26040a2d1858acb207a84ffd6f06fe9538b7a556bd10aa69765c1b4391a1fe34",
+      "size_bytes": 108965
+    }
+  ],
+  "identity": "intelligent-emulation.adaptive-interpreter-generator",
+  "input_contract": {
+    "additional_properties": false,
+    "properties": {
+      "system": {
+        "enum": [
+          "all",
+          "hidden_mode_protocol",
+          "unknown_isa",
+          "stream_checksum"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "intention": "Synthesize, holdout-test, counterexample-refine, and export standalone deterministic executable interpreters from unfamiliar black-box observable systems.",
+  "invariants": [
+    "zero_oracle_source_access: synthesizer consumes only BlackBoxOracle reset/step/boundary probes",
+    "disjoint_holdout_verification: holdout and final validation suites use independent RNG seeds",
+    "monotone_refinement: counterexamples strictly refine quotient states, opcode candidates, or modular stream order/guards",
+    "standalone_execution: exported interpreters reload and execute deterministically without the oracle"
+  ],
+  "output_contract": {
+    "description": "Experiment B synthesis trajectories, holdout/validation metrics, and interpreter digests.",
+    "required": [
+      "schema",
+      "systems",
+      "all_converged"
+    ],
+    "type": "object"
+  },
+  "provenance": {
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "0ac95dc22d36f49498e7e99b599d93457ce8b2016055f60a68e195050f8dc3a8",
+    "oracle_isolation": "strict_slots_callable_boundary",
+    "producer": "intelligent_emulation.adaptive_interpreter",
+    "source_repository": "Intelligent-Emulation-main",
+    "source_revision": "f28d00879782ea0ddf36135171397271262c616e"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_memory_bytes": 67108864,
+    "max_wall_seconds": 30,
+    "network_policy": "none",
+    "requires_gpu": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Intelligent-Emulation-main",
+  "source_revision": "f28d00879782ea0ddf36135171397271262c616e",
+  "verification_evidence": {
+    "all_converged": true,
+    "all_kernel_receipts_committed": true,
+    "all_standalone_reload_exact": true,
+    "evidence_sha256": "0efd73c2b74baa931bf2c8b129e2df0f8c73c55e53358fe6b5d58bcc963c52d3",
+    "experiment": "Experiment B (Intelligence Without a Fixed Registry)",
+    "failed_count": 0,
+    "passed": true,
+    "per_system_summary": {
+      "hidden_mode_protocol": {
+        "final_holdout_accuracy": 1.0,
+        "independent_validation_accuracy": 1.0,
+        "initial_holdout_accuracy": 0.9166666666666666,
+        "interpreter_digest": "b0f469fcf14e5ef30a43cc430643b8461f415e55014371ee1ddf24709ab315de",
+        "refinement_iterations": 3
+      },
+      "stream_checksum": {
+        "final_holdout_accuracy": 1.0,
+        "independent_validation_accuracy": 1.0,
+        "initial_holdout_accuracy": 0.0,
+        "interpreter_digest": "c604ae93d5c0aeb783169cc01614cd69c6356376070b5846f623161209d5a40e",
+        "refinement_iterations": 3
+      },
+      "unknown_isa": {
+        "final_holdout_accuracy": 1.0,
+        "independent_validation_accuracy": 1.0,
+        "initial_holdout_accuracy": 0.25,
+        "interpreter_digest": "7b4d902c98c1cb1bd619b55af7b1bcca5b0550f2e14de13630410b50745f6991",
+        "refinement_iterations": 9
+      }
+    },
+    "status": "verified",
+    "systems_verified": 3
+  },
+  "version": "1.0.0"
+}

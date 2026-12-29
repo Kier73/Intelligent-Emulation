@@ -1,0 +1,124 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "interpreter_schema": "intelligent_emulation.synthesized-interpreter.v1",
+    "platforms": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "python": ">=3.11"
+  },
+  "dependencies": [
+    {
+      "identity": "intelligent-emulation.adaptive-interpreter-generator",
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "intelligent_emulation.experiment_b:capability_run_unknown_isa",
+      "id": "unknown-isa-runner",
+      "kind": "python_callable",
+      "path": "intelligent_emulation/experiment_b.py",
+      "pythonpath": [
+        "."
+      ],
+      "sha256": "a3a2e471ff23df70c9f9a0446ae86ad842d909ee9f1dd6b07be3e4e769249ae5",
+      "size_bytes": 35236
+    },
+    {
+      "entrypoint": "intelligent_emulation.adaptive_interpreter:SynthesizedInterpreter.load_json",
+      "id": "unknown-isa-interpreter-spec",
+      "kind": "data_artifact",
+      "path": "capabilities/artifacts/unknown_isa.interpreter.json",
+      "sha256": "6e43c51d32422700a14cb1aae97d2b3d539c0f713b82f480552f6dfa53d2c60f",
+      "size_bytes": 1972
+    }
+  ],
+  "identity": "intelligent-emulation.synthesized.unknown-isa",
+  "input_contract": {
+    "additional_properties": false,
+    "properties": {
+      "artifact_path": {
+        "type": "string"
+      },
+      "sequence": {
+        "items": {
+          "required": [
+            "op",
+            "dst",
+            "src",
+            "imm"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "sequence"
+    ],
+    "type": "object"
+  },
+  "intention": "Execute the independently synthesized 8-bit register-ALU mini-ISA interpreter recovered from secret opaque opcodes without the original black-box oracle.",
+  "invariants": [
+    "deterministic_isa_transitions",
+    "registers_8bit_domain(count=3, range=0..255)",
+    "flags_binary_domain(names=['Z', 'C'], values=0..1)",
+    "unknown_opcode_alphabet(count=8)",
+    "remaining_hypothesis_space(total=18)",
+    "uniquely_identified_opcodes(count=2/8)"
+  ],
+  "output_contract": {
+    "required": [
+      "system_id",
+      "model_kind",
+      "interpreter_digest",
+      "outputs",
+      "final_state",
+      "receipts_committed",
+      "receipt_chain_digest"
+    ],
+    "type": "object"
+  },
+  "provenance": {
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "397ebe95e009e3985e750503d54ea52f397b1ac3e64a45de13750fda433cad42",
+    "oracle_isolation": "strict_slots_callable_boundary",
+    "oracle_queries": 7451,
+    "oracle_resets": 764,
+    "producer": "intelligent-emulation.adaptive-interpreter-generator",
+    "source_repository": "Intelligent-Emulation-main",
+    "source_revision": "f28d00879782ea0ddf36135171397271262c616e",
+    "source_system_id": "unfamiliar.unknown_register_isa"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_memory_bytes": 33554432,
+    "max_wall_seconds": 15,
+    "network_policy": "none",
+    "requires_gpu": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Intelligent-Emulation-main",
+  "source_revision": "f28d00879782ea0ddf36135171397271262c616e",
+  "verification_evidence": {
+    "converged": true,
+    "evidence_sha256": "dc2d9cb2e6fd6762aa237831fd57b22cdbb65e752b9cc1dda18762b2c73cbffe",
+    "failed_count": 0,
+    "final_holdout_accuracy": 1.0,
+    "independent_validation_accuracy": 1.0,
+    "independent_validation_sequences": 96,
+    "initial_holdout_accuracy": 0.25,
+    "interpreter_digest": "7b4d902c98c1cb1bd619b55af7b1bcca5b0550f2e14de13630410b50745f6991",
+    "kernel_receipts_committed": true,
+    "passed": true,
+    "quotient_minimal": null,
+    "refinement_iterations": 9,
+    "standalone_reload_exact": true,
+    "standalone_reload_sequences": 36,
+    "status": "verified"
+  },
+  "version": "1.0.0"
+}

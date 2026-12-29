@@ -1,0 +1,99 @@
+{
+  "interface": {
+    "alphabet": [],
+    "byte_range": [
+      0,
+      255
+    ],
+    "flags": [
+      "Z",
+      "C"
+    ],
+    "kind": "register_isa",
+    "opcodes": [
+      "OP_0",
+      "OP_1",
+      "OP_2",
+      "OP_3",
+      "OP_4",
+      "OP_5",
+      "OP_6",
+      "OP_7"
+    ],
+    "output_format": "register_flag_snapshot",
+    "registers": [
+      "R0",
+      "R1",
+      "R2"
+    ]
+  },
+  "interpreter_digest": "7b4d902c98c1cb1bd619b55af7b1bcca5b0550f2e14de13630410b50745f6991",
+  "invariants": [
+    "deterministic_isa_transitions",
+    "registers_8bit_domain(count=3, range=0..255)",
+    "flags_binary_domain(names=['Z', 'C'], values=0..1)",
+    "unknown_opcode_alphabet(count=8)",
+    "remaining_hypothesis_space(total=18)",
+    "uniquely_identified_opcodes(count=2/8)"
+  ],
+  "model_kind": "register_isa",
+  "model_spec": {
+    "flags": [
+      "Z",
+      "C"
+    ],
+    "initial_state": {
+      "flags": {
+        "C": 0,
+        "Z": 0
+      },
+      "registers": {
+        "R0": 0,
+        "R1": 0,
+        "R2": 0
+      }
+    },
+    "opcode_rules": {
+      "OP_0": {
+        "flag_mode": "set_z_set_c",
+        "op_kind": "sub"
+      },
+      "OP_1": {
+        "flag_mode": "set_z_clear_c",
+        "op_kind": "xor"
+      },
+      "OP_2": {
+        "flag_mode": "keep",
+        "op_kind": "cmovz"
+      },
+      "OP_3": {
+        "flag_mode": "set_z_keep_c",
+        "op_kind": "swap_nib"
+      },
+      "OP_4": {
+        "flag_mode": "set_z_set_c",
+        "op_kind": "adc"
+      },
+      "OP_5": {
+        "flag_mode": "set_z_set_c",
+        "op_kind": "rol"
+      },
+      "OP_6": {
+        "flag_mode": "keep",
+        "op_kind": "load_imm"
+      },
+      "OP_7": {
+        "flag_mode": "set_z_set_c",
+        "op_kind": "add"
+      }
+    },
+    "registers": [
+      "R0",
+      "R1",
+      "R2"
+    ]
+  },
+  "schema": "intelligent_emulation.synthesized-interpreter.v1",
+  "system_id": "unfamiliar.unknown_register_isa",
+  "version": "1.0.0"
+}
