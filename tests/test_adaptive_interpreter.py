@@ -22,6 +22,8 @@ from intelligent_emulation.adaptive_interpreter import (
     validate_capability_envelope,
 )
 from intelligent_emulation.experiment_b import (
+    capability_execute_synthesized_interpreter,
+    capability_run_adaptive_synthesis,
     capability_run_hidden_mode_protocol,
     capability_run_stream_checksum,
     capability_run_unknown_isa,
@@ -420,3 +422,40 @@ def test_capability_envelope_fail_closed_adversarial_rejections() -> None:
         abs_art["provenance"]["envelope_sha256"] = compute_capability_envelope_sha256(abs_art)
         with pytest.raises(AdaptiveSynthesisError, match="repo-relative"):
             validate_capability_envelope(abs_art)
+
+
+def test_capability_entrypoints_contract_and_path_confinement() -> None:
+    # Single-system and 'all' calls must both conform to output_contract:
+    # required = ["schema", "systems", "all_converged"]
+    res_all = capability_run_adaptive_synthesis({"system": "all"})
+    assert res_all["schema"] == "intelligent_emulation.experiment-b-result.v1"
+    assert res_all["all_converged"] is True
+    assert set(res_all["systems"]) == {"hidden_mode_protocol", "unknown_isa", "stream_checksum"}
+
+    for target in ("hidden_mode_protocol", "unknown_isa", "stream_checksum"):
+        res_single = capability_run_adaptive_synthesis({"system": target})
+        assert res_single["schema"] == "intelligent_emulation.experiment-b-result.v1"
+        assert res_single["all_converged"] is True
+        assert set(res_single["systems"]) == {target}
+        assert res_single["systems"][target]["interpreter_digest"] == res_all["systems"][target]["interpreter_digest"]
+
+    with pytest.raises(ValueError, match="unknown Experiment B system"):
+        capability_run_adaptive_synthesis({"system": "nonexistent"})
+
+    # Path confinement: refuse absolute paths, traversal, empty strings, and NUL bytes
+    for bad_artifact in (
+        "",
+        "/etc/passwd",
+        "C:/Windows/win.ini",
+        "../outside.json",
+        "capabilities/../../outside.json",
+        "capabilities/artifacts/hidden_mode_protocol.interpreter.json\x00.txt",
+    ):
+        with pytest.raises(AdaptiveSynthesisError):
+            capability_execute_synthesized_interpreter(
+                {"artifact_path": bad_artifact, "sequence": ["PING"]}
+            )
+        with pytest.raises(AdaptiveSynthesisError):
+            capability_run_hidden_mode_protocol(
+                {"artifact_path": bad_artifact, "sequence": ["PING"]}
+            )

@@ -19,8 +19,8 @@
       "pythonpath": [
         "."
       ],
-      "sha256": "a3a2e471ff23df70c9f9a0446ae86ad842d909ee9f1dd6b07be3e4e769249ae5",
-      "size_bytes": 35236
+      "sha256": "0c7d63299393eb0cf9bf0e44d8fa532a2d35d917f9ef6d6754d9fda608c2ad4e",
+      "size_bytes": 36775
     },
     {
       "entrypoint": "intelligent_emulation.adaptive_interpreter:AdaptiveInterpreterGenerator",
@@ -68,11 +68,11 @@
   },
   "provenance": {
     "digest_algorithm": "sha256",
-    "envelope_sha256": "0ac95dc22d36f49498e7e99b599d93457ce8b2016055f60a68e195050f8dc3a8",
+    "envelope_sha256": "fe767f070819b27082d9e18a779a6357e287586ac0e259046de8db590365c023",
     "oracle_isolation": "strict_slots_callable_boundary",
     "producer": "intelligent_emulation.adaptive_interpreter",
     "source_repository": "Intelligent-Emulation-main",
-    "source_revision": "f28d00879782ea0ddf36135171397271262c616e"
+    "source_revision": "a33081d48a7460a386df42440e473455e7f27d69"
   },
   "resource_requirements": {
     "deterministic": true,
@@ -83,7 +83,7 @@
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "Intelligent-Emulation-main",
-  "source_revision": "f28d00879782ea0ddf36135171397271262c616e",
+  "source_revision": "a33081d48a7460a386df42440e473455e7f27d69",
   "verification_evidence": {
     "all_converged": true,
     "all_kernel_receipts_committed": true,
