@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "72ab41cbc02f7702c4c47b76a4fd0f17beccfdf9f0efbbaf5cfb313fa95a6a0c",
-  "generated_at": "2026-12-28T16:00:22+00:00",
+  "atlas_digest": "734990843e938aa0b9d8753af729d63d519e80fb814983d8194dd93a7c84553f",
+  "generated_at": "2026-12-29T14:48:01+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1503,25 +1503,25 @@
       ".ini": 2,
       ".json": 39,
       ".jsonl": 6,
-      ".md": 282,
-      ".py": 466,
+      ".md": 283,
+      ".py": 472,
       ".pyc": 2,
       ".toml": 6,
       ".txt": 2,
       ".yml": 4,
       "<none>": 3
     },
-    "byte_count": 15980666,
-    "file_count": 813,
+    "byte_count": 16065850,
+    "file_count": 820,
     "indexed_by_suffix": {
       ".json": 24,
       ".jsonl": 5,
-      ".md": 282,
-      ".py": 465,
+      ".md": 283,
+      ".py": 471,
       ".toml": 6,
       ".txt": 2
     },
-    "indexed_file_count": 784,
+    "indexed_file_count": 791,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
@@ -1530,7 +1530,7 @@
     "top_level_count": 31
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 784,
+  "source_surface_count": 791,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -62081,8 +62081,8 @@
       "top_level": "RAI"
     },
     {
-      "bytes": 13481,
-      "file_digest": "5f0854cf6eeb58795e0f31f95288ec70",
+      "bytes": 13744,
+      "file_digest": "b63344aba69c7c3bc8bf571dcc319598",
       "markdown_surface": {
         "heading_count": 9,
         "headings": [
@@ -83335,7 +83335,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "c15f37705e8317c097abeaac01b1d585",
+      "file_digest": "7b7be3cda713406a05efa2439ac318e9",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -83366,7 +83366,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "accbef5a7b77949da03fd610982d0b34",
+      "file_digest": "d41e206cd80f6056ee86eefb6f5965a2",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -83557,16 +83557,17 @@
       "top_level": "docs"
     },
     {
-      "bytes": 2729,
-      "file_digest": "207ef1ec17c7161dc8b327d178f95dd2",
+      "bytes": 5535,
+      "file_digest": "1f2592a0e06548216808c061f3ed2f6b",
       "markdown_surface": {
-        "heading_count": 6,
+        "heading_count": 7,
         "headings": [
-          "25-peer byte n-gram model bridge",
+          "28-peer byte n-gram model bridge",
           "Purpose",
           "Pinned source",
           "Independent adapter contract",
-          "Held-out evaluation",
+          "Current release cross-repository held-out evaluation",
+          "Historical cross-repository held-out evaluation (previous exchange-model fingerprint `9bf6f87a9b36f3cb`)",
           "Claim boundary"
         ]
       },
@@ -83574,7 +83575,8 @@
       "source_ref": "docs/BYTE_NGRAM_MODEL_BRIDGE.md",
       "suffix": ".md",
       "tags": [
-        "compression"
+        "compression",
+        "reference"
       ],
       "top_level": "docs"
     },
@@ -83800,10 +83802,10 @@
       "top_level": "docs"
     },
     {
-      "bytes": 4559,
-      "file_digest": "6b8860c728d9835409438d92ff1bc817",
+      "bytes": 5159,
+      "file_digest": "5814d96f4d9e01d07baa645ecd1de65c",
       "markdown_surface": {
-        "heading_count": 7,
+        "heading_count": 8,
         "headings": [
           "Interchange envelope format",
           "ObservationEnvelope",
@@ -83811,6 +83813,7 @@
           "VerificationRecord",
           "Canonicalization and immutability",
           "Deliberate omissions in v1",
+          "REA Evidence adapter",
           "First external Ground adapters"
         ]
       },
@@ -84228,6 +84231,26 @@
       },
       "role_hint": "",
       "source_ref": "docs/RANGE_FIRST_SENSING.md",
+      "suffix": ".md",
+      "tags": [],
+      "top_level": "docs"
+    },
+    {
+      "bytes": 3440,
+      "file_digest": "3c249693ca186f3570a08ecae4ed2ba3",
+      "markdown_surface": {
+        "heading_count": 6,
+        "headings": [
+          "REA Evidence adapter",
+          "Purpose",
+          "Evidence identity",
+          "What is preserved",
+          "Trust boundary",
+          "First experiment"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "docs/REA_EVIDENCE_ADAPTER.md",
       "suffix": ".md",
       "tags": [],
       "top_level": "docs"
@@ -84734,7 +84757,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "2773fe051bec42087c88290c16bcc754",
+      "file_digest": "3cda7c33dbbb5368e6c29cafcb7ad83b",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -84757,7 +84780,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "940e18e8b5b7826b2f60acb9f349b35f",
+      "file_digest": "ae383f9245cb121d1be15e9f196925be",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -84789,7 +84812,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "466a9f3966f23e4ced2ff6b1eff95a60",
+      "file_digest": "cc17bbe5d3104425e0b81904a711d906",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -84810,7 +84833,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "6199f75cabbe6bb4a88a301e73cbddd5",
+      "file_digest": "7d0552619859cb02900285a8e8a58866",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -84842,8 +84865,8 @@
       "top_level": "docs"
     },
     {
-      "bytes": 1389,
-      "file_digest": "4224726756902668096440170caf86ec",
+      "bytes": 1391,
+      "file_digest": "7488bb00a6078f0f4a506be6aa070494",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -84868,7 +84891,7 @@
     },
     {
       "bytes": 14910,
-      "file_digest": "f9e98a76e8e851ef8766d27e8fe6992c",
+      "file_digest": "60c29aa9adf98d65f4770f330166eedf",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -91192,6 +91215,101 @@
       "top_level": "intelligent_emulation"
     },
     {
+      "bytes": 11533,
+      "file_digest": "86c2af7aa39f8ebbe094ecb26477b95d",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 5,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 31,
+            "method_count": 0,
+            "name": "REAEvidenceAdapterError"
+          },
+          {
+            "kind": "function",
+            "line": 35,
+            "name": "_mapping",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 41,
+            "name": "_text",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 47,
+            "name": "_sha256",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 53,
+            "name": "_string_list",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 64,
+            "name": "import_rea_evidence_record",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 4,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/rea_evidence_adapter.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "reference"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
       "bytes": 20757,
       "file_digest": "ac90dc9ec6745a49e39c108e927e4191",
       "python_surface": {
@@ -93630,11 +93748,129 @@
       "top_level": "ruff.toml"
     },
     {
-      "bytes": 7478,
-      "file_digest": "e124d2660e835b79deaad5cbb7447562",
+      "bytes": 66,
+      "file_digest": "61b1b1e6f84d97d8eb9c9583efb9ad63",
       "python_surface": {
         "class_count": 0,
-        "function_count": 4,
+        "function_count": 0,
+        "parse_status": "ok",
+        "symbols": []
+      },
+      "role_hint": "",
+      "source_ref": "scripts/__init__.py",
+      "suffix": ".py",
+      "tags": [],
+      "top_level": "scripts"
+    },
+    {
+      "bytes": 8614,
+      "file_digest": "7f9541da4e6f78e1d7ffeff7283f94f6",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 6,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 20,
+            "name": "canonical_bytes",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 26,
+            "name": "_require",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 31,
+            "name": "_sha256",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 38,
+            "name": "validate_receipt",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 84,
+            "name": "publication_bundle",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 4,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 153,
+            "name": "main",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "scripts/publish_temp_anf_capability.py",
+      "suffix": ".py",
+      "tags": [
+        "proof",
+        "compression"
+      ],
+      "top_level": "scripts"
+    },
+    {
+      "bytes": 9317,
+      "file_digest": "26764f5d4342868e8bdbf16fc4b904b0",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 5,
         "parse_status": "ok",
         "symbols": [
           {
@@ -93668,6 +93904,20 @@
           {
             "kind": "function",
             "line": 31,
+            "name": "summarize_held_out",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 58,
             "name": "verify_release",
             "owner": "",
             "signature_shape": {
@@ -93681,7 +93931,7 @@
           },
           {
             "kind": "function",
-            "line": 140,
+            "line": 175,
             "name": "main",
             "owner": "",
             "signature_shape": {
@@ -94574,6 +94824,59 @@
       "suffix": ".py",
       "tags": [
         "agent",
+        "compression"
+      ],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 1344,
+      "file_digest": "88cacd264903cca8ddff1c4e434efab1",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 2,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 9,
+            "method_count": 2,
+            "name": "ByteNGramReleaseVerifierTests"
+          },
+          {
+            "kind": "method",
+            "line": 10,
+            "name": "test_reports_weighted_cross_repository_loss_against_uniform_baseline",
+            "owner": "ByteNGramReleaseVerifierTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 30,
+            "name": "test_empty_held_out_set_is_rejected",
+            "owner": "ByteNGramReleaseVerifierTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_byte_ngram_release_verifier.py",
+      "suffix": ".py",
+      "tags": [
+        "proof",
         "compression"
       ],
       "top_level": "tests"
@@ -98236,6 +98539,100 @@
       "top_level": "tests"
     },
     {
+      "bytes": 4007,
+      "file_digest": "5a6d2609985e4c690b3ca66d7ed58d1c",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 5,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 13,
+            "name": "_receipt",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 55,
+            "method_count": 4,
+            "name": "PublishTempANFCapabilityTests"
+          },
+          {
+            "kind": "method",
+            "line": 56,
+            "name": "test_valid_receipt_gets_content_addressed_publication",
+            "owner": "PublishTempANFCapabilityTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 79,
+            "name": "test_rejects_failed_heldout_verification",
+            "owner": "PublishTempANFCapabilityTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 89,
+            "name": "test_rejects_unpinned_producer_commit",
+            "owner": "PublishTempANFCapabilityTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 99,
+            "name": "test_rejects_missing_revision_precondition",
+            "owner": "PublishTempANFCapabilityTests",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_publish_temp_anf_capability.py",
+      "suffix": ".py",
+      "tags": [
+        "proof"
+      ],
+      "top_level": "tests"
+    },
+    {
       "bytes": 5815,
       "file_digest": "f1e6545a6b8f00b873ff54cda87a1d5c",
       "python_surface": {
@@ -98373,6 +98770,236 @@
       },
       "role_hint": "",
       "source_ref": "tests/test_range_first_sensing.py",
+      "suffix": ".py",
+      "tags": [
+        "proof",
+        "compression",
+        "reference"
+      ],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 9103,
+      "file_digest": "ddc8f3bedb074218c46e6854def9498b",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 15,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 15,
+            "name": "evidence_fixture",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 59,
+            "name": "test_rea_import_binds_record_and_recomputes_artifact_identity",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 76,
+            "name": "test_rea_import_without_artifact_bytes_keeps_identity_unverified",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 88,
+            "name": "redacted_symbol_dda9315a4d96fb50",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 101,
+            "name": "test_rea_import_rejects_artifact_digest_mismatch",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 112,
+            "name": "test_rea_import_rejects_unsupported_evidence_format",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 125,
+            "name": "test_rea_import_rejects_non_file_subject_until_directory_identity_adapter_exists",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 138,
+            "name": "test_rea_inference_and_authority_are_not_promoted_to_verification",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 156,
+            "name": "test_rea_evidence_links_remain_unresolved_references",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 172,
+            "name": "test_rea_import_rejects_malformed_evidence_id",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 185,
+            "name": "test_rea_import_rejects_noncanonical_result_values",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 199,
+            "name": "test_rea_import_preserves_selected_file_region_identity",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 218,
+            "name": "test_rea_import_preserves_repeated_source_limitations",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 232,
+            "name": "test_rea_import_rejects_missing_required_evidence_fields",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 246,
+            "name": "test_rea_import_rejects_path_like_target_labels",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_rea_evidence_adapter.py",
       "suffix": ".py",
       "tags": [
         "proof",
@@ -99200,8 +99827,8 @@
       "top_level": "tests"
     },
     {
-      "bytes": 8453,
-      "file_digest": "174de3d24d4f388b072f8cc0da125f3a",
+      "bytes": 11564,
+      "file_digest": "4d404b491b2d64e2030d7e6be1fb8b7a",
       "python_surface": {
         "class_count": 2,
         "function_count": 12,
@@ -99209,13 +99836,13 @@
         "symbols": [
           {
             "kind": "class",
-            "line": 23,
+            "line": 26,
             "method_count": 3,
             "name": "InMemoryRevisionPinnedSource"
           },
           {
             "kind": "method",
-            "line": 26,
+            "line": 29,
             "name": "__init__",
             "owner": "InMemoryRevisionPinnedSource",
             "signature_shape": {
@@ -99229,7 +99856,7 @@
           },
           {
             "kind": "method",
-            "line": 31,
+            "line": 34,
             "name": "describe",
             "owner": "InMemoryRevisionPinnedSource",
             "signature_shape": {
@@ -99243,7 +99870,7 @@
           },
           {
             "kind": "method",
-            "line": 39,
+            "line": 42,
             "name": "read_range",
             "owner": "InMemoryRevisionPinnedSource",
             "signature_shape": {
@@ -99257,7 +99884,7 @@
           },
           {
             "kind": "function",
-            "line": 51,
+            "line": 54,
             "name": "_source_payload",
             "owner": "",
             "signature_shape": {
@@ -99271,7 +99898,7 @@
           },
           {
             "kind": "function",
-            "line": 61,
+            "line": 64,
             "name": "test_temp_active_synthesis_to_intelligent_emulation_execution",
             "owner": "",
             "signature_shape": {
@@ -99285,13 +99912,13 @@
           },
           {
             "kind": "class",
-            "line": 100,
+            "line": 103,
             "method_count": 2,
             "name": "DeterministicFileVisorTransport"
           },
           {
             "kind": "method",
-            "line": 103,
+            "line": 106,
             "name": "__init__",
             "owner": "DeterministicFileVisorTransport",
             "signature_shape": {
@@ -99305,7 +99932,7 @@
           },
           {
             "kind": "method",
-            "line": 107,
+            "line": 110,
             "name": "request",
             "owner": "DeterministicFileVisorTransport",
             "signature_shape": {
@@ -99319,7 +99946,7 @@
           },
           {
             "kind": "function",
-            "line": 134,
+            "line": 137,
             "name": "test_filevisor_range_source_adaptive_learning_to_verified_genome",
             "owner": "",
             "signature_shape": {
@@ -99333,7 +99960,7 @@
           },
           {
             "kind": "function",
-            "line": 137,
+            "line": 140,
             "name": "public_resolver",
             "owner": "",
             "signature_shape": {
@@ -99347,7 +99974,7 @@
           },
           {
             "kind": "function",
-            "line": 190,
+            "line": 193,
             "name": "test_filevisor_tbool2_12bit_anf_active_synthesis_to_verified_genome",
             "owner": "",
             "signature_shape": {
@@ -99361,7 +99988,7 @@
           },
           {
             "kind": "function",
-            "line": 197,
+            "line": 200,
             "name": "_nl12",
             "owner": "",
             "signature_shape": {
@@ -99375,7 +100002,7 @@
           },
           {
             "kind": "function",
-            "line": 204,
+            "line": 207,
             "name": "public_resolver",
             "owner": "",
             "signature_shape": {
@@ -102032,18 +102659,18 @@
       "dominant_tags": [
         "compression",
         "emulation",
-        "proof",
         "reference",
+        "proof",
         "agent",
         "virtual_layer"
       ],
-      "file_count": 73,
-      "indexed_file_count": 68,
+      "file_count": 74,
+      "indexed_file_count": 69,
       "python_class_count": 0,
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": "docs",
-      "subsystem_digest": "55617ade376f83a0e34aa05a",
+      "subsystem_digest": "4af008c952952648741a9516",
       "visibility": "public_safe"
     },
     {
@@ -102067,13 +102694,13 @@
         "compression",
         "virtual_layer"
       ],
-      "file_count": 43,
-      "indexed_file_count": 43,
-      "python_class_count": 126,
-      "python_function_count": 506,
+      "file_count": 44,
+      "indexed_file_count": 44,
+      "python_class_count": 127,
+      "python_function_count": 511,
       "role_hint": "",
       "subsystem": "intelligent_emulation",
-      "subsystem_digest": "f8a05b1b189a0ebdd08da54b",
+      "subsystem_digest": "9b6378889754174bb7dbbd7d",
       "visibility": "public_safe"
     },
     {
@@ -102111,15 +102738,16 @@
     },
     {
       "dominant_tags": [
-        "compression"
+        "compression",
+        "proof"
       ],
-      "file_count": 1,
-      "indexed_file_count": 1,
+      "file_count": 3,
+      "indexed_file_count": 3,
       "python_class_count": 0,
-      "python_function_count": 4,
+      "python_function_count": 11,
       "role_hint": "",
       "subsystem": "scripts",
-      "subsystem_digest": "0b06c00e411b8282574cb9d8",
+      "subsystem_digest": "c4386c4ffaa2d6be4303e6eb",
       "visibility": "public_safe"
     },
     {
@@ -102131,13 +102759,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 43,
-      "indexed_file_count": 43,
-      "python_class_count": 5,
-      "python_function_count": 456,
+      "file_count": 46,
+      "indexed_file_count": 46,
+      "python_class_count": 7,
+      "python_function_count": 478,
       "role_hint": "",
       "subsystem": "tests",
-      "subsystem_digest": "db767defb0a8e044d1cd1ff0",
+      "subsystem_digest": "45c76d874f9a3e83cf9bee62",
       "visibility": "public_safe"
     },
     {
