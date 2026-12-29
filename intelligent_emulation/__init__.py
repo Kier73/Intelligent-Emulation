@@ -141,6 +141,14 @@ from .observer_quorum import (
     VGIMorphismWitness, InquiryPolicy, InquirySelection, QuorumPolicy,
     QuorumDecision, evaluate_multi_observer_quorum, verify_cross_isa_quorum,
 )
+from .adaptive_interpreter import (
+    CAPABILITY_ENVELOPE_SCHEMA, INTERPRETER_SCHEMA, REQUIRED_CAPABILITY_FIELDS,
+    SYNTHESIS_REPORT_SCHEMA, AdaptiveInterpreterGenerator, AdaptiveSynthesisError,
+    BlackBoxOracle, BoundaryProfile, DiscrepancyWitness, OracleInterfaceSpec,
+    RefinementStep, SynthesisReport, SynthesizedInterpreter,
+    build_capability_envelope, compute_capability_envelope_sha256,
+    solve_linear_mod, validate_capability_envelope,
+)
 
 __all__ = [
     "EmulatedState", "EmulationFault", "ExecutionReceipt", "Invariant",
@@ -216,4 +224,10 @@ __all__ = [
     "ObserverQuorumError", "PreconditionWitness", "ObserverReceipt",
     "VGIMorphismWitness", "InquiryPolicy", "InquirySelection", "QuorumPolicy",
     "QuorumDecision", "evaluate_multi_observer_quorum", "verify_cross_isa_quorum",
+    "CAPABILITY_ENVELOPE_SCHEMA", "INTERPRETER_SCHEMA", "REQUIRED_CAPABILITY_FIELDS",
+    "SYNTHESIS_REPORT_SCHEMA", "AdaptiveInterpreterGenerator", "AdaptiveSynthesisError",
+    "BlackBoxOracle", "BoundaryProfile", "DiscrepancyWitness", "OracleInterfaceSpec",
+    "RefinementStep", "SynthesisReport", "SynthesizedInterpreter",
+    "build_capability_envelope", "compute_capability_envelope_sha256",
+    "solve_linear_mod", "validate_capability_envelope",
 ]
