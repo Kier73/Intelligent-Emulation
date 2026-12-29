@@ -1,0 +1,7 @@
+# Preserve deterministic LF byte hashes for SHA-256-pinned Milestone 4 artifacts
+.gitattributes text eol=lf
+intelligent_emulation/adaptive_interpreter.py text eol=lf
+intelligent_emulation/experiment_b.py text eol=lf
+tests/test_adaptive_interpreter.py text eol=lf
+capabilities/** text eol=lf
+
