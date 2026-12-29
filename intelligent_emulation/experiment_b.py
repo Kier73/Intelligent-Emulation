@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -34,6 +35,7 @@ from typing import Any
 
 from .adaptive_interpreter import (
     AdaptiveInterpreterGenerator,
+    AdaptiveSynthesisError,
     BlackBoxOracle,
     OracleInterfaceSpec,
     SynthesisReport,
@@ -438,16 +440,27 @@ def run_experiment_b(
     *,
     holdout_seed: int = 20261229,
     validation_seed: int = 90919293,
+    selected_systems: Sequence[str] | None = None,
 ) -> dict[str, ExperimentBSystemOutcome]:
-    """Execute Experiment B end-to-end across all 3 unfamiliar black-box systems."""
+    """Execute Experiment B end-to-end across all (or selected) unfamiliar black-box systems."""
     generator = AdaptiveInterpreterGenerator(version="1.0.0")
-    systems: list[tuple[str, BlackBoxOracle]] = [
-        ("hidden_mode_protocol", make_hidden_mode_protocol_oracle()),
-        ("unknown_isa", make_unknown_isa_oracle(permutation_seed=42)),
-        ("stream_checksum", make_unknown_stream_checksum_oracle()),
+    system_factories: list[tuple[str, Any]] = [
+        ("hidden_mode_protocol", make_hidden_mode_protocol_oracle),
+        ("unknown_isa", lambda: make_unknown_isa_oracle(permutation_seed=42)),
+        ("stream_checksum", make_unknown_stream_checksum_oracle),
     ]
+    valid_names = {name for name, _ in system_factories}
+    selected = None if selected_systems is None else set(selected_systems)
+    if selected is not None:
+        unknown = sorted(selected - valid_names)
+        if unknown:
+            raise ValueError(f"unknown Experiment B system(s): {unknown}")
+
     outcomes: dict[str, ExperimentBSystemOutcome] = {}
-    for idx, (name, oracle) in enumerate(systems):
+    for idx, (name, factory) in enumerate(system_factories):
+        if selected is not None and name not in selected:
+            continue
+        oracle = factory()
         report = generator.synthesize(
             oracle,
             holdout_seed=holdout_seed + idx * 101,
@@ -486,12 +499,36 @@ def run_experiment_b(
 # ---------------------------------------------------------------------------
 
 
+def _resolve_repo_artifact_path(artifact_rel: Any, *, repo_root: Path = REPO_ROOT) -> Path:
+    """Resolve a repo-relative artifact path fail-closed inside `repo_root`."""
+    if type(artifact_rel) is not str or not artifact_rel.strip():
+        raise AdaptiveSynthesisError("artifact_path must be a non-empty repo-relative string")
+    if "\x00" in artifact_rel:
+        raise AdaptiveSynthesisError("artifact_path contains NUL byte")
+    norm = artifact_rel.replace("\\", "/")
+    parts = [part for part in norm.split("/") if part not in ("", ".")]
+    if (
+        Path(artifact_rel).is_absolute()
+        or norm.startswith("/")
+        or re.match(r"^[A-Za-z]:", norm)
+        or not parts
+        or any(part == ".." for part in parts)
+    ):
+        raise AdaptiveSynthesisError(f"artifact_path must be repo-relative without traversal: {artifact_rel!r}")
+    root_resolved = repo_root.resolve()
+    candidate = (root_resolved / Path(*parts)).resolve()
+    try:
+        candidate.relative_to(root_resolved)
+    except ValueError as exc:
+        raise AdaptiveSynthesisError(
+            f"artifact_path escapes repository root: {artifact_rel!r}"
+        ) from exc
+    return candidate
+
+
 def capability_execute_synthesized_interpreter(payload: Mapping[str, Any]) -> dict[str, Any]:
     """Executable capability entrypoint: load a standalone interpreter JSON and run a sequence."""
-    artifact_rel = str(payload["artifact_path"])
-    artifact_path = Path(artifact_rel)
-    if not artifact_path.is_absolute():
-        artifact_path = REPO_ROOT / artifact_path
+    artifact_path = _resolve_repo_artifact_path(payload.get("artifact_path"))
     interp = SynthesizedInterpreter.load_json(artifact_path)
     sequence = list(payload["sequence"])
     outputs, final_state = interp.run(sequence)
@@ -537,16 +574,15 @@ def capability_run_adaptive_synthesis(payload: Mapping[str, Any] | None = None) 
     """Executable capability entrypoint: run Experiment B adaptive synthesis on demand."""
     req = dict(payload or {})
     target = str(req.get("system", "all"))
-    outcomes = run_experiment_b()
     if target == "all":
-        return {
-            "schema": "intelligent_emulation.experiment-b-result.v1",
-            "systems": {name: out.to_dict() for name, out in outcomes.items()},
-            "all_converged": all(out.report.converged for out in outcomes.values()),
-        }
-    if target not in outcomes:
-        raise ValueError(f"unknown Experiment B system: {target!r}")
-    return outcomes[target].to_dict()
+        outcomes = run_experiment_b()
+    else:
+        outcomes = run_experiment_b(selected_systems=(target,))
+    return {
+        "schema": "intelligent_emulation.experiment-b-result.v1",
+        "systems": {name: out.to_dict() for name, out in outcomes.items()},
+        "all_converged": all(out.report.converged for out in outcomes.values()),
+    }
 
 
 def export_experiment_b_capabilities(
