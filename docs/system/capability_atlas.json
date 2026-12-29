@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "734990843e938aa0b9d8753af729d63d519e80fb814983d8194dd93a7c84553f",
-  "generated_at": "2026-12-29T14:48:01+00:00",
+  "atlas_digest": "67cda40e64e336589c4387b35b96ce010cfdb133448524d4109b32c8405145a5",
+  "generated_at": "2026-12-29T23:19:09+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1501,36 +1501,36 @@
     "by_suffix": {
       ".html": 1,
       ".ini": 2,
-      ".json": 39,
+      ".json": 46,
       ".jsonl": 6,
       ".md": 283,
-      ".py": 472,
+      ".py": 475,
       ".pyc": 2,
       ".toml": 6,
       ".txt": 2,
       ".yml": 4,
-      "<none>": 3
+      "<none>": 4
     },
-    "byte_count": 16065850,
-    "file_count": 820,
+    "byte_count": 16257573,
+    "file_count": 831,
     "indexed_by_suffix": {
-      ".json": 24,
+      ".json": 28,
       ".jsonl": 5,
       ".md": 283,
-      ".py": 471,
+      ".py": 474,
       ".toml": 6,
       ".txt": 2
     },
-    "indexed_file_count": 791,
+    "indexed_file_count": 798,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
     "sensitive_name_file_count": 0,
     "suffix_count": 11,
-    "top_level_count": 31
+    "top_level_count": 33
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 791,
+  "source_surface_count": 798,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -83334,8 +83334,140 @@
       "top_level": "VL_Dev Folder"
     },
     {
+      "bytes": 4421,
+      "file_digest": "86a4af060170ed320855859b145fd447",
+      "json_surface": {
+        "parse_status": "ok",
+        "schema": "vl.capability-envelope.v1",
+        "top_level_key_count": 15,
+        "top_level_keys": [
+          "compatibility",
+          "dependencies",
+          "executable_artifacts",
+          "identity",
+          "input_contract",
+          "intention",
+          "invariants",
+          "output_contract",
+          "provenance",
+          "resource_requirements",
+          "schema",
+          "source_repository",
+          "source_revision",
+          "verification_evidence",
+          "version"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "capabilities/intelligent-emulation.adaptive-interpreter-generator.capability.json",
+      "suffix": ".json",
+      "tags": [
+        "emulation"
+      ],
+      "top_level": "capabilities"
+    },
+    {
+      "bytes": 3976,
+      "file_digest": "afaaf4e9e3e7116241a62c0cb767db27",
+      "json_surface": {
+        "parse_status": "ok",
+        "schema": "vl.capability-envelope.v1",
+        "top_level_key_count": 15,
+        "top_level_keys": [
+          "compatibility",
+          "dependencies",
+          "executable_artifacts",
+          "identity",
+          "input_contract",
+          "intention",
+          "invariants",
+          "output_contract",
+          "provenance",
+          "resource_requirements",
+          "schema",
+          "source_repository",
+          "source_revision",
+          "verification_evidence",
+          "version"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "capabilities/intelligent-emulation.synthesized.hidden-mode-protocol.capability.json",
+      "suffix": ".json",
+      "tags": [
+        "emulation"
+      ],
+      "top_level": "capabilities"
+    },
+    {
+      "bytes": 3846,
+      "file_digest": "93f133ee4a45b3662db1096d2bafdca5",
+      "json_surface": {
+        "parse_status": "ok",
+        "schema": "vl.capability-envelope.v1",
+        "top_level_key_count": 15,
+        "top_level_keys": [
+          "compatibility",
+          "dependencies",
+          "executable_artifacts",
+          "identity",
+          "input_contract",
+          "intention",
+          "invariants",
+          "output_contract",
+          "provenance",
+          "resource_requirements",
+          "schema",
+          "source_repository",
+          "source_revision",
+          "verification_evidence",
+          "version"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "capabilities/intelligent-emulation.synthesized.stream-checksum.capability.json",
+      "suffix": ".json",
+      "tags": [
+        "emulation"
+      ],
+      "top_level": "capabilities"
+    },
+    {
+      "bytes": 3902,
+      "file_digest": "8a26439e67c091429f688aae7041bbc7",
+      "json_surface": {
+        "parse_status": "ok",
+        "schema": "vl.capability-envelope.v1",
+        "top_level_key_count": 15,
+        "top_level_keys": [
+          "compatibility",
+          "dependencies",
+          "executable_artifacts",
+          "identity",
+          "input_contract",
+          "intention",
+          "invariants",
+          "output_contract",
+          "provenance",
+          "resource_requirements",
+          "schema",
+          "source_repository",
+          "source_revision",
+          "verification_evidence",
+          "version"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "capabilities/intelligent-emulation.synthesized.unknown-isa.capability.json",
+      "suffix": ".json",
+      "tags": [
+        "emulation"
+      ],
+      "top_level": "capabilities"
+    },
+    {
       "bytes": 1953,
-      "file_digest": "7b7be3cda713406a05efa2439ac318e9",
+      "file_digest": "75fb168f002a4eb25263c8f9ef11ac1e",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -83366,7 +83498,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "d41e206cd80f6056ee86eefb6f5965a2",
+      "file_digest": "26fee5c0f6cfd9ba9df2cfe5af324549",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -84757,7 +84889,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "3cda7c33dbbb5368e6c29cafcb7ad83b",
+      "file_digest": "494b45b8c5383e65794a533f1dc1d00f",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -84780,7 +84912,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "ae383f9245cb121d1be15e9f196925be",
+      "file_digest": "5847c17ac58447b8f4185a29143bdb79",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -84812,7 +84944,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "cc17bbe5d3104425e0b81904a711d906",
+      "file_digest": "8e7f81362b580373a6f1dc73b1e55ab0",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -84833,7 +84965,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "7d0552619859cb02900285a8e8a58866",
+      "file_digest": "86ed205639e64a6733cc73f8ca1387e9",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -84865,8 +84997,8 @@
       "top_level": "docs"
     },
     {
-      "bytes": 1391,
-      "file_digest": "7488bb00a6078f0f4a506be6aa070494",
+      "bytes": 1389,
+      "file_digest": "68fe3acbee43ed8d7ba142c6d99b74f1",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -84891,7 +85023,7 @@
     },
     {
       "bytes": 14910,
-      "file_digest": "60c29aa9adf98d65f4770f330166eedf",
+      "file_digest": "9b108806ccce98d88d0ddb66437c60d5",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -84958,8 +85090,8 @@
       "top_level": "examples"
     },
     {
-      "bytes": 10544,
-      "file_digest": "f4b79dff2f9345c702dac3c4af468596",
+      "bytes": 11458,
+      "file_digest": "a19211c3a439310f383c40546da93a7d",
       "python_surface": {
         "class_count": 0,
         "function_count": 0,
@@ -85224,6 +85356,1116 @@
       "suffix": ".py",
       "tags": [
         "emulation"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 108965,
+      "file_digest": "82a9d32c5efc93b24d315deae2d171d7",
+      "python_surface": {
+        "class_count": 9,
+        "function_count": 74,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 84,
+            "method_count": 0,
+            "name": "AdaptiveSynthesisError"
+          },
+          {
+            "kind": "function",
+            "line": 88,
+            "name": "_freeze",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 96,
+            "name": "_thaw",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 104,
+            "name": "_normalize_json",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 114,
+            "method_count": 3,
+            "name": "OracleInterfaceSpec"
+          },
+          {
+            "kind": "method",
+            "line": 129,
+            "name": "__post_init__",
+            "owner": "OracleInterfaceSpec",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 145,
+            "name": "to_dict",
+            "owner": "OracleInterfaceSpec",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 157,
+            "name": "from_dict",
+            "owner": "OracleInterfaceSpec",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 174,
+            "method_count": 8,
+            "name": "BlackBoxOracle"
+          },
+          {
+            "kind": "method",
+            "line": 191,
+            "name": "__init__",
+            "owner": "BlackBoxOracle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 4,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 213,
+            "name": "system_id",
+            "owner": "BlackBoxOracle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 217,
+            "name": "query_count",
+            "owner": "BlackBoxOracle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 221,
+            "name": "reset_count",
+            "owner": "BlackBoxOracle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 224,
+            "name": "interface_spec",
+            "owner": "BlackBoxOracle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 227,
+            "name": "reset",
+            "owner": "BlackBoxOracle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 231,
+            "name": "step",
+            "owner": "BlackBoxOracle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 235,
+            "name": "run_sequence",
+            "owner": "BlackBoxOracle",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 249,
+            "method_count": 2,
+            "name": "BoundaryProfile"
+          },
+          {
+            "kind": "method",
+            "line": 263,
+            "name": "profile_digest",
+            "owner": "BoundaryProfile",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 266,
+            "name": "to_dict",
+            "owner": "BoundaryProfile",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 281,
+            "method_count": 2,
+            "name": "DiscrepancyWitness"
+          },
+          {
+            "kind": "method",
+            "line": 293,
+            "name": "witness_digest",
+            "owner": "DiscrepancyWitness",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 296,
+            "name": "to_dict",
+            "owner": "DiscrepancyWitness",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 309,
+            "method_count": 1,
+            "name": "RefinementStep"
+          },
+          {
+            "kind": "method",
+            "line": 324,
+            "name": "to_dict",
+            "owner": "RefinementStep",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 389,
+            "name": "apply_isa_micro_op",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 5,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 524,
+            "name": "_factor_prime_powers",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 541,
+            "name": "_solve_mod_prime",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 584,
+            "name": "_invert_mod_prime",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 610,
+            "name": "_solve_mod_prime_power",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 4,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 657,
+            "name": "solve_linear_mod",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 696,
+            "method_count": 16,
+            "name": "SynthesizedInterpreter"
+          },
+          {
+            "kind": "method",
+            "line": 713,
+            "name": "__post_init__",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 728,
+            "name": "_validate_spec",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 793,
+            "name": "_unsigned_payload",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 804,
+            "name": "_compute_digest",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 808,
+            "name": "create",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 6,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 837,
+            "name": "to_dict",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 843,
+            "name": "from_dict",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 857,
+            "name": "save_json",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 868,
+            "name": "load_json",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 874,
+            "name": "initial_state",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 889,
+            "name": "step",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 978,
+            "name": "run",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 986,
+            "name": "complexity_metric",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1012,
+            "name": "compile_system_definition",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1016,
+            "name": "step_handler",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1091,
+            "name": "to_finite_ground_and_quotient",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1128,
+            "name": "to_interchange_model_envelope",
+            "owner": "SynthesizedInterpreter",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 1147,
+            "method_count": 2,
+            "name": "SynthesisReport"
+          },
+          {
+            "kind": "method",
+            "line": 1163,
+            "name": "report_digest",
+            "owner": "SynthesisReport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1166,
+            "name": "to_dict",
+            "owner": "SynthesisReport",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1188,
+            "name": "compute_capability_envelope_sha256",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1199,
+            "name": "file_sha256",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1204,
+            "name": "build_capability_envelope",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 14,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1246,
+            "name": "validate_capability_envelope",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 1370,
+            "method_count": 5,
+            "name": "AdaptiveInterpreterGenerator"
+          },
+          {
+            "kind": "method",
+            "line": 1379,
+            "name": "__init__",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1382,
+            "name": "synthesize",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 5,
+              "keyword_only_count": 5,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1430,
+            "name": "_synthesize_mealy",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 5,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1448,
+            "name": "query_seq",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1456,
+            "name": "query_last",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1521,
+            "name": "row_signature",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1524,
+            "name": "close_and_make_consistent",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1565,
+            "name": "build_mealy_interpreter",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1614,
+            "name": "generate_mealy_holdout",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1642,
+            "name": "evaluate_mealy_suite",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1675,
+            "name": "rivest_schapire_suffix",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1690,
+            "name": "alpha",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1804,
+            "name": "_synthesize_register_isa",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 5,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1920,
+            "name": "surviving_rules",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1943,
+            "name": "build_isa_interpreter",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1970,
+            "name": "generate_isa_programs",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 1992,
+            "name": "evaluate_isa_suite",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 2129,
+            "name": "_synthesize_modular_stream",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 5,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 2146,
+            "name": "extract_acc",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 2151,
+            "name": "extract_sync",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 2166,
+            "name": "discover_modulus",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 2303,
+            "name": "infer_sync_guard",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 2357,
+            "name": "extract_normal_segments",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 2392,
+            "name": "fit_stream_model",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 2443,
+            "name": "generate_stream_holdout",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "method",
+            "line": 2451,
+            "name": "evaluate_stream_suite",
+            "owner": "AdaptiveInterpreterGenerator",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 3,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/adaptive_interpreter.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation",
+        "proof",
+        "reference"
       ],
       "top_level": "intelligent_emulation"
     },
@@ -87668,6 +88910,310 @@
       "tags": [
         "emulation",
         "reference"
+      ],
+      "top_level": "intelligent_emulation"
+    },
+    {
+      "bytes": 36775,
+      "file_digest": "132d654d21802fe15cd20177e1258d0f",
+      "python_surface": {
+        "class_count": 1,
+        "function_count": 20,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 59,
+            "name": "make_hidden_mode_protocol_oracle",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 141,
+            "name": "_reset",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 145,
+            "name": "_step",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 169,
+            "name": "make_unknown_isa_oracle",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 2,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 204,
+            "name": "_reset",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 211,
+            "name": "_step",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 246,
+            "name": "make_unknown_stream_checksum_oracle",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 6,
+              "keyword_only_count": 6,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 282,
+            "name": "_reset",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 290,
+            "name": "_step",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "class",
+            "line": 338,
+            "method_count": 1,
+            "name": "ExperimentBSystemOutcome"
+          },
+          {
+            "kind": "method",
+            "line": 349,
+            "name": "to_dict",
+            "owner": "ExperimentBSystemOutcome",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 372,
+            "name": "_standalone_reload_verify",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 2,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 439,
+            "name": "run_experiment_b",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 3,
+              "keyword_only_count": 3,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 502,
+            "name": "_resolve_repo_artifact_path",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 529,
+            "name": "capability_execute_synthesized_interpreter",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 552,
+            "name": "capability_run_hidden_mode_protocol",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 559,
+            "name": "capability_run_unknown_isa",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 566,
+            "name": "capability_run_stream_checksum",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 573,
+            "name": "capability_run_adaptive_synthesis",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 588,
+            "name": "export_experiment_b_capabilities",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 2,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 876,
+            "name": "main",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 1,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "intelligent_emulation/experiment_b.py",
+      "suffix": ".py",
+      "tags": [
+        "emulation"
       ],
       "top_level": "intelligent_emulation"
     },
@@ -94115,6 +95661,190 @@
       "tags": [
         "proof"
       ],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 20937,
+      "file_digest": "02e34b8fd18ab3150130006a5d59c8d9",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 12,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 41,
+            "name": "_seal_opaque_oracle",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 51,
+            "name": "test_black_box_oracle_strict_slots_and_zero_leakage",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 72,
+            "name": "test_nondeterministic_oracle_rejected_fail_closed",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 75,
+            "name": "bad_step",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 90,
+            "name": "test_solve_linear_mod_prime_and_composite",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 114,
+            "name": "test_system1_hidden_mode_protocol_refinement_and_minimality",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 155,
+            "name": "test_system2_unknown_isa_refinement_and_permutation_invariance",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 206,
+            "name": "test_system3_stream_checksum_refinement_and_variant_generalization",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 273,
+            "name": "test_standalone_json_reload_executes_without_oracle_and_rejects_tamper",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 321,
+            "name": "test_experiment_b_end_to_end_and_exported_capabilities",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 374,
+            "name": "test_capability_envelope_fail_closed_adversarial_rejections",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 427,
+            "name": "test_capability_entrypoints_contract_and_path_confinement",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_adaptive_interpreter.py",
+      "suffix": ".py",
+      "tags": [],
       "top_level": "tests"
     },
     {
@@ -102296,6 +104026,17 @@
   "subsystems": [
     {
       "dominant_tags": [],
+      "file_count": 1,
+      "indexed_file_count": 0,
+      "python_class_count": 0,
+      "python_function_count": 0,
+      "role_hint": "",
+      "subsystem": ".gitattributes",
+      "subsystem_digest": "3b01039881f5dd2da92324ed",
+      "visibility": "public_safe"
+    },
+    {
+      "dominant_tags": [],
       "file_count": 4,
       "indexed_file_count": 0,
       "python_class_count": 0,
@@ -102657,6 +104398,19 @@
     },
     {
       "dominant_tags": [
+        "emulation"
+      ],
+      "file_count": 7,
+      "indexed_file_count": 4,
+      "python_class_count": 0,
+      "python_function_count": 0,
+      "role_hint": "",
+      "subsystem": "capabilities",
+      "subsystem_digest": "2a2d576d71616d8f4a48dbde",
+      "visibility": "public_safe"
+    },
+    {
+      "dominant_tags": [
         "compression",
         "emulation",
         "reference",
@@ -102694,13 +104448,13 @@
         "compression",
         "virtual_layer"
       ],
-      "file_count": 44,
-      "indexed_file_count": 44,
-      "python_class_count": 127,
-      "python_function_count": 511,
+      "file_count": 46,
+      "indexed_file_count": 46,
+      "python_class_count": 137,
+      "python_function_count": 605,
       "role_hint": "",
       "subsystem": "intelligent_emulation",
-      "subsystem_digest": "9b6378889754174bb7dbbd7d",
+      "subsystem_digest": "ee62585f3e6591a7d4dbad1e",
       "visibility": "public_safe"
     },
     {
@@ -102759,13 +104513,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 46,
-      "indexed_file_count": 46,
+      "file_count": 47,
+      "indexed_file_count": 47,
       "python_class_count": 7,
-      "python_function_count": 478,
+      "python_function_count": 490,
       "role_hint": "",
       "subsystem": "tests",
-      "subsystem_digest": "45c76d874f9a3e83cf9bee62",
+      "subsystem_digest": "f822a3d231c7277f7024881c",
       "visibility": "public_safe"
     },
     {
