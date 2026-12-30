@@ -25,6 +25,7 @@ synthesis engine (`AdaptiveInterpreterGenerator`):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -618,6 +619,20 @@ def capability_run_adaptive_synthesis(payload: Mapping[str, Any] | None = None) 
         if probe_budget_bytes < 1:
             raise ValueError("a non-empty observation context requires a positive probe budget")
         context_digest = str(context["context_sha256"])
+        context_payload = {
+            "metadata": dict(context["metadata"]),
+            "packet_relations": context["packet_relations"],
+        }
+        computed_context_digest = hashlib.sha256(
+            json.dumps(
+                context_payload,
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=False,
+            ).encode("utf-8")
+        ).hexdigest()
+        if computed_context_digest != context_digest:
+            raise ValueError("probe_context sidecar digest mismatch")
 
     if target == "all":
         outcomes = run_experiment_b()
