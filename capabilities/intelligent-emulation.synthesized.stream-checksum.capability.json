@@ -149,7 +149,7 @@
     "created_at": "2026-12-30T03:56:46.492Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "5f5d4bdedf6cff37c151f90bbae4bc59d340545cfabb12e3282a0dde80a32a2a",
+    "envelope_sha256": "914f8673dd493230b61f269a6e24e29f1bb7a3d9390c412e63cf6bdbd55424ae",
     "lineage_kind": "atomic_peer",
     "oracle_isolation": "strict_slots_callable_boundary",
     "oracle_queries": 8370,
@@ -157,7 +157,7 @@
     "parent_capabilities": [],
     "producer": "Kier73/Intelligent-Emulation",
     "source_repository": "Kier73/Intelligent-Emulation",
-    "source_revision": "8102c820a2d2bc0897f96db1602b140096cb1264",
+    "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
     "source_system_id": "unfamiliar.modular_stream_checksum",
     "supersedes": null
   },
@@ -176,26 +176,30 @@
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "Kier73/Intelligent-Emulation",
-  "source_revision": "8102c820a2d2bc0897f96db1602b140096cb1264",
+  "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
   "verification_evidence": {
     "checks_passed": 3,
     "converged": true,
-    "evidence_digest": "fed29a68b716b01a44132ab63326a364fd0cd53b32d98f34c0583dc8582de299",
+    "evidence_digest": "a2c4b15cb04d80132fda14ecb004dba2f1444adb4cb58aeccd535d462ba8808f",
     "evidence_record": {
       "artifact_path": "intelligent_emulation/experiment_b.py",
       "artifact_sha256": "c87e2938e7ff2d3b983a28cceb23d85021567701e8f40469e2fc5445a03d5c8e",
+      "builder_artifact_path": "intelligent_emulation/adaptive_interpreter.py",
+      "builder_artifact_sha256": "cd3746accfb67c7296dcf7c654ae4c894aba652e676bbe62f3f9ff0369f68f6d",
+      "builder_test_suite": "tests/test_capability_envelope_interop.py",
+      "builder_test_suite_sha256": "7d4624cc938a85d204b9eab846afa2fbefa93286ccbd9e0aec309a32891ac280",
       "identity": "intelligent-emulation.synthesized.stream-checksum",
       "interpreter_digest": "c604ae93d5c0aeb783169cc01614cd69c6356376070b5846f623161209d5a40e",
       "interpreter_spec_path": "capabilities/artifacts/stream_checksum.interpreter.json",
       "interpreter_spec_sha256": "2d7eebaf356a21d1a43215ad87104d6301fb6afdc51b52db881d6a59a5511f3f",
       "model_evidence_sha256": "551254785e7b4e4e95e9ab86f4dc0489c86cb2c963d535377591c5814981135c",
       "repository": "Kier73/Intelligent-Emulation",
-      "source_revision": "8102c820a2d2bc0897f96db1602b140096cb1264",
+      "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
       "test_suite": "tests/test_adaptive_interpreter.py",
       "test_suite_sha256": "46b6748f27addc59a2ebaea8f3a649477df1855473ca54ac6922d39dc24dc8f5",
       "verification_source": "Experiment B holdout and standalone reload"
     },
-    "evidence_sha256": "fed29a68b716b01a44132ab63326a364fd0cd53b32d98f34c0583dc8582de299",
+    "evidence_sha256": "a2c4b15cb04d80132fda14ecb004dba2f1444adb4cb58aeccd535d462ba8808f",
     "failed_count": 0,
     "final_holdout_accuracy": 1,
     "independent_validation_accuracy": 1,
@@ -214,7 +218,8 @@
     "test_vectors": [
       "tests/test_adaptive_interpreter.py",
       "independent holdout",
-      "standalone reload"
+      "standalone reload",
+      "tests/test_capability_envelope_interop.py"
     ],
     "verifier": "Experiment B holdout and standalone reload; PR tests"
   },
