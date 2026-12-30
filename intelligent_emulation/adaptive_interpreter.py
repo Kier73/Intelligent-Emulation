@@ -1431,6 +1431,8 @@ def validate_capability_envelope(
     """Fail-closed validation of all 14 required fields, digest, and artifact hashes."""
     if not isinstance(envelope, Mapping):
         raise AdaptiveSynthesisError("capability envelope must be a JSON object")
+    if _contains_wire_float(envelope):
+        raise AdaptiveSynthesisError("capability envelope must not contain binary floating-point values")
     if envelope.get("schema") != CAPABILITY_ENVELOPE_SCHEMA:
         raise AdaptiveSynthesisError(f"unsupported capability schema: {envelope.get('schema')!r}")
 
@@ -1462,8 +1464,31 @@ def validate_capability_envelope(
         if not isinstance(envelope[map_field], Mapping) or not envelope[map_field]:
             raise AdaptiveSynthesisError(f"field {map_field!r} must be a non-empty mapping")
 
-    if not isinstance(envelope["invariants"], list) or not envelope["invariants"]:
-        raise AdaptiveSynthesisError("field 'invariants' must be a non-empty list")
+    if (
+        not isinstance(envelope["invariants"], list)
+        or not envelope["invariants"]
+        or any(not isinstance(item, str) or not item for item in envelope["invariants"])
+    ):
+        raise AdaptiveSynthesisError("field 'invariants' must be a non-empty list of strings")
+
+    for contract_name, field_name, invariant_name in (
+        ("input_contract", "required_fields", "required_invariants"),
+        ("output_contract", "provided_fields", "guaranteed_invariants"),
+    ):
+        contract = envelope[contract_name]
+        if contract.get("schema") != "vl.contract.v1" or contract.get("media_type") != "application/json":
+            raise AdaptiveSynthesisError(f"{contract_name} must use the shared vl.contract.v1 JSON ABI")
+        fields = contract.get(field_name)
+        field_types = contract.get("field_types")
+        contract_invariants = contract.get(invariant_name)
+        if not isinstance(fields, list) or not fields or not isinstance(field_types, Mapping):
+            raise AdaptiveSynthesisError(f"{contract_name} requires typed {field_name}")
+        if any(name not in field_types for name in fields):
+            raise AdaptiveSynthesisError(f"{contract_name} field_types must cover every {field_name} entry")
+        if any(value not in {"int", "str", "bool", "list", "dict", "any"} for value in field_types.values()):
+            raise AdaptiveSynthesisError(f"{contract_name} contains an unsupported field type")
+        if not isinstance(contract_invariants, list) or any(not isinstance(item, str) for item in contract_invariants):
+            raise AdaptiveSynthesisError(f"{contract_name}.{invariant_name} must be a list of strings")
     deps = envelope["dependencies"]
     if not isinstance(deps, list):
         raise AdaptiveSynthesisError("field 'dependencies' must be a list")
