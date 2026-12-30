@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "67cda40e64e336589c4387b35b96ce010cfdb133448524d4109b32c8405145a5",
-  "generated_at": "2026-12-29T23:19:09+00:00",
+  "atlas_digest": "ae0ecc34811019923c7b499e727916ab97af310f145858f757950499ad82ea57",
+  "generated_at": "2026-12-30T05:46:10+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1504,24 +1504,24 @@
       ".json": 46,
       ".jsonl": 6,
       ".md": 283,
-      ".py": 475,
+      ".py": 477,
       ".pyc": 2,
       ".toml": 6,
       ".txt": 2,
-      ".yml": 4,
+      ".yml": 6,
       "<none>": 4
     },
-    "byte_count": 16257573,
-    "file_count": 831,
+    "byte_count": 16394938,
+    "file_count": 835,
     "indexed_by_suffix": {
       ".json": 28,
       ".jsonl": 5,
       ".md": 283,
-      ".py": 474,
+      ".py": 476,
       ".toml": 6,
       ".txt": 2
     },
-    "indexed_file_count": 798,
+    "indexed_file_count": 800,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
@@ -1530,7 +1530,7 @@
     "top_level_count": 33
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 798,
+  "source_surface_count": 800,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -83334,8 +83334,8 @@
       "top_level": "VL_Dev Folder"
     },
     {
-      "bytes": 4421,
-      "file_digest": "86a4af060170ed320855859b145fd447",
+      "bytes": 7772,
+      "file_digest": "e8755e7bcd2e50b9978f710a62749be4",
       "json_surface": {
         "parse_status": "ok",
         "schema": "vl.capability-envelope.v1",
@@ -83367,8 +83367,8 @@
       "top_level": "capabilities"
     },
     {
-      "bytes": 3976,
-      "file_digest": "afaaf4e9e3e7116241a62c0cb767db27",
+      "bytes": 7700,
+      "file_digest": "4d68e92924a40ba2a80a1b2191fa30b3",
       "json_surface": {
         "parse_status": "ok",
         "schema": "vl.capability-envelope.v1",
@@ -83400,8 +83400,8 @@
       "top_level": "capabilities"
     },
     {
-      "bytes": 3846,
-      "file_digest": "93f133ee4a45b3662db1096d2bafdca5",
+      "bytes": 7556,
+      "file_digest": "3ed06e2c32970beda4ba400ddc59bbd2",
       "json_surface": {
         "parse_status": "ok",
         "schema": "vl.capability-envelope.v1",
@@ -83433,8 +83433,8 @@
       "top_level": "capabilities"
     },
     {
-      "bytes": 3902,
-      "file_digest": "8a26439e67c091429f688aae7041bbc7",
+      "bytes": 7608,
+      "file_digest": "eb7ee45196fa415789290c7711ae9138",
       "json_surface": {
         "parse_status": "ok",
         "schema": "vl.capability-envelope.v1",
@@ -83467,7 +83467,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "75fb168f002a4eb25263c8f9ef11ac1e",
+      "file_digest": "775b088369e387c6e918d0b0925b0a80",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -83498,7 +83498,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "26fee5c0f6cfd9ba9df2cfe5af324549",
+      "file_digest": "372cb677467ae64559a53a9e494be3a6",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -84889,7 +84889,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "494b45b8c5383e65794a533f1dc1d00f",
+      "file_digest": "f1079b21ab4cb6a13fbc00f8bf69fd4e",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -84912,7 +84912,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "5847c17ac58447b8f4185a29143bdb79",
+      "file_digest": "1271fb6d59ed3053e06262b249da277b",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -84944,7 +84944,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "8e7f81362b580373a6f1dc73b1e55ab0",
+      "file_digest": "2e886f640a79c63d01a718931854fb53",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -84965,7 +84965,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "86ed205639e64a6733cc73f8ca1387e9",
+      "file_digest": "54c4287f5151220f058309c6848733b5",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -84997,8 +84997,8 @@
       "top_level": "docs"
     },
     {
-      "bytes": 1389,
-      "file_digest": "68fe3acbee43ed8d7ba142c6d99b74f1",
+      "bytes": 1391,
+      "file_digest": "bcfdb402fea3102b08a9fefbfb4c64bf",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -85023,7 +85023,7 @@
     },
     {
       "bytes": 14910,
-      "file_digest": "9b108806ccce98d88d0ddb66437c60d5",
+      "file_digest": "afdc44cfd7543b716c969e9d14326e11",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -85360,22 +85360,22 @@
       "top_level": "intelligent_emulation"
     },
     {
-      "bytes": 108965,
-      "file_digest": "82a9d32c5efc93b24d315deae2d171d7",
+      "bytes": 119630,
+      "file_digest": "f94a84551f9a3323d11f2d78b2e373be",
       "python_surface": {
         "class_count": 9,
-        "function_count": 74,
+        "function_count": 78,
         "parse_status": "ok",
         "symbols": [
           {
             "kind": "class",
-            "line": 84,
+            "line": 85,
             "method_count": 0,
             "name": "AdaptiveSynthesisError"
           },
           {
             "kind": "function",
-            "line": 88,
+            "line": 89,
             "name": "_freeze",
             "owner": "",
             "signature_shape": {
@@ -85389,7 +85389,7 @@
           },
           {
             "kind": "function",
-            "line": 96,
+            "line": 97,
             "name": "_thaw",
             "owner": "",
             "signature_shape": {
@@ -85403,7 +85403,7 @@
           },
           {
             "kind": "function",
-            "line": 104,
+            "line": 105,
             "name": "_normalize_json",
             "owner": "",
             "signature_shape": {
@@ -85417,13 +85417,13 @@
           },
           {
             "kind": "class",
-            "line": 114,
+            "line": 115,
             "method_count": 3,
             "name": "OracleInterfaceSpec"
           },
           {
             "kind": "method",
-            "line": 129,
+            "line": 130,
             "name": "__post_init__",
             "owner": "OracleInterfaceSpec",
             "signature_shape": {
@@ -85437,7 +85437,7 @@
           },
           {
             "kind": "method",
-            "line": 145,
+            "line": 146,
             "name": "to_dict",
             "owner": "OracleInterfaceSpec",
             "signature_shape": {
@@ -85451,7 +85451,7 @@
           },
           {
             "kind": "method",
-            "line": 157,
+            "line": 158,
             "name": "from_dict",
             "owner": "OracleInterfaceSpec",
             "signature_shape": {
@@ -85465,13 +85465,13 @@
           },
           {
             "kind": "class",
-            "line": 174,
+            "line": 175,
             "method_count": 8,
             "name": "BlackBoxOracle"
           },
           {
             "kind": "method",
-            "line": 191,
+            "line": 192,
             "name": "__init__",
             "owner": "BlackBoxOracle",
             "signature_shape": {
@@ -85485,7 +85485,7 @@
           },
           {
             "kind": "method",
-            "line": 213,
+            "line": 214,
             "name": "system_id",
             "owner": "BlackBoxOracle",
             "signature_shape": {
@@ -85499,7 +85499,7 @@
           },
           {
             "kind": "method",
-            "line": 217,
+            "line": 218,
             "name": "query_count",
             "owner": "BlackBoxOracle",
             "signature_shape": {
@@ -85513,7 +85513,7 @@
           },
           {
             "kind": "method",
-            "line": 221,
+            "line": 222,
             "name": "reset_count",
             "owner": "BlackBoxOracle",
             "signature_shape": {
@@ -85527,7 +85527,7 @@
           },
           {
             "kind": "method",
-            "line": 224,
+            "line": 225,
             "name": "interface_spec",
             "owner": "BlackBoxOracle",
             "signature_shape": {
@@ -85541,7 +85541,7 @@
           },
           {
             "kind": "method",
-            "line": 227,
+            "line": 228,
             "name": "reset",
             "owner": "BlackBoxOracle",
             "signature_shape": {
@@ -85555,7 +85555,7 @@
           },
           {
             "kind": "method",
-            "line": 231,
+            "line": 232,
             "name": "step",
             "owner": "BlackBoxOracle",
             "signature_shape": {
@@ -85569,7 +85569,7 @@
           },
           {
             "kind": "method",
-            "line": 235,
+            "line": 236,
             "name": "run_sequence",
             "owner": "BlackBoxOracle",
             "signature_shape": {
@@ -85583,13 +85583,13 @@
           },
           {
             "kind": "class",
-            "line": 249,
+            "line": 250,
             "method_count": 2,
             "name": "BoundaryProfile"
           },
           {
             "kind": "method",
-            "line": 263,
+            "line": 264,
             "name": "profile_digest",
             "owner": "BoundaryProfile",
             "signature_shape": {
@@ -85603,7 +85603,7 @@
           },
           {
             "kind": "method",
-            "line": 266,
+            "line": 267,
             "name": "to_dict",
             "owner": "BoundaryProfile",
             "signature_shape": {
@@ -85617,13 +85617,13 @@
           },
           {
             "kind": "class",
-            "line": 281,
+            "line": 282,
             "method_count": 2,
             "name": "DiscrepancyWitness"
           },
           {
             "kind": "method",
-            "line": 293,
+            "line": 294,
             "name": "witness_digest",
             "owner": "DiscrepancyWitness",
             "signature_shape": {
@@ -85637,7 +85637,7 @@
           },
           {
             "kind": "method",
-            "line": 296,
+            "line": 297,
             "name": "to_dict",
             "owner": "DiscrepancyWitness",
             "signature_shape": {
@@ -85651,13 +85651,13 @@
           },
           {
             "kind": "class",
-            "line": 309,
+            "line": 310,
             "method_count": 1,
             "name": "RefinementStep"
           },
           {
             "kind": "method",
-            "line": 324,
+            "line": 325,
             "name": "to_dict",
             "owner": "RefinementStep",
             "signature_shape": {
@@ -85671,7 +85671,7 @@
           },
           {
             "kind": "function",
-            "line": 389,
+            "line": 390,
             "name": "apply_isa_micro_op",
             "owner": "",
             "signature_shape": {
@@ -85685,7 +85685,7 @@
           },
           {
             "kind": "function",
-            "line": 524,
+            "line": 525,
             "name": "_factor_prime_powers",
             "owner": "",
             "signature_shape": {
@@ -85699,7 +85699,7 @@
           },
           {
             "kind": "function",
-            "line": 541,
+            "line": 542,
             "name": "_solve_mod_prime",
             "owner": "",
             "signature_shape": {
@@ -85713,7 +85713,7 @@
           },
           {
             "kind": "function",
-            "line": 584,
+            "line": 585,
             "name": "_invert_mod_prime",
             "owner": "",
             "signature_shape": {
@@ -85727,7 +85727,7 @@
           },
           {
             "kind": "function",
-            "line": 610,
+            "line": 611,
             "name": "_solve_mod_prime_power",
             "owner": "",
             "signature_shape": {
@@ -85741,7 +85741,7 @@
           },
           {
             "kind": "function",
-            "line": 657,
+            "line": 658,
             "name": "solve_linear_mod",
             "owner": "",
             "signature_shape": {
@@ -85755,13 +85755,13 @@
           },
           {
             "kind": "class",
-            "line": 696,
+            "line": 697,
             "method_count": 16,
             "name": "SynthesizedInterpreter"
           },
           {
             "kind": "method",
-            "line": 713,
+            "line": 714,
             "name": "__post_init__",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85775,7 +85775,7 @@
           },
           {
             "kind": "method",
-            "line": 728,
+            "line": 729,
             "name": "_validate_spec",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85789,7 +85789,7 @@
           },
           {
             "kind": "method",
-            "line": 793,
+            "line": 794,
             "name": "_unsigned_payload",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85803,7 +85803,7 @@
           },
           {
             "kind": "method",
-            "line": 804,
+            "line": 805,
             "name": "_compute_digest",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85817,7 +85817,7 @@
           },
           {
             "kind": "method",
-            "line": 808,
+            "line": 809,
             "name": "create",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85831,7 +85831,7 @@
           },
           {
             "kind": "method",
-            "line": 837,
+            "line": 838,
             "name": "to_dict",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85845,7 +85845,7 @@
           },
           {
             "kind": "method",
-            "line": 843,
+            "line": 844,
             "name": "from_dict",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85859,7 +85859,7 @@
           },
           {
             "kind": "method",
-            "line": 857,
+            "line": 858,
             "name": "save_json",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85873,7 +85873,7 @@
           },
           {
             "kind": "method",
-            "line": 868,
+            "line": 869,
             "name": "load_json",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85887,7 +85887,7 @@
           },
           {
             "kind": "method",
-            "line": 874,
+            "line": 875,
             "name": "initial_state",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85901,7 +85901,7 @@
           },
           {
             "kind": "method",
-            "line": 889,
+            "line": 890,
             "name": "step",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85915,7 +85915,7 @@
           },
           {
             "kind": "method",
-            "line": 978,
+            "line": 979,
             "name": "run",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85929,7 +85929,7 @@
           },
           {
             "kind": "method",
-            "line": 986,
+            "line": 987,
             "name": "complexity_metric",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85943,7 +85943,7 @@
           },
           {
             "kind": "method",
-            "line": 1012,
+            "line": 1013,
             "name": "compile_system_definition",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85957,7 +85957,7 @@
           },
           {
             "kind": "method",
-            "line": 1016,
+            "line": 1017,
             "name": "step_handler",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85971,7 +85971,7 @@
           },
           {
             "kind": "method",
-            "line": 1091,
+            "line": 1092,
             "name": "to_finite_ground_and_quotient",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85985,7 +85985,7 @@
           },
           {
             "kind": "method",
-            "line": 1128,
+            "line": 1129,
             "name": "to_interchange_model_envelope",
             "owner": "SynthesizedInterpreter",
             "signature_shape": {
@@ -85999,13 +85999,13 @@
           },
           {
             "kind": "class",
-            "line": 1147,
+            "line": 1148,
             "method_count": 2,
             "name": "SynthesisReport"
           },
           {
             "kind": "method",
-            "line": 1163,
+            "line": 1164,
             "name": "report_digest",
             "owner": "SynthesisReport",
             "signature_shape": {
@@ -86019,7 +86019,7 @@
           },
           {
             "kind": "method",
-            "line": 1166,
+            "line": 1167,
             "name": "to_dict",
             "owner": "SynthesisReport",
             "signature_shape": {
@@ -86033,7 +86033,7 @@
           },
           {
             "kind": "function",
-            "line": 1188,
+            "line": 1189,
             "name": "compute_capability_envelope_sha256",
             "owner": "",
             "signature_shape": {
@@ -86047,7 +86047,7 @@
           },
           {
             "kind": "function",
-            "line": 1199,
+            "line": 1200,
             "name": "file_sha256",
             "owner": "",
             "signature_shape": {
@@ -86061,7 +86061,63 @@
           },
           {
             "kind": "function",
-            "line": 1204,
+            "line": 1205,
+            "name": "_contains_wire_float",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1216,
+            "name": "_zero_float_wire",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1227,
+            "name": "_contract_field_type",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1241,
+            "name": "_normalize_capability_contract",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 1,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 1275,
             "name": "build_capability_envelope",
             "owner": "",
             "signature_shape": {
@@ -86075,7 +86131,7 @@
           },
           {
             "kind": "function",
-            "line": 1246,
+            "line": 1426,
             "name": "validate_capability_envelope",
             "owner": "",
             "signature_shape": {
@@ -86089,13 +86145,13 @@
           },
           {
             "kind": "class",
-            "line": 1370,
+            "line": 1575,
             "method_count": 5,
             "name": "AdaptiveInterpreterGenerator"
           },
           {
             "kind": "method",
-            "line": 1379,
+            "line": 1584,
             "name": "__init__",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86109,7 +86165,7 @@
           },
           {
             "kind": "method",
-            "line": 1382,
+            "line": 1587,
             "name": "synthesize",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86123,7 +86179,7 @@
           },
           {
             "kind": "method",
-            "line": 1430,
+            "line": 1635,
             "name": "_synthesize_mealy",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86137,7 +86193,7 @@
           },
           {
             "kind": "method",
-            "line": 1448,
+            "line": 1653,
             "name": "query_seq",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86151,7 +86207,7 @@
           },
           {
             "kind": "method",
-            "line": 1456,
+            "line": 1661,
             "name": "query_last",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86165,7 +86221,7 @@
           },
           {
             "kind": "method",
-            "line": 1521,
+            "line": 1726,
             "name": "row_signature",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86179,7 +86235,7 @@
           },
           {
             "kind": "method",
-            "line": 1524,
+            "line": 1729,
             "name": "close_and_make_consistent",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86193,7 +86249,7 @@
           },
           {
             "kind": "method",
-            "line": 1565,
+            "line": 1770,
             "name": "build_mealy_interpreter",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86207,7 +86263,7 @@
           },
           {
             "kind": "method",
-            "line": 1614,
+            "line": 1819,
             "name": "generate_mealy_holdout",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86221,7 +86277,7 @@
           },
           {
             "kind": "method",
-            "line": 1642,
+            "line": 1847,
             "name": "evaluate_mealy_suite",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86235,7 +86291,7 @@
           },
           {
             "kind": "method",
-            "line": 1675,
+            "line": 1880,
             "name": "rivest_schapire_suffix",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86249,7 +86305,7 @@
           },
           {
             "kind": "method",
-            "line": 1690,
+            "line": 1895,
             "name": "alpha",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86263,7 +86319,7 @@
           },
           {
             "kind": "method",
-            "line": 1804,
+            "line": 2009,
             "name": "_synthesize_register_isa",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86277,7 +86333,7 @@
           },
           {
             "kind": "method",
-            "line": 1920,
+            "line": 2125,
             "name": "surviving_rules",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86291,7 +86347,7 @@
           },
           {
             "kind": "method",
-            "line": 1943,
+            "line": 2148,
             "name": "build_isa_interpreter",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86305,7 +86361,7 @@
           },
           {
             "kind": "method",
-            "line": 1970,
+            "line": 2175,
             "name": "generate_isa_programs",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86319,7 +86375,7 @@
           },
           {
             "kind": "method",
-            "line": 1992,
+            "line": 2197,
             "name": "evaluate_isa_suite",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86333,7 +86389,7 @@
           },
           {
             "kind": "method",
-            "line": 2129,
+            "line": 2334,
             "name": "_synthesize_modular_stream",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86347,7 +86403,7 @@
           },
           {
             "kind": "method",
-            "line": 2146,
+            "line": 2351,
             "name": "extract_acc",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86361,7 +86417,7 @@
           },
           {
             "kind": "method",
-            "line": 2151,
+            "line": 2356,
             "name": "extract_sync",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86375,7 +86431,7 @@
           },
           {
             "kind": "method",
-            "line": 2166,
+            "line": 2371,
             "name": "discover_modulus",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86389,7 +86445,7 @@
           },
           {
             "kind": "method",
-            "line": 2303,
+            "line": 2508,
             "name": "infer_sync_guard",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86403,7 +86459,7 @@
           },
           {
             "kind": "method",
-            "line": 2357,
+            "line": 2562,
             "name": "extract_normal_segments",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86417,7 +86473,7 @@
           },
           {
             "kind": "method",
-            "line": 2392,
+            "line": 2597,
             "name": "fit_stream_model",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86431,7 +86487,7 @@
           },
           {
             "kind": "method",
-            "line": 2443,
+            "line": 2648,
             "name": "generate_stream_holdout",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -86445,7 +86501,7 @@
           },
           {
             "kind": "method",
-            "line": 2451,
+            "line": 2656,
             "name": "evaluate_stream_suite",
             "owner": "AdaptiveInterpreterGenerator",
             "signature_shape": {
@@ -88914,8 +88970,8 @@
       "top_level": "intelligent_emulation"
     },
     {
-      "bytes": 36775,
-      "file_digest": "132d654d21802fe15cd20177e1258d0f",
+      "bytes": 39640,
+      "file_digest": "81a2fa394faa3a1b69d556e598136d10",
       "python_surface": {
         "class_count": 1,
         "function_count": 20,
@@ -88923,7 +88979,7 @@
         "symbols": [
           {
             "kind": "function",
-            "line": 59,
+            "line": 60,
             "name": "make_hidden_mode_protocol_oracle",
             "owner": "",
             "signature_shape": {
@@ -88937,7 +88993,7 @@
           },
           {
             "kind": "function",
-            "line": 141,
+            "line": 142,
             "name": "_reset",
             "owner": "",
             "signature_shape": {
@@ -88951,7 +89007,7 @@
           },
           {
             "kind": "function",
-            "line": 145,
+            "line": 146,
             "name": "_step",
             "owner": "",
             "signature_shape": {
@@ -88965,7 +89021,7 @@
           },
           {
             "kind": "function",
-            "line": 169,
+            "line": 170,
             "name": "make_unknown_isa_oracle",
             "owner": "",
             "signature_shape": {
@@ -88979,7 +89035,7 @@
           },
           {
             "kind": "function",
-            "line": 204,
+            "line": 205,
             "name": "_reset",
             "owner": "",
             "signature_shape": {
@@ -88993,7 +89049,7 @@
           },
           {
             "kind": "function",
-            "line": 211,
+            "line": 212,
             "name": "_step",
             "owner": "",
             "signature_shape": {
@@ -89007,7 +89063,7 @@
           },
           {
             "kind": "function",
-            "line": 246,
+            "line": 247,
             "name": "make_unknown_stream_checksum_oracle",
             "owner": "",
             "signature_shape": {
@@ -89021,7 +89077,7 @@
           },
           {
             "kind": "function",
-            "line": 282,
+            "line": 283,
             "name": "_reset",
             "owner": "",
             "signature_shape": {
@@ -89035,7 +89091,7 @@
           },
           {
             "kind": "function",
-            "line": 290,
+            "line": 291,
             "name": "_step",
             "owner": "",
             "signature_shape": {
@@ -89049,13 +89105,13 @@
           },
           {
             "kind": "class",
-            "line": 338,
+            "line": 339,
             "method_count": 1,
             "name": "ExperimentBSystemOutcome"
           },
           {
             "kind": "method",
-            "line": 349,
+            "line": 350,
             "name": "to_dict",
             "owner": "ExperimentBSystemOutcome",
             "signature_shape": {
@@ -89069,7 +89125,7 @@
           },
           {
             "kind": "function",
-            "line": 372,
+            "line": 373,
             "name": "_standalone_reload_verify",
             "owner": "",
             "signature_shape": {
@@ -89083,7 +89139,7 @@
           },
           {
             "kind": "function",
-            "line": 439,
+            "line": 440,
             "name": "run_experiment_b",
             "owner": "",
             "signature_shape": {
@@ -89097,7 +89153,7 @@
           },
           {
             "kind": "function",
-            "line": 502,
+            "line": 503,
             "name": "_resolve_repo_artifact_path",
             "owner": "",
             "signature_shape": {
@@ -89111,7 +89167,7 @@
           },
           {
             "kind": "function",
-            "line": 529,
+            "line": 530,
             "name": "capability_execute_synthesized_interpreter",
             "owner": "",
             "signature_shape": {
@@ -89125,7 +89181,7 @@
           },
           {
             "kind": "function",
-            "line": 552,
+            "line": 553,
             "name": "capability_run_hidden_mode_protocol",
             "owner": "",
             "signature_shape": {
@@ -89139,7 +89195,7 @@
           },
           {
             "kind": "function",
-            "line": 559,
+            "line": 560,
             "name": "capability_run_unknown_isa",
             "owner": "",
             "signature_shape": {
@@ -89153,7 +89209,7 @@
           },
           {
             "kind": "function",
-            "line": 566,
+            "line": 567,
             "name": "capability_run_stream_checksum",
             "owner": "",
             "signature_shape": {
@@ -89167,7 +89223,7 @@
           },
           {
             "kind": "function",
-            "line": 573,
+            "line": 574,
             "name": "capability_run_adaptive_synthesis",
             "owner": "",
             "signature_shape": {
@@ -89181,7 +89237,7 @@
           },
           {
             "kind": "function",
-            "line": 588,
+            "line": 651,
             "name": "export_experiment_b_capabilities",
             "owner": "",
             "signature_shape": {
@@ -89195,7 +89251,7 @@
           },
           {
             "kind": "function",
-            "line": 876,
+            "line": 939,
             "name": "main",
             "owner": "",
             "signature_shape": {
@@ -96609,6 +96665,162 @@
         "proof",
         "compression"
       ],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 4104,
+      "file_digest": "a700c7bdfc5cdc6430ab971115d1a2fe",
+      "python_surface": {
+        "class_count": 0,
+        "function_count": 4,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "function",
+            "line": 10,
+            "name": "_build",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": true,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 63,
+            "name": "_contains_float",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 73,
+            "name": "test_builder_emits_zero_float_typed_cross_repo_envelope",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 93,
+            "name": "test_builder_refuses_unverified_evidence_and_float_contract_bounds",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_capability_envelope_interop.py",
+      "suffix": ".py",
+      "tags": [],
+      "top_level": "tests"
+    },
+    {
+      "bytes": 2571,
+      "file_digest": "ecd277d6ab2ba5d4ad06f4399e94faff",
+      "python_surface": {
+        "class_count": 2,
+        "function_count": 4,
+        "parse_status": "ok",
+        "symbols": [
+          {
+            "kind": "class",
+            "line": 7,
+            "method_count": 0,
+            "name": "_Report"
+          },
+          {
+            "kind": "class",
+            "line": 11,
+            "method_count": 1,
+            "name": "_Outcome"
+          },
+          {
+            "kind": "method",
+            "line": 14,
+            "name": "to_dict",
+            "owner": "_Outcome",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 18,
+            "name": "_context",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 0,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 39,
+            "name": "test_synthesis_preserves_verified_observation_context",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          },
+          {
+            "kind": "function",
+            "line": 59,
+            "name": "test_synthesis_rejects_unbounded_or_unproven_context",
+            "owner": "",
+            "signature_shape": {
+              "async": false,
+              "default_count": 0,
+              "keyword_only_count": 0,
+              "kwarg": false,
+              "positional_count": 1,
+              "vararg": false
+            }
+          }
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "tests/test_capability_observation_context.py",
+      "suffix": ".py",
+      "tags": [],
       "top_level": "tests"
     },
     {
@@ -104037,13 +104249,13 @@
     },
     {
       "dominant_tags": [],
-      "file_count": 4,
+      "file_count": 6,
       "indexed_file_count": 0,
       "python_class_count": 0,
       "python_function_count": 0,
       "role_hint": "",
       "subsystem": ".github",
-      "subsystem_digest": "28aab1e7440ab5618224c656",
+      "subsystem_digest": "74d82bb3a86d394741727d16",
       "visibility": "public_safe"
     },
     {
@@ -104451,10 +104663,10 @@
       "file_count": 46,
       "indexed_file_count": 46,
       "python_class_count": 137,
-      "python_function_count": 605,
+      "python_function_count": 609,
       "role_hint": "",
       "subsystem": "intelligent_emulation",
-      "subsystem_digest": "ee62585f3e6591a7d4dbad1e",
+      "subsystem_digest": "272dc33a8bd87f0bb275d32d",
       "visibility": "public_safe"
     },
     {
@@ -104513,13 +104725,13 @@
         "agent",
         "virtual_layer"
       ],
-      "file_count": 47,
-      "indexed_file_count": 47,
-      "python_class_count": 7,
-      "python_function_count": 490,
+      "file_count": 49,
+      "indexed_file_count": 49,
+      "python_class_count": 9,
+      "python_function_count": 498,
       "role_hint": "",
       "subsystem": "tests",
-      "subsystem_digest": "f822a3d231c7277f7024881c",
+      "subsystem_digest": "f3ad4abdcbb287f1947f727c",
       "visibility": "public_safe"
     },
     {
