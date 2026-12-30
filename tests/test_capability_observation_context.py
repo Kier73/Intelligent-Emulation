@@ -1,3 +1,6 @@
+import hashlib
+import json
+
 from intelligent_emulation import experiment_b
 
 
@@ -13,9 +16,8 @@ class _Outcome:
 
 
 def _context():
-    return {
+    context = {
         "trace_digest": "a" * 64,
-        "context_sha256": "b" * 64,
         "source_uri": "https://example.invalid/protocol.bin",
         "modality": "binary",
         "target_name": "unknown-isa",
@@ -24,6 +26,14 @@ def _context():
         "metadata": {"relation": "header-to-response"},
         "raw_payload_forwarded": False,
     }
+    payload = {
+        "metadata": context["metadata"],
+        "packet_relations": context["packet_relations"],
+    }
+    context["context_sha256"] = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    return context
 
 
 def test_synthesis_preserves_verified_observation_context(monkeypatch):
