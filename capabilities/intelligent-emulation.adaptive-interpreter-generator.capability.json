@@ -144,7 +144,7 @@
     "created_at": "2026-12-30T03:54:15.992Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "38c55d4748ec59e41649107b5b72845a9041c31145a59fa90edaea1d9135c222",
+    "envelope_sha256": "c243f9680bd23dc3cce274afc1cebff71eab268d654543aedf3f740d20563d22",
     "lineage_kind": "atomic_peer",
     "oracle_isolation": "strict_slots_callable_boundary",
     "parent_capabilities": [],
@@ -187,12 +187,13 @@
     "evidence_sha256": "3af274ba348544cd03a3eed93c2802f3e14fd59e61593e84a87259deec41e60b",
     "experiment": "Experiment B (Intelligence Without a Fixed Registry)",
     "failed_count": 0,
+    "metric_encoding": "decimal-string",
     "passed": true,
     "per_system_summary": {
       "hidden_mode_protocol": {
         "final_holdout_accuracy": 1,
         "independent_validation_accuracy": 1,
-        "initial_holdout_accuracy": 0.9166666666666666,
+        "initial_holdout_accuracy": "0.9166666666666666",
         "interpreter_digest": "b0f469fcf14e5ef30a43cc430643b8461f415e55014371ee1ddf24709ab315de",
         "refinement_iterations": 3
       },
@@ -206,7 +207,7 @@
       "unknown_isa": {
         "final_holdout_accuracy": 1,
         "independent_validation_accuracy": 1,
-        "initial_holdout_accuracy": 0.25,
+        "initial_holdout_accuracy": "0.25",
         "interpreter_digest": "7b4d902c98c1cb1bd619b55af7b1bcca5b0550f2e14de13630410b50745f6991",
         "refinement_iterations": 9
       }
