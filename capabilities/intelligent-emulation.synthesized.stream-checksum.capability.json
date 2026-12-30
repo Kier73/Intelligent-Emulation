@@ -149,7 +149,7 @@
     "created_at": "2026-12-30T03:56:46.492Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "f31b35f69f74b533d8e3b14e302664649e939470483969cbd7f79e6ce7752c23",
+    "envelope_sha256": "fbb65904d9af5dff7517e6104e030569e6f0103920f0f7e39e635ac682780980",
     "lineage_kind": "atomic_peer",
     "oracle_isolation": "strict_slots_callable_boundary",
     "oracle_queries": 8370,
@@ -164,7 +164,7 @@
   "resource_requirements": {
     "deterministic": true,
     "external_packages": [],
-    "max_bytes_transferred": 0,
+    "max_bytes_transferred": 1048576,
     "max_memory_bytes": 33554432,
     "max_memory_mb": 32,
     "max_time_ms": 15000,
