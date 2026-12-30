@@ -33,8 +33,8 @@
       "pythonpath": [
         "."
       ],
-      "sha256": "26040a2d1858acb207a84ffd6f06fe9538b7a556bd10aa69765c1b4391a1fe34",
-      "size_bytes": 108965
+      "sha256": "cd3746accfb67c7296dcf7c654ae4c894aba652e676bbe62f3f9ff0369f68f6d",
+      "size_bytes": 119630
     }
   ],
   "identity": "intelligent-emulation.adaptive-interpreter-generator",
@@ -144,13 +144,13 @@
     "created_at": "2026-12-30T03:54:15.992Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "c243f9680bd23dc3cce274afc1cebff71eab268d654543aedf3f740d20563d22",
+    "envelope_sha256": "cd4cf50bf43bd2acda843c8d4ce96e3efe579b7cfb63f4bd79784a2f5a17f76c",
     "lineage_kind": "atomic_peer",
     "oracle_isolation": "strict_slots_callable_boundary",
     "parent_capabilities": [],
     "producer": "Kier73/Intelligent-Emulation",
     "source_repository": "Kier73/Intelligent-Emulation",
-    "source_revision": "8102c820a2d2bc0897f96db1602b140096cb1264",
+    "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
     "supersedes": null
   },
   "resource_requirements": {
@@ -168,23 +168,27 @@
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "Kier73/Intelligent-Emulation",
-  "source_revision": "8102c820a2d2bc0897f96db1602b140096cb1264",
+  "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
   "verification_evidence": {
     "all_converged": true,
     "all_kernel_receipts_committed": true,
     "all_standalone_reload_exact": true,
     "checks_passed": 1,
-    "evidence_digest": "3af274ba348544cd03a3eed93c2802f3e14fd59e61593e84a87259deec41e60b",
+    "evidence_digest": "01ca36ed293aeead7a9db6f352afd448e75079306462c845f225e073ac4a625f",
     "evidence_record": {
       "artifact_path": "intelligent_emulation/experiment_b.py",
       "artifact_sha256": "c87e2938e7ff2d3b983a28cceb23d85021567701e8f40469e2fc5445a03d5c8e",
+      "builder_artifact_path": "intelligent_emulation/adaptive_interpreter.py",
+      "builder_artifact_sha256": "cd3746accfb67c7296dcf7c654ae4c894aba652e676bbe62f3f9ff0369f68f6d",
+      "builder_test_suite": "tests/test_capability_envelope_interop.py",
+      "builder_test_suite_sha256": "7d4624cc938a85d204b9eab846afa2fbefa93286ccbd9e0aec309a32891ac280",
       "repository": "Kier73/Intelligent-Emulation",
-      "source_revision": "8102c820a2d2bc0897f96db1602b140096cb1264",
+      "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
       "test_suite": "tests/test_capability_observation_context.py",
       "test_suite_sha256": "0ea40fa2c436383d8a7358d50f159aeb4524ea741a9016ccf7e746f440f61373",
       "verification_source": "pull-request-ci"
     },
-    "evidence_sha256": "3af274ba348544cd03a3eed93c2802f3e14fd59e61593e84a87259deec41e60b",
+    "evidence_sha256": "01ca36ed293aeead7a9db6f352afd448e75079306462c845f225e073ac4a625f",
     "experiment": "Experiment B (Intelligence Without a Fixed Registry)",
     "failed_count": 0,
     "metric_encoding": "decimal-string",
@@ -218,7 +222,8 @@
       "tests/test_capability_observation_context.py",
       "observation sidecar digest verification",
       "bounded probe byte budget",
-      "independent Experiment B holdout verification"
+      "independent Experiment B holdout verification",
+      "tests/test_capability_envelope_interop.py"
     ],
     "verifier": "pytest and canonical strict capability resolver (PR gate)"
   },
