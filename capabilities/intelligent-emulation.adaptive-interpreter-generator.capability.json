@@ -5,9 +5,12 @@
     "platforms": [
       "windows",
       "linux",
-      "macos"
+      "darwin"
     ],
-    "python": ">=3.11"
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": false
   },
   "dependencies": [],
   "executable_artifacts": [
@@ -19,8 +22,8 @@
       "pythonpath": [
         "."
       ],
-      "sha256": "0c7d63299393eb0cf9bf0e44d8fa532a2d35d917f9ef6d6754d9fda608c2ad4e",
-      "size_bytes": 36775
+      "sha256": "c87e2938e7ff2d3b983a28cceb23d85021567701e8f40469e2fc5445a03d5c8e",
+      "size_bytes": 39640
     },
     {
       "entrypoint": "intelligent_emulation.adaptive_interpreter:AdaptiveInterpreterGenerator",
@@ -30,14 +33,26 @@
       "pythonpath": [
         "."
       ],
-      "sha256": "26040a2d1858acb207a84ffd6f06fe9538b7a556bd10aa69765c1b4391a1fe34",
-      "size_bytes": 108965
+      "sha256": "cd3746accfb67c7296dcf7c654ae4c894aba652e676bbe62f3f9ff0369f68f6d",
+      "size_bytes": 119630
     }
   ],
   "identity": "intelligent-emulation.adaptive-interpreter-generator",
   "input_contract": {
     "additional_properties": false,
+    "field_types": {
+      "max_probe_bytes": "int",
+      "probe_context": "dict",
+      "system": "str"
+    },
+    "media_type": "application/json",
     "properties": {
+      "max_probe_bytes": {
+        "type": "integer"
+      },
+      "probe_context": {
+        "type": "object"
+      },
       "system": {
         "enum": [
           "all",
@@ -48,6 +63,17 @@
         "type": "string"
       }
     },
+    "required": [
+      "system"
+    ],
+    "required_fields": [
+      "system"
+    ],
+    "required_invariants": [
+      "bounded",
+      "content_addressed"
+    ],
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "intention": "Synthesize, holdout-test, counterexample-refine, and export standalone deterministic executable interpreters from unfamiliar black-box observable systems.",
@@ -58,65 +84,148 @@
     "standalone_execution: exported interpreters reload and execute deterministically without the oracle"
   ],
   "output_contract": {
-    "description": "Experiment B synthesis trajectories, holdout/validation metrics, and interpreter digests.",
+    "additional_properties": false,
+    "field_types": {
+      "all_converged": "bool",
+      "observation_context": "dict",
+      "observation_context_sha256": "str",
+      "probe_budget_bytes": "int",
+      "schema": "str",
+      "systems": "dict"
+    },
+    "guaranteed_invariants": [
+      "deterministic",
+      "bounded",
+      "content_addressed",
+      "standalone_execution"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "all_converged": {
+        "type": "boolean"
+      },
+      "observation_context": {
+        "type": "object"
+      },
+      "observation_context_sha256": {
+        "type": "string"
+      },
+      "probe_budget_bytes": {
+        "type": "integer"
+      },
+      "schema": {
+        "type": "string"
+      },
+      "systems": {
+        "type": "object"
+      }
+    },
+    "provided_fields": [
+      "schema",
+      "systems",
+      "all_converged",
+      "observation_context",
+      "probe_budget_bytes",
+      "observation_context_sha256"
+    ],
     "required": [
       "schema",
       "systems",
-      "all_converged"
+      "all_converged",
+      "observation_context",
+      "probe_budget_bytes",
+      "observation_context_sha256"
     ],
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:54:15.992Z",
+    "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "fe767f070819b27082d9e18a779a6357e287586ac0e259046de8db590365c023",
+    "envelope_sha256": "cd4cf50bf43bd2acda843c8d4ce96e3efe579b7cfb63f4bd79784a2f5a17f76c",
+    "lineage_kind": "atomic_peer",
     "oracle_isolation": "strict_slots_callable_boundary",
-    "producer": "intelligent_emulation.adaptive_interpreter",
-    "source_repository": "Intelligent-Emulation-main",
-    "source_revision": "a33081d48a7460a386df42440e473455e7f27d69"
+    "parent_capabilities": [],
+    "producer": "Kier73/Intelligent-Emulation",
+    "source_repository": "Kier73/Intelligent-Emulation",
+    "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
+    "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
+    "external_packages": [],
+    "max_bytes_transferred": 1048576,
     "max_memory_bytes": 67108864,
+    "max_memory_mb": 64,
+    "max_time_ms": 30000,
     "max_wall_seconds": 30,
     "network_policy": "none",
-    "requires_gpu": false
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
   },
   "schema": "vl.capability-envelope.v1",
-  "source_repository": "Intelligent-Emulation-main",
-  "source_revision": "a33081d48a7460a386df42440e473455e7f27d69",
+  "source_repository": "Kier73/Intelligent-Emulation",
+  "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
   "verification_evidence": {
     "all_converged": true,
     "all_kernel_receipts_committed": true,
     "all_standalone_reload_exact": true,
-    "evidence_sha256": "0efd73c2b74baa931bf2c8b129e2df0f8c73c55e53358fe6b5d58bcc963c52d3",
+    "checks_passed": 1,
+    "evidence_digest": "01ca36ed293aeead7a9db6f352afd448e75079306462c845f225e073ac4a625f",
+    "evidence_record": {
+      "artifact_path": "intelligent_emulation/experiment_b.py",
+      "artifact_sha256": "c87e2938e7ff2d3b983a28cceb23d85021567701e8f40469e2fc5445a03d5c8e",
+      "builder_artifact_path": "intelligent_emulation/adaptive_interpreter.py",
+      "builder_artifact_sha256": "cd3746accfb67c7296dcf7c654ae4c894aba652e676bbe62f3f9ff0369f68f6d",
+      "builder_test_suite": "tests/test_capability_envelope_interop.py",
+      "builder_test_suite_sha256": "7d4624cc938a85d204b9eab846afa2fbefa93286ccbd9e0aec309a32891ac280",
+      "repository": "Kier73/Intelligent-Emulation",
+      "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
+      "test_suite": "tests/test_capability_observation_context.py",
+      "test_suite_sha256": "0ea40fa2c436383d8a7358d50f159aeb4524ea741a9016ccf7e746f440f61373",
+      "verification_source": "pull-request-ci"
+    },
+    "evidence_sha256": "01ca36ed293aeead7a9db6f352afd448e75079306462c845f225e073ac4a625f",
     "experiment": "Experiment B (Intelligence Without a Fixed Registry)",
     "failed_count": 0,
+    "metric_encoding": "decimal-string",
     "passed": true,
     "per_system_summary": {
       "hidden_mode_protocol": {
-        "final_holdout_accuracy": 1.0,
-        "independent_validation_accuracy": 1.0,
-        "initial_holdout_accuracy": 0.9166666666666666,
+        "final_holdout_accuracy": 1,
+        "independent_validation_accuracy": 1,
+        "initial_holdout_accuracy": "0.9166666666666666",
         "interpreter_digest": "b0f469fcf14e5ef30a43cc430643b8461f415e55014371ee1ddf24709ab315de",
         "refinement_iterations": 3
       },
       "stream_checksum": {
-        "final_holdout_accuracy": 1.0,
-        "independent_validation_accuracy": 1.0,
-        "initial_holdout_accuracy": 0.0,
+        "final_holdout_accuracy": 1,
+        "independent_validation_accuracy": 1,
+        "initial_holdout_accuracy": 0,
         "interpreter_digest": "c604ae93d5c0aeb783169cc01614cd69c6356376070b5846f623161209d5a40e",
         "refinement_iterations": 3
       },
       "unknown_isa": {
-        "final_holdout_accuracy": 1.0,
-        "independent_validation_accuracy": 1.0,
-        "initial_holdout_accuracy": 0.25,
+        "final_holdout_accuracy": 1,
+        "independent_validation_accuracy": 1,
+        "initial_holdout_accuracy": "0.25",
         "interpreter_digest": "7b4d902c98c1cb1bd619b55af7b1bcca5b0550f2e14de13630410b50745f6991",
         "refinement_iterations": 9
       }
     },
-    "status": "verified",
-    "systems_verified": 3
+    "status": "VERIFIED",
+    "systems_verified": 3,
+    "test_vectors": [
+      "tests/test_capability_observation_context.py",
+      "observation sidecar digest verification",
+      "bounded probe byte budget",
+      "independent Experiment B holdout verification",
+      "tests/test_capability_envelope_interop.py"
+    ],
+    "verifier": "pytest and canonical strict capability resolver (PR gate)"
   },
   "version": "1.0.0"
 }

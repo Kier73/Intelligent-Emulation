@@ -25,6 +25,7 @@ synthesis engine (`AdaptiveInterpreterGenerator`):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -571,9 +572,68 @@ def capability_run_stream_checksum(payload: Mapping[str, Any]) -> dict[str, Any]
 
 
 def capability_run_adaptive_synthesis(payload: Mapping[str, Any] | None = None) -> dict[str, Any]:
-    """Executable capability entrypoint: run Experiment B adaptive synthesis on demand."""
+    """Run Experiment B while preserving a verified observation-probe sidecar."""
     req = dict(payload or {})
     target = str(req.get("system", "all"))
+    allowed_systems = {"all", "hidden_mode_protocol", "unknown_isa", "stream_checksum"}
+    if target not in allowed_systems:
+        raise ValueError(f"unsupported synthesis system: {target}")
+
+    probe_context = req.get("probe_context", {})
+    if not isinstance(probe_context, Mapping):
+        raise TypeError("probe_context must be a mapping")
+    probe_budget_bytes = req.get("max_probe_bytes", 0)
+    if type(probe_budget_bytes) is not int or not 0 <= probe_budget_bytes <= 1_048_576:
+        raise ValueError("max_probe_bytes must be an integer within the one-megabyte budget")
+
+    context = dict(probe_context)
+    context_digest = ""
+    if context:
+        required_context = {
+            "trace_digest",
+            "context_sha256",
+            "source_uri",
+            "modality",
+            "target_name",
+            "packet_count",
+            "packet_relations",
+            "metadata",
+            "raw_payload_forwarded",
+        }
+        if not required_context.issubset(context):
+            raise ValueError("probe_context is missing required observation provenance")
+        for key in ("trace_digest", "context_sha256"):
+            value = context.get(key)
+            if not isinstance(value, str) or len(value) != 64 or any(
+                char not in "0123456789abcdef" for char in value.lower()
+            ):
+                raise ValueError(f"probe_context.{key} must be a SHA-256 digest")
+        if context.get("raw_payload_forwarded") is not False:
+            raise ValueError("raw observation payloads must not enter interpreter synthesis")
+        if type(context.get("packet_count")) is not int or context["packet_count"] < 0:
+            raise ValueError("probe_context.packet_count must be a non-negative integer")
+        if not isinstance(context.get("packet_relations"), list) or not isinstance(
+            context.get("metadata"), Mapping
+        ):
+            raise ValueError("probe_context relational sidecar has invalid types")
+        if probe_budget_bytes < 1:
+            raise ValueError("a non-empty observation context requires a positive probe budget")
+        context_digest = str(context["context_sha256"])
+        context_payload = {
+            "metadata": dict(context["metadata"]),
+            "packet_relations": context["packet_relations"],
+        }
+        computed_context_digest = hashlib.sha256(
+            json.dumps(
+                context_payload,
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=False,
+            ).encode("utf-8")
+        ).hexdigest()
+        if computed_context_digest != context_digest:
+            raise ValueError("probe_context sidecar digest mismatch")
+
     if target == "all":
         outcomes = run_experiment_b()
     else:
@@ -582,6 +642,9 @@ def capability_run_adaptive_synthesis(payload: Mapping[str, Any] | None = None) 
         "schema": "intelligent_emulation.experiment-b-result.v1",
         "systems": {name: out.to_dict() for name, out in outcomes.items()},
         "all_converged": all(out.report.converged for out in outcomes.values()),
+        "observation_context": context,
+        "probe_budget_bytes": probe_budget_bytes,
+        "observation_context_sha256": context_digest,
     }
 
 

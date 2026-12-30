@@ -5,9 +5,12 @@
     "platforms": [
       "windows",
       "linux",
-      "macos"
+      "darwin"
     ],
-    "python": ">=3.11"
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": false
   },
   "dependencies": [
     {
@@ -24,8 +27,8 @@
       "pythonpath": [
         "."
       ],
-      "sha256": "0c7d63299393eb0cf9bf0e44d8fa532a2d35d917f9ef6d6754d9fda608c2ad4e",
-      "size_bytes": 36775
+      "sha256": "c87e2938e7ff2d3b983a28cceb23d85021567701e8f40469e2fc5445a03d5c8e",
+      "size_bytes": 39640
     },
     {
       "entrypoint": "intelligent_emulation.adaptive_interpreter:SynthesizedInterpreter.load_json",
@@ -39,6 +42,11 @@
   "identity": "intelligent-emulation.synthesized.unknown-isa",
   "input_contract": {
     "additional_properties": false,
+    "field_types": {
+      "artifact_path": "str",
+      "sequence": "list"
+    },
+    "media_type": "application/json",
     "properties": {
       "artifact_path": {
         "type": "string"
@@ -59,6 +67,14 @@
     "required": [
       "sequence"
     ],
+    "required_fields": [
+      "sequence"
+    ],
+    "required_invariants": [
+      "bounded",
+      "deterministic"
+    ],
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "intention": "Execute the independently synthesized 8-bit register-ALU mini-ISA interpreter recovered from secret opaque opcodes without the original black-box oracle.",
@@ -71,6 +87,54 @@
     "uniquely_identified_opcodes(count=2/8)"
   ],
   "output_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "final_state": "dict",
+      "interpreter_digest": "str",
+      "model_kind": "str",
+      "outputs": "list",
+      "receipt_chain_digest": "str",
+      "receipts_committed": "bool",
+      "system_id": "str"
+    },
+    "guaranteed_invariants": [
+      "deterministic",
+      "content_addressed",
+      "standalone_execution"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "final_state": {
+        "type": "object"
+      },
+      "interpreter_digest": {
+        "type": "string"
+      },
+      "model_kind": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array"
+      },
+      "receipt_chain_digest": {
+        "type": "string"
+      },
+      "receipts_committed": {
+        "type": "boolean"
+      },
+      "system_id": {
+        "type": "string"
+      }
+    },
+    "provided_fields": [
+      "system_id",
+      "model_kind",
+      "interpreter_digest",
+      "outputs",
+      "final_state",
+      "receipts_committed",
+      "receipt_chain_digest"
+    ],
     "required": [
       "system_id",
       "model_kind",
@@ -80,45 +144,87 @@
       "receipts_committed",
       "receipt_chain_digest"
     ],
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:56:49.278Z",
+    "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "6256c52bbaefab8c6f3d6114775a67421190e1fbc27c7dcb1d7cf864d821f0d8",
+    "envelope_sha256": "e9d3f21456a0e410d286ab9123d2751a96853e5bd0b76e159e32d064443ea3f6",
+    "lineage_kind": "atomic_peer",
     "oracle_isolation": "strict_slots_callable_boundary",
     "oracle_queries": 7451,
     "oracle_resets": 764,
-    "producer": "intelligent-emulation.adaptive-interpreter-generator",
-    "source_repository": "Intelligent-Emulation-main",
-    "source_revision": "a33081d48a7460a386df42440e473455e7f27d69",
-    "source_system_id": "unfamiliar.unknown_register_isa"
+    "parent_capabilities": [],
+    "producer": "Kier73/Intelligent-Emulation",
+    "source_repository": "Kier73/Intelligent-Emulation",
+    "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
+    "source_system_id": "unfamiliar.unknown_register_isa",
+    "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
+    "external_packages": [],
+    "max_bytes_transferred": 1048576,
     "max_memory_bytes": 33554432,
+    "max_memory_mb": 32,
+    "max_time_ms": 15000,
     "max_wall_seconds": 15,
     "network_policy": "none",
-    "requires_gpu": false
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
   },
   "schema": "vl.capability-envelope.v1",
-  "source_repository": "Intelligent-Emulation-main",
-  "source_revision": "a33081d48a7460a386df42440e473455e7f27d69",
+  "source_repository": "Kier73/Intelligent-Emulation",
+  "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
   "verification_evidence": {
+    "checks_passed": 3,
     "converged": true,
-    "evidence_sha256": "dc2d9cb2e6fd6762aa237831fd57b22cdbb65e752b9cc1dda18762b2c73cbffe",
+    "evidence_digest": "6e8e6810dc283a2d05911bb7dfd8fa9bd706bff2340d3f4cd123c572c65844dc",
+    "evidence_record": {
+      "artifact_path": "intelligent_emulation/experiment_b.py",
+      "artifact_sha256": "c87e2938e7ff2d3b983a28cceb23d85021567701e8f40469e2fc5445a03d5c8e",
+      "builder_artifact_path": "intelligent_emulation/adaptive_interpreter.py",
+      "builder_artifact_sha256": "cd3746accfb67c7296dcf7c654ae4c894aba652e676bbe62f3f9ff0369f68f6d",
+      "builder_test_suite": "tests/test_capability_envelope_interop.py",
+      "builder_test_suite_sha256": "7d4624cc938a85d204b9eab846afa2fbefa93286ccbd9e0aec309a32891ac280",
+      "identity": "intelligent-emulation.synthesized.unknown-isa",
+      "interpreter_digest": "7b4d902c98c1cb1bd619b55af7b1bcca5b0550f2e14de13630410b50745f6991",
+      "interpreter_spec_path": "capabilities/artifacts/unknown_isa.interpreter.json",
+      "interpreter_spec_sha256": "6e43c51d32422700a14cb1aae97d2b3d539c0f713b82f480552f6dfa53d2c60f",
+      "model_evidence_sha256": "dc2d9cb2e6fd6762aa237831fd57b22cdbb65e752b9cc1dda18762b2c73cbffe",
+      "repository": "Kier73/Intelligent-Emulation",
+      "source_revision": "91552905d6044efa5dd6c788356b0ceed6eafb3b",
+      "test_suite": "tests/test_adaptive_interpreter.py",
+      "test_suite_sha256": "46b6748f27addc59a2ebaea8f3a649477df1855473ca54ac6922d39dc24dc8f5",
+      "verification_source": "Experiment B holdout and standalone reload"
+    },
+    "evidence_sha256": "6e8e6810dc283a2d05911bb7dfd8fa9bd706bff2340d3f4cd123c572c65844dc",
     "failed_count": 0,
-    "final_holdout_accuracy": 1.0,
-    "independent_validation_accuracy": 1.0,
+    "final_holdout_accuracy": 1,
+    "independent_validation_accuracy": 1,
     "independent_validation_sequences": 96,
-    "initial_holdout_accuracy": 0.25,
+    "initial_holdout_accuracy": "0.25",
     "interpreter_digest": "7b4d902c98c1cb1bd619b55af7b1bcca5b0550f2e14de13630410b50745f6991",
     "kernel_receipts_committed": true,
+    "metric_encoding": "decimal-string",
+    "model_evidence_sha256": "dc2d9cb2e6fd6762aa237831fd57b22cdbb65e752b9cc1dda18762b2c73cbffe",
     "passed": true,
     "quotient_minimal": null,
     "refinement_iterations": 9,
     "standalone_reload_exact": true,
     "standalone_reload_sequences": 36,
-    "status": "verified"
+    "status": "VERIFIED",
+    "test_vectors": [
+      "tests/test_adaptive_interpreter.py",
+      "independent holdout",
+      "standalone reload",
+      "tests/test_capability_envelope_interop.py"
+    ],
+    "verifier": "Experiment B holdout and standalone reload; PR tests"
   },
   "version": "1.0.0"
 }
