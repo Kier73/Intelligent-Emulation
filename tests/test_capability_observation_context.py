@@ -53,7 +53,7 @@ def test_synthesis_preserves_verified_observation_context(monkeypatch):
     assert result["all_converged"] is True
     assert result["observation_context"] == context
     assert result["probe_budget_bytes"] == 64
-    assert result["observation_context_sha256"] == "b" * 64
+    assert result["observation_context_sha256"] == context["context_sha256"]
 
 
 def test_synthesis_rejects_unbounded_or_unproven_context(monkeypatch):
