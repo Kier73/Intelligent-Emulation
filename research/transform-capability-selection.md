@@ -83,3 +83,16 @@ It is a verification substrate, not the optimal-size algorithm. The next impleme
 The selector should include the distinct lookup-table WHT of Alman (SOSA 2023) for a fixed-size finite field. It achieves \(O(N\log N/\log\log N)\) bit operations by precomputing transforms of a carefully sized small block and applying them through a Kronecker/Yates decomposition. Unlike the 2026 rational/complex optimal-size circuit, this algorithm operates directly in the finite field and does not require rational coefficient denominators to be invertible.
 
 The In-Formation-Space TCN-014 implementation provides a bounded-memory prototype with exact modular parity checks, a configurable table cap, and butterfly fallback. The selector should admit it only when the field is in the supported fixed-size regime, table construction fits the memory budget, and measured setup-plus-execution cost beats the baseline. It must not infer the theorem's fixed-field asymptotics for a family where the field size grows with the transform length.
+
+
+## Exact DFT coefficient domain
+
+The all-length DFT path needs an explicit algebraic coefficient domain, not an unqualified machine-complex type. For prime length p, TCN-015 in In-Formation-Space represents \(\mathbb Q(\zeta_{4p})\) using \(\Phi_p(-x^2)\), which contains both the p-th root of unity and i. It can embed finite IEEE complex inputs as exact binary-rational real and imaginary parts and provides a quadratic-size reference circuit.
+
+This is an oracle for transform semantics and future optimized-circuit verification, not a speed backend. The selector must distinguish:
+- exact cyclotomic arithmetic (correctness oracle, potentially high coefficient cost);
+- floating FFT execution (fast baseline, numerical error/stability contract);
+- imported optimal linear circuits (only after exact matrix parity and coefficient-domain compatibility);
+- finite-field lookup WHT (fixed-field modular backend).
+
+For general composite transform lengths, the coefficient field and root-order construction must be derived from the actual cyclic decomposition; do not assume the prime-length \(\mathbb Q(\zeta_{4p})\) representation generalizes unchanged.
