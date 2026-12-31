@@ -1,6 +1,6 @@
 {
-  "atlas_digest": "a5fe1446449f9edc5b605a82beb05291312119fa6e50169e95e9f0fcc7cd35f6",
-  "generated_at": "2026-12-31T14:10:36+00:00",
+  "atlas_digest": "ab75eec55984114a464d8427d7cb349119b6442fb79a3cb4fea92bb0146ba27b",
+  "generated_at": "2026-12-31T23:19:51+00:00",
   "public_safe": true,
   "runtime_capabilities": {
     "capabilities": [
@@ -1503,7 +1503,7 @@
       ".ini": 2,
       ".json": 46,
       ".jsonl": 6,
-      ".md": 283,
+      ".md": 284,
       ".py": 477,
       ".pyc": 2,
       ".toml": 6,
@@ -1511,26 +1511,26 @@
       ".yml": 6,
       "<none>": 4
     },
-    "byte_count": 16406858,
-    "file_count": 835,
+    "byte_count": 16412905,
+    "file_count": 836,
     "indexed_by_suffix": {
       ".json": 28,
       ".jsonl": 5,
-      ".md": 283,
+      ".md": 284,
       ".py": 476,
       ".toml": 6,
       ".txt": 2
     },
-    "indexed_file_count": 800,
+    "indexed_file_count": 801,
     "oversize_file_count": 3,
     "private_file_count": 0,
     "python_parse_error_count": 0,
     "sensitive_name_file_count": 0,
     "suffix_count": 11,
-    "top_level_count": 33
+    "top_level_count": 34
   },
   "schema": "intelligent_emulation.system_capability_atlas.v1",
-  "source_surface_count": 800,
+  "source_surface_count": 801,
   "source_surfaces": [
     {
       "bytes": 17320,
@@ -83467,7 +83467,7 @@
     },
     {
       "bytes": 1953,
-      "file_digest": "6f2c819d681b7553345cc05c8fb1318c",
+      "file_digest": "b1932da276eba76c1dfa0a8b14b16f1d",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.agent_card.v1",
@@ -83498,7 +83498,7 @@
     },
     {
       "bytes": 1785,
-      "file_digest": "0166cd20739147ab2147b9868496754f",
+      "file_digest": "69b732835bb74b867e0225cfb467cfdb",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.mcp_card.v1",
@@ -84889,7 +84889,7 @@
     },
     {
       "bytes": 5382,
-      "file_digest": "fd5573cdf43b8d86981bde841b26a2cf",
+      "file_digest": "59fddc025b35a07ca5d0c658a44ee0dc",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.scanner.v1",
@@ -84912,7 +84912,7 @@
     },
     {
       "bytes": 1453,
-      "file_digest": "d3e4745addeacf4a806564b69afe3fb7",
+      "file_digest": "4e994530f1d165b34bba95c1333dbec3",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.v1",
@@ -84944,7 +84944,7 @@
     },
     {
       "bytes": 863,
-      "file_digest": "a6ce664aa8175179c1b920a640b65090",
+      "file_digest": "d0fdc2ea79353b57c8a60abdf4b37dc3",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.cells.v1",
@@ -84965,7 +84965,7 @@
     },
     {
       "bytes": 1829,
-      "file_digest": "0380a9601578b1b3df298f012daf66dc",
+      "file_digest": "5f86eb783ff97fa79aceb1d931bcdc8d",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.feed.v1",
@@ -84998,7 +84998,7 @@
     },
     {
       "bytes": 1391,
-      "file_digest": "321339c30c2779e0ab49fe2f3b28e1aa",
+      "file_digest": "cf1eccf25a65920d21eb9eb2a5152caf",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.cell_surface.proof_index.v1",
@@ -85023,7 +85023,7 @@
     },
     {
       "bytes": 14910,
-      "file_digest": "fba582e9ec3ab8b8636659916ef66a66",
+      "file_digest": "ea591872ee37ad512834b025962fa076",
       "json_surface": {
         "parse_status": "ok",
         "schema": "intelligent_emulation.agent_continuity_architecture.v1",
@@ -95341,6 +95341,33 @@
       "top_level": "requirements-structural-evidence.txt"
     },
     {
+      "bytes": 6047,
+      "file_digest": "3a25ca96ba6067ac7402c015108ad541",
+      "markdown_surface": {
+        "heading_count": 9,
+        "headings": [
+          "Transform capability selection through explicit algebraic contracts",
+          "Motivation",
+          "Proposed capability contract",
+          "Candidate selection policy",
+          "Proof-carrying execution",
+          "First implementation boundary",
+          "Non-goals",
+          "Additional exact modular backend: finite-field lookup WHT",
+          "Exact DFT coefficient domain"
+        ]
+      },
+      "role_hint": "",
+      "source_ref": "research/transform-capability-selection.md",
+      "suffix": ".md",
+      "tags": [
+        "agent",
+        "proof",
+        "reference"
+      ],
+      "top_level": "research"
+    },
+    {
       "bytes": 12,
       "file_digest": "74b4c09947ac8afefc165302bdb1031f",
       "role_hint": "",
@@ -104689,6 +104716,21 @@
       "role_hint": "",
       "subsystem": "requirements-structural-evidence.txt",
       "subsystem_digest": "8b9e408b0c3c73be7aaeea70",
+      "visibility": "public_safe"
+    },
+    {
+      "dominant_tags": [
+        "agent",
+        "proof",
+        "reference"
+      ],
+      "file_count": 1,
+      "indexed_file_count": 1,
+      "python_class_count": 0,
+      "python_function_count": 0,
+      "role_hint": "",
+      "subsystem": "research",
+      "subsystem_digest": "97874b4868be45e1f09b5bfb",
       "visibility": "public_safe"
     },
     {
