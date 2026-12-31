@@ -76,3 +76,10 @@ It is a verification substrate, not the optimal-size algorithm. The next impleme
 - No assumption that rational coefficients are valid in every finite field.
 - No claim that the asymptotic circuit bound implies faster practical execution.
 - No automatic transformation of nonlinear or externally effectful programs.
+
+
+## Additional exact modular backend: finite-field lookup WHT
+
+The selector should include the distinct lookup-table WHT of Alman (SOSA 2023) for a fixed-size finite field. It achieves \(O(N\log N/\log\log N)\) bit operations by precomputing transforms of a carefully sized small block and applying them through a Kronecker/Yates decomposition. Unlike the 2026 rational/complex optimal-size circuit, this algorithm operates directly in the finite field and does not require rational coefficient denominators to be invertible.
+
+The In-Formation-Space TCN-014 implementation provides a bounded-memory prototype with exact modular parity checks, a configurable table cap, and butterfly fallback. The selector should admit it only when the field is in the supported fixed-size regime, table construction fits the memory budget, and measured setup-plus-execution cost beats the baseline. It must not infer the theorem's fixed-field asymptotics for a family where the field size grows with the transform length.
